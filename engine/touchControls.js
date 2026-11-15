@@ -244,8 +244,7 @@ export function createTouchControls(api) {
   const chatButton = document.getElementById("mpChatButton");
   if (chatButton) {
     chatButton.onclick = null;
-    // Chat owns room availability and can still open while the player is dead.
-    bindTap(chatButton, () => api.openChat(), () => !document.hidden && !isPortrait() && !pickerOpen);
+    bindTap(chatButton, () => api.openChat());
   }
   bindTap(weaponTrigger, () => setPickerOpen(!pickerOpen), () => available() && !api.getStatus().isReloading);
   bindTap(find(".touch-picker-backdrop"), () => setPickerOpen(false), () => available() && pickerOpen);

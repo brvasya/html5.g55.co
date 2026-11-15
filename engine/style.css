@@ -710,7 +710,7 @@ body a:focus,
 #mpChatStatus { grid-column: 1 / -1; font-size: 12px; color: #ffcf9a; overflow-wrap: anywhere; }
 #mpChatStatus:empty { display: none; }
 #mpChatButton { display: none; position: fixed; top: max(8px, env(safe-area-inset-top, 0px) + 4px); right: calc(max(16px, env(safe-area-inset-right, 0px) + 10px) + 54px); pointer-events: auto; }
-.touch-device #mpChatButton { display: block; }
+.touch-device.touch-controls-visible #mpChatButton { display: block; }
 /* Stack kills and passive chat below health, keeping both above the joystick. */
 .touch-device #mpNotifications {
   --notifications-top: max(56px, env(safe-area-inset-top, 0px) + 52px);
