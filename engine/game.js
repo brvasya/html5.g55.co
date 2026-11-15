@@ -45,6 +45,7 @@ export async function createMultiplayerGame(hooks, config) {
   const normalMatrix = new THREE.Matrix3();
   let ready = false, paused = true, chatting = false, inRoom = false, local = null, localLife = -1;
   let scoped = false, arena, actors, hitboxes;
+  let mapLoad = Promise.resolve(), mapLoadId = 0;
   let lastFrame = performance.now(), frame, viewPunch = 0;
   const lightPairs = [];
   const previews = new Set();
@@ -99,9 +100,18 @@ export async function createMultiplayerGame(hooks, config) {
       lightPairs.push({ source, copy });
     }
   }
-  async function loadMap(id) {
+  function loadMap(id) {
     ready = false;
+    const token = ++mapLoadId;
+    player.clearMovement(); touch.reset(); secondary(false); touch.update();
+    hud.setCrosshairVisible(false);
+    const next = mapLoad.catch(() => {}).then(() => prepareMap(id, token));
+    mapLoad = next;
+    return next;
+  }
+  async function prepareMap(id, token) {
     if (!config.maps.items.some(m => m.id === id)) throw new Error("This room uses an unknown map.");
+    local = null; localLife = -1;
     actors.clear(); hitboxes.clear();
     clearImpacts(); impactSurfaces.length = 0;
     projectiles.clear(); seenExplosions.clear(); projectileRound = null;
@@ -120,7 +130,7 @@ export async function createMultiplayerGame(hooks, config) {
     arena = createPlayerSpawns({ THREE, navigation: world.navigation, floorObjects: world.floorObjects,
       colliders: world.colliders, spawn: world.spawn, playerHeight: rules.playerHeight });
     lights(); world.resetPlayer(player);
-    ready = true;
+    ready = token === mapLoadId;
   }
   function spawn(_id, others) {
     const point = arena.getSpawnPoint(others.map(p => new THREE.Vector3(...p.p)));
@@ -162,7 +172,8 @@ export async function createMultiplayerGame(hooks, config) {
   function setState(state) {
     if (!ready) return;
     const me = state.players[hooks.localId()];
-    actors.sync(state.players);
+    actors.sync(state.phase === "loading" ? {} : Object.fromEntries(Object.entries(state.players)
+      .filter(([, p]) => p.loadedRound === state.round && (p.hp > 0 || p.death))));
     if (projectileRound !== state.round) {
       clearImpacts();
       projectiles.clear(); seenExplosions.clear(); projectileRound = state.round;
@@ -304,7 +315,10 @@ export async function createMultiplayerGame(hooks, config) {
     frame = requestAnimationFrame(animate);
     if (paused && now - lastFrame < 1000 / 30) return;
     const delta = Math.min(.05, (now - lastFrame) / 1000); lastFrame = now;
-    if (!ready || document.hidden) return;
+    if (document.hidden) return;
+    // DOM loading/countdown UI must keep updating while rendering is suspended.
+    hooks.frame?.();
+    if (!ready) return;
     // Chat blocks controls, while gravity, other players and the match continue.
     const playing = running();
     player.update(delta, playing); world.update(delta, camera); touch.update(delta);
@@ -318,7 +332,6 @@ export async function createMultiplayerGame(hooks, config) {
     impacts.update(delta, camera); bulletHoles.update(delta);
     hud.update({ ...weapon.getHudState(), health: local?.hp ?? 100, timer: hooks.timerText() });
     hud.setCrosshairVisible(local?.hp > 0 && !hooks.isEnded());
-    hooks.frame?.();
     const originalPitch = camera.rotation.x;
     camera.rotation.x -= viewPunch; viewPunch *= Math.exp(-20 * delta);
     weaponCamera.position.copy(camera.position); weaponCamera.quaternion.copy(camera.quaternion);

@@ -1,6 +1,6 @@
 import { RULES, validWeaponSlot } from "./config.js";
 import { importEngine } from "./importEngine.js";
-import { EVENTS, MAX_IMPACTS, CHAT_COOLDOWN_MS, cleanChatText, elapsed, cleanName, validVector, validPose, validSnapshot, validImpact, shotDirections } from "./rules.js";
+import { EVENTS, MAX_IMPACTS, CHAT_COOLDOWN_MS, cleanChatText, elapsed, cleanName, validVector, validPose, validSnapshot, validImpact, shotDirections, initialRound, roundProperties, validRound } from "./rules.js";
 import { launchProjectile, advanceProjectile, explosionHits } from "./projectileSimulation.js";
 
 const { getProjectileSettings } = await importEngine("projectiles.js");
@@ -15,10 +15,16 @@ export class MultiplayerSession {
       throw new Error("Multiplayer requires native player hitboxes.");
     }
     this.rules = { ...RULES, ...config.rules };
+    this.maps = config.maps;
     this.network = network;
     this.hooks = hooks;
-    this.state = { mode: "ffa", round: 1, phase: "waiting", started: 0, ended: 0, players: {}, feed: [],
+    this.state = { mode: "ffa", ...(network.roundState || initialRound(config.maps.defaultId)), players: {}, feed: [],
       projectileSerial: 0, projectilesAt: this.now, projectiles: [], explosions: [] };
+    this.loadedRound = 0;
+    this.loadedMap = "";
+    this.lastMapReady = -Infinity;
+    this.readyRequested = false;
+    this.lastReady = -Infinity;
     this.lastShot = new Map();
     this.lastPose = new Map();
     this.lastSequence = new Map();
@@ -36,8 +42,46 @@ export class MultiplayerSession {
   get scoreLimit() { return this.rules.scoreLimit; }
   get now() { return this.network.now(); }
   get timeRemaining() { return this.state.phase === "waiting" ? this.rules.roundMs : Math.max(0, this.rules.roundMs - elapsed(this.now, this.state.started)); }
+  get mapLoaded() { return this.loadedRound === this.state.round && this.loadedMap === this.state.map; }
+  get canSimulate() { return this.mapLoaded && ["waiting", "playing"].includes(this.state.phase); }
+
+  mapReady(map, round) {
+    if (map !== this.state.map || round !== this.state.round) return;
+    this.loadedMap = map; this.loadedRound = round;
+    this.lastMapReady = -Infinity;
+    this.acknowledgeMap();
+  }
+
+  acknowledgeMap() {
+    if (!this.mapLoaded || this.me?.loadedRound === this.state.round
+        || (this.lastMapReady !== -Infinity && elapsed(this.now, this.lastMapReady) < 1000)) return;
+    // Retry until the host's snapshot confirms it, including after migration.
+    this.lastMapReady = this.now;
+    this.request(EVENTS.MAP_READY, { map: this.state.map, round: this.state.round });
+  }
+
+  resetRound() {
+    this.state.feed = []; this.state.projectiles = []; this.state.explosions = []; this.state.projectilesAt = this.now;
+    this.shotEffects = []; this.impactEffects = [];
+    this.lastShot.clear(); this.lastPose.clear(); this.lastSequence.clear();
+    for (const p of Object.values(this.state.players)) {
+      Object.assign(p, { kills: 0, deaths: 0, hp: 0, loadedRound: 0, died: 0,
+        protected: false, protectedAt: 0, motion: null, seq: -1, death: null });
+    }
+  }
+
+  syncRound() {
+    const next = this.network.roundState;
+    if (!validRound(next, this.maps) || next.revision <= this.state.revision || next.round < this.state.round) return;
+    const changedMap = next.round !== this.state.round || next.map !== this.state.map;
+    Object.assign(this.state, roundProperties(next));
+    if (changedMap) this.resetRound();
+    if (next.phase === "ended") { this.state.projectiles = []; this.shotEffects = []; this.impactEffects = []; }
+    this.hooks.onState?.(this.state);
+  }
 
   membersChanged() {
+    this.syncRound();
     const members = this.network.actors();
     for (const id of this.lastChat.keys()) if (!members.some(actor => actor.id === id)) this.lastChat.delete(id);
     if (!this.isHost) return;
@@ -50,7 +94,7 @@ export class MultiplayerSession {
     for (const actor of members) {
       if (!this.state.players[actor.id]) this.state.players[actor.id] = {
         id: actor.id, name: cleanName(actor.name), p: [0, 1.75, 0], yaw: 0, pitch: 0,
-        hp: 0, kills: 0, deaths: 0, ready: false, life: 0, died: 0,
+        hp: 0, kills: 0, deaths: 0, ready: false, loadedRound: 0, life: 0, died: 0,
         appearance: this.hooks.appearanceSchema ? normalizeAppearance(this.hooks.appearanceSchema) : null,
         protectedAt: 0, protected: false, slot: this.rules.defaultWeaponSlot, seq: -1, death: null
       };
@@ -72,13 +116,14 @@ export class MultiplayerSession {
       return;
     }
     if (code === EVENTS.SNAPSHOT) {
-      if (sender !== this.network.hostId || this.isHost || !validSnapshot(data, this.hooks.appearanceSchema, this)) return;
+      if (sender !== this.network.hostId || this.isHost || !validSnapshot(data, this.hooks.appearanceSchema, this)
+          || data.revision < this.state.revision || data.round < this.state.round) return;
       const next = structuredClone(data);
       // Movement reaches peers directly. A host snapshot can be older than a
       // pose already observed; preserve that pose, but always take host health.
       for (const p of Object.values(next.players)) {
         const previous = this.state.players[p.id];
-        if (previous?.life === p.life && previous.seq > p.seq) {
+        if (next.round === this.state.round && next.map === this.state.map && previous?.life === p.life && previous.seq > p.seq) {
           for (const field of ["p", "yaw", "pitch", "slot", "motion", "seq"]) p[field] = previous[field];
         }
       }
@@ -87,15 +132,16 @@ export class MultiplayerSession {
       return;
     }
     if (code === EVENTS.SHOT) {
-      if (sender !== this.network.hostId || !Array.isArray(data) || data.length > 32) return;
-      for (const shot of data) {
+      if (sender !== this.network.hostId || !this.canSimulate || data?.round !== this.state.round
+          || !Array.isArray(data.shots) || data.shots.length > 32) return;
+      for (const shot of data.shots) {
         if (validVector(shot?.origin) && validVector(shot?.direction) && Number.isInteger(shot.seed)
             && validWeaponSlot(shot.slot, this.rules)) this.hooks.onShot?.(shot);
       }
       return;
     }
     if (code === EVENTS.IMPACTS) {
-      if (sender !== this.network.hostId || this.isHost || data?.round !== this.state.round
+      if (sender !== this.network.hostId || this.isHost || !this.canSimulate || data?.round !== this.state.round
           || !Array.isArray(data.impacts) || data.impacts.length > MAX_IMPACTS) return;
       for (const impact of data.impacts) {
         if (validImpact(impact)) this.hooks.onImpact?.(impact);
@@ -103,7 +149,8 @@ export class MultiplayerSession {
       return;
     }
     const p = this.state.players[sender];
-    if (code === EVENTS.POSE && p?.ready && p.hp > 0 && validPose(data, this.rules) && data.life === p.life) {
+    if (code === EVENTS.POSE && this.canSimulate && data?.round === this.state.round
+        && p?.ready && p.loadedRound === this.state.round && p.hp > 0 && validPose(data, this.rules) && data.life === p.life) {
       const previous = this.lastSequence.get(sender);
       if (previous && previous.life === p.life && data.seq <= previous.seq) return;
       if (this.isHost) {
@@ -131,17 +178,24 @@ export class MultiplayerSession {
       const schema = this.hooks.appearanceSchema;
       if (!schema || !validAppearance(data, schema) || sameAppearance(p.appearance, data)) return;
       p.appearance = normalizeAppearance(schema, data); this.publish();
-    } else if (code === EVENTS.READY && !p.ready) {
+    } else if (code === EVENTS.MAP_READY && data?.map === this.state.map && data.round === this.state.round && p.loadedRound !== data.round) {
+      p.loadedRound = data.round;
+      if (p.ready && this.canSimulate) this.spawn(p);
+      this.publish();
+    } else if (code === EVENTS.READY && data?.round === this.state.round && p.loadedRound === this.state.round && !p.ready) {
       p.ready = true;
-      if (this.state.phase !== "ended") this.spawn(p);
+      if (this.canSimulate) this.spawn(p);
       this.tick(); this.publish();
     } else if (code === EVENTS.FIRE) this.fire(p, data);
-    else if (code === EVENTS.FALL && p.ready && p.hp > 0 && data?.life === p.life && p.p[1] < -20) {
+    else if (code === EVENTS.FALL && this.canSimulate && p.ready && p.loadedRound === this.state.round
+        && p.hp > 0 && data?.round === this.state.round && data.life === p.life && p.p[1] < -20) {
       this.kill(p, null); this.publish();
     }
   }
 
   request(code, data = {}) {
+    if (code === EVENTS.READY) { this.readyRequested = true; this.lastReady = this.now; }
+    if ([EVENTS.READY, EVENTS.FIRE, EVENTS.FALL].includes(code)) data = { ...data, round: this.state.round };
     if (this.isHost) this.receive(code, data, this.network.id);
     else this.network.send(code, data, { targetActors: [this.network.hostId] });
   }
@@ -164,11 +218,14 @@ export class MultiplayerSession {
   pose(data) {
     // Aggregate poses through the master: one 10 Hz snapshot for the room,
     // instead of every player broadcasting separately to every other player.
+    if (!this.canSimulate) return;
+    data = { ...data, round: this.state.round };
     this.receive(EVENTS.POSE, data, this.network.id);
     if (!this.isHost) this.network.send(EVENTS.POSE, data, { targetActors: [this.network.hostId] });
   }
 
   spawn(p) {
+    if (!this.canSimulate || p.loadedRound !== this.state.round) return false;
     const pose = this.hooks.spawn(p.id, Object.values(this.state.players).filter(other => other.id !== p.id && other.ready && other.hp > 0));
     if (!pose || !validVector(pose.p)) return false;
     Object.assign(p, { p: pose.p, yaw: pose.yaw || 0, pitch: 0, hp: 100,
@@ -178,7 +235,7 @@ export class MultiplayerSession {
   }
 
   kill(victim, attacker, headshot = false, impact = null) {
-    if (victim.hp <= 0 || this.state.phase === "ended") return;
+    if (victim.hp <= 0 || !this.canSimulate) return;
     victim.death = { p: [...victim.p], yaw: victim.yaw, slot: victim.slot, appearance: victim.appearance ? structuredClone(victim.appearance) : null,
       motion: victim.motion ? structuredClone(victim.motion) : null,
       point: impact?.point || null, direction: impact?.direction || null, damage: impact?.damage || 0 };
@@ -190,7 +247,8 @@ export class MultiplayerSession {
 
   fire(shooter, data) {
     this.tick();
-    if (!shooter.ready || shooter.hp <= 0 || this.state.phase === "ended" || data?.life !== shooter.life
+    if (!shooter.ready || shooter.loadedRound !== this.state.round || shooter.hp <= 0 || !this.canSimulate
+        || data?.round !== this.state.round || data?.life !== shooter.life
         || !validVector(data.direction) || Math.abs(Math.hypot(...data.direction) - 1) > .03
         || !Number.isInteger(data.seed)) return;
     const gun = this.hooks.weapons[data.slot];
@@ -278,18 +336,50 @@ export class MultiplayerSession {
   }
 
   tick() {
+    this.syncRound(); this.acknowledgeMap();
+    if (this.readyRequested && this.mapLoaded && this.me?.loadedRound === this.state.round && !this.me.ready
+        && elapsed(this.now, this.lastReady) >= 1000) this.request(EVENTS.READY);
     if (!this.isHost) return;
     const now = this.now, players = Object.values(this.state.players);
-    if (this.shotEffects.length && (this.lastEffects === -Infinity || elapsed(now, this.lastEffects) >= this.rules.snapshotIntervalMs)) {
-      this.network.send(EVENTS.SHOT, this.shotEffects.splice(0, 32)); this.lastEffects = now;
+    if (this.state.phase === "ended") {
+      if (elapsed(now, this.state.ended) >= this.rules.intermissionMs) {
+        Object.assign(this.state, { round: this.state.round + 1, revision: this.state.revision + 1,
+          map: this.state.nextMap, nextMap: "", phase: "loading", loadingAt: now, started: 0, ended: 0 });
+        this.resetRound(); this.publish();
+      }
+      return;
     }
-    const ready = players.filter(p => p.ready);
+    if (this.state.phase === "loading") {
+      const deployed = players.filter(p => p.ready);
+      if (this.mapLoaded && (deployed.every(p => p.loadedRound === this.state.round)
+          || elapsed(now, this.state.loadingAt) >= this.rules.mapLoadTimeoutMs)) {
+        // Undeployed lobby visitors never hold the match. Slow players remain
+        // unspawned and can enter as soon as their current-map ACK arrives.
+        const ready = deployed.filter(p => p.loadedRound === this.state.round);
+        this.state.phase = ready.length >= 2 ? "playing" : "waiting";
+        this.state.started = ready.length >= 2 ? now : 0;
+        this.state.revision++;
+        ready.forEach(p => this.spawn(p));
+        this.publish();
+      } else if (elapsed(now, this.lastSnapshot) >= this.rules.snapshotIntervalMs) this.publish();
+      return;
+    }
+    // A newly elected host may still be loading. Never simulate against its
+    // previous arena or respawn players until its own map is ready.
+    if (!this.mapLoaded) {
+      if (elapsed(now, this.lastSnapshot) >= this.rules.snapshotIntervalMs) this.publish();
+      return;
+    }
+    if (this.shotEffects.length && (this.lastEffects === -Infinity || elapsed(now, this.lastEffects) >= this.rules.snapshotIntervalMs)) {
+      this.network.send(EVENTS.SHOT, { round: this.state.round, shots: this.shotEffects.splice(0, 32) }); this.lastEffects = now;
+    }
+    const ready = players.filter(p => p.ready && p.loadedRound === this.state.round);
     if (this.state.phase === "waiting" && ready.length >= 2) {
-      this.state.phase = "playing"; this.state.started = now;
+      this.state.phase = "playing"; this.state.started = now; this.state.revision++;
       this.state.projectiles = []; this.state.explosions = []; this.state.projectilesAt = now;
       this.impactEffects = [];
       // Begin together with fresh lives, health and protection.
-      players.filter(p => p.ready).forEach(p => this.spawn(p));
+      ready.forEach(p => this.spawn(p));
       this.publish();
     }
     this.hooks.hitboxes.sync(this.state.players, now);
@@ -300,17 +390,10 @@ export class MultiplayerSession {
     }
     if (this.state.phase === "playing" && (
         elapsed(now, this.state.started) >= this.rules.roundMs || players.some(p => p.kills >= this.scoreLimit))) {
-      this.state.phase = "ended"; this.state.ended = now; this.state.projectiles = []; this.publish();
-    }
-    if (this.state.phase === "ended") {
-      if (elapsed(now, this.state.ended) >= this.rules.intermissionMs) {
-        this.state.round++; this.state.phase = "waiting"; this.state.started = 0; this.state.ended = 0;
-        this.state.projectiles = []; this.state.explosions = []; this.state.projectilesAt = now;
-        this.impactEffects = [];
-        this.state.feed = [];
-        for (const p of players) { p.kills = p.deaths = 0; if (p.ready) this.spawn(p); }
-        this.tick(); this.publish();
-      }
+      const index = this.maps.items.findIndex(map => map.id === this.state.map);
+      this.state.nextMap = this.maps.items[(index + 1) % this.maps.items.length].id;
+      this.state.phase = "ended"; this.state.ended = now; this.state.revision++;
+      this.state.projectiles = []; this.shotEffects = []; this.impactEffects = []; this.publish();
       return;
     }
     let changed = false;
@@ -324,6 +407,7 @@ export class MultiplayerSession {
   publish() {
     if (!this.isHost) return;
     this.lastSnapshot = this.now;
+    this.network.publishRound(this.state);
     this.network.send(EVENTS.SNAPSHOT, structuredClone(this.state));
     this.hooks.onState?.(this.state);
   }

@@ -2,7 +2,7 @@ import { resolveMapConfig } from "./mapManager.js";
 import { CROUCH_HEIGHT_RATIO } from "./playerStance.js";
 
 export const RULES = Object.freeze({
-  scoreLimit: 20, roundMs: 300000, intermissionMs: 12000, respawnMs: 3000, protectionMs: 2000,
+  scoreLimit: 20, roundMs: 300000, intermissionMs: 12000, mapLoadTimeoutMs: 15000, respawnMs: 3000, protectionMs: 2000,
   poseIntervalMs: 100, snapshotIntervalMs: 100, playerHeight: 1.75, crouchHeight: 1,
   maxProjectiles: 48, maxExplosions: 16, maxPlayers: 8,
   weaponSlots: Object.freeze([1, 2, 3, 4, 5, 6]), defaultWeaponSlot: 3
@@ -60,13 +60,14 @@ export function resolveGameConfig(input) {
     throw new Error("Invalid crouch movement settings.");
   }
   if (!validWeaponSlot(rules.defaultWeaponSlot, rules)) throw new Error("The default weapon must be in weaponSlots.");
-  for (const key of ["roundMs", "intermissionMs", "respawnMs", "protectionMs", "poseIntervalMs", "snapshotIntervalMs", "playerHeight", "maxProjectiles", "maxExplosions", "maxPlayers"]) {
+  for (const key of ["roundMs", "intermissionMs", "mapLoadTimeoutMs", "respawnMs", "protectionMs", "poseIntervalMs", "snapshotIntervalMs", "playerHeight", "maxProjectiles", "maxExplosions", "maxPlayers"]) {
     if (!Number.isFinite(rules[key]) || rules[key] <= 0) throw new Error(`Invalid multiplayer rule: ${key}.`);
   }
   if (!Number.isInteger(rules.maxPlayers) || rules.maxPlayers < 2 || rules.maxPlayers > 16) throw new Error("maxPlayers must be 2–16.");
   if (!Number.isInteger(rules.scoreLimit) || rules.scoreLimit < 1) throw new Error("scoreLimit must be a positive integer.");
   const photon = { ...input.photon, gameId: input.id, roomPrefix: input.id + "-",
-    appVersion: input.photon?.appVersion || input.id + "-mp-8", maxPlayers: rules.maxPlayers,
+    // Version explicit game versions too: older clients cannot rotate maps.
+    appVersion: (input.photon?.appVersion || input.id) + "-mp-9", maxPlayers: rules.maxPlayers,
     defaultRegion: input.photon?.defaultRegion || "eu", regions: input.photon?.regions || REGIONS };
   if (!/^[0-9a-f-]{36}$/i.test(photon.appId || "")) throw new Error("Configure a Photon Realtime App ID.");
   if (!Object.hasOwn(photon.regions, photon.defaultRegion)) throw new Error("The default Photon region must be enabled.");

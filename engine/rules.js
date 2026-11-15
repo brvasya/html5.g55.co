@@ -3,7 +3,26 @@ import { importEngine } from "./importEngine.js";
 
 const { validAppearance } = await importEngine("bodygroups.js");
 
-export const EVENTS = Object.freeze({ HELLO: 1, READY: 2, POSE: 3, FIRE: 4, SNAPSHOT: 5, SHOT: 6, FALL: 7, IMPACTS: 8, APPEARANCE: 9, CHAT: 10 });
+export const EVENTS = Object.freeze({ HELLO: 1, READY: 2, POSE: 3, FIRE: 4, SNAPSHOT: 5, SHOT: 6, FALL: 7, IMPACTS: 8, APPEARANCE: 9, CHAT: 10, MAP_READY: 11 });
+
+export function initialRound(map) {
+  return { revision: 0, round: 1, map, nextMap: "", phase: "waiting", started: 0, ended: 0, loadingAt: 0 };
+}
+
+// Small persistent checkpoint for late joins and master changes. Player state
+// still travels in snapshots; lobby clients only need the separate map property.
+export function roundProperties({ revision, round, map, nextMap, phase, started, ended, loadingAt }) {
+  return { revision, round, map, nextMap, phase, started, ended, loadingAt };
+}
+
+export function validRound(s, maps) {
+  const known = id => typeof id === "string" && !!id && (!maps || maps.items.some(map => map.id === id));
+  return !!s && Number.isSafeInteger(s.revision) && s.revision >= 0
+    && Number.isSafeInteger(s.round) && s.round >= 1 && known(s.map)
+    && ["waiting", "playing", "ended", "loading"].includes(s.phase)
+    && (s.phase === "ended" ? known(s.nextMap) : s.nextMap === "")
+    && [s.started, s.ended, s.loadingAt].every(n => Number.isInteger(n) && n >= 0 && n <= 0xffffffff);
+}
 export const CHAT_MAX_LENGTH = 160;
 export const CHAT_COOLDOWN_MS = 1000;
 export function cleanChatText(value) {
@@ -61,8 +80,8 @@ function validDeath(death, schema, rules) {
       || (validVector(death.direction) && validVector(death.point) && Math.abs(Math.hypot(...death.direction) - 1) < .03));
 }
 
-export function validSnapshot(s, schema = null, { rules = RULES } = {}) {
-  if (!s || !validMode(s.mode) || !["waiting", "playing", "ended"].includes(s.phase) || !Number.isInteger(s.round)
+export function validSnapshot(s, schema = null, { rules = RULES, maps } = {}) {
+  if (!validRound(s, maps) || !validMode(s.mode)
       || !Number.isFinite(s.started) || !Number.isFinite(s.ended) || !s.players || typeof s.players !== "object"
       || !Array.isArray(s.feed) || s.feed.length > 5
       || !Number.isSafeInteger(s.projectileSerial) || s.projectileSerial < 0 || !Number.isFinite(s.projectilesAt)
@@ -77,7 +96,8 @@ export function validSnapshot(s, schema = null, { rules = RULES } = {}) {
     && Number.isInteger(p.life) && Number.isFinite(p.yaw) && Number.isFinite(p.pitch)
     && Number.isInteger(p.kills) && p.kills >= 0 && Number.isInteger(p.deaths) && p.deaths >= 0
     && Number.isFinite(p.died) && Number.isFinite(p.protectedAt) && Number.isInteger(p.seq)
-    && typeof p.ready === "boolean" && typeof p.name === "string" && p.name.length <= 20
+    && typeof p.ready === "boolean" && Number.isSafeInteger(p.loadedRound) && p.loadedRound >= 0 && p.loadedRound <= s.round
+    && typeof p.name === "string" && p.name.length <= 20
     && (p.appearance == null ? !schema : validAppearance(p.appearance, schema))
     && validWeaponSlot(p.slot, rules) && validMotion(p.motion) && validDeath(p.death, schema, rules))
     && s.feed.every(f => f && Number.isInteger(f.id) && typeof f.killer === "string" && typeof f.victim === "string");

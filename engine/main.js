@@ -18,6 +18,7 @@ export async function startMultiplayerGame(definition, preloader = createPreload
   const $ = id => document.getElementById(id);
   const ui = Object.fromEntries(["Menu", "Setup", "Room", "Name", "Region", "Map", "Quick", "PlayActions", "Create", "Sound", "Fullscreen", "RegionStatus", "Deploy", "Invite", "Leave", "Status", "Cancel", "RoomCode", "RoomInfo", "Connection", "Notice", "Feed", "Scores", "ScoreRows", "ScoreTitle", "ScoreHint", "RoomPlayers", "RoomScoreTitle"].map(key => [key, $("mp" + key)]));
   let game, session, room, customization, booted = false, roomLoaded = false, loadingToken = 0, poseSequence = 0;
+  let loadedMapKey = "", loadingMapKey = "", mapLoadPromise, prefetchedMap = "";
   let lastPoseAt = 0, scoreHeld = false, lastPhase = "";
   const feed = createRoomFeed(ui.Feed);
   const chat = createRoomChat({
@@ -71,11 +72,12 @@ export async function startMultiplayerGame(definition, preloader = createPreload
   }
   function scores(show = true) {
     scoreHeld = !!show;
-    const roundOver = session?.state.phase === "ended" && ui.Menu.hidden;
+    const roundOver = ["ended", "loading"].includes(session?.state.phase) && ui.Menu.hidden;
     ui.Scores.hidden = !session || (!scoreHeld && !roundOver);
   }
   function disconnected(message = "You left the room.", error = false) {
     loadingToken++; session = null; room = null; roomLoaded = false; lastPhase = "";
+    loadedMapKey = loadingMapKey = prefetchedMap = "";
     chat.clear();
     game?.leaveRoom(); ui.Setup.hidden = false; ui.Room.hidden = true; ui.Connection.hidden = true;
     ui.PlayActions.hidden = false; ui.Deploy.hidden = true;
@@ -107,7 +109,8 @@ export async function startMultiplayerGame(definition, preloader = createPreload
       if (!validMode(joined.mode)) {
         network.disconnect(); disconnected("This room uses an unsupported game mode. Reload the game and create a new room.", true); return;
       }
-      const token = ++loadingToken; room = joined; roomLoaded = false; chat.clear();
+      ++loadingToken; room = joined; roomLoaded = false; chat.clear();
+      const joinedRoom = room;
       feed.reset(network.actors(), network.id);
       ui.Map.value = room.map;
       updateRoomInfo();
@@ -124,33 +127,67 @@ export async function startMultiplayerGame(definition, preloader = createPreload
           hitboxes: game.hitboxes,
           weapons: game.weapons, spawn: (...args) => game.spawn(...args), wallDistance: (...args) => game.wallDistance(...args),
           wallHit: (...args) => game.wallHit(...args),
-          onState: state => { if (roomLoaded) game.setState(state); updateState(state); },
+          onState: state => {
+            syncMap(state);
+            if (roomLoaded) game.setState(state);
+            updateState(state);
+          },
           onPose: p => { if (roomLoaded) game.poseActor(p); },
           onShot: shot => { if (roomLoaded) game.showShot(shot); },
           onImpact: impact => { if (roomLoaded) game.showImpact(impact); },
           onChat: message => chat.add(message)
         }, config);
-        // Receive snapshots while loading; deploy sends READY after the arena loads.
+        game.enterRoom();
+        // Receive snapshots while loading, including a rotation that starts
+        // during the join. One loader follows the latest session map/round.
         session.membersChanged(); session.request(EVENTS.HELLO);
-        await game.loadMap(room.map);
-        if (token !== loadingToken || !network.joined) return;
-        roomLoaded = true; game.enterRoom(); game.setState(session.state);
-        session.request(EVENTS.APPEARANCE, customization.value);
-        ui.Deploy.disabled = false; ui.Deploy.textContent = "Enter Match";
-        customization.setEnabled(true);
-        status("Ready. Press Enter Match to play."); updateRoomInfo(); ui.Deploy.focus();
+        await syncMap(session.state);
       } catch (error) {
-        if (token !== loadingToken) return;
+        if (room !== joinedRoom) return;
         network.disconnect(); disconnected("Could not prepare the room. " + error.message, true);
       }
     }
   }, config);
+  function syncMap(state) {
+    const key = `${state.round}:${state.map}`;
+    if (key === loadedMapKey) return Promise.resolve();
+    if (key === loadingMapKey) return mapLoadPromise;
+    const currentSession = session, token = ++loadingToken;
+    const mapName = config.maps.items.find(map => map.id === state.map).name;
+    loadingMapKey = key; roomLoaded = false;
+    room.map = state.map; ui.Map.value = state.map; updateRoomInfo();
+    chat.setActive(false);
+    ui.Deploy.disabled = true; ui.Deploy.textContent = "Loading arena…";
+    status(`Loading ${mapName}…`);
+    let timeout;
+    mapLoadPromise = Promise.race([
+      game.loadMap(state.map),
+      new Promise((_, reject) => { timeout = setTimeout(() => reject(new Error("Map loading timed out. Please reload the game.")), Math.max(30000, RULES.mapLoadTimeoutMs * 2)); })
+    ]).then(() => {
+      if (token !== loadingToken || session !== currentSession || !network.joined) return;
+      loadedMapKey = key; loadingMapKey = ""; roomLoaded = true;
+      poseSequence = 0;
+      session.mapReady(state.map, state.round);
+      session.request(EVENTS.APPEARANCE, customization.value);
+      game.setState(session.state); updateState(session.state);
+      customization.setEnabled(true);
+      chat.setActive(ui.Menu.hidden && session.state.phase !== "loading");
+      status(session.state.phase === "loading" ? "Map loaded. Waiting for players…" : session.me?.ready ? "Ready." : "Ready. Press Enter Match to play.");
+      if (!ui.Menu.hidden && !session.me?.ready) ui.Deploy.focus();
+    }).catch(error => {
+      if (token !== loadingToken || session !== currentSession) return;
+      network.disconnect(); disconnected("Could not prepare the map. " + error.message, true);
+    }).finally(() => clearTimeout(timeout));
+    return mapLoadPromise;
+  }
   function updateRoomInfo() {
     if (!room) return;
     ui.RoomInfo.textContent = `Free-for-all · ${PHOTON_CONFIG.regions[room.region]} · ${config.maps.items.find(map => map.id === room.map).name} · ${network.actors().length}/${PHOTON_CONFIG.maxPlayers}`;
   }
   function updateState(state) {
     if (!session) return;
+    ui.Deploy.disabled = !roomLoaded || state.phase === "loading";
+    ui.Deploy.textContent = !roomLoaded || state.phase === "loading" ? "Loading arena…" : session.me?.ready ? "Resume" : "Enter Match";
     const rows = Object.values(state.players).sort((a, b) => b.kills - a.kills || a.deaths - b.deaths || a.id - b.id);
     const signature = network.id + "|" + rows.map(p => `${p.id}:${p.name}:${p.ready}:${p.kills}:${p.deaths}`).join("|");
     if (ui.ScoreRows.dataset.signature !== signature) {
@@ -170,35 +207,51 @@ export async function startMultiplayerGame(definition, preloader = createPreload
       const tied = rows.length > 1 && rows[0].kills === rows[1].kills;
       const winner = rows[0]?.name || "MATCH";
       ui.ScoreTitle.textContent = tied ? "DRAW" : `${winner} WINS`;
-    } else ui.ScoreTitle.textContent = "SCOREBOARD";
+    } else ui.ScoreTitle.textContent = state.phase === "loading" ? "LOADING NEXT MAP" : "SCOREBOARD";
     ui.RoomScoreTitle.textContent = state.phase === "ended" ? ui.ScoreTitle.textContent : "PLAYERS";
     if (state.phase !== lastPhase) {
+      if (lastPhase === "loading" && roomLoaded) status(session.me?.ready ? "Ready." : "Ready. Press Enter Match to play.");
       lastPhase = state.phase;
+      chat.setActive(ui.Menu.hidden && roomLoaded && state.phase !== "loading");
       scores(scoreHeld);
     }
+    if (state.nextMap && state.nextMap !== prefetchedMap) {
+      prefetchedMap = state.nextMap;
+      // Fetch the module during the results countdown; build its world only
+      // after the results end, leaving the old arena intact behind the scores.
+      const nextMap = config.maps.items.find(map => map.id === state.nextMap);
+      Promise.resolve().then(() => nextMap.load()).catch(() => {});
+    }
     feed.kills(state.feed || [], state.round);
+    frame();
   }
   function timerText() {
     if (!session || session.state.phase === "waiting") return "WAITING";
     if (session.state.phase === "ended") return "ROUND OVER";
+    if (session.state.phase === "loading") return "LOADING";
     const seconds = Math.ceil(session.timeRemaining / 1000);
     return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
   }
   function frame() {
     feed.update();
-    if (!session || !roomLoaded) return;
+    if (!session) return;
     const me = session.me, now = network.now();
+    const state = session.state;
+    const mapName = id => config.maps.items.find(map => map.id === id)?.name || "";
     ui.Connection.textContent = `ROOM ${room.code} · ${room.region.toUpperCase()} · ${network.actors().length}/${RULES.maxPlayers} · ${network.ping} ms${session.isHost ? " · HOST" : ""}`;
     let notice = "";
-    if (me?.ready && me.hp <= 0 && session.state.phase !== "ended") notice = `Respawning in ${Math.max(1, Math.ceil((RULES.respawnMs - elapsed(now, me.died)) / 1000))}…`;
+    if (!roomLoaded || state.phase === "loading") notice = `Loading ${mapName(state.map)}…`;
+    else if (me?.ready && me.loadedRound !== state.round) notice = "Waiting to enter the map…";
+    else if (me?.ready && me.hp <= 0 && state.phase !== "ended") notice = `Respawning in ${Math.max(1, Math.ceil((RULES.respawnMs - elapsed(now, me.died)) / 1000))}…`;
     else if (session.state.phase === "waiting") notice = "Waiting for another player to enter · Explore the map";
     else if (me?.protected) notice = "Spawn protection · Firing ends protection";
     ui.Notice.textContent = notice; ui.Notice.hidden = !notice;
-    if (session.state.phase === "ended") ui.ScoreHint.textContent = `Next round in ${Math.max(0, Math.ceil((RULES.intermissionMs - elapsed(now, session.state.ended)) / 1000))} seconds`;
+    if (state.phase === "ended") ui.ScoreHint.textContent = `Next map: ${mapName(state.nextMap)} · Starting in ${Math.max(0, Math.ceil((RULES.intermissionMs - elapsed(now, state.ended)) / 1000))} seconds`;
+    else if (state.phase === "loading") ui.ScoreHint.textContent = roomLoaded ? `${mapName(state.map)} · Waiting for players to load…` : `Loading ${mapName(state.map)}…`;
     else ui.ScoreHint.textContent = `Round ${session.state.round} · First to ${session.scoreLimit} kills wins`;
   }
   function sendPose() {
-    if (!session?.me?.ready || session.me.hp <= 0 || !roomLoaded || document.hidden) return;
+    if (!session?.me?.ready || session.me.hp <= 0 || !session.canSimulate || !roomLoaded || document.hidden) return;
     const pose = game.getPose(++poseSequence); session.pose(pose);
     if (pose.p[1] < -25) session.request(EVENTS.FALL, { life: pose.life });
   }
@@ -229,7 +282,7 @@ export async function startMultiplayerGame(definition, preloader = createPreload
   ui.Cancel.onclick = () => { network.disconnect(); disconnected("Connection cancelled."); browse(); };
   ui.Leave.onclick = () => { network.disconnect(); disconnected(); browse(); };
   ui.Deploy.onclick = async () => {
-    if (!session || !roomLoaded) return;
+    if (!session || !roomLoaded || session.state.phase === "loading") return;
     const currentSession = session;
     const captured = await game.capture();
     if (session !== currentSession || !roomLoaded) { game.setPaused(true); return; }
@@ -257,7 +310,7 @@ export async function startMultiplayerGame(definition, preloader = createPreload
   browse(validInvite ? inviteRegion : ui.Region.value);
   try {
     game = await createMultiplayerGame({
-      progress: preloader.progress, localId: () => network.id, isEnded: () => session?.state.phase === "ended",
+      progress: preloader.progress, localId: () => network.id, isEnded: () => !roomLoaded || ["ended", "loading"].includes(session?.state.phase),
       timerText, frame, fullscreen,
       soundChanged: muted => { ui.Sound.textContent = muted ? "Sound: Off" : "Sound: On"; ui.Sound.setAttribute("aria-pressed", String(!muted)); },
       pause: () => { menu(true); status("Menu open. The match continues."); }, scores, openChat: () => chat.open(),

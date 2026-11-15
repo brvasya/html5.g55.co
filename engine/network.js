@@ -1,7 +1,7 @@
 import Photon from "./vendor/photon-4.4.0.js";
 import { validMode } from "./config.js";
 import { selectRegion } from "./regions.js";
-import { cleanName } from "./rules.js";
+import { cleanName, initialRound, roundProperties, validRound } from "./rules.js";
 
 const LBC = Photon.LoadBalancing.LoadBalancingClient;
 const CONNECTION_ERRORS = new Set([
@@ -52,6 +52,17 @@ export class PhotonNetwork {
     return room?.masterClientId || Math.min(...this.actors().map(a => a.id));
   }
   get joined() { return !!this.client?.isJoinedToRoom(); }
+  get roundState() {
+    const value = this.client?.myRoom().getCustomProperty("roundState");
+    return validRound(value, this.config.maps) ? roundProperties(value) : null;
+  }
+  publishRound(state) {
+    if (!this.joined || this.id !== this.hostId || !validRound(state, this.config.maps)) return;
+    const previous = this.roundState;
+    if (previous && previous.revision >= state.revision) return;
+    // One operation updates both the durable transition and the lobby map.
+    this.client.myRoom().setCustomProperties({ map: state.map, roundState: roundProperties(state) });
+  }
   actors() {
     return Object.values(this.client?.myRoomActors() || {}).filter(a => !a.isInactive)
       .map(a => ({ id: a.actorNr, name: cleanName(a.name) }));
@@ -121,7 +132,7 @@ export class PhotonNetwork {
     this.setPhase("joining");
     this.callbacks.onStatus?.(action === "quick" ? "Finding a match…" : action === "create" ? "Creating your room…" : "Joining your room…");
     const options = { maxPlayers: photon.maxPlayers, isOpen: true, isVisible: true,
-      playerTTL: 0, roomTTL: 0, customGameProperties: { game: photon.gameId, map, mode }, propsListedInLobby: ["game", "map", "mode"] };
+      playerTTL: 0, roomTTL: 0, customGameProperties: { game: photon.gameId, map, mode, roundState: initialRound(map) }, propsListedInLobby: ["game", "map", "mode"] };
     let accepted;
     if (action === "quick") {
       const match = this.pending.triedRooms.size < 3 && this.rooms.find(room => room.joinable && !this.pending.triedRooms.has(room.code));
