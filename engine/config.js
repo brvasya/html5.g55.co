@@ -66,8 +66,7 @@ export function resolveGameConfig(input) {
   if (!Number.isInteger(rules.maxPlayers) || rules.maxPlayers < 2 || rules.maxPlayers > 16) throw new Error("maxPlayers must be 2–16.");
   if (!Number.isInteger(rules.scoreLimit) || rules.scoreLimit < 1) throw new Error("scoreLimit must be a positive integer.");
   const photon = { ...input.photon, gameId: input.id, roomPrefix: input.id + "-",
-    // Version explicit game versions too: older clients cannot rotate maps.
-    appVersion: (input.photon?.appVersion || input.id) + "-mp-9", maxPlayers: rules.maxPlayers,
+    appVersion: input.photon?.appVersion || input.id, maxPlayers: rules.maxPlayers,
     defaultRegion: input.photon?.defaultRegion || "eu", regions: input.photon?.regions || REGIONS };
   if (!/^[0-9a-f-]{36}$/i.test(photon.appId || "")) throw new Error("Configure a Photon Realtime App ID.");
   if (!Object.hasOwn(photon.regions, photon.defaultRegion)) throw new Error("The default Photon region must be enabled.");

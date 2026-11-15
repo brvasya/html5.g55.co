@@ -275,12 +275,19 @@ test("Photon publishes the lobby map and round checkpoint together, only on tran
   assert.equal(updates.length, 1);
 });
 
-test("snapshot validation rejects unknown maps and invalid readiness; protocol isolates old clients", () => {
+test("snapshot validation rejects unknown maps and invalid readiness", () => {
   const r = room(); r.startAll();
   const s = r.host().session;
   assert.equal(validSnapshot({ ...s.state, map: "unknown" }, null, s), false);
   assert.equal(validSnapshot({ ...s.state, phase: "loading", nextMap: "assault" }, null, s), false);
   const bad = structuredClone(s.state); bad.players[1].loadedRound = 999;
   assert.equal(validSnapshot(bad, null, s), false);
-  assert.equal(resolveGameConfig(GAME_CONFIG).photon.appVersion, GAME_CONFIG.photon.appVersion + "-mp-9");
+});
+
+test("map rotation preserves the original GAME_ID matchmaking version", () => {
+  const config = resolveGameConfig(GAME_CONFIG);
+  assert.equal(config.photon.appVersion, "e1ec2c8ee2c044871e6bf0e3c4c7f309");
+  assert.equal(config.photon.appVersion, GAME_CONFIG.id);
+  const { appVersion, ...photon } = GAME_CONFIG.photon;
+  assert.equal(resolveGameConfig({ ...GAME_CONFIG, photon }).photon.appVersion, GAME_CONFIG.id);
 });
