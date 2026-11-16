@@ -976,10 +976,10 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
     swayX = THREE.MathUtils.lerp(swayX, swayTargetX, 1 - Math.exp(-18 * delta));
     swayY = THREE.MathUtils.lerp(swayY, swayTargetY, 1 - Math.exp(-18 * delta));
 
-    applyMotion(delta, moveFactor, inputState);
+    applyMotion(delta, moveFactor);
   }
 
-  function applyMotion(delta, moveFactor, inputState) {
+  function applyMotion(delta, moveFactor) {
     getBasePosition(targetPosition);
     getBaseRotation(targetRotation);
 

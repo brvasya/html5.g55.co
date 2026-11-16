@@ -304,7 +304,7 @@ export function createWorld({ THREE, scene }) {
       for (const dy of [-0.74, 0.74]) localBox(x, z, yaw, sx, y + dy, 0.22, 0.6, 0.045, 0.045, mat.iron, false);
     }
   }
-  function facade(x, z, yaw, width, height, material, options = {}) {
+  function facade(x, z, yaw, width, height, options = {}) {
     const groundDetails = !options.openGround && !options.upperOnly;
     if (groundDetails) localBox(x, z, yaw, 0, 0.37, 0.04, width, 0.74, 0.17, mat.stone);
     localBox(x, z, yaw, 0, 4.2, 0.055, width + 0.08, 0.2, 0.22, mat.trim);
@@ -332,12 +332,12 @@ export function createWorld({ THREE, scene }) {
     const bottom = options.upperOnly ? 4 : 0;
     cylinder(p[0], (height + bottom) / 2, p[1], 0.065, height - bottom, mat.iron, 0, 0, 0, false);
   }
-  function dressedBuilding(x, z, w, d, h, material, sides = [0, 1, 2, 3], openGround = false) {
+  function dressedBuilding(x, z, w, d, h, sides = [0, 1, 2, 3], openGround = false) {
     roof(x, z, w, d, h, Math.min(2.2, w * 0.16));
     for (const side of sides) {
       const yaw = side * Math.PI / 2, width = side % 2 ? d : w, depth = side % 2 ? w : d;
       const p = localPosition(x, z, yaw, 0, depth / 2 + (openGround ? 0.29 : 0.025));
-      facade(p[0], p[1], yaw, width, h, material, { openGround });
+      facade(p[0], p[1], yaw, width, h, { openGround });
     }
   }
   function arch(x, z, width, spring, rise, yaw = 0) {
@@ -386,19 +386,19 @@ export function createWorld({ THREE, scene }) {
     }
   }
   function createArchitecture() {
-    dressedBuilding(-1, 21, 20, 14, 10, mat.ochre);
-    dressedBuilding(-7, -4, 12, 28, 12.2, mat.peach);
-    dressedBuilding(16, -5, 20, 14, 11.4, mat.ivory);
-    dressedBuilding(-31, -3, 10, 10, 8.4, mat.rose, [0, 1, 2]);
-    dressedBuilding(-32.5, 35, 7, 12, 10.4, mat.peach, [1, 2]);
-    dressedBuilding(26, 36, 20, 10, 10.2, mat.rose, [2, 3]);
-    dressedBuilding(-27, -35.5, 18, 13, 9.2, mat.ochre, [1]);
-    dressedBuilding(25, -36.5, 22, 11, 11.8, mat.peach, [0]);
-    dressedBuilding(-26, 18, 18, 20, 9.6, mat.pale, [0, 1, 2], true);
-    dressedBuilding(-27, -22, 18, 14, 8.8, mat.stone, [0, 1], true);
-    dressedBuilding(3, -35, 22, 14, 10.5, mat.ochre, [0, 3], true);
+    dressedBuilding(-1, 21, 20, 14, 10);
+    dressedBuilding(-7, -4, 12, 28, 12.2);
+    dressedBuilding(16, -5, 20, 14, 11.4);
+    dressedBuilding(-31, -3, 10, 10, 8.4, [0, 1, 2]);
+    dressedBuilding(-32.5, 35, 7, 12, 10.4, [1, 2]);
+    dressedBuilding(26, 36, 20, 10, 10.2, [2, 3]);
+    dressedBuilding(-27, -35.5, 18, 13, 9.2, [1]);
+    dressedBuilding(25, -36.5, 22, 11, 11.8, [0]);
+    dressedBuilding(-26, 18, 18, 20, 9.6, [0, 1, 2], true);
+    dressedBuilding(-27, -22, 18, 14, 8.8, [0, 1], true);
+    dressedBuilding(3, -35, 22, 14, 10.5, [0, 3], true);
     roof(31, -13, 10, 28, 10, 1.7);
-    facade(25.7, -13, -Math.PI / 2, 28, 10, mat.pale, { openGround: true });
+    facade(25.7, -13, -Math.PI / 2, 28, 10, { openGround: true });
     for (const z of [0.7, -12, -26.9]) arch(31, z, 9.4, 3.2, 1.2);
     // A small upper connection gives middle street its familiar enclosed profile.
     box(2.5, 7.8, -8, 7, 2.4, 4.1, mat.ochre, 0, true, "Middle overhead bridge", false);
@@ -410,19 +410,19 @@ export function createWorld({ THREE, scene }) {
     // Edge houses use varied facade bands, with a continuous solid back wall.
     for (const [z, length, height, material] of [[32, 15, 10.7, mat.peach], [11, 27, 10.3, mat.ochre], [-14, 22, 11.4, mat.ivory], [-34, 18, 10.8, mat.rose]]) {
       box(36.12, height / 2, z, 0.26, height, length, material);
-      facade(35.94, z, -Math.PI / 2, length - 0.35, height, material);
+      facade(35.94, z, -Math.PI / 2, length - 0.35, height);
       roof(41, z, 10, length, height, 1.7);
     }
     for (const [z, length, height, material] of [[32, 16, 10.4, mat.ochre], [13, 20, 10, mat.pale], [-7, 19, 10.8, mat.peach], [-32, 28, 10, mat.ivory]]) {
       box(-36.12, height / 2, z, 0.26, height, length, material);
       // These boundary walls touch the cellar: ground-floor facade details
       // would otherwise protrude through its interior stone wall.
-      facade(-35.94, z, Math.PI / 2, length - 0.35, height, material, { upperOnly: z < 0 });
+      facade(-35.94, z, Math.PI / 2, length - 0.35, height, { upperOnly: z < 0 });
       roof(-41, z, 10, length, height, 1.9);
     }
     for (const [x, width, h, material] of [[-24, 23, 12, mat.peach], [-4, 17, 11.5, mat.ivory], [13, 17, 12.8, mat.ochre], [30, 17, 11.5, mat.pale]]) {
       box(x, h / 2, 41.12, width, h, 0.26, material);
-      facade(x, 40.94, Math.PI, width - 0.3, h, material);
+      facade(x, 40.94, Math.PI, width - 0.3, h);
       roof(x, 46, width, 10, h, 1.9);
     }
     sign("PANIFICIO", "PANE FRESCO OGNI GIORNO", -1, 3.3, 28.36, 6.3, 1.1);
