@@ -41,7 +41,6 @@ export async function createMultiplayerGame(hooks, config) {
   const traces = [];
   const tracerStart = new THREE.Vector3();
   const raycaster = new THREE.Raycaster(), origin = new THREE.Vector3(), direction = new THREE.Vector3();
-  const normalMatrix = new THREE.Matrix3();
   let ready = false, paused = true, chatting = false, inRoom = false, local = null, localLife = -1;
   let scoped = false, arena, actors, hitboxes;
   let mapLoad = Promise.resolve(), mapLoadId = 0;
@@ -128,15 +127,10 @@ export async function createMultiplayerGame(hooks, config) {
     return { p: [point.x, point.y + rules.playerHeight, point.z], yaw: arena.facing(point) };
   }
   function wallDistance(p, d, maxDistance = 160) {
-    return wallHit(p, d, maxDistance)?.distance ?? Infinity;
-  }
-  function wallHit(p, d, maxDistance = 160) {
     origin.fromArray(p); direction.fromArray(d);
     raycaster.set(origin, direction); raycaster.near = 0; raycaster.far = maxDistance;
     const hit = raycaster.intersectObjects(world.colliders, false)[0];
-    if (!hit?.face) return null;
-    return { distance: hit.distance, point: hit.point.toArray(),
-      normal: hit.face.normal.clone().applyNormalMatrix(normalMatrix.getNormalMatrix(hit.object.matrixWorld)).toArray() };
+    return hit?.face ? hit.distance : Infinity;
   }
   function label(name) {
     const canvas = document.createElement("canvas"); canvas.width = 256; canvas.height = 48;
@@ -351,7 +345,7 @@ export async function createMultiplayerGame(hooks, config) {
     const slots = assets.weaponSlots.map(s => s.id), index = slots.indexOf(current);
     switchWeapon(slots[(index + (e.deltaY > 0 ? 1 : slots.length - 1)) % slots.length]);
   }, { passive: false });
-  return { weapons, hitboxes, spawn, wallDistance, wallHit, poseActor, setState, setAppearance, showShot, loadMap, capture, setPaused, setChatting, toggleSound,
+  return { weapons, hitboxes, spawn, wallDistance, poseActor, setState, setAppearance, showShot, loadMap, capture, setPaused, setChatting, toggleSound,
     appearanceSchema: actors.appearanceSchema,
     createCharacterPreview(container) {
       const preview = createCharacterPreview({ THREE, container, models: actors.characterModels,

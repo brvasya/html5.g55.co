@@ -126,7 +126,6 @@ export async function startMultiplayerGame(definition, preloader = createPreload
           appearanceSchema: game.appearanceSchema,
           hitboxes: game.hitboxes,
           weapons: game.weapons, spawn: (...args) => game.spawn(...args), wallDistance: (...args) => game.wallDistance(...args),
-          wallHit: (...args) => game.wallHit(...args),
           onState: state => {
             syncMap(state);
             if (roomLoaded) game.setState(state);

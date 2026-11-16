@@ -261,8 +261,7 @@ export class MultiplayerSession {
       // Resolve the whole volley before applying damage: a lethal early pellet
       // must not make later pellets pass through that body onto the wall.
       const hits = shotDirections(direction, gun.spread, gun.pellets, data.seed).map(ray => {
-        const surface = this.hooks.wallHit?.(origin, ray);
-        const wall = this.hooks.wallHit ? surface?.distance ?? Infinity : this.hooks.wallDistance(origin, ray);
+        const wall = this.hooks.wallDistance(origin, ray);
         return { ray, hit: this.hooks.hitboxes.trace(origin, ray, this.state.players, shooter.id, wall) };
       });
       for (const { ray, hit } of hits) {
