@@ -38,7 +38,13 @@ export function createCharacterAnimator(model, sampler, asset = {}) {
   let forward = 0, sideways = 0, pitch = 0, aimYaw = 0;
   const poseParameters = { ...asset.poseParameters };
   const state = { sequence: set.idle, holdType, speed: 0, playbackRate: 1, cycle: 0, parameters: poseParameters, overlays: [] };
-  const copy = pose => pose.map(bone => ({ position: bone.position.clone(), quaternion: bone.quaternion.clone() }));
+  const currentPose = sampler.createPose(), otherPose = sampler.createPose(), transitionPose = sampler.createPose();
+  function copyTransition(pose) {
+    for (let i = 0; i < pose.length; i++) {
+      transitionPose[i].position.copy(pose[i].position); transitionPose[i].quaternion.copy(pose[i].quaternion);
+    }
+    return transitionPose;
+  }
   function setHoldType(type) {
     type ||= config.defaultHoldType || "ar2";
     if (type === holdType) return;
@@ -78,7 +84,7 @@ export function createCharacterAnimator(model, sampler, asset = {}) {
       : set.crouchIdle || standingSequence;
     const next = crouch > .5 ? crouchSequence : standingSequence;
     if (next !== sequence) {
-      transition = lastPose && copy(lastPose); blend = transition ? 0 : 1;
+      transition = lastPose && copyTransition(lastPose); blend = transition ? 0 : 1;
       if (next === set.jump || next === set.idle || next === set.crouchIdle) cycle = 0;
       sequence = next;
     }
@@ -106,12 +112,12 @@ export function createCharacterAnimator(model, sampler, asset = {}) {
       overlays.push({ name: set.reload, cycle: reload, weight: 1, mask: upper.size ? upper : null });
     } else reload = null;
     const crouchBase = set.crouchIdle || set.idle;
-    const pose = sampler.sample(sequence, cycle, mixer.time, poseParameters, crouch > .5 ? crouchBase : set.idle, overlays);
+    const pose = sampler.sample(sequence, cycle, mixer.time, poseParameters, crouch > .5 ? crouchBase : set.idle, overlays, currentPose);
     // Blend the actual stance fraction, including partially raised poses under
     // a low ceiling. Fire/reload overlays stay on the upper body in both poses.
     if (crouch > 0 && crouch < 1 && standingSequence !== crouchSequence) {
       const other = sampler.sample(crouch > .5 ? standingSequence : crouchSequence,
-        cycle, mixer.time, poseParameters, crouch > .5 ? set.idle : crouchBase, overlays);
+        cycle, mixer.time, poseParameters, crouch > .5 ? set.idle : crouchBase, overlays, otherPose);
       const weight = crouch > .5 ? 1 - crouch : crouch;
       pose.forEach((bone, i) => { bone.position.lerp(other[i].position, weight); bone.quaternion.slerp(other[i].quaternion, weight); });
     }

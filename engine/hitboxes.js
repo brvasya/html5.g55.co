@@ -30,12 +30,23 @@ export function createPlayerHitboxes({ models, appearanceSchema, weaponSlots, ru
         const root = new THREE.Group(); root.add(model);
         animator.setHoldType?.(holdTypes.get(player.slot));
         if (animator.snap) animator.snap(player); else animator.update(0, player);
-        rig = { root, model, animator, appearance, life: player.life, at: now,
+        rig = { root, model, animator, appearance, life: player.life, at: now, pose: {}, dirty: true,
           hitboxes: createCharacterHitboxes(model, entry.template) };
         rigs.set(player.id, rig);
       }
+      const pose = rig.pose, motion = player.motion, velocity = motion?.velocity;
+      if (!rig.dirty && rig.at === now && pose.seq === player.seq && pose.slot === player.slot
+          && pose.x === player.p[0] && pose.y === player.p[1] && pose.z === player.p[2]
+          && pose.yaw === player.yaw && pose.pitch === player.pitch
+          && pose.vx === velocity?.[0] && pose.vy === velocity?.[1] && pose.vz === velocity?.[2]
+          && pose.grounded === motion?.grounded && pose.walking === motion?.walking
+          && pose.crouch === motion?.crouch && pose.reload === motion?.reload) continue;
       const delta = Math.max(0, (now - rig.at) | 0) / 1000;
       rig.at = now;
+      rig.dirty = false;
+      Object.assign(pose, { seq: player.seq, slot: player.slot, x: player.p[0], y: player.p[1], z: player.p[2],
+        yaw: player.yaw, pitch: player.pitch, vx: velocity?.[0], vy: velocity?.[1], vz: velocity?.[2],
+        grounded: motion?.grounded, walking: motion?.walking, crouch: motion?.crouch, reload: motion?.reload });
       rig.root.position.set(player.p[0], player.p[1] - playerEyeHeight(player.motion, rules), player.p[2]);
       rig.root.rotation.y = player.yaw + Math.PI;
       rig.animator.setHoldType?.(holdTypes.get(player.slot));
@@ -59,7 +70,7 @@ export function createPlayerHitboxes({ models, appearanceSchema, weaponSlots, ru
     samples(id, from) { return rigs.get(id)?.hitboxes.samples(from) || []; },
     shot(shot) {
       const rig = rigs.get(shot.actor);
-      if (rig && rig.life === shot.life) rig.animator.trigger?.("fire");
+      if (rig && rig.life === shot.life) { rig.animator.trigger?.("fire"); rig.dirty = true; }
     },
     clear() { for (const id of rigs.keys()) remove(id); }
   };

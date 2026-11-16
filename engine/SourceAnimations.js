@@ -113,11 +113,19 @@ export function createSourceAnimationSampler(mdl, bones, options = {}, ani = nul
     if (!Number.isFinite(value)) throw new Error(`invalid pose parameter ${name}`);
     return value;
   };
-  const bindPose = () => bones.map(bone => {
-    const target = targetByName.get(bone.name.toLowerCase()) || bone;
-    return { position: target.position.clone(), quaternion: target.quaternion.clone() };
-  });
-  const copyPose = pose => pose.map(bone => ({ position: bone.position.clone(), quaternion: bone.quaternion.clone() }));
+  const bindBones = bones.map(bone => targetByName.get(bone.name.toLowerCase()) || bone);
+  const createPose = () => bones.map(() => ({ position: new THREE.Vector3(), quaternion: new THREE.Quaternion() }));
+  function copyPose(source, target = createPose()) {
+    for (let i = 0; i < source.length; i++) {
+      target[i].position.copy(source[i].position); target[i].quaternion.copy(source[i].quaternion);
+    }
+    return target;
+  }
+  const bindPose = (target = createPose()) => copyPose(bindBones, target);
+  // Sampling is synchronous. Recursive layers get separate scratch poses;
+  // returned poses belong to the caller and never alias these shared buffers.
+  const layerBuffers = [], overlayPose = createPose();
+  const frameRotation = new THREE.Quaternion(), deltaRotation = new THREE.Quaternion();
   function descriptor(index) {
     if (descCache.has(index)) return descCache.get(index);
     if (index < 0 || index >= count) throw new Error("animation is in an unavailable included model");
@@ -213,29 +221,38 @@ export function createSourceAnimationSampler(mdl, bones, options = {}, ani = nul
       if (!recordCache.has(recordKey)) recordCache.set(recordKey, readRecords(reader, block || offset ? absolute : null, bones.length));
       records = recordCache.get(recordKey);
     }
-    const result = bones.map((bone, index) => sampleBone(reader, records.get(index), localFrame, bone, Boolean(desc.flags & 4)));
+    // Keep decoded frames compact instead of retaining thousands of Vector3 /
+    // Quaternion objects. Float64 preserves the original sampler's precision.
+    const result = new Float64Array(bones.length * 7);
+    for (let index = 0; index < bones.length; index++) {
+      const sample = sampleBone(reader, records.get(index), localFrame, bones[index], Boolean(desc.flags & 4));
+      sample.position.toArray(result, index * 7); sample.quaternion.toArray(result, index * 7 + 3);
+    }
     frameCache.set(key, result);
     return result;
   }
-  function sampleAnimation(desc, cycle) {
+  function sampleAnimation(desc, cycle, pose) {
     const frame = clamp(cycle) * (desc.frames - 1), first = Math.floor(frame), fraction = frame - first;
-    const pose = copyPose(integerFrame(desc, first));
-    if (fraction > 1e-6 && first + 1 < desc.frames) {
-      const next = integerFrame(desc, first + 1);
-      pose.forEach((bone, index) => {
-        bone.position.lerp(next[index].position, fraction);
-        bone.quaternion.slerp(next[index].quaternion, fraction);
-      });
+    const current = integerFrame(desc, first);
+    const next = fraction > 1e-6 && first + 1 < desc.frames ? integerFrame(desc, first + 1) : null;
+    for (let index = 0; index < pose.length; index++) {
+      const bone = pose[index], offset = index * 7;
+      bone.position.fromArray(current, offset); bone.quaternion.fromArray(current, offset + 3);
+      if (next) {
+        bone.position.x += (next[offset] - bone.position.x) * fraction;
+        bone.position.y += (next[offset + 1] - bone.position.y) * fraction;
+        bone.position.z += (next[offset + 2] - bone.position.z) * fraction;
+        bone.quaternion.slerp(frameRotation.fromArray(next, offset + 3), fraction);
+      }
     }
     return pose;
   }
-  function blendPose(seq, cycle) {
-    let result = null, total = 0;
+  function blendPose(seq, cycle, result, scratch) {
+    let total = 0;
     for (const { desc, weight } of seq.samples) {
-      const pose = sampleAnimation(desc, cycle);
+      const pose = sampleAnimation(desc, cycle, total ? scratch : result);
       total += weight;
-      if (!result) result = pose;
-      else result.forEach((bone, index) => {
+      if (pose !== result) result.forEach((bone, index) => {
         bone.position.lerp(pose[index].position, weight / total);
         bone.quaternion.slerp(pose[index].quaternion, weight / total);
       });
@@ -247,7 +264,8 @@ export function createSourceAnimationSampler(mdl, bones, options = {}, ani = nul
     if (parents.includes(index) || parents.length >= 32) throw new Error("cyclic/deep sequence layers");
     const seq = sequence(index), path = [...parents, index];
     if (seq.flags & 256) cycle = (time / seq.duration) % 1;
-    const incoming = blendPose(seq, cycle);
+    const buffers = layerBuffers[parents.length] ||= { incoming: createPose(), scratch: createPose() };
+    const incoming = blendPose(seq, cycle, buffers.incoming, buffers.scratch);
     const applyLayers = (destination, local) => {
       for (const layer of seq.layers) {
         if (Boolean(layer.flags & 4096) !== local) continue;
@@ -273,7 +291,7 @@ export function createSourceAnimationSampler(mdl, bones, options = {}, ani = nul
       if (!weight) return;
       const sample = incoming[boneIndex];
       if (seq.flags & 4) {
-        const rotation = new THREE.Quaternion().slerp(sample.quaternion, weight);
+        const rotation = deltaRotation.identity().slerp(sample.quaternion, weight);
         if (seq.flags & 16) bone.quaternion.multiply(rotation);
         else bone.quaternion.premultiply(rotation);
         bone.quaternion.normalize();
@@ -298,16 +316,16 @@ export function createSourceAnimationSampler(mdl, bones, options = {}, ani = nul
     if (index === undefined) throw new Error(`Source animation "${name}" is missing.`);
     return index;
   }
-  function sample(name, cycle, time, values, baseName, overlays = []) {
+  function sample(name, cycle, time, values, baseName, overlays = [], target) {
     parameters(values);
-    const index = indexOf(name), seq = sequence(index), pose = bindPose();
+    const index = indexOf(name), seq = sequence(index), pose = bindPose(target);
     if (baseName && baseName.toLowerCase() !== seq.name.toLowerCase()
         && ((seq.flags & 4) || seq.boneWeights.some(weight => weight < 1))) {
       accumulate(pose, indexOf(baseName), 0, time);
     }
     accumulate(pose, index, cycle, time);
     for (const layer of overlays) {
-      const destination = layer.mask ? copyPose(pose) : pose;
+      const destination = layer.mask ? copyPose(pose, overlayPose) : pose;
       accumulate(destination, indexOf(layer.name), layer.cycle, time, layer.weight ?? 1);
       if (layer.mask) for (const i of layer.mask) {
         pose[i].position.copy(destination[i].position); pose[i].quaternion.copy(destination[i].quaternion);
@@ -376,7 +394,7 @@ export function createSourceAnimationSampler(mdl, bones, options = {}, ani = nul
     }
     return { clips, warnings };
   }
-  return { bones, names: sequences.map(seq => seq.name),
+  return { bones, createPose, names: sequences.map(seq => seq.name),
     has: name => sequenceByName.has(String(name).trim().toLowerCase()), info, sample, bake };
 }
 

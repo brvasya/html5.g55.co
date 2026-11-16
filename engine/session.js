@@ -246,7 +246,10 @@ export class MultiplayerSession {
   }
 
   fire(shooter, data) {
-    this.tick();
+    // One server timestamp for the entire shot. Repeated syncs below can then
+    // reuse unchanged collision poses while still seeing respawns and recoil.
+    const now = this.now;
+    this.tick(now);
     if (!shooter.ready || shooter.loadedRound !== this.state.round || shooter.hp <= 0 || !this.canSimulate
         || data?.round !== this.state.round || data?.life !== shooter.life
         || !validVector(data.direction) || Math.abs(Math.hypot(...data.direction) - 1) > .03
@@ -254,10 +257,10 @@ export class MultiplayerSession {
     const gun = this.hooks.weapons[data.slot];
     if (!gun || data.slot !== shooter.slot) return;
     const last = this.lastShot.get(shooter.id);
-    if (last !== undefined && elapsed(this.now, last) < gun.fireCooldownMs * .85) return;
-    this.lastShot.set(shooter.id, this.now);
+    if (last !== undefined && elapsed(now, last) < gun.fireCooldownMs * .85) return;
+    this.lastShot.set(shooter.id, now);
     shooter.protected = false;
-    this.hooks.hitboxes.sync(this.state.players, this.now);
+    this.hooks.hitboxes.sync(this.state.players, now);
     const direction = [...data.direction];
     const origin = [...shooter.p];
     const projectileSettings = getProjectileSettings(gun);
@@ -295,7 +298,7 @@ export class MultiplayerSession {
     this.hooks.hitboxes.shot(effect);
     this.shotEffects.push(effect);
     this.hooks.onShot?.(effect);
-    this.tick(); this.hooks.onState?.(this.state);
+    this.tick(now); this.hooks.onState?.(this.state);
   }
 
   emitImpact(impact) {
@@ -335,12 +338,12 @@ export class MultiplayerSession {
     this.state.explosions = this.state.explosions.filter(e => elapsed(now, e.at) < 2000).slice(-this.rules.maxExplosions);
   }
 
-  tick() {
+  tick(now = this.now) {
     this.syncRound(); this.acknowledgeMap();
     if (this.readyRequested && this.mapLoaded && this.me?.loadedRound === this.state.round && !this.me.ready
         && elapsed(this.now, this.lastReady) >= 1000) this.request(EVENTS.READY);
     if (!this.isHost) return;
-    const now = this.now, players = Object.values(this.state.players);
+    const players = Object.values(this.state.players);
     if (this.state.phase === "ended") {
       if (elapsed(now, this.state.ended) >= this.rules.intermissionMs) {
         Object.assign(this.state, { round: this.state.round + 1, revision: this.state.revision + 1,

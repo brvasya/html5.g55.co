@@ -1,6 +1,7 @@
 import { importEngine } from "./importEngine.js";
 import { RULES } from "./config.js";
 import { playerEyeHeight } from "./playerStance.js";
+import { createSkinnedBounds } from "./skinnedBounds.js";
 
 const { createBodygroupSchema, normalizeAppearance, sameAppearance } = await importEngine("bodygroups.js");
 
@@ -46,7 +47,7 @@ export async function createMultiplayerActors({ scene, world, asset, weaponSlots
     const copies = new Map();
     model?.traverse(object => {
       if (!object.isMesh) return;
-      object.castShadow = true; object.receiveShadow = true; object.frustumCulled = false;
+      object.castShadow = true; object.receiveShadow = true; object.frustumCulled = true;
       const own = material => {
         if (!copies.has(material)) {
           const copy = material.clone();
@@ -81,6 +82,7 @@ export async function createMultiplayerActors({ scene, world, asset, weaponSlots
     a.slot = slot; a.weaponMaterials = ownMaterials(weapon);
     Object.assign(a.root.userData, { weapon, weaponPhysics: entry.physics, weaponSlot: slot });
     a.muzzle = findWorldWeaponMuzzle(weapon, entry.template.muzzleFlash);
+    a.bounds = createSkinnedBounds(a.root);
     if (a.id !== localId()) muzzleEffects?.bind(a.root, a.muzzle);
     // The old weapon's velocity samples belong to a different skeleton/frame.
     delete a.root.userData.weaponHistory;
@@ -170,6 +172,7 @@ export async function createMultiplayerActors({ scene, world, asset, weaponSlots
     }
     // Online menus, deaths and intermission do not pause falling bodies.
     physics.update(delta);
+    for (const a of visuals.values()) if (a.root.visible) a.bounds.update();
   }
 
   function clear() {
