@@ -3,6 +3,8 @@ import { shotDirections } from "./rules.js";
 import { createMultiplayerActors } from "./actors.js";
 import { createPlayerHitboxes } from "./hitboxes.js";
 
+const MAX_RENDER_PIXELS = 1280 * 720;
+
 export async function createMultiplayerGame(hooks, config) {
   const { assets, rules } = config;
   const [THREE, { createPlayer }, { createWeaponSystem }, { createMapWorld }, { createHud },
@@ -20,7 +22,7 @@ export async function createMultiplayerGame(hooks, config) {
   const weaponCamera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, .001 * .0254, 100 * .0254);
   const weaponRoot = new THREE.Group(); weaponRoot.scale.setScalar(.0254); weaponScene.add(weaponRoot);
   const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1, Math.sqrt(1600 * 900 / (innerWidth * innerHeight)))); renderer.setSize(innerWidth, innerHeight);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1, Math.sqrt(MAX_RENDER_PIXELS / (innerWidth * innerHeight)))); renderer.setSize(innerWidth, innerHeight);
   renderer.shadowMap.enabled = true; renderer.autoClear = false;
   document.body.appendChild(renderer.domElement);
   const world = createMapWorld({ THREE, scene, maps: config.maps });
@@ -343,7 +345,7 @@ export async function createMultiplayerGame(hooks, config) {
     camera.rotation.x = originalPitch;
   }
   window.addEventListener("resize", () => {
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1, Math.sqrt(1600 * 900 / (innerWidth * innerHeight))));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1, Math.sqrt(MAX_RENDER_PIXELS / (innerWidth * innerHeight))));
     renderer.setSize(innerWidth, innerHeight);
     camera.aspect = weaponCamera.aspect = innerWidth / innerHeight;
     camera.updateProjectionMatrix(); weaponCamera.updateProjectionMatrix();
