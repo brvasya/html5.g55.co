@@ -31,7 +31,6 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
 
   const rig = new THREE.Group();
   const modelCache = new Map();
-  const audioCache = new Map();
 
   const handsCache = new Map();
 
@@ -150,9 +149,6 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
     const tasks = [...new Set(handsModels)].map(preloadHandsAsset);
     for (const { asset } of slots) {
       tasks.push(preloadWeaponAsset(asset));
-      if (asset.fireSound) tasks.push(preloadSound(asset.fireSound));
-      if (asset.shootSound) tasks.push(preloadSound(asset.shootSound));
-      if (asset.reloadSound) tasks.push(preloadSound(asset.reloadSound));
     }
 
     return Promise.all(tasks).then(() => {
@@ -262,33 +258,6 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
     rig.add(handsModel);
     handsModel.visible = false;
     return handsModel;
-  }
-
-  function preloadSound(src) {
-    if (!src) return Promise.resolve();
-    if (audioCache.has(src)) return audioCache.get(src);
-
-    const audio = new Audio();
-    const promise = new Promise(resolve => {
-      let timer;
-      const finish = () => {
-        clearTimeout(timer);
-        audio.removeEventListener("canplaythrough", finish);
-        audio.removeEventListener("error", finish);
-        resolve();
-      };
-      audio.preload = "auto";
-      audio.src = src;
-      audio.volume = 1;
-      audio.addEventListener("canplaythrough", finish, { once: true });
-      audio.addEventListener("error", finish, { once: true });
-      // Some mobile browsers never signal canplaythrough before a gesture.
-      // Optional audio must not leave the entire game stuck loading.
-      timer = setTimeout(finish, 5000);
-      audio.load();
-    });
-    audioCache.set(src, promise);
-    return promise;
   }
 
   function switchSlot(slotNumber) {

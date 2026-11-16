@@ -69,12 +69,16 @@ export async function createMultiplayerGame(hooks, config) {
     const models = createMultiplayerActors({ scene, world, asset: assets.character, weaponSlots: assets.weaponSlots,
       rules, localId: hooks.localId, makeLabel: label, muzzleEffects })
       .then(value => { actors = value; });
-    await Promise.all([world.ready, weapon.preloadAll(), models]);
+    await Promise.all([world.ready, weapon.preloadAll(), models,
+      sounds.preload(assets.weaponSlots.map(slot => slot.asset.fireSound))]);
     hooks.progress?.(95);
     hitboxes = createPlayerHitboxes({ models: actors.characterModels, appearanceSchema: actors.appearanceSchema,
       weaponSlots: assets.weaponSlots, rules });
     await loadMap(world.mapId);
     hooks.progress?.(99);
+  } catch (error) {
+    sounds.dispose();
+    throw error;
   } finally {
     manager.onProgress = previousProgress;
   }
@@ -100,6 +104,7 @@ export async function createMultiplayerGame(hooks, config) {
   }
   function loadMap(id) {
     ready = false;
+    sounds.stopAll();
     const token = ++mapLoadId;
     player.clearMovement(); touch.reset(); secondary(false); touch.update();
     hud.setCrosshairVisible(false);
@@ -199,7 +204,7 @@ export async function createMultiplayerGame(hooks, config) {
     if (value && document.pointerLockElement) document.exitPointerLock();
   }
   async function capture() {
-    sounds.resume();
+    sounds.resume(true);
     if (touch.enabled) { paused = false; return true; }
     try {
       await renderer.domElement.requestPointerLock();
@@ -221,7 +226,7 @@ export async function createMultiplayerGame(hooks, config) {
   }
   function switchWeapon(slot) { if (!active(true)) return false; secondary(false); return weapon.switchSlot(slot); }
   function toggleSound() {
-    const muted = sounds.toggleMute(); sounds.resume(); hooks.soundChanged?.(muted); return muted;
+    const muted = sounds.toggleMute(); sounds.resume(true); hooks.soundChanged?.(muted); return muted;
   }
   function reload() { if (active()) weapon.reload(); }
   function fire() {
@@ -241,7 +246,7 @@ export async function createMultiplayerGame(hooks, config) {
     actors.showShot(shot);
     if (!predicted) {
       const d = camera.position.distanceTo(new THREE.Vector3(...shot.origin));
-      if (d < 65) sounds.playAudio(new Audio(assets.weaponSlots.find(s => s.id === shot.slot).asset.fireSound), Math.max(.02, .22 * (1 - d / 65)));
+      if (d < 65) sounds.playShoot(assets.weaponSlots.find(s => s.id === shot.slot).asset, Math.max(.02, .22 * (1 - d / 65)));
     }
     if (gun.projectile) return;
     for (const dir of shotDirections(shot.direction, gun.spread, gun.pellets, shot.seed)) {
@@ -320,7 +325,7 @@ export async function createMultiplayerGame(hooks, config) {
     camera.updateProjectionMatrix(); weaponCamera.updateProjectionMatrix();
   });
   document.addEventListener("pointerlockchange", () => { if (inRoom && !touch.enabled && !document.pointerLockElement && !paused && !chatting) hooks.pause(); });
-  document.addEventListener("visibilitychange", () => { if (document.hidden && inRoom) hooks.pause(); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { sounds.stopAll(); if (inRoom) hooks.pause(); } });
   window.addEventListener("blur", () => { player.clearMovement(); });
   document.addEventListener("keydown", e => {
     if (chatting) return;
@@ -360,7 +365,7 @@ export async function createMultiplayerGame(hooks, config) {
       return { ...player.getPose(), slot: status.weaponSlot, motion, seq, life: localLife };
     },
     enterRoom() { inRoom = true; localLife = -1; },
-    leaveRoom() { inRoom = false; local = null; localLife = -1; setPaused(true); actors.clear(); hitboxes.clear(); projectiles.clear(); clearTraces(); seenExplosions.clear(); projectileRound = null; world.resetPlayer(player); },
-    dispose() { cancelAnimationFrame(frame); previews.forEach(preview => preview.dispose()); clearTraces(); actors.dispose(); hitboxes.clear(); muzzleEffects.dispose(); projectiles.dispose(); renderer.dispose(); renderer.domElement.remove(); }
+    leaveRoom() { inRoom = false; local = null; localLife = -1; setPaused(true); sounds.stopAll(); actors.clear(); hitboxes.clear(); projectiles.clear(); clearTraces(); seenExplosions.clear(); projectileRound = null; world.resetPlayer(player); },
+    dispose() { cancelAnimationFrame(frame); sounds.dispose(); previews.forEach(preview => preview.dispose()); clearTraces(); actors.dispose(); hitboxes.clear(); muzzleEffects.dispose(); projectiles.dispose(); renderer.dispose(); renderer.domElement.remove(); }
   };
 }
