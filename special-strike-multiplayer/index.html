@@ -145,22 +145,13 @@ html, body {
   <button id="preloaderRetry" type="button" hidden>Reload Game</button>
 </div>
 <script type="module" data-game-config="./gameConfig.js">
-// Resolve relative to the game's configuration, including nested deployments.
+// Share the hosted engine while keeping each game's configuration local.
 try {
   const config = new URL(document.querySelector("script[data-game-config]").dataset.gameConfig, document.baseURI);
-  let engine;
-  const errors = [];
-  for (const path of ["./engine/", "../engine/"]) {
-    try {
-      engine = await import(new URL(path + "bootstrap.js", config).href);
-      break;
-    } catch (error) { errors.push(error); }
-  }
-  if (!engine) throw new AggregateError(errors, "Game engine not found in ./engine/ or ../engine/.");
-  if (typeof engine.bootstrapMultiplayer !== "function") throw new Error("Update the selected engine folder to the portable build.");
+  const engine = await import("https://html5.g55.co/engine/bootstrap.js");
   await engine.bootstrapMultiplayer(config);
 } catch (error) {
-  // This fallback must also work when neither engine can be imported.
+  // Show the loading error even if the shared engine cannot be imported.
   const preloader = document.getElementById("preloader");
   preloader.setAttribute("role", "region");
   preloader.setAttribute("aria-label", "G55.CO — Loading failed");
