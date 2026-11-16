@@ -3,7 +3,8 @@ import { importEngine } from "./importEngine.js";
 
 const { validAppearance } = await importEngine("bodygroups.js");
 
-export const EVENTS = Object.freeze({ HELLO: 1, READY: 2, POSE: 3, FIRE: 4, SNAPSHOT: 5, SHOT: 6, FALL: 7, IMPACTS: 8, APPEARANCE: 9, CHAT: 10, MAP_READY: 11 });
+// Event 8 (cosmetic impacts) is retired; keep the other IDs stable across clients.
+export const EVENTS = Object.freeze({ HELLO: 1, READY: 2, POSE: 3, FIRE: 4, SNAPSHOT: 5, SHOT: 6, FALL: 7, APPEARANCE: 9, CHAT: 10, MAP_READY: 11 });
 
 export function initialRound(map) {
   return { revision: 0, round: 1, map, nextMap: "", phase: "waiting", started: 0, ended: 0, loadingAt: 0 };
@@ -29,7 +30,6 @@ export function cleanChatText(value) {
   if (typeof value !== "string" || value.length > CHAT_MAX_LENGTH) return "";
   return value.replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, " ").replace(/\s+/g, " ").trim();
 }
-export const MAX_IMPACTS = 64;
 export const elapsed = (now, then) => (now - then) | 0;
 export const validVector = value => Array.isArray(value) && value.length === 3 && value.every(n => Number.isFinite(n) && Math.abs(n) < 1000);
 export const cleanName = value => String(value || "Player").replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, 20) || "Player";
@@ -39,17 +39,6 @@ export function validMotion(motion) {
     && typeof motion.grounded === "boolean" && typeof motion.walking === "boolean"
     && (motion.crouch == null || (Number.isFinite(motion.crouch) && motion.crouch >= 0 && motion.crouch <= 1))
     && (motion.reload == null || (Number.isFinite(motion.reload) && motion.reload >= 0 && motion.reload <= 1)));
-}
-
-export function validImpact(impact) {
-  if (!impact || !validVector(impact.point) || !validVector(impact.normal)
-      || Math.abs(Math.hypot(...impact.normal) - 1) > .03) return false;
-  if (impact.type === "surface") return true;
-  return impact.type === "blood" && validVector(impact.direction)
-    && Math.abs(Math.hypot(...impact.direction) - 1) < .03
-    && Number.isFinite(impact.damage) && impact.damage > 0 && impact.damage <= 200
-    && typeof impact.headshot === "boolean" && Number.isInteger(impact.pellets)
-    && impact.pellets >= 1 && impact.pellets <= 32;
 }
 
 export function shotDirections(direction, spread, pellets, seed) {

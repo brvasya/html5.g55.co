@@ -134,7 +134,6 @@ export async function startMultiplayerGame(definition, preloader = createPreload
           },
           onPose: p => { if (roomLoaded) game.poseActor(p); },
           onShot: shot => { if (roomLoaded) game.showShot(shot); },
-          onImpact: impact => { if (roomLoaded) game.showImpact(impact); },
           onChat: message => chat.add(message)
         }, config);
         game.enterRoom();

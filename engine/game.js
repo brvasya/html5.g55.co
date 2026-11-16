@@ -9,11 +9,11 @@ export async function createMultiplayerGame(hooks, config) {
   const { assets, rules } = config;
   const [THREE, { createPlayer }, { createWeaponSystem }, { createMapWorld }, { createHud },
     { createSounds }, { createTouchControls }, { createPlayerSpawns }, { createProjectiles },
-    { createImpactParticles }, { createBulletHoles }, { createCharacterPreview }, { createWorldMuzzleFlashes }] = await Promise.all([
+    { createCharacterPreview }, { createWorldMuzzleFlashes }] = await Promise.all([
     importEngine("vendor/three.module.js"), importEngine("player.js"), importEngine("weapon.js"),
     importEngine("mapManager.js"), importEngine("hud.js"), importEngine("sounds.js"), importEngine("touchControls.js"),
     importEngine("spawnPoints.js"), importEngine("projectiles.js"),
-    importEngine("impactParticles.js"), importEngine("bulletHoles.js"), importEngine("characterPreview.js"),
+    importEngine("characterPreview.js"),
     importEngine("muzzleFlash.js")
   ]);
   hooks.progress?.(5);
@@ -36,9 +36,6 @@ export async function createMultiplayerGame(hooks, config) {
   const weapons = Object.fromEntries(assets.weaponSlots.map(s => [s.id, { ...s.asset.behavior }]));
   const projectiles = createProjectiles({ THREE, scene });
   const muzzleEffects = createWorldMuzzleFlashes({ THREE, scene, capacity: rules.maxPlayers - 1 });
-  const impacts = createImpactParticles({ THREE, scene, colliders: world.colliders });
-  const impactSurfaces = [];
-  const bulletHoles = createBulletHoles({ THREE, scene, surfaces: impactSurfaces });
   const seenExplosions = new Set();
   let projectileRound = null;
   const traces = [];
@@ -115,20 +112,10 @@ export async function createMultiplayerGame(hooks, config) {
     if (!config.maps.items.some(m => m.id === id)) throw new Error("This room uses an unknown map.");
     local = null; localLife = -1;
     actors.clear(); hitboxes.clear();
-    clearImpacts(); impactSurfaces.length = 0;
+    clearTraces();
     projectiles.clear(); seenExplosions.clear(); projectileRound = null;
     if (world.mapId !== id) await world.selectMap(id);
     scene.updateMatrixWorld(true);
-    // Only static map meshes are decal surfaces: exclude players, weapons and
-    // cosmetic effects. All map collision proxies belong to these map roots.
-    const roots = new Set(world.colliders.map(collider => {
-      let root = collider;
-      while (root.parent && root.parent !== scene) root = root.parent;
-      return root;
-    }));
-    for (const root of roots) root.traverseVisible(object => {
-      if (object.isMesh && [].concat(object.material).every(material => material.visible)) impactSurfaces.push(object);
-    });
     arena = createPlayerSpawns({ THREE, navigation: world.navigation, floorObjects: world.floorObjects,
       colliders: world.colliders, spawn: world.spawn, playerHeight: rules.playerHeight });
     lights(); world.resetPlayer(player);
@@ -177,7 +164,7 @@ export async function createMultiplayerGame(hooks, config) {
     actors.sync(state.phase === "loading" ? {} : Object.fromEntries(Object.entries(state.players)
       .filter(([, p]) => p.loadedRound === state.round && (p.hp > 0 || p.death))));
     if (projectileRound !== state.round) {
-      clearImpacts();
+      clearTraces();
       projectiles.clear(); seenExplosions.clear(); projectileRound = state.round;
     }
     projectiles.syncNetwork(state.projectiles);
@@ -298,18 +285,7 @@ export async function createMultiplayerGame(hooks, config) {
       }
     }
   }
-  function showImpact(impact) {
-    if (!ready || !inRoom) return;
-    const point = new THREE.Vector3(...impact.point), normal = new THREE.Vector3(...impact.normal);
-    if (impact.type === "blood") {
-      impacts.spawnBlood(point, normal, { direction: new THREE.Vector3(...impact.direction),
-        damage: impact.damage, headshot: impact.headshot, pellets: impact.pellets });
-    } else if (impact.type === "surface") {
-      impacts.spawnSurface(point, normal); bulletHoles.spawn(point, normal);
-    }
-  }
-  function clearImpacts() {
-    impacts.clear(); bulletHoles.clear();
+  function clearTraces() {
     for (const { line } of traces) { line.removeFromParent(); line.geometry.dispose(); line.material.dispose(); }
     traces.length = 0;
   }
@@ -331,7 +307,6 @@ export async function createMultiplayerGame(hooks, config) {
     actors.update(delta);
     muzzleEffects.update(delta);
     projectiles.update(delta);
-    impacts.update(delta, camera); bulletHoles.update(delta);
     hud.update({ ...weapon.getHudState(), health: local?.hp ?? 100, timer: hooks.timerText() });
     hud.setCrosshairVisible(local?.hp > 0 && !hooks.isEnded());
     const originalPitch = camera.rotation.x;
@@ -376,7 +351,7 @@ export async function createMultiplayerGame(hooks, config) {
     const slots = assets.weaponSlots.map(s => s.id), index = slots.indexOf(current);
     switchWeapon(slots[(index + (e.deltaY > 0 ? 1 : slots.length - 1)) % slots.length]);
   }, { passive: false });
-  return { weapons, hitboxes, spawn, wallDistance, wallHit, poseActor, setState, setAppearance, showShot, showImpact, loadMap, capture, setPaused, setChatting, toggleSound,
+  return { weapons, hitboxes, spawn, wallDistance, wallHit, poseActor, setState, setAppearance, showShot, loadMap, capture, setPaused, setChatting, toggleSound,
     appearanceSchema: actors.appearanceSchema,
     createCharacterPreview(container) {
       const preview = createCharacterPreview({ THREE, container, models: actors.characterModels,
@@ -391,7 +366,7 @@ export async function createMultiplayerGame(hooks, config) {
       return { ...player.getPose(), slot: status.weaponSlot, motion, seq, life: localLife };
     },
     enterRoom() { inRoom = true; localLife = -1; },
-    leaveRoom() { inRoom = false; local = null; localLife = -1; setPaused(true); actors.clear(); hitboxes.clear(); projectiles.clear(); clearImpacts(); seenExplosions.clear(); projectileRound = null; world.resetPlayer(player); },
-    dispose() { cancelAnimationFrame(frame); previews.forEach(preview => preview.dispose()); clearImpacts(); impacts.dispose(); bulletHoles.dispose(); actors.dispose(); hitboxes.clear(); muzzleEffects.dispose(); projectiles.dispose(); renderer.dispose(); renderer.domElement.remove(); }
+    leaveRoom() { inRoom = false; local = null; localLife = -1; setPaused(true); actors.clear(); hitboxes.clear(); projectiles.clear(); clearTraces(); seenExplosions.clear(); projectileRound = null; world.resetPlayer(player); },
+    dispose() { cancelAnimationFrame(frame); previews.forEach(preview => preview.dispose()); clearTraces(); actors.dispose(); hitboxes.clear(); muzzleEffects.dispose(); projectiles.dispose(); renderer.dispose(); renderer.domElement.remove(); }
   };
 }

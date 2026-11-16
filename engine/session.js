@@ -1,6 +1,6 @@
 import { RULES, validWeaponSlot } from "./config.js";
 import { importEngine } from "./importEngine.js";
-import { EVENTS, MAX_IMPACTS, CHAT_COOLDOWN_MS, cleanChatText, elapsed, cleanName, validVector, validPose, validSnapshot, validImpact, shotDirections, initialRound, roundProperties, validRound } from "./rules.js";
+import { EVENTS, CHAT_COOLDOWN_MS, cleanChatText, elapsed, cleanName, validVector, validPose, validSnapshot, shotDirections, initialRound, roundProperties, validRound } from "./rules.js";
 import { launchProjectile, advanceProjectile, explosionHits } from "./projectileSimulation.js";
 
 const { getProjectileSettings } = await importEngine("projectiles.js");
@@ -32,8 +32,6 @@ export class MultiplayerSession {
     this.feedId = 0;
     this.shotEffects = [];
     this.lastEffects = -Infinity;
-    this.impactEffects = [];
-    this.lastImpacts = -Infinity;
     this.lastChat = new Map();
     this.chatSequence = 0;
   }
@@ -62,7 +60,7 @@ export class MultiplayerSession {
 
   resetRound() {
     this.state.feed = []; this.state.projectiles = []; this.state.explosions = []; this.state.projectilesAt = this.now;
-    this.shotEffects = []; this.impactEffects = [];
+    this.shotEffects = [];
     this.lastShot.clear(); this.lastPose.clear(); this.lastSequence.clear();
     for (const p of Object.values(this.state.players)) {
       Object.assign(p, { kills: 0, deaths: 0, hp: 0, loadedRound: 0, died: 0,
@@ -76,7 +74,7 @@ export class MultiplayerSession {
     const changedMap = next.round !== this.state.round || next.map !== this.state.map;
     Object.assign(this.state, roundProperties(next));
     if (changedMap) this.resetRound();
-    if (next.phase === "ended") { this.state.projectiles = []; this.shotEffects = []; this.impactEffects = []; }
+    if (next.phase === "ended") { this.state.projectiles = []; this.shotEffects = []; }
     this.hooks.onState?.(this.state);
   }
 
@@ -137,14 +135,6 @@ export class MultiplayerSession {
       for (const shot of data.shots) {
         if (validVector(shot?.origin) && validVector(shot?.direction) && Number.isInteger(shot.seed)
             && validWeaponSlot(shot.slot, this.rules)) this.hooks.onShot?.(shot);
-      }
-      return;
-    }
-    if (code === EVENTS.IMPACTS) {
-      if (sender !== this.network.hostId || this.isHost || !this.canSimulate || data?.round !== this.state.round
-          || !Array.isArray(data.impacts) || data.impacts.length > MAX_IMPACTS) return;
-      for (const impact of data.impacts) {
-        if (validImpact(impact)) this.hooks.onImpact?.(impact);
       }
       return;
     }
@@ -273,25 +263,19 @@ export class MultiplayerSession {
       const hits = shotDirections(direction, gun.spread, gun.pellets, data.seed).map(ray => {
         const surface = this.hooks.wallHit?.(origin, ray);
         const wall = this.hooks.wallHit ? surface?.distance ?? Infinity : this.hooks.wallDistance(origin, ray);
-        return { ray, surface, hit: this.hooks.hitboxes.trace(origin, ray, this.state.players, shooter.id, wall) };
+        return { ray, hit: this.hooks.hitboxes.trace(origin, ray, this.state.players, shooter.id, wall) };
       });
-      for (const { ray, surface, hit } of hits) {
-        if (!hit) {
-          if (surface) this.emitImpact({ type: "surface", point: surface.point, normal: surface.normal });
-          continue;
-        }
+      for (const { ray, hit } of hits) {
+        if (!hit) continue;
         if (this.state.phase !== "playing") continue;
         const target = this.state.players[hit.id];
         if (target.hp <= 0) continue;
         if (target.protected && elapsed(this.now, target.protectedAt) < this.rules.protectionMs) continue;
         const damage = gun.damage * (hit.headshot ? 2 : 1);
-        const point = origin.map((n, i) => n + ray[i] * hit.distance);
         if (damage >= target.hp) this.kill(target, shooter, hit.headshot, {
-          point, direction: [...ray], damage
+          point: origin.map((n, i) => n + ray[i] * hit.distance), direction: [...ray], damage
         });
         else target.hp -= damage;
-        this.emitImpact({ type: "blood", point, normal: ray.map(n => -n), direction: [...ray],
-          damage, headshot: hit.headshot, pellets: gun.pellets });
       }
     }
     const effect = { actor: shooter.id, life: shooter.life, origin, direction, slot: data.slot, seed: data.seed };
@@ -299,14 +283,6 @@ export class MultiplayerSession {
     this.shotEffects.push(effect);
     this.hooks.onShot?.(effect);
     this.tick(now); this.hooks.onState?.(this.state);
-  }
-
-  emitImpact(impact) {
-    // Cosmetic effects come only from host-confirmed collisions/damage. Never
-    // predict them from a client's older player poses or accept client targets.
-    if (this.impactEffects.length >= MAX_IMPACTS) this.impactEffects.shift();
-    this.impactEffects.push(impact);
-    this.hooks.onImpact?.(impact);
   }
 
   updateProjectiles(now) {
@@ -330,8 +306,6 @@ export class MultiplayerSession {
           point: hit.point, direction: hit.direction, damage: hit.damage, cause: "Explosion"
         });
         else target.hp -= hit.damage;
-        this.emitImpact({ type: "blood", point: hit.point, normal: hit.direction.map(n => -n),
-          direction: hit.direction, damage: hit.damage, headshot: false, pellets: 1 });
       }
     }
     this.state.projectiles = remaining;
@@ -380,23 +354,18 @@ export class MultiplayerSession {
     if (this.state.phase === "waiting" && ready.length >= 2) {
       this.state.phase = "playing"; this.state.started = now; this.state.revision++;
       this.state.projectiles = []; this.state.explosions = []; this.state.projectilesAt = now;
-      this.impactEffects = [];
       // Begin together with fresh lives, health and protection.
       ready.forEach(p => this.spawn(p));
       this.publish();
     }
     this.hooks.hitboxes.sync(this.state.players, now);
     if (this.state.phase !== "ended" && (this.state.phase === "waiting" || elapsed(now, this.state.started) < this.rules.roundMs)) this.updateProjectiles(now);
-    if (this.impactEffects.length && (this.lastImpacts === -Infinity || elapsed(now, this.lastImpacts) >= this.rules.snapshotIntervalMs)) {
-      this.network.send(EVENTS.IMPACTS, { round: this.state.round, impacts: this.impactEffects.splice(0, MAX_IMPACTS) });
-      this.lastImpacts = now;
-    }
     if (this.state.phase === "playing" && (
         elapsed(now, this.state.started) >= this.rules.roundMs || players.some(p => p.kills >= this.scoreLimit))) {
       const index = this.maps.items.findIndex(map => map.id === this.state.map);
       this.state.nextMap = this.maps.items[(index + 1) % this.maps.items.length].id;
       this.state.phase = "ended"; this.state.ended = now; this.state.revision++;
-      this.state.projectiles = []; this.shotEffects = []; this.impactEffects = []; this.publish();
+      this.state.projectiles = []; this.shotEffects = []; this.publish();
       return;
     }
     let changed = false;
