@@ -76,8 +76,15 @@ export function attachCharacterWeapon(model, template, asset, clone) {
   if (!hand || !template?.scene) return null;
   const weapon = clone(template.scene), socket = new THREE.Group();
   socket.name = "EnemyWeaponSocket";
-  socket.position.fromArray(placement.position ?? asset.weaponPosition ?? [0, 0, 0]);
-  socket.rotation.set(...(placement.rotation ?? asset.weaponRotation ?? [0, 0, 0]));
+  const grip = findCharacterBone(weapon, hand.name);
+  if (grip) {
+    // Cancel the posed grip transform, including the MDL axis conversion, before parenting to the hand.
+    grip.updateWorldMatrix(true, false);
+    weapon.applyMatrix4(grip.matrixWorld.clone().invert());
+  } else {
+    socket.position.fromArray(placement.position ?? asset.weaponPosition ?? [0, 0, 0]);
+    socket.rotation.set(...(placement.rotation ?? asset.weaponRotation ?? [0, 0, 0]));
+  }
   socket.scale.setScalar(placement.scale ?? asset.weaponScale ?? 1);
   socket.add(weapon); hand.add(socket);
   return weapon;
