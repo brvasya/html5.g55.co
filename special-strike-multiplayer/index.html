@@ -145,10 +145,9 @@ html, body {
   <button id="preloaderRetry" type="button" hidden>Reload Game</button>
 </div>
 <script type="module" data-game-config="./gameConfig.js">
-// Share the hosted engine while keeping each game's configuration local.
 try {
   const config = new URL(document.querySelector("script[data-game-config]").dataset.gameConfig, document.baseURI);
-  const engine = await import("https://html5.g55.co/engine/bootstrap.js");
+  const engine = await import("../engine/bootstrap.js");
   await engine.bootstrapMultiplayer(config);
 } catch (error) {
   // Show the loading error even if the shared engine cannot be imported.
