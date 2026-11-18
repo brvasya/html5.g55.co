@@ -1,3 +1,5 @@
+import { configureSurfaceTexture } from "./surfaceTextures.js";
+
 export function resolveMapConfig(config) {
   if (!Array.isArray(config?.items) || !config.items.length) {
     throw new Error("GAME_CONFIG.maps.items must contain at least one map.");
@@ -59,7 +61,7 @@ export function createMapWorld({ THREE, scene, maps, mapId }) {
     }
     const previousChildren = new Set(scene.children);
     const previousBackground = scene.background, previousFog = scene.fog;
-    let next;
+    let next, nodes;
     try {
       next = module.createWorld({ THREE, scene });
       await next?.ready;
@@ -69,13 +71,21 @@ export function createMapWorld({ THREE, scene, maps, mapId }) {
           typeof next.navigation.hasLineOfSight !== "function") {
         throw new Error(`Map ${id} does not provide the existing world interface.`);
       }
-      // Own shadow uniforms with the map so disposed textures stay released.
+      nodes = scene.children.filter(node => !previousChildren.has(node));
       let depthMaterial;
-      next.map.traverse(object => {
-        if (!object.isMesh || !object.castShadow || object.customDepthMaterial) return;
-        depthMaterial ||= new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
-        object.customDepthMaterial = depthMaterial;
-      });
+      // Maps can attach scenery directly to the scene alongside their main group.
+      for (const root of new Set([next.map, ...nodes])) {
+        root.traverse(object => {
+          if (!object.isMesh) return;
+          const materials = Array.isArray(object.material) ? object.material : [object.material];
+          for (const material of materials) configureSurfaceTexture(THREE, material?.map);
+
+          // Own shadow uniforms with the map so disposed textures stay released.
+          if (root !== next.map || !object.castShadow || object.customDepthMaterial) return;
+          depthMaterial ||= new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+          object.customDepthMaterial = depthMaterial;
+        });
+      }
     } catch (error) {
       disposeNodes(scene.children.filter(node => !previousChildren.has(node)));
       scene.background = previousBackground;
@@ -83,7 +93,6 @@ export function createMapWorld({ THREE, scene, maps, mapId }) {
       throw error;
     }
 
-    const nodes = scene.children.filter(node => !previousChildren.has(node));
     if (active) disposeNodes(active.nodes);
     active = { id, world: next, nodes };
     colliders.splice(0, colliders.length, ...next.colliders);
