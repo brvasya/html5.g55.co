@@ -7,9 +7,9 @@ import { updateSourceProceduralBones } from "./SourceProcedural.js";
 export function worldWeaponAsset(asset) {
   const override = typeof asset?.worldModel === "string" ? { model: asset.worldModel } : asset?.worldModel || {};
   const source = typeof asset?.model === "string" ? asset.model : "", end = source.search(/[?#]/);
-  const path = (end < 0 ? source : source.slice(0, end)).replace(/(^|\/)c_([^/]+\.mdl)$/i, "$1w_$2");
+  const path = (end < 0 ? source : source.slice(0, end)).replace(/(^|\/)[cv]_([^/]+\.mdl)$/i, "$1w_$2");
   if (!override.model && !/(^|\/)w_[^/]+\.mdl$/i.test(path)) {
-    throw new Error("Third-person weapons need a c_/w_ model filename or an explicit worldModel.model.");
+    throw new Error("Third-person weapons need a c_, v_, or w_ model filename or an explicit worldModel.model.");
   }
   return {
     anim: { idle: "idle" },
