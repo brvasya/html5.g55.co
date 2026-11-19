@@ -96,7 +96,6 @@ export function describeSequences(reader) {
 export function createSourceAnimationSampler(mdl, bones, options = {}, ani = null) {
   const count = mdl.i32(180), start = mdl.i32(184);
   mdl.table(start, count, 100);
-  const requested = options.animations ? new Set(options.animations.map(name => name.trim().toLowerCase())) : null;
   const sequences = describeSequences(mdl);
   const sequenceByName = new Map(sequences.map((seq, index) => [seq.name.toLowerCase(), index]));
   const targetByName = new Map((options.targetBones || bones).map(bone => [bone.name.toLowerCase(), bone]));
@@ -341,6 +340,16 @@ export function createSourceAnimationSampler(mdl, bones, options = {}, ani = nul
   }
   function bake() {
     parameters();
+    const requested = options.animations && new Set(options.animations.map(name => {
+      const primary = name.trim().toLowerCase();
+      const fallback = options.animationFallbacks?.[primary];
+      const candidates = typeof fallback === "string" ? [primary, fallback.trim().toLowerCase()] : [primary];
+      const match = candidates.find(candidate => sequenceByName.has(candidate));
+      if (match === undefined) {
+        throw new Error(`Source animation "${candidates.join('" or "')}" is missing. Available: ${sequences.map(seq => seq.name).join(", ")}`);
+      }
+      return match;
+    }));
     const clips = [], warnings = [];
     for (let index = 0; index < sequences.length; index++) {
       const info = sequences[index];
@@ -388,9 +397,6 @@ export function createSourceAnimationSampler(mdl, bones, options = {}, ani = nul
         if (requested) throw new Error(message);
         warnings.push(message);
       }
-    }
-    if (requested) for (const name of requested) {
-      if (!clips.some(clip => clip.name.toLowerCase() === name)) throw new Error(`Source animation "${name}" is missing. Available: ${sequences.map(s => s.name).join(", ")}`);
     }
     return { clips, warnings };
   }

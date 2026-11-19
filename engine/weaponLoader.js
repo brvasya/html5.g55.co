@@ -11,7 +11,12 @@ export function worldWeaponAsset(asset) {
   if (!override.model && !/(^|\/)w_[^/]+\.mdl$/i.test(path)) {
     throw new Error("Third-person weapons need a c_/w_ model filename or an explicit worldModel.model.");
   }
-  return { anim: { idle: "idle" }, ...override, model: override.model || path + (end < 0 ? "" : source.slice(end)) };
+  return {
+    anim: { idle: "idle" },
+    ...override,
+    source: { animationFallbacks: { idle: "default" }, ...override.source },
+    model: override.model || path + (end < 0 ? "" : source.slice(end))
+  };
 }
 
 export async function loadWorldWeaponAsset(asset) {
