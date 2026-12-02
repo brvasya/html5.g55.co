@@ -138,7 +138,7 @@ export async function createMultiplayerActors({ scene, world, asset, weaponSlots
     let a = actors.get(p.id);
     if ((deadLives.get(p.id) ?? -1) >= p.life || (a && a.life > p.life)) return;
     const appearance = normalizeAppearance(appearanceSchema, p.hp <= 0 ? p.death?.appearance || p.appearance : p.appearance);
-    if (a && (a.life !== p.life || !sameAppearance(a.appearance, appearance))) { disposeRoot(a.root); a = null; }
+    if (a && (a.life !== p.life || a.pose.name !== p.name || !sameAppearance(a.appearance, appearance))) { disposeRoot(a.root); a = null; }
     const created = !a;
     a ||= create(p);
     setWeapon(a, p.hp <= 0 ? p.death?.slot ?? p.slot : p.slot);

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import * as THREE from "../engine/vendor/three.module.js";
-import { BOT_NAME, createBotBrain, stepBot } from "../engine/bots.js";
+import { BOT_NAME, createBotBrain, roomRoster, stepBot } from "../engine/bots.js";
 import { EVENTS, roundProperties, validSnapshot } from "../engine/rules.js";
 import { MultiplayerSession } from "../engine/session.js";
 import { createPlayerSpawns } from "../engine/spawnPoints.js";
@@ -33,6 +33,54 @@ function room(ruleOverrides = {}, weapons = { 3: gun }, { player, appearanceSche
   return { shared, host, connect };
 }
 const bots = session => Object.values(session.state.players).filter(p => p.bot);
+
+test("bot names are drawn without replacement and leave human callsigns available to their owners", t => {
+  let roll = 0;
+  t.mock.method(Math, "random", () => roll);
+  const members = [{ id: 1, name: "aTlAs" }, { id: 2, name: "BEACON (bot)" }];
+  const players = { 1: { ...members[0], ready: true } };
+  const names = roster => [...roster.values()].filter(p => p.bot).map(p => p.name);
+  const first = roomRoster(members, players, 16);
+  const assigned = names(first);
+  assert.equal(new Set(assigned).size, 14);
+  assert(assigned.every(n => n.endsWith(" (bot)") && n.length <= 20 && n !== BOT_NAME));
+  assert(!assigned.includes("Atlas (bot)") && !assigned.includes("Beacon (bot)"));
+  roll = .999;
+  assert.notDeepEqual(names(roomRoster(members, players, 16)), assigned);
+  assert.deepEqual(names(roomRoster(members, { ...Object.fromEntries(first), ...players }, 16)), assigned);
+});
+
+test("new peers read bot aliases and a new host upgrades bots from a legacy snapshot", () => {
+  const { host, shared, connect } = room({ maxPlayers: 4 });
+  shared.members.push({ id: 2, name: "Observer" }); host.membersChanged();
+  const peer = connect(2), send = host.network.send;
+  let snapshot;
+  host.network.send = (code, data) => {
+    send(code, data);
+    if (code === EVENTS.SNAPSHOT) { snapshot = data; peer.receive(code, data, 1); }
+  };
+  host.request(EVENTS.READY);
+  host.receive(EVENTS.MAP_READY, { map: "a", round: 1 }, 2);
+  host.receive(EVENTS.READY, { round: 1 }, 2);
+  peer.mapReady("a", 1);
+  for (const bot of bots(host)) {
+    assert.equal(snapshot.players[bot.id].name, "Player (bot)");
+    assert.equal(snapshot.players[bot.id].botName, bot.name);
+    assert.equal(peer.state.players[bot.id].name, bot.name);
+  }
+  const invalid = structuredClone(snapshot), id = bots(host)[0].id;
+  for (const name of ["", "Echo", "A".repeat(15) + " (bot)", "Ec\nho (bot)", 12]) {
+    invalid.players[id].botName = name;
+    assert.equal(validSnapshot(invalid, null, host), false);
+  }
+  const old = structuredClone(snapshot);
+  for (const p of Object.values(old.players)) delete p.botName;
+  peer.receive(EVENTS.SNAPSHOT, old, 1);
+  assert(bots(peer).every(p => p.name === BOT_NAME));
+  shared.host = 2; shared.members.shift(); peer.membersChanged();
+  assert(bots(peer).every(p => p.name !== BOT_NAME));
+  assert.equal(new Set(bots(peer).map(p => p.name)).size, 3);
+});
 
 test("each bot's bodygroups replicate and persist through respawn and host migration", t => {
   const fixed = { model: "fixed", groups: [] };
@@ -163,7 +211,8 @@ test("solo deployment starts a round; humans take seats and vacated seats refill
   assert.equal(host.state.phase, "playing");
   assert.equal(initial.length, 7);
   assert.equal(new Set(initial.map(p => p.id)).size, 7);
-  assert(initial.every(p => p.name === "Player (bot)" && p.ready && p.hp === 100 && p.life === 1));
+  assert.equal(new Set(initial.map(p => p.name)).size, 7);
+  assert(initial.every(p => p.name.endsWith(" (bot)") && p.name !== BOT_NAME && p.ready && p.hp === 100 && p.life === 1));
   assert.equal(host.me.name, "Player");
   initial[0].kills = 3;
   shared.members.push({ id: 2, name: "Guest" });
@@ -191,15 +240,39 @@ test("humans and bots can eliminate each other and receive their own scoreboard 
     host.request(EVENTS.FIRE, { slot: human.slot, life: human.life, direction: [0, 0, -1], seed: 12 });
   }
   assert.deepEqual([human.kills, bot.deaths, bot.hp], [1, 1, 0]);
-  assert.deepEqual([host.state.feed.at(-1).killer, host.state.feed.at(-1).victim], ["Player", BOT_NAME]);
+  const botName = bot.name;
+  assert.deepEqual([host.state.feed.at(-1).killer, host.state.feed.at(-1).victim], ["Player", botName]);
 
   shared.now += host.rules.respawnMs + 1; host.tick();
   assert.equal(bot.life, 2);
+  assert.equal(bot.name, botName);
   for (let i = 0; i < 120 && human.hp > 0; i++) {
     shared.now += 100; host.tick();
   }
   assert.deepEqual([bot.kills, human.deaths, human.hp], [1, 1, 0]);
-  assert.deepEqual([host.state.feed.at(-1).killer, host.state.feed.at(-1).victim], [BOT_NAME, "Player"]);
+  assert.deepEqual([host.state.feed.at(-1).killer, host.state.feed.at(-1).victim], [botName, "Player"]);
+});
+
+test("an in-flight grenade keeps its original bot's name when another bot takes the seat", t => {
+  let roll = 0;
+  t.mock.method(Math, "random", () => roll);
+  const grenade = { ...gun, projectile: "grenade", damage: 200 };
+  const { host, shared } = room({ maxPlayers: 2 }, { 3: grenade });
+  host.request(EVENTS.READY);
+  const original = bots(host)[0];
+  assert(host.resolveShot(original, { slot: 3, life: original.life, round: 1, seed: 1, direction: [0, 0, -1] }, shared.now));
+  shared.members.push({ id: 2, name: "Guest" }); host.membersChanged();
+  shared.members.pop(); roll = .9; host.membersChanged(); host.tick();
+  const replacement = bots(host)[0];
+  assert.equal(replacement.id, original.id);
+  assert.notEqual(replacement.name, original.name);
+  host.hooks.hitboxes.trace = (_origin, _ray, _players, ignored) => {
+    assert.notEqual(ignored, replacement.id);
+    return { id: replacement.id, distance: 0 };
+  };
+  shared.now += host.rules.protectionMs + 1; host.tick();
+  assert.deepEqual([replacement.kills, replacement.deaths], [0, 1]);
+  assert.deepEqual([host.state.feed.at(-1).killer, host.state.feed.at(-1).victim], [original.name, replacement.name]);
 });
 
 test("only the current host simulates bots; bot lives and scores survive handoff and map rotation", () => {
@@ -220,6 +293,7 @@ test("only the current host simulates bots; bot lives and scores survive handoff
   peer.membersChanged(); peer.tick();
   const carried = peer.state.players[bot.id];
   assert.equal(bots(peer).length, 7);
+  assert.equal(carried.name, bot.name);
   assert.deepEqual([carried.kills, carried.hp, carried.life, carried.slot, carried.botAmmo], [4, 72, bot.life, 8, 1]);
   shared.now += 120; peer.tick();
   assert(carried.seq > before[bot.id].seq);
@@ -230,6 +304,7 @@ test("only the current host simulates bots; bot lives and scores survive handoff
   peer.tick(); assert(bots(peer).every(p => p.hp === 0));
   peer.mapReady("b", 2); peer.tick();
   assert.equal(peer.state.phase, "playing");
+  assert.equal(peer.state.players[bot.id].name, bot.name);
   assert(bots(peer).every(p => p.loadedRound === 2 && p.hp === 100 && p.kills === 0));
 });
 

@@ -20,7 +20,7 @@ export function advanceProjectile(projectile, delta, players, wallDistance, hitb
     const distance = Math.hypot(...next.map((n, i) => n - from[i]));
     const direction = normalized(next.map((n, i) => n - from[i]));
     const wall = wallDistance(from, direction, distance);
-    const hit = hitboxes.trace(from, direction, players, projectile.actor, Math.min(distance + 1e-6, wall));
+    const hit = hitboxes.trace(from, direction, players, projectile.ownerLeft ? null : projectile.actor, Math.min(distance + 1e-6, wall));
     projectile.v[1] -= projectile.gravity * step;
     projectile.age += step; remaining -= step;
     if (hit || wall <= distance) {

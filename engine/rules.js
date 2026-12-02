@@ -1,6 +1,6 @@
 import { RULES, validMode, validWeaponSlot } from "./config.js";
 import { importEngine } from "./importEngine.js";
-import { BOT_NAME } from "./bots.js";
+import { BOT_SUFFIX } from "./bots.js";
 
 const { validAppearance } = await importEngine("bodygroups.js");
 
@@ -34,6 +34,10 @@ export function cleanChatText(value) {
 export const elapsed = (now, then) => (now - then) | 0;
 export const validVector = value => Array.isArray(value) && value.length === 3 && value.every(n => Number.isFinite(n) && Math.abs(n) < 1000);
 export const cleanName = value => String(value || "Player").replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, 20) || "Player";
+
+function validBotName(name) {
+  return typeof name === "string" && name.length > BOT_SUFFIX.length && name.endsWith(BOT_SUFFIX) && cleanName(name) === name;
+}
 
 export function validMotion(motion) {
   return motion == null || (validVector(motion.velocity) && motion.velocity.every(value => Math.abs(value) <= 64)
@@ -88,7 +92,8 @@ export function validSnapshot(s, schema = null, { rules = RULES, maps } = {}) {
     && Number.isFinite(p.died) && Number.isFinite(p.protectedAt) && Number.isInteger(p.seq)
     && typeof p.ready === "boolean" && Number.isSafeInteger(p.loadedRound) && p.loadedRound >= 0 && p.loadedRound <= s.round
     && typeof p.name === "string" && p.name.length <= 20
-    && (p.bot === undefined || p.bot === true && p.name === BOT_NAME
+    && (p.bot === undefined || p.bot === true && validBotName(p.name)
+      && (p.botName === undefined || validBotName(p.botName))
       && (p.botAmmo == null || Number.isSafeInteger(p.botAmmo) && p.botAmmo >= 0))
     && (p.appearance == null ? !schema : validAppearance(p.appearance, schema))
     && validWeaponSlot(p.slot, rules) && validMotion(p.motion) && validDeath(p.death, schema, rules))
@@ -98,6 +103,7 @@ export function validSnapshot(s, schema = null, { rules = RULES, maps } = {}) {
 function validProjectile(p, state, rules) {
   return p && Number.isSafeInteger(p.id) && p.id > 0 && p.id <= state.projectileSerial
     && Number.isInteger(p.actor) && p.actor > 0 && typeof p.name === "string" && p.name.length <= 20
+    && (p.ownerLeft === undefined || p.ownerLeft === true)
     && validWeaponSlot(p.slot, rules) && p.type === "grenade"
     && validVector(p.p) && validVector(p.v) && Math.hypot(...p.v) <= 1000
     && Number.isFinite(p.age) && p.age >= 0 && p.age <= p.lifetime

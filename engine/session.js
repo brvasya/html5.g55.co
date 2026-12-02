@@ -2,7 +2,7 @@ import { RULES, validWeaponSlot } from "./config.js";
 import { importEngine } from "./importEngine.js";
 import { EVENTS, CHAT_COOLDOWN_MS, cleanChatText, elapsed, cleanName, validVector, validPose, validSnapshot, shotDirections, initialRound, roundProperties, validRound } from "./rules.js";
 import { launchProjectile, advanceProjectile, explosionHits } from "./projectileSimulation.js";
-import { roomRoster, chooseBotWeapon, createBotBrain, stepBot } from "./bots.js";
+import { BOT_NAME, roomRoster, chooseBotWeapon, createBotBrain, stepBot } from "./bots.js";
 
 const { getProjectileSettings } = await importEngine("projectiles.js");
 const { normalizeAppearance, randomAppearance, validAppearance, sameAppearance } = await importEngine("bodygroups.js");
@@ -98,10 +98,14 @@ export class MultiplayerSession {
     for (const p of Object.values(this.state.players)) {
       const wanted = roster.get(p.id);
       if (!wanted || Boolean(wanted.bot) !== Boolean(p.bot)) {
+        // A new bot can reuse this seat while the departing player's grenade is in flight.
+        for (const projectile of this.state.projectiles) {
+          if (projectile.actor === p.id) projectile.ownerLeft = true;
+        }
         delete this.state.players[p.id];
         this.lastShot.delete(p.id); this.lastPose.delete(p.id); this.lastSequence.delete(p.id);
         this.botBrains.delete(p.id);
-      }
+      } else if (p.bot) p.name = wanted.name;
     }
     const schema = this.hooks.appearanceSchema;
     for (const actor of roster.values()) {
@@ -135,6 +139,10 @@ export class MultiplayerSession {
       // Movement reaches peers directly. A host snapshot can be older than a
       // pose already observed; preserve that pose, but always take host health.
       for (const p of Object.values(next.players)) {
+        if (p.bot && p.botName !== undefined) {
+          p.name = p.botName;
+          delete p.botName;
+        }
         const previous = this.state.players[p.id];
         if (!p.bot && !previous?.bot && next.round === this.state.round && next.map === this.state.map && previous?.life === p.life && previous.seq > p.seq) {
           for (const field of ["p", "yaw", "pitch", "slot", "motion", "seq"]) p[field] = previous[field];
@@ -336,13 +344,10 @@ export class MultiplayerSession {
       if (!impact) { remaining.push(projectile); continue; }
       this.state.explosions.push({ id: projectile.id, p: impact.p, radius: projectile.radius, at: now });
       if (this.state.phase !== "playing") continue;
-      // A later respawn or weapon switch cannot change an in-flight grenade's
-      // damage or ownership, even if its owner has left.
-      const attacker = this.state.players[projectile.actor] || {
-        id: projectile.actor, name: projectile.name, kills: 0
-      };
+      const owner = projectile.ownerLeft ? null : this.state.players[projectile.actor];
+      const attacker = owner || { id: projectile.actor, name: projectile.name, kills: 0 };
       for (const hit of explosionHits(projectile, impact, this.state.players, (...args) => this.hooks.wallDistance(...args), this.hooks.hitboxes)) {
-        const target = hit.player, self = target.id === projectile.actor;
+        const target = hit.player, self = target === owner;
         if (target.protected && elapsed(now, target.protectedAt) < this.rules.protectionMs) continue;
         if (hit.damage >= target.hp) this.kill(target, self ? null : attacker, false, {
           point: hit.point, direction: hit.direction, damage: hit.damage, cause: "Explosion"
@@ -425,7 +430,13 @@ export class MultiplayerSession {
     if (!this.isHost) return;
     this.lastSnapshot = this.now;
     this.network.publishRound(this.state);
-    this.network.send(EVENTS.SNAPSHOT, structuredClone(this.state));
+    const snapshot = structuredClone(this.state);
+    for (const p of Object.values(snapshot.players)) {
+      if (!p.bot) continue;
+      p.botName = p.name;
+      p.name = BOT_NAME;
+    }
+    this.network.send(EVENTS.SNAPSHOT, snapshot);
     this.hooks.onState?.(this.state);
   }
 }

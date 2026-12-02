@@ -1,14 +1,31 @@
 import { PLAYER_DEFAULTS } from "./config.js";
 
-// These are snapshot participants. Positive IDs also render on existing clients.
-export const BOT_NAME = "Player (bot)";
+export const BOT_SUFFIX = " (bot)";
+// Older clients require this literal name in the snapshot's player record.
+export const BOT_NAME = "Player" + BOT_SUFFIX;
 const FIRST_BOT_ID = 0x40000000;
+const CALLSIGNS = [
+  "Atlas", "Beacon", "Blaze", "Bolt", "Cinder", "Comet", "Dash", "Delta",
+  "Drift", "Echo", "Ember", "Falcon", "Finch", "Flint", "Fox", "Frost",
+  "Hawk", "Iris", "Jade", "Jet", "Kestrel", "Lynx", "Mako", "Nova",
+  "Onyx", "Orbit", "Raven", "Reef", "Rook", "Sable", "Vega", "Wren"
+];
 
 export function roomRoster(members, players, capacity) {
   const roster = new Map(members.map(member => [member.id, member]));
-  if (members.some(({ id }) => players[id]?.ready && !players[id].bot)) {
-    for (let id = FIRST_BOT_ID; roster.size < capacity; id++) {
-      if (!roster.has(id)) roster.set(id, { id, name: BOT_NAME, bot: true });
+  if (!members.some(({ id }) => players[id]?.ready && !players[id].bot)) return roster;
+  for (let id = FIRST_BOT_ID; roster.size < capacity; id++) {
+    if (!roster.has(id)) {
+      const previous = players[id];
+      roster.set(id, { id, name: previous?.bot ? previous.name : BOT_NAME, bot: true });
+    }
+  }
+  const used = new Set(Array.from(roster.values(), p => String(p.name || "").trim().toLowerCase().replace(/ \(bot\)$/, "")));
+  const available = CALLSIGNS.filter(name => !used.has(name.toLowerCase()));
+  for (const p of roster.values()) {
+    if (p.bot && p.name === BOT_NAME) {
+      const index = Math.floor(Math.random() * available.length);
+      p.name = available.splice(index, 1)[0] + BOT_SUFFIX;
     }
   }
   return roster;
