@@ -12,6 +12,18 @@ export function roomRoster(members, players, capacity) {
   return roster;
 }
 
+export function chooseBotWeapon(slots, activePlayers, previousSlot) {
+  const counts = new Map(slots.map(slot => [slot, 0]));
+  for (const player of activePlayers) {
+    if (player.bot && counts.has(player.slot)) counts.set(player.slot, counts.get(player.slot) + 1);
+  }
+  const minimum = Math.min(...counts.values());
+  const leastUsed = slots.filter(slot => counts.get(slot) === minimum);
+  const alternatives = leastUsed.filter(slot => slot !== previousSlot);
+  const choices = alternatives.length ? alternatives : leastUsed;
+  return choices[Math.floor(Math.random() * choices.length)];
+}
+
 export function createBotBrain(bot, gun) {
   bot.botAmmo ??= gun.magazineSize;
   const reloadLeft = bot.botAmmo === 0 ? (1 - (bot.motion?.reload ?? 0)) * 2 / (gun.reloadSpeed || 1) : 0;

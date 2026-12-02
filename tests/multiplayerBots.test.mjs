@@ -5,12 +5,13 @@ import { BOT_NAME, createBotBrain, stepBot } from "../engine/bots.js";
 import { EVENTS, roundProperties, validSnapshot } from "../engine/rules.js";
 import { MultiplayerSession } from "../engine/session.js";
 import { createPlayerSpawns } from "../engine/spawnPoints.js";
+import { GAME_ASSETS } from "../special-strike-multiplayer/gameConfig.js";
 
 const gun = { magazineSize: 2, fireCooldownMs: 150, damage: 40, pellets: 1, spread: 0 };
 const config = { maps: { defaultId: "a", items: [{ id: "a" }, { id: "b" }] },
   rules: { maxPlayers: 8, roundMs: 6000, intermissionMs: 500, protectionMs: 200 } };
 
-function room(ruleOverrides = {}) {
+function room(ruleOverrides = {}, weapons = { 3: gun }) {
   const shared = { members: [{ id: 1, name: "Player" }], host: 1, now: 1000, checkpoint: null };
   function connect(id) {
     let serial = 0;
@@ -21,7 +22,7 @@ function room(ruleOverrides = {}) {
         if (code === EVENTS.SNAPSHOT) assert.ok(validSnapshot(data, null, session));
       } };
     const session = new MultiplayerSession(network, {
-      weapons: { 3: gun }, wallDistance: () => Infinity, botRoute: (_from, to) => [[...to]],
+      weapons, wallDistance: () => Infinity, botRoute: (_from, to) => [[...to]],
       spawn: () => ({ p: [++serial * 3, 1.75, 0], yaw: 0 }),
       hitboxes: { sync() {}, trace: () => null, samples: () => [], shot() {} }
     }, { ...config, rules: { ...config.rules, ...ruleOverrides } });
@@ -32,6 +33,47 @@ function room(ruleOverrides = {}) {
   return { shared, host, connect };
 }
 const bots = session => Object.values(session.state.players).filter(p => p.bot);
+
+test("seven bots use the widest available variety and fire their equipped weapons", () => {
+  const slots = GAME_ASSETS.weaponSlots.map(s => s.id);
+  const weapons = Object.fromEntries(GAME_ASSETS.weaponSlots.map(s => [s.id, s.asset.behavior]));
+  const { host, shared } = room({ weaponSlots: slots }, weapons);
+  host.request(EVENTS.READY);
+  const equipped = new Map(bots(host).map(p => [p.id, p.slot]));
+  assert.equal(equipped.size, 7);
+  const counts = slots.map(slot => bots(host).filter(p => p.slot === slot).length);
+  assert(Math.max(...counts) - Math.min(...counts) <= 1);
+  assert(bots(host).every(p => slots.includes(p.slot) && p.botAmmo === weapons[p.slot].magazineSize));
+  assert.equal(host.me.slot, host.rules.defaultWeaponSlot);
+
+  const fired = new Map();
+  host.hooks.onShot = shot => {
+    fired.set(shot.actor, shot.slot);
+    if (weapons[shot.slot].projectile === "grenade") {
+      const projectile = host.state.projectiles.at(-1);
+      assert.deepEqual([projectile.actor, projectile.slot, projectile.type], [shot.actor, shot.slot, "grenade"]);
+    }
+  };
+  for (let i = 0; i < 35; i++) { shared.now += 100; host.tick(); }
+  assert.deepEqual(fired, equipped);
+});
+
+test("a respawning bot picks another enabled weapon when equally represented and refills its magazine", () => {
+  const weapons = { 2: gun, 3: gun, 8: { ...gun, magazineSize: 7 } };
+  const { host, shared } = room({ maxPlayers: 2, weaponSlots: [3, 8] }, weapons);
+  host.request(EVENTS.READY);
+  const bot = bots(host)[0], previous = bot.slot;
+  bot.botAmmo = 0;
+  host.kill(bot, host.me);
+  const spawn = host.hooks.spawn;
+  host.hooks.spawn = () => null;
+  shared.now += host.rules.respawnMs; host.tick();
+  assert.deepEqual([bot.life, bot.death.slot, bot.slot, bot.botAmmo], [1, previous, previous, 0]);
+  host.hooks.spawn = spawn; host.tick();
+  assert.deepEqual(new Set([previous, bot.slot]), new Set([3, 8]));
+  assert.equal(bot.botAmmo, weapons[bot.slot].magazineSize);
+  assert.equal(host.me.slot, 3);
+});
 
 test("solo deployment starts a round; humans take seats and vacated seats refill", () => {
   const { shared, host } = room();
@@ -82,12 +124,12 @@ test("humans and bots can eliminate each other and receive their own scoreboard 
 });
 
 test("only the current host simulates bots; bot lives and scores survive handoff and map rotation", () => {
-  const { shared, host, connect } = room();
+  const { shared, host, connect } = room({ weaponSlots: [3, 8] }, { 3: gun, 8: { ...gun, magazineSize: 5 } });
   shared.members.push({ id: 2, name: "Next host" });
   host.membersChanged(); host.request(EVENTS.READY);
   host.receive(EVENTS.MAP_READY, { map: "a", round: 1 }, 2);
   host.receive(EVENTS.READY, { round: 1 }, 2);
-  const bot = bots(host)[0];
+  const bot = bots(host).find(p => p.slot === 8);
   bot.kills = 4; bot.hp = 72; bot.botAmmo = 1;
   const peer = connect(2);
   peer.receive(EVENTS.SNAPSHOT, host.state, 1);
@@ -99,7 +141,7 @@ test("only the current host simulates bots; bot lives and scores survive handoff
   peer.membersChanged(); peer.tick();
   const carried = peer.state.players[bot.id];
   assert.equal(bots(peer).length, 7);
-  assert.deepEqual([carried.kills, carried.hp, carried.life, carried.botAmmo], [4, 72, bot.life, 1]);
+  assert.deepEqual([carried.kills, carried.hp, carried.life, carried.slot, carried.botAmmo], [4, 72, bot.life, 8, 1]);
   shared.now += 120; peer.tick();
   assert(carried.seq > before[bot.id].seq);
   shared.now += config.rules.roundMs;
