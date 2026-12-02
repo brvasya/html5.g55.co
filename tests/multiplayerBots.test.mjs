@@ -11,7 +11,7 @@ const gun = { magazineSize: 2, fireCooldownMs: 150, damage: 40, pellets: 1, spre
 const config = { maps: { defaultId: "a", items: [{ id: "a" }, { id: "b" }] },
   rules: { maxPlayers: 8, roundMs: 6000, intermissionMs: 500, protectionMs: 200 } };
 
-function room(ruleOverrides = {}, weapons = { 3: gun }, player) {
+function room(ruleOverrides = {}, weapons = { 3: gun }, { player, appearanceSchema = null } = {}) {
   const shared = { members: [{ id: 1, name: "Player" }], host: 1, now: 1000, checkpoint: null };
   function connect(id) {
     let serial = 0;
@@ -19,10 +19,10 @@ function room(ruleOverrides = {}, weapons = { 3: gun }, player) {
       actors: () => shared.members, now: () => shared.now,
       publishRound: state => { shared.checkpoint = roundProperties(state); },
       send(code, data) {
-        if (code === EVENTS.SNAPSHOT) assert.ok(validSnapshot(data, null, session));
+        if (code === EVENTS.SNAPSHOT) assert.ok(validSnapshot(data, appearanceSchema, session));
       } };
     const session = new MultiplayerSession(network, {
-      weapons, wallDistance: () => Infinity, botRoute: (_from, to) => [[...to]],
+      weapons, appearanceSchema, wallDistance: () => Infinity, botRoute: (_from, to) => [[...to]],
       spawn: () => ({ p: [++serial * 3, 1.75, 0], yaw: 0 }),
       hitboxes: { sync() {}, trace: () => null, samples: () => [], shot() {} }
     }, { ...config, player, rules: { ...config.rules, ...ruleOverrides } });
@@ -34,9 +34,55 @@ function room(ruleOverrides = {}, weapons = { 3: gun }, player) {
 }
 const bots = session => Object.values(session.state.players).filter(p => p.bot);
 
+test("each bot's bodygroups replicate and persist through respawn and host migration", t => {
+  const fixed = { model: "fixed", groups: [] };
+  const modular = { model: "modular", groups: [
+    { index: 0, default: 0, options: [{ blank: false }] },
+    { index: 1, default: 1, options: [{ blank: true }, { blank: false }, { blank: false }] }
+  ] };
+  const catalog = { ...fixed, models: [fixed, modular] };
+  let roll = .99;
+  t.mock.method(Math, "random", () => roll);
+  const { host, shared, connect } = room({ maxPlayers: 4 }, undefined, { appearanceSchema: catalog });
+  shared.members.push({ id: 2, name: "Next host" }, { id: 3, name: "Guest" });
+  const peer = connect(2), send = host.network.send;
+  host.network.send = (code, data) => { send(code, data); peer.receive(code, data, 1); };
+  host.membersChanged();
+  const humanLook = { model: modular.model, bodygroups: [0, 0] };
+  host.receive(EVENTS.APPEARANCE, humanLook, 2);
+  host.request(EVENTS.READY);
+  host.receive(EVENTS.MAP_READY, { map: "a", round: 1 }, 2);
+  host.receive(EVENTS.READY, { round: 1 }, 2);
+  peer.mapReady("a", 1);
+
+  const first = bots(host)[0];
+  const firstLook = { model: modular.model, bodygroups: [0, 2] };
+  assert.deepEqual(first.appearance, firstLook);
+  roll = .51;
+  shared.members.pop(); host.membersChanged();
+  const second = bots(host).find(p => p.id !== first.id);
+  const secondLook = { model: modular.model, bodygroups: [0, 1] };
+  assert.deepEqual(peer.state.players[second.id].appearance, secondLook);
+
+  host.kill(first, host.me);
+  shared.now += host.rules.snapshotIntervalMs; host.tick();
+  assert.deepEqual(peer.state.players[first.id].death.appearance, firstLook);
+  shared.now += host.rules.respawnMs; host.tick();
+  assert.equal(peer.state.players[first.id].life, 2);
+  assert.deepEqual(peer.state.players[first.id].appearance, firstLook);
+
+  roll = 0;
+  shared.host = 2; shared.members.shift(); peer.membersChanged(); peer.tick();
+  assert.deepEqual(peer.me.appearance, humanLook);
+  assert.deepEqual(peer.state.players[first.id].appearance, firstLook);
+  assert.deepEqual(peer.state.players[second.id].appearance, secondLook);
+  const replacement = bots(peer).find(p => p.id !== first.id && p.id !== second.id);
+  assert.deepEqual(replacement.appearance, { model: fixed.model, bodygroups: [] });
+});
+
 test("peers see a bot run, walk and stop at the configured player speeds", () => {
   const movement = { playerSpeed: 10, walkMultiplier: .4 };
-  const { host, shared, connect } = room({ maxPlayers: 3, roundMs: 30000 }, { 3: gun }, movement);
+  const { host, shared, connect } = room({ maxPlayers: 3, roundMs: 30000 }, { 3: gun }, { player: movement });
   shared.members.push({ id: 2, name: "Observer" });
   host.membersChanged();
   const peer = connect(2), send = host.network.send;

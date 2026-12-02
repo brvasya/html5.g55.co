@@ -51,6 +51,13 @@ export function normalizeAppearance(schema, value) {
   }) };
 }
 
+// The lobby passes its selected model. A new bot can choose from the full catalog.
+export function randomAppearance(schema) {
+  const randomIndex = options => Math.floor(Math.random() * options.length);
+  const selected = schema.models ? schema.models[randomIndex(schema.models)] : schema;
+  return { model: selected.model, bodygroups: selected.groups.map(group => randomIndex(group.options)) };
+}
+
 export function sameAppearance(a, b) {
   return a?.model === b?.model && Array.isArray(a?.bodygroups) && Array.isArray(b?.bodygroups)
     && a.bodygroups.length === b.bodygroups.length && a.bodygroups.every((n, i) => n === b.bodygroups[i]);

@@ -5,7 +5,7 @@ import { launchProjectile, advanceProjectile, explosionHits } from "./projectile
 import { roomRoster, chooseBotWeapon, createBotBrain, stepBot } from "./bots.js";
 
 const { getProjectileSettings } = await importEngine("projectiles.js");
-const { normalizeAppearance, validAppearance, sameAppearance } = await importEngine("bodygroups.js");
+const { normalizeAppearance, randomAppearance, validAppearance, sameAppearance } = await importEngine("bodygroups.js");
 
 // Rendering-independent listen-host simulation. Only the current Photon master
 // assigns lives, health, kills, respawns and round state. Every client retains
@@ -103,11 +103,14 @@ export class MultiplayerSession {
         this.botBrains.delete(p.id);
       }
     }
+    const schema = this.hooks.appearanceSchema;
     for (const actor of roster.values()) {
-      if (!this.state.players[actor.id]) this.state.players[actor.id] = {
+      if (this.state.players[actor.id]) continue;
+      const makeAppearance = actor.bot ? randomAppearance : normalizeAppearance;
+      this.state.players[actor.id] = {
         id: actor.id, name: cleanName(actor.name), ...(actor.bot && { bot: true }), p: [0, this.rules.playerHeight, 0], yaw: 0, pitch: 0,
         hp: 0, kills: 0, deaths: 0, ready: !!actor.bot, loadedRound: actor.bot && this.mapLoaded ? this.state.round : 0, life: 0, died: 0,
-        appearance: this.hooks.appearanceSchema ? normalizeAppearance(this.hooks.appearanceSchema) : null,
+        appearance: schema ? makeAppearance(schema) : null,
         protectedAt: 0, protected: false, slot: this.rules.defaultWeaponSlot, seq: -1, death: null
       };
     }

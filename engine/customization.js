@@ -1,5 +1,5 @@
 import { importEngine } from "./importEngine.js";
-const { normalizeAppearance, appearanceSchemaFor } = await importEngine("bodygroups.js");
+const { normalizeAppearance, randomAppearance, appearanceSchemaFor } = await importEngine("bodygroups.js");
 
 // Appearance controls live in the lobby. Every choice saves immediately and the
 // preview runs only while the menu and document are visible.
@@ -67,7 +67,7 @@ export function createPlayerCustomization({ game, read, save, onChange }) {
   $("CustomizeReset").onclick = () => { if (!controls.disabled) { current = normalizeAppearance(schema); commit(); } };
   $("CustomizeRandom").onclick = () => {
     if (controls.disabled) return;
-    current.bodygroups = schema.groups.map(group => Math.floor(Math.random() * group.options.length)); commit();
+    current = randomAppearance(schema); commit();
   };
   function showPreview() {
     if (!visible || document.hidden || panel.hidden) { preview?.stop(); return; }
