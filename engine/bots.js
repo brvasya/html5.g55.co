@@ -1,0 +1,93 @@
+// These are snapshot participants. Positive IDs also render on existing clients.
+export const BOT_NAME = "Player (bot)";
+const FIRST_BOT_ID = 0x40000000;
+
+export function roomRoster(members, players, capacity) {
+  const roster = new Map(members.map(member => [member.id, member]));
+  if (members.some(({ id }) => players[id]?.ready && !players[id].bot)) {
+    for (let id = FIRST_BOT_ID; roster.size < capacity; id++) {
+      if (!roster.has(id)) roster.set(id, { id, name: BOT_NAME, bot: true });
+    }
+  }
+  return roster;
+}
+
+export function createBotBrain(bot, gun) {
+  bot.botAmmo ??= gun.magazineSize;
+  const reloadLeft = bot.botAmmo === 0 ? (1 - (bot.motion?.reload ?? 0)) * 2 / (gun.reloadSpeed || 1) : 0;
+  return { target: null, thinkIn: 0, routeIn: 0, path: [], waypoint: 0,
+    fireIn: .5, reloadLeft, stopRange: 7 + Math.random() * 6 };
+}
+
+// Aim at the body. A physical map ray also accounts for cover above the navigation grid.
+function sight(bot, target, wallDistance) {
+  const dx = target.p[0] - bot.p[0], dy = target.p[1] - .38 - bot.p[1], dz = target.p[2] - bot.p[2];
+  const distance = Math.hypot(dx, dy, dz);
+  if (distance < .01 || distance > 42) return null;
+  const direction = [dx / distance, dy / distance, dz / distance];
+  return wallDistance(bot.p, direction, distance) >= distance ? direction : null;
+}
+
+function walkPath(bot, brain, distance) {
+  while (distance > 0 && brain.waypoint < brain.path.length) {
+    const next = brain.path[brain.waypoint];
+    const dx = next[0] - bot.p[0], dy = next[1] - bot.p[1], dz = next[2] - bot.p[2];
+    const length = Math.hypot(dx, dy, dz);
+    if (length > distance) {
+      const fraction = distance / length;
+      bot.p[0] += dx * fraction; bot.p[1] += dy * fraction; bot.p[2] += dz * fraction;
+      break;
+    }
+    bot.p = [...next]; distance -= length; brain.waypoint++;
+  }
+}
+
+export function stepBot(bot, brain, contenders, dt, hooks, gun) {
+  const motion = { velocity: [0, 0, 0], grounded: true, walking: true, reload: null };
+  bot.motion = motion; bot.seq++;
+  brain.thinkIn -= dt; brain.routeIn -= dt; brain.fireIn -= dt;
+  const reloadSeconds = 2 / (gun.reloadSpeed || 1);
+  if (brain.reloadLeft > 0) {
+    brain.reloadLeft = Math.max(0, brain.reloadLeft - dt);
+    if (brain.reloadLeft) motion.reload = 1 - brain.reloadLeft / reloadSeconds;
+    else bot.botAmmo = gun.magazineSize;
+  }
+
+  let target = contenders.find(p => p.id === brain.target && p.hp > 0);
+  if (brain.thinkIn <= 0 || !target) {
+    const range = p => Math.hypot(p.p[0] - bot.p[0], p.p[2] - bot.p[2]);
+    const others = contenders.filter(p => p.id !== bot.id && p.hp > 0).sort((a, b) => range(a) - range(b));
+    target = others.find(p => sight(bot, p, hooks.wallDistance)) || others[0];
+    brain.thinkIn = .55 + Math.random() * .35;
+    if (target?.id !== brain.target) {
+      brain.target = target?.id; brain.routeIn = 0;
+      brain.fireIn = Math.max(brain.fireIn, .35 + Math.random() * .35);
+    }
+  }
+  if (!target) return null;
+  let aim = sight(bot, target, hooks.wallDistance);
+  if (!aim || Math.hypot(target.p[0] - bot.p[0], target.p[2] - bot.p[2]) > brain.stopRange) {
+    if (brain.routeIn <= 0) {
+      brain.path = hooks.botRoute(bot.p, target.p); brain.waypoint = 0;
+      brain.routeIn = 1.2 + Math.random() * .6;
+    }
+    const before = [...bot.p];
+    walkPath(bot, brain, dt * 4.5);
+    motion.velocity = bot.p.map((n, i) => (n - before[i]) / dt);
+    aim = sight(bot, target, hooks.wallDistance);
+  }
+  const heading = aim || motion.velocity;
+  if (Math.hypot(heading[0], heading[2]) < .001) return null;
+  const yaw = Math.atan2(-heading[0], -heading[2]);
+  const turn = Math.atan2(Math.sin(yaw - bot.yaw), Math.cos(yaw - bot.yaw));
+  const step = Math.max(-3.8 * dt, Math.min(3.8 * dt, turn));
+  bot.yaw += step;
+  bot.pitch = aim ? Math.asin(aim[1]) : 0;
+  if (!aim || Math.abs(turn - step) > .1 || bot.protected || target.protected || brain.fireIn > 0 || brain.reloadLeft > 0) return null;
+
+  brain.fireIn = Math.max(.18, gun.fireCooldownMs / 1000) + Math.random() * .28;
+  if (--bot.botAmmo <= 0) { brain.reloadLeft = reloadSeconds; motion.reload = 0; }
+  const shot = aim.map(n => n + (Math.random() - .5) * .045);
+  const length = Math.hypot(...shot);
+  return shot.map(n => n / length);
+}

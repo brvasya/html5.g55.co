@@ -351,6 +351,7 @@ export async function createMultiplayerGame(hooks, config) {
     switchWeapon(slots[(index + (e.deltaY > 0 ? 1 : slots.length - 1)) % slots.length]);
   }, { passive: false });
   return { weapons, hitboxes, spawn, wallDistance, poseActor, setState, setAppearance, showShot, loadMap, capture, setPaused, setChatting, toggleSound,
+    botRoute: (from, to) => arena.route(from, to),
     appearanceSchema: actors.appearanceSchema,
     createCharacterPreview(container) {
       const preview = createCharacterPreview({ THREE, container, models: actors.characterModels,

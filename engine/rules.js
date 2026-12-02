@@ -1,5 +1,6 @@
 import { RULES, validMode, validWeaponSlot } from "./config.js";
 import { importEngine } from "./importEngine.js";
+import { BOT_NAME } from "./bots.js";
 
 const { validAppearance } = await importEngine("bodygroups.js");
 
@@ -87,6 +88,8 @@ export function validSnapshot(s, schema = null, { rules = RULES, maps } = {}) {
     && Number.isFinite(p.died) && Number.isFinite(p.protectedAt) && Number.isInteger(p.seq)
     && typeof p.ready === "boolean" && Number.isSafeInteger(p.loadedRound) && p.loadedRound >= 0 && p.loadedRound <= s.round
     && typeof p.name === "string" && p.name.length <= 20
+    && (p.bot === undefined || p.bot === true && p.name === BOT_NAME
+      && (p.botAmmo == null || Number.isSafeInteger(p.botAmmo) && p.botAmmo >= 0))
     && (p.appearance == null ? !schema : validAppearance(p.appearance, schema))
     && validWeaponSlot(p.slot, rules) && validMotion(p.motion) && validDeath(p.death, schema, rules))
     && s.feed.every(f => f && Number.isInteger(f.id) && typeof f.killer === "string" && typeof f.victim === "string");
