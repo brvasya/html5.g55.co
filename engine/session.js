@@ -2,7 +2,7 @@ import { RULES, validWeaponSlot } from "./config.js";
 import { importEngine } from "./importEngine.js";
 import { EVENTS, CHAT_COOLDOWN_MS, cleanChatText, elapsed, cleanName, validVector, validPose, validSnapshot, shotDirections, initialRound, roundProperties, validRound } from "./rules.js";
 import { launchProjectile, advanceProjectile, explosionHits } from "./projectileSimulation.js";
-import { roomRoster, createBotBrain, stepBot } from "./bots.js";
+import { roomRoster, chooseBotWeapon, createBotBrain, stepBot } from "./bots.js";
 
 const { getProjectileSettings } = await importEngine("projectiles.js");
 const { normalizeAppearance, validAppearance, sameAppearance } = await importEngine("bodygroups.js");
@@ -227,12 +227,17 @@ export class MultiplayerSession {
 
   spawn(p) {
     if (!this.canSimulate || p.loadedRound !== this.state.round) return false;
-    const pose = this.hooks.spawn(p.id, Object.values(this.state.players).filter(other => other.id !== p.id && other.ready && other.hp > 0));
+    const activePlayers = Object.values(this.state.players).filter(other => other.id !== p.id && other.ready && other.hp > 0);
+    const pose = this.hooks.spawn(p.id, activePlayers);
     if (!pose || !validVector(pose.p)) return false;
+    if (p.bot) {
+      const slots = this.rules.weaponSlots.filter(slot => this.hooks.weapons[slot]);
+      p.slot = chooseBotWeapon(slots, activePlayers, p.life > 0 ? p.slot : null);
+      p.botAmmo = this.hooks.weapons[p.slot].magazineSize;
+    }
     Object.assign(p, { p: pose.p, yaw: pose.yaw || 0, pitch: 0, hp: 100,
       life: p.life + 1, died: 0, protectedAt: this.now, protected: true, motion: null, seq: -1, death: null });
     this.lastShot.delete(p.id); this.lastPose.delete(p.id); this.lastSequence.delete(p.id);
-    if (p.bot) p.botAmmo = this.hooks.weapons[p.slot].magazineSize;
     this.botBrains.delete(p.id);
     return true;
   }
