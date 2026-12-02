@@ -9,12 +9,12 @@ export async function createGame(hooks, config) {
   const { assets, rules } = config;
   const [THREE, { createPlayer }, { createWeaponSystem }, { createMapWorld }, { createHud },
     { createSounds }, { createTouchControls }, { createPlayerSpawns }, { createProjectiles },
-    { createCharacterPreview }, { createWorldMuzzleFlashes }, { createImpactParticles }] = await Promise.all([
+    { createCharacterPreview }, { createWorldMuzzleFlashes }, { createImpactParticles }, { createBulletHoles }] = await Promise.all([
     importEngine("vendor/three.module.js"), importEngine("player.js"), importEngine("weapon.js"),
     importEngine("mapManager.js"), importEngine("hud.js"), importEngine("sounds.js"), importEngine("touchControls.js"),
     importEngine("spawnPoints.js"), importEngine("projectiles.js"),
     importEngine("characterPreview.js"),
-    importEngine("muzzleFlash.js"), importEngine("impactParticles.js")
+    importEngine("muzzleFlash.js"), importEngine("impactParticles.js"), importEngine("bulletHoles.js")
   ]);
   hooks.progress?.(5);
   const scene = new THREE.Scene(), weaponScene = new THREE.Scene();
@@ -37,6 +37,7 @@ export async function createGame(hooks, config) {
   const projectiles = createProjectiles({ THREE, scene });
   const muzzleEffects = createWorldMuzzleFlashes({ THREE, scene, capacity: rules.maxPlayers - 1 });
   const impacts = createImpactParticles({ THREE, scene });
+  const bulletHoles = createBulletHoles({ THREE, scene });
   const seenExplosions = new Set();
   let projectileRound = null;
   const traces = [];
@@ -80,6 +81,7 @@ export async function createGame(hooks, config) {
     await loadMap(world.mapId);
     hooks.progress?.(99);
   } catch (error) {
+    bulletHoles.dispose();
     impacts.dispose();
     sounds.dispose();
     throw error;
@@ -124,6 +126,7 @@ export async function createGame(hooks, config) {
     projectiles.clear(); seenExplosions.clear(); projectileRound = null;
     if (world.mapId !== id) await world.selectMap(id);
     scene.updateMatrixWorld(true);
+    bulletHoles.setMap(world.map);
     arena = createPlayerSpawns({ THREE, navigation: world.navigation, floorObjects: world.floorObjects,
       colliders: world.colliders, spawn: world.spawn, playerHeight: rules.playerHeight });
     lights(); world.resetPlayer(player);
@@ -295,8 +298,13 @@ export async function createGame(hooks, config) {
       }
     }
   }
+  function showImpact(impact) {
+    impacts.showImpact(impact);
+    if (impact.type === "surface") bulletHoles.spawn(impact);
+  }
   function clearShotEffects() {
     impacts.clear();
+    bulletHoles.clear();
     for (const { line } of traces) { line.removeFromParent(); line.geometry.dispose(); line.material.dispose(); }
     traces.length = 0;
   }
@@ -321,6 +329,7 @@ export async function createGame(hooks, config) {
     muzzleEffects.update(delta);
     projectiles.update(delta);
     impacts.update(delta);
+    bulletHoles.update(delta);
     hud.update({ ...weapon.getHudState(), health: local?.hp ?? 100, timer: hooks.timerText() });
     hud.setCrosshairVisible(local?.hp > 0 && !hooks.isEnded());
     const originalPitch = camera.rotation.x;
@@ -364,7 +373,7 @@ export async function createGame(hooks, config) {
     const slots = assets.weaponSlots.map(s => s.id), index = slots.indexOf(current);
     switchWeapon(slots[(index + (e.deltaY > 0 ? 1 : slots.length - 1)) % slots.length]);
   }, { passive: false });
-  return { weapons, hitboxes, spawn, wallDistance, setState, setAppearance, showShot, showImpact: impacts.showImpact,
+  return { weapons, hitboxes, spawn, wallDistance, setState, setAppearance, showShot, showImpact,
     loadMap, capture, setPaused, toggleSound,
     botRoute: (from, to) => arena.route(from, to),
     appearanceSchema: actors.appearanceSchema,
@@ -382,6 +391,6 @@ export async function createGame(hooks, config) {
     },
     enterMatch() { inMatch = true; localLife = -1; },
     leaveMatch() { inMatch = false; local = null; localLife = -1; setPaused(true); sounds.stopAll(); actors.clear(); hitboxes.clear(); projectiles.clear(); clearShotEffects(); seenExplosions.clear(); projectileRound = null; world.resetPlayer(player); },
-    dispose() { cancelAnimationFrame(frame); sounds.dispose(); previews.forEach(preview => preview.dispose()); clearShotEffects(); actors.dispose(); hitboxes.clear(); muzzleEffects.dispose(); projectiles.dispose(); impacts.dispose(); renderer.dispose(); renderer.domElement.remove(); }
+    dispose() { cancelAnimationFrame(frame); sounds.dispose(); previews.forEach(preview => preview.dispose()); clearShotEffects(); actors.dispose(); hitboxes.clear(); muzzleEffects.dispose(); projectiles.dispose(); impacts.dispose(); bulletHoles.dispose(); renderer.dispose(); renderer.domElement.remove(); }
   };
 }

@@ -33,6 +33,7 @@ export function createMapWorld({ THREE, scene, maps, mapId }) {
   const world = {
     colliders, floorObjects, navigation,
     get mapId() { return active?.id ?? initialId; },
+    get map() { return active?.world.map; },
     get spawn() { return active?.world.spawn; },
     get lighting() { return active?.world.lighting; },
     ready: null,
