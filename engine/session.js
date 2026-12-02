@@ -86,11 +86,13 @@ export class LocalMatch {
     if (victim.hp <= 0 || !this.playing) return;
     victim.death = { p: [...victim.p], yaw: victim.yaw, slot: victim.slot, appearance: victim.appearance ? structuredClone(victim.appearance) : null,
       motion: victim.motion ? structuredClone(victim.motion) : null,
-      point: impact?.point || null, direction: impact?.direction || null, damage: impact?.damage || 0 };
+      point: impact?.point || null, direction: impact?.direction || null, damage: impact?.damage || 0, blastRadius: impact?.blastRadius || 0 };
     victim.hp = 0; victim.deaths++; victim.died = this.now;
     if (attacker) attacker.kills++;
     this.state.feed.push({ id: ++this.feedId, killer: attacker?.name || impact?.cause || "Fall", victim: victim.name, headshot });
     this.state.feed = this.state.feed.slice(-5);
+    // Other shots and detonations in this simulation tick can already hit the body.
+    this.hooks.ragdolls?.onDeath(victim);
   }
 
   damagePlayer(target, attacker, impact) {
@@ -126,11 +128,16 @@ export class LocalMatch {
         const surface = this.hooks.onImpact && { type: "surface" };
         const wall = this.hooks.wallDistance(origin, ray, HITSCAN_RANGE, surface);
         const distance = Math.min(HITSCAN_RANGE, wall);
-        tracerEnds.push(origin.map((value, i) => value + ray[i] * distance));
-        return { ray, surface, hit: this.hooks.hitboxes.trace(origin, ray, this.state.players, shooter.id, wall) };
+        const hit = this.hooks.hitboxes.trace(origin, ray, this.state.players, shooter.id, wall);
+        tracerEnds.push(hit?.ragdoll ? hit.point : origin.map((value, i) => value + ray[i] * distance));
+        return { ray, surface, hit };
       });
       for (const { ray, surface, hit } of hits) {
-        if (hit) {
+        if (hit?.ragdoll) {
+          if (this.hooks.ragdolls.hit(hit, ray, gun.damage) && hit.flesh) {
+            this.hooks.onImpact?.({ type: "blood", point: hit.point, direction: ray, damage: gun.damage, pellets: gun.pellets });
+          }
+        } else if (hit) {
           this.damagePlayer(this.state.players[hit.id], shooter, {
             point: hit.point ?? origin.map((n, i) => n + ray[i] * hit.distance), direction: ray,
             damage: gun.damage * (hit.headshot ? 2 : 1), headshot: hit.headshot, pellets: gun.pellets
@@ -166,9 +173,10 @@ export class LocalMatch {
       const owner = this.state.players[projectile.actor];
       for (const hit of explosionHits(projectile, impact, this.state.players, this.hooks.wallDistance, this.hooks.hitboxes)) {
         this.damagePlayer(hit.player, hit.player === owner ? null : owner, {
-          point: hit.point, direction: hit.direction, damage: hit.damage, cause: "Explosion"
+          point: hit.point, direction: hit.direction, damage: hit.damage, cause: "Explosion", blastRadius: projectile.radius
         });
       }
+      this.hooks.ragdolls?.explode(impact, projectile.radius, projectile.damage);
     }
     this.state.projectiles = remaining;
     this.state.explosions = this.state.explosions.filter(e => this.now - e.at < 2000).slice(-this.rules.maxExplosions);

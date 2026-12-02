@@ -18,8 +18,10 @@ function loadAmmo() {
 const defaults = {
   maxRagdolls: 8, lifetime: 5,
   gravity: 18, fixedTimeStep: 1 / 120, maxSubSteps: 8, solverIterations: 20,
-  bulletImpulseScale: 0.32
+  bulletImpulseScale: 0.32, blastSpeedScale: 0.045
 };
+// Default collision groups assigned by btDiscreteDynamicsWorld.addRigidBody.
+const DYNAMIC_GROUP = 1, STATIC_GROUP = 2;
 const pairKey = (a, b) => a < b ? `${a}:${b}` : `${b}:${a}`;
 const clamp = THREE.MathUtils.clamp;
 
@@ -85,10 +87,13 @@ function alignWeaponHull(model, solid, boneName) {
 export function createRagdolls({ colliders = [], floorObjects = [], config = {}, onExpire = () => {} } = {}) {
   const options = { ...defaults, ...config };
   const records = [], statics = [], models = new Map(), weapons = new Map();
+  const bodyOwners = new Map();
   const p = new THREE.Vector3(), q = new THREE.Quaternion(), scale = new THREE.Vector3();
   const v = new THREE.Vector3(), w = new THREE.Vector3(), rotation = new THREE.Quaternion();
   const worldMatrix = new THREE.Matrix4(), localMatrix = new THREE.Matrix4();
+  const contact = new THREE.Vector3(), impulseDirection = new THREE.Vector3();
   let A, world, collisionConfig, dispatcher, broadphase, solver, av, aq;
+  let rayFrom, rayTo, rayResult, leverArm;
   let readyPromise, accumulator = 0, colliderSnapshot = [];
   const step = clamp(options.fixedTimeStep, 1 / 240, 1 / 60);
   const maxSteps = clamp(Math.floor(options.maxSubSteps), 1, 16);
@@ -97,6 +102,9 @@ export function createRagdolls({ colliders = [], floorObjects = [], config = {},
     if (!readyPromise) readyPromise = loadAmmo().then(ammo => {
       A = ammo;
       av = new A.btVector3(0, 0, 0); aq = new A.btQuaternion(0, 0, 0, 1);
+      rayFrom = new A.btVector3(0, 0, 0); rayTo = new A.btVector3(0, 0, 0);
+      rayResult = new A.ClosestRayResultCallback(rayFrom, rayTo);
+      leverArm = new A.btVector3(0, 0, 0);
       collisionConfig = new A.btDefaultCollisionConfiguration();
       dispatcher = new A.btCollisionDispatcher(collisionConfig);
       broadphase = new A.btDbvtBroadphase();
@@ -435,9 +443,10 @@ export function createRagdolls({ colliders = [], floorObjects = [], config = {},
       dropWeapon(enemy, record);
       enemy.userData.ragdoll = record;
       records.push(record);
+      for (const entry of record.bodies) bodyOwners.set(A.getPointer(entry.body), { record, entry });
       // Pausing avoids AnimationMixer.stopAllAction restoring the bind pose.
       if (enemy.userData.mixer) enemy.userData.mixer.timeScale = 0;
-      hit(enemy, impact);
+      if (impact?.direction) applyHit(record, impact.point, impact.direction, impact.damage);
       return true;
     } catch (error) {
       if (records.includes(record)) records.splice(records.indexOf(record), 1);
@@ -448,27 +457,85 @@ export function createRagdolls({ colliders = [], floorObjects = [], config = {},
     }
   }
 
-  function wake(record) { record.bodies.forEach(entry => entry.body.activate(true)); }
+  function castRay(group) {
+    rayResult.set_m_collisionObject(A.NULL);
+    rayResult.set_m_closestHitFraction(1);
+    rayResult.set_m_collisionFilterMask(group);
+    rayResult.set_m_rayFromWorld(rayFrom);
+    rayResult.set_m_rayToWorld(rayTo);
+    world.rayTest(rayFrom, rayTo, rayResult);
+    return rayResult.hasHit();
+  }
 
-  function hit(enemy, { point, direction, damage = 30 } = {}) {
-    const record = enemy.userData.ragdoll;
-    if (!record) return false;
-    wake(record);
-    if (!direction || direction.lengthSq() < 1e-10) return true;
-    const target = point ? record.ordered.reduce((a, b) =>
+  function trace(origin, direction, distance) {
+    if (!bodyOwners.size || !(distance > 0)) return null;
+    rayFrom.setValue(...origin);
+    rayTo.setValue(origin[0] + direction[0] * distance, origin[1] + direction[1] * distance,
+      origin[2] + direction[2] * distance);
+    if (!castRay(DYNAMIC_GROUP)) return null;
+    const owner = bodyOwners.get(A.getPointer(rayResult.get_m_collisionObject()));
+    if (!owner) return null;
+    const point = rayResult.get_m_hitPointWorld();
+    return { ragdoll: owner, flesh: owner.entry !== owner.record.weapon,
+      distance: rayResult.get_m_closestHitFraction() * distance, point: [point.x(), point.y(), point.z()] };
+  }
+
+  function applyHit(record, point, direction, damage = 30, target) {
+    impulseDirection.copy(direction).normalize();
+    const followUp = !!target;
+    target ??= point ? record.ordered.reduce((a, b) =>
       a.position.distanceToSquared(point) < b.position.distanceToSquared(point) ? a : b) : record.ordered[0];
+    const bodies = target === record.weapon ? [target] : record.ordered;
     const impulse = clamp(damage * options.bulletImpulseScale, 4, 45);
-    const totalMass = record.ordered.reduce((sum, entry) => sum + entry.mass, 0);
-    for (const entry of record.ordered) {
-      v.copy(direction).normalize().multiplyScalar(impulse * 0.2 * entry.mass / totalMass);
+    const totalMass = bodies.reduce((sum, entry) => sum + entry.mass, 0);
+    // A settled body needs recoil across its joints to overcome floor friction.
+    // The additional impulse at the contact rotates the particular limb that was struck.
+    const recoilSpeed = followUp ? Math.min(1.5, impulse * 0.1) : impulse * 0.2 / totalMass;
+    for (const entry of bodies) {
+      entry.body.activate(true);
+      v.copy(impulseDirection).multiplyScalar(recoilSpeed * entry.mass);
       av.setValue(v.x, v.y, v.z); entry.body.applyCentralImpulse(av);
     }
-    v.copy(direction).normalize().multiplyScalar(Math.min(impulse * 0.8, target.mass * 5));
+    const localImpulse = followUp ? Math.max(impulse * 0.8, target.mass * impulse * 0.25) : impulse * 0.8;
+    v.copy(impulseDirection).multiplyScalar(Math.min(localImpulse, target.mass * 5));
     av.setValue(v.x, v.y, v.z);
     w.copy(point || target.position).sub(target.position).clampLength(0, 0.6);
-    const relative = new A.btVector3(w.x, w.y, w.z);
-    target.body.applyImpulse(av, relative); A.destroy(relative);
+    leverArm.setValue(w.x, w.y, w.z);
+    target.body.applyImpulse(av, leverArm);
+  }
+
+  function hit({ ragdoll: { record, entry }, point }, direction, damage) {
+    // An earlier pellet can create a new corpse and evict this one at the pool limit.
+    if (record.enemy.userData.ragdoll !== record) return false;
+    applyHit(record, contact.fromArray(point), v.fromArray(direction), damage, entry);
     return true;
+  }
+
+  function explode({ p: origin, bodyHit, direction }, radius, damage) {
+    if (!bodyOwners.size || !(damage > 0)) return;
+    if (radius <= 0) {
+      if (bodyHit) hit(bodyHit, direction, damage);
+      return;
+    }
+    rayFrom.setValue(...origin);
+    contact.fromArray(origin);
+    const speed = Math.min(12, damage * options.blastSpeedScale);
+    for (const record of records) for (const entry of record.bodies) {
+      impulseDirection.subVectors(entry.position, contact);
+      const distance = impulseDirection.length();
+      const direct = entry === bodyHit?.ragdoll.entry;
+      if (!direct && distance >= radius) continue;
+      if (distance > 0.002) {
+        rayTo.setValue(entry.position.x, entry.position.y, entry.position.z);
+        if (!direct && castRay(STATIC_GROUP) && rayResult.get_m_closestHitFraction() * distance < distance - 0.002) continue;
+        impulseDirection.divideScalar(distance);
+      } else impulseDirection.set(0, 1, 0);
+      // Scale by mass so the exposed limbs share a radial change in velocity.
+      impulseDirection.multiplyScalar(entry.mass * speed * (direct ? 1 : 1 - distance / radius));
+      av.setValue(impulseDirection.x, impulseDirection.y, impulseDirection.z);
+      entry.body.activate(true);
+      entry.body.applyCentralImpulse(av);
+    }
   }
 
   function readBody(entry) {
@@ -540,7 +607,10 @@ export function createRagdolls({ colliders = [], floorObjects = [], config = {},
 
   function destroyRecord(record) {
     removeConstraints(record.joints); removeConstraints(record.filters); removeConstraints(record.releaseFilters);
-    record.bodies.forEach(destroyBody);
+    for (const entry of record.bodies) {
+      bodyOwners.delete(A.getPointer(entry.body));
+      destroyBody(entry);
+    }
     record.bodies.length = 0; record.weapon = null;
   }
 
@@ -557,9 +627,9 @@ export function createRagdolls({ colliders = [], floorObjects = [], config = {},
     [...records].forEach(record => { remove(record.enemy); onExpire(record.enemy); });
     if (!world) return;
     statics.forEach(destroyBody); statics.length = 0; colliderSnapshot = [];
-    [world, solver, broadphase, dispatcher, collisionConfig, aq, av].forEach(object => A.destroy(object));
+    [rayResult, rayFrom, rayTo, leverArm, world, solver, broadphase, dispatcher, collisionConfig, aq, av].forEach(object => A.destroy(object));
     world = null;
   }
 
-  return { initialize, loadModel, loadWeapon, trackPose, create, update, remove, dispose };
+  return { initialize, loadModel, loadWeapon, trackPose, create, trace, hit, explode, update, remove, dispose };
 }

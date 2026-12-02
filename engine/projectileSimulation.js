@@ -27,7 +27,7 @@ export function advanceProjectile(projectile, delta, players, wallDistance, hitb
       // Keep splash visibility rays outside the wall that stopped the grenade.
       const p = from.map((n, i) => n + direction[i] * Math.max(0, travel - (hit ? 0 : .008)));
       projectile.p = p;
-      return { p, target: hit?.id ?? null, direction };
+      return { p, target: hit?.id ?? null, bodyHit: hit?.ragdoll ? hit : null, direction };
     }
     projectile.p = next;
   }

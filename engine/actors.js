@@ -125,9 +125,10 @@ export async function createMatchActors({ scene, world, asset, weaponSlots, loca
     a.root.position.set(position[0], position[1] - playerEyeHeight(p.death?.motion || p.motion, rules), position[2]);
     a.root.rotation.y = yaw + Math.PI; a.root.visible = true; a.nameplate.visible = false;
     a.root.userData.isDead = true;
-    const impact = p.death?.direction ? {
+    // The detonation applies its radial impulse after all casualties have a body.
+    const impact = p.death?.direction && !p.death.blastRadius ? {
       direction: new THREE.Vector3(...p.death.direction), point: new THREE.Vector3(...p.death.point), damage: p.death.damage
-    } : {};
+    } : null;
     if (!physics.create(a.root, a.root.userData.ragdollDefinition, impact)) {
       console.warn("Could not create soldier ragdoll."); disposeRoot(a.root);
     }
@@ -179,6 +180,7 @@ export async function createMatchActors({ scene, world, asset, weaponSlots, loca
     [...visuals.keys()].forEach(disposeRoot); deadLives.clear();
   }
   return { sync, update, clear, dispose() { clear(); physics.dispose(); },
+    ragdolls: { onDeath: pose, trace: physics.trace, hit: physics.hit, explode: physics.explode },
     getMuzzlePosition(shot, target) {
       const a = actors.get(shot.actor);
       if (!a?.root.visible || !a.muzzle || (shot.life != null && shot.life !== a.life) || shot.slot !== a.slot) return null;

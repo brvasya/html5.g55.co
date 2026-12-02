@@ -118,7 +118,7 @@ export async function startGame(definition, preloader = createPreloader()) {
       if (!captured) { game.setPaused(true); status(`Click ${match ? "Resume" : "Play"} to capture the mouse. If embedded, open the game in a new tab.`, true); return; }
       if (!match) {
         const name = cleanName(ui.Name.value); ui.Name.value = name; save("name", name);
-        match = new LocalMatch(config, { appearanceSchema: game.appearanceSchema, hitboxes: game.hitboxes,
+        match = new LocalMatch(config, { appearanceSchema: game.appearanceSchema, hitboxes: game.hitboxes, ragdolls: game.ragdolls,
           weapons: game.weapons, spawn: game.spawn, wallDistance: game.wallDistance, botRoute: game.botRoute,
           onState: updateState, onShot: game.showShot, onImpact: game.showImpact }, { name, map: ui.Map.value, appearance: customization.value });
         game.enterMatch(); void loadRound(match);

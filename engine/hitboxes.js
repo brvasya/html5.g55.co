@@ -8,7 +8,7 @@ import { HITSCAN_RANGE } from "./rules.js";
 
 // Dedicated, unrendered collision rigs. Interpolation, menus, hidden local models and
 // ragdoll disposal cannot move or freeze the authoritative collision skeletons.
-export function createPlayerHitboxes({ models, appearanceSchema, weaponSlots, rules }) {
+export function createPlayerHitboxes({ models, appearanceSchema, weaponSlots, rules, traceRagdoll }) {
   const rigs = new Map(), modelsById = new Map(models.map(entry => [entry.schema.model, entry]));
   const holdTypes = new Map(weaponSlots.map(slot => [slot.id, slot.asset.holdType]));
   const ray = new THREE.Ray();
@@ -66,7 +66,8 @@ export function createPlayerHitboxes({ models, appearanceSchema, weaponSlots, ru
         const candidate = rig.hitboxes.trace(ray, nearest);
         if (candidate) { nearest = candidate.distance; hit = { ...candidate, id }; }
       }
-      return hit;
+      // The same nearest contact stops a pellet or detonates a flying grenade.
+      return traceRagdoll?.(origin, direction, nearest) ?? hit;
     },
     samples(id, from) { return rigs.get(id)?.hitboxes.samples(from) || []; },
     shot(shot) {

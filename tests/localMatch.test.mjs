@@ -163,10 +163,44 @@ test("a protected body blocks debris and only damaging pellets produce blood", (
   assert.equal(impacts[0].headshot, true);
 });
 
+test("player and bot shots stop at a ragdoll after its owner respawns", () => {
+  const impacts = [], impulses = [], shots = [], blasts = [];
+  const match = matchWith({ maxPlayers: 2, defaultWeaponSlot: 4 }, {
+    onImpact: effect => impacts.push(effect), onShot: shot => shots.push(shot),
+    wallDistance(_origin, _ray, _range, surface) {
+      if (surface) Object.assign(surface, { point: [0, 0, -8], normal: [0, 0, 1] });
+      return 8;
+    },
+    ragdolls: { onDeath() {}, hit(contact, ray, damage) { impulses.push(damage); return true; },
+      explode: impact => blasts.push(impact) }
+  });
+  match.startRound();
+  const bot = bots(match)[0], point = [1, 1, -2];
+  match.kill(bot, match.me);
+  match.spawn(bot);
+  const body = { ragdoll: {}, distance: 0.1, point, flesh: true };
+  match.hooks.hitboxes.trace = () => body;
+  fire(match);
+  bot.slot = 3;
+  match.resolveShot(bot, { direction: [0, 0, -1], slot: 3, seed: 9 });
+  assert.deepEqual(impulses, [...Array(6).fill(weapons[4].damage), weapons[3].damage]);
+  assert.deepEqual(shots.flatMap(s => s.tracerEnds), Array(7).fill(point));
+  assert.deepEqual(impacts.map(i => i.type), Array(7).fill("blood"));
+  match.me.slot = 6;
+  fire(match);
+  match.updateProjectiles(0.1); match.updateProjectiles(0.1);
+  assert.equal(blasts.length, 1);
+  assert.equal(blasts[0].bodyHit, body);
+  assert.equal(blasts[0].target, null);
+  assert.equal(match.me.kills, 1); assert.equal(bot.deaths, 1);
+  assert.equal(bot.hp, 100); assert.equal(match.me.hp, 100);
+});
+
 test("grenade impacts credit the shooter and preserve self damage and spawn protection", () => {
-  const impacts = [];
+  const impacts = [], physicsEvents = [];
   const match = matchWith({ maxPlayers: 2, defaultWeaponSlot: 6, weaponSlots: [6], protectionMs: 500, respawnMs: 300 }, {
-    weapons: { 6: { ...weapons[6], damage: 160 } }, onImpact(effect) { impacts.push(effect); }
+    weapons: { 6: { ...weapons[6], damage: 160 } }, onImpact(effect) { impacts.push(effect); },
+    ragdolls: { onDeath: victim => physicsEvents.push(victim.id), explode: () => physicsEvents.push("blast") }
   });
   match.startRound(); const bot = bots(match)[0];
   match.hooks.hitboxes.trace = () => ({ id: bot.id, distance: 0 });
@@ -179,6 +213,7 @@ test("grenade impacts credit the shooter and preserve self damage and spawn prot
   assert(match.state.feed.some(f => f.killer === "Explosion" && f.victim === match.me.name));
   assert.deepEqual(impacts.map(i => i.type), ["blood", "blood"]);
   assert.deepEqual(impacts.map(i => i.point), [match.me.death.point, bot.death.point]);
+  assert.deepEqual(physicsEvents, ["blast", match.me.id, bot.id, "blast"]);
 });
 
 test("bots run, walk and stop at player speeds and respect blocked sight and reloads", () => {

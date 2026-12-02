@@ -77,7 +77,7 @@ export async function createGame(hooks, config) {
       sounds.preload(assets.weaponSlots.map(slot => slot.asset.fireSound))]);
     hooks.progress?.(95);
     hitboxes = createPlayerHitboxes({ models: actors.characterModels, appearanceSchema: actors.appearanceSchema,
-      weaponSlots: assets.weaponSlots, rules });
+      weaponSlots: assets.weaponSlots, rules, traceRagdoll: actors.ragdolls.trace });
     await loadMap(world.mapId);
     hooks.progress?.(99);
   } catch (error) {
@@ -373,7 +373,7 @@ export async function createGame(hooks, config) {
     const slots = assets.weaponSlots.map(s => s.id), index = slots.indexOf(current);
     switchWeapon(slots[(index + (e.deltaY > 0 ? 1 : slots.length - 1)) % slots.length]);
   }, { passive: false });
-  return { weapons, hitboxes, spawn, wallDistance, setState, setAppearance, showShot, showImpact,
+  return { weapons, hitboxes, ragdolls: actors.ragdolls, spawn, wallDistance, setState, setAppearance, showShot, showImpact,
     loadMap, capture, setPaused, toggleSound,
     botRoute: (from, to) => arena.route(from, to),
     appearanceSchema: actors.appearanceSchema,
