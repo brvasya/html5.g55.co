@@ -8,6 +8,7 @@ export function createPlayerSpawns({ THREE, navigation, floorObjects, colliders 
   const { width, cellSize, origin, walkable } = grid;
   const count = walkable.length, height = Math.floor(count / width);
   const queue = new Int32Array(count);
+  const exits = new Uint8Array(count), parent = new Int32Array(count);
   const ray = new THREE.Raycaster(new THREE.Vector3(), new THREE.Vector3(0, -1, 0), 0, 40);
   const floorNormal = new THREE.Vector3(), normalMatrix = new THREE.Matrix3();
   const bounds = colliders.map(object => new THREE.Box3().setFromObject(object));
@@ -33,10 +34,10 @@ export function createPlayerSpawns({ THREE, navigation, floorObjects, colliders 
   }
   function neighbors(cell, visit) {
     const x = cell % width;
-    if (x > 0) visit(cell - 1);
-    if (x < width - 1) visit(cell + 1);
-    if (cell >= width) visit(cell - width);
-    if (cell + width < count) visit(cell + width);
+    if (x > 0) visit(cell - 1, 1, 2);
+    if (x < width - 1) visit(cell + 1, 2, 1);
+    if (cell >= width) visit(cell - width, 4, 8);
+    if (cell + width < count) visit(cell + width, 8, 4);
   }
   function flood(cell) {
     const connected = new Uint8Array(count);
@@ -44,10 +45,12 @@ export function createPlayerSpawns({ THREE, navigation, floorObjects, colliders 
     let head = 0, tail = 1; queue[0] = cell; connected[cell] = 1;
     while (head < tail) {
       const current = queue[head++];
-      neighbors(current, next => {
-        if (connected[next] || !floorPoint(next)
+      connected[current] = 2;
+      neighbors(current, (next, edge, reverse) => {
+        if (connected[next] === 2 || !floorPoint(next)
             || !navigation.hasLineOfSight(floorPoint(current), floorPoint(next), radius)) return;
-        connected[next] = 1; queue[tail++] = next;
+        exits[current] |= edge; exits[next] |= reverse;
+        if (!connected[next]) { connected[next] = 1; queue[tail++] = next; }
       });
     }
     return connected;
@@ -119,5 +122,39 @@ export function createPlayerSpawns({ THREE, navigation, floorObjects, colliders 
     }
     return yaw;
   }
-  return { getSpawnPoint, facing };
+
+  function nearestConnected(position) {
+    const x = position[0], z = position[2], cell = cellAt({ x, z });
+    if (connected[cell]) return cell;
+    let best = -1, distance = Infinity;
+    for (const next of connectedCells) {
+      const d = (x - xAt(next)) ** 2 + (z - zAt(next)) ** 2;
+      if (d < distance) { best = next; distance = d; }
+    }
+    return best;
+  }
+
+  // Route on the same standing-clearance edges as spawns. Return eye positions
+  // in travel order; the first center also anchors a bot repathing mid-edge.
+  function route(from, to) {
+    const start = nearestConnected(from), goal = nearestConnected(to);
+    parent.fill(-1);
+    let head = 0, tail = 1;
+    queue[0] = start; parent[start] = start;
+    while (head < tail && parent[goal] < 0) {
+      const current = queue[head++];
+      neighbors(current, (next, edge) => {
+        if (!(exits[current] & edge) || parent[next] !== -1) return;
+        parent[next] = current; queue[tail++] = next;
+      });
+    }
+    const path = [];
+    for (let cell = goal; cell !== -1; cell = parent[cell]) {
+      const point = floorPoint(cell);
+      path.push([point.x, point.y + playerHeight, point.z]);
+      if (cell === start) break;
+    }
+    return path.reverse();
+  }
+  return { getSpawnPoint, facing, route };
 }

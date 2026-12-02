@@ -2,6 +2,7 @@ import { RULES, validWeaponSlot } from "./config.js";
 import { importEngine } from "./importEngine.js";
 import { EVENTS, CHAT_COOLDOWN_MS, cleanChatText, elapsed, cleanName, validVector, validPose, validSnapshot, shotDirections, initialRound, roundProperties, validRound } from "./rules.js";
 import { launchProjectile, advanceProjectile, explosionHits } from "./projectileSimulation.js";
+import { roomRoster, createBotBrain, stepBot } from "./bots.js";
 
 const { getProjectileSettings } = await importEngine("projectiles.js");
 const { normalizeAppearance, validAppearance, sameAppearance } = await importEngine("bodygroups.js");
@@ -28,6 +29,8 @@ export class MultiplayerSession {
     this.lastShot = new Map();
     this.lastPose = new Map();
     this.lastSequence = new Map();
+    this.botBrains = new Map();
+    this.lastBotStep = null;
     this.lastSnapshot = -Infinity;
     this.feedId = 0;
     this.shotEffects = [];
@@ -62,6 +65,7 @@ export class MultiplayerSession {
     this.state.feed = []; this.state.projectiles = []; this.state.explosions = []; this.state.projectilesAt = this.now;
     this.shotEffects = [];
     this.lastShot.clear(); this.lastPose.clear(); this.lastSequence.clear();
+    this.botBrains.clear(); this.lastBotStep = null;
     for (const p of Object.values(this.state.players)) {
       Object.assign(p, { kills: 0, deaths: 0, hp: 0, loadedRound: 0, died: 0,
         protected: false, protectedAt: 0, motion: null, seq: -1, death: null });
@@ -82,23 +86,30 @@ export class MultiplayerSession {
     this.syncRound();
     const members = this.network.actors();
     for (const id of this.lastChat.keys()) if (!members.some(actor => actor.id === id)) this.lastChat.delete(id);
-    if (!this.isHost) return;
-    for (const id of Object.keys(this.state.players)) {
-      if (!members.some(a => a.id === Number(id))) {
-        delete this.state.players[id];
-        this.lastShot.delete(Number(id)); this.lastPose.delete(Number(id)); this.lastSequence.delete(Number(id));
+    if (!this.isHost) { this.botBrains.clear(); this.lastBotStep = null; return; }
+    this.reconcilePlayers(members);
+    this.feedId = Math.max(this.feedId, ...this.state.feed.map(f => f.id), 0);
+    this.publish();
+  }
+
+  reconcilePlayers(members) {
+    const roster = roomRoster(members, this.state.players, this.rules.maxPlayers);
+    for (const p of Object.values(this.state.players)) {
+      const wanted = roster.get(p.id);
+      if (!wanted || Boolean(wanted.bot) !== Boolean(p.bot)) {
+        delete this.state.players[p.id];
+        this.lastShot.delete(p.id); this.lastPose.delete(p.id); this.lastSequence.delete(p.id);
+        this.botBrains.delete(p.id);
       }
     }
-    for (const actor of members) {
+    for (const actor of roster.values()) {
       if (!this.state.players[actor.id]) this.state.players[actor.id] = {
-        id: actor.id, name: cleanName(actor.name), p: [0, 1.75, 0], yaw: 0, pitch: 0,
-        hp: 0, kills: 0, deaths: 0, ready: false, loadedRound: 0, life: 0, died: 0,
+        id: actor.id, name: cleanName(actor.name), ...(actor.bot && { bot: true }), p: [0, this.rules.playerHeight, 0], yaw: 0, pitch: 0,
+        hp: 0, kills: 0, deaths: 0, ready: !!actor.bot, loadedRound: actor.bot && this.mapLoaded ? this.state.round : 0, life: 0, died: 0,
         appearance: this.hooks.appearanceSchema ? normalizeAppearance(this.hooks.appearanceSchema) : null,
         protectedAt: 0, protected: false, slot: this.rules.defaultWeaponSlot, seq: -1, death: null
       };
     }
-    this.feedId = Math.max(this.feedId, ...this.state.feed.map(f => f.id), 0);
-    this.publish();
   }
 
   receive(code, data, sender) {
@@ -121,7 +132,7 @@ export class MultiplayerSession {
       // pose already observed; preserve that pose, but always take host health.
       for (const p of Object.values(next.players)) {
         const previous = this.state.players[p.id];
-        if (next.round === this.state.round && next.map === this.state.map && previous?.life === p.life && previous.seq > p.seq) {
+        if (!p.bot && !previous?.bot && next.round === this.state.round && next.map === this.state.map && previous?.life === p.life && previous.seq > p.seq) {
           for (const field of ["p", "yaw", "pitch", "slot", "motion", "seq"]) p[field] = previous[field];
         }
       }
@@ -174,7 +185,7 @@ export class MultiplayerSession {
       this.publish();
     } else if (code === EVENTS.READY && data?.round === this.state.round && p.loadedRound === this.state.round && !p.ready) {
       p.ready = true;
-      if (this.canSimulate) this.spawn(p);
+      this.reconcilePlayers(this.network.actors());
       this.tick(); this.publish();
     } else if (code === EVENTS.FIRE) this.fire(p, data);
     else if (code === EVENTS.FALL && this.canSimulate && p.ready && p.loadedRound === this.state.round
@@ -221,6 +232,8 @@ export class MultiplayerSession {
     Object.assign(p, { p: pose.p, yaw: pose.yaw || 0, pitch: 0, hp: 100,
       life: p.life + 1, died: 0, protectedAt: this.now, protected: true, motion: null, seq: -1, death: null });
     this.lastShot.delete(p.id); this.lastPose.delete(p.id); this.lastSequence.delete(p.id);
+    if (p.bot) p.botAmmo = this.hooks.weapons[p.slot].magazineSize;
+    this.botBrains.delete(p.id);
     return true;
   }
 
@@ -240,6 +253,10 @@ export class MultiplayerSession {
     // reuse unchanged collision poses while still seeing respawns and recoil.
     const now = this.now;
     this.tick(now);
+    if (this.resolveShot(shooter, data, now)) { this.tick(now); this.hooks.onState?.(this.state); }
+  }
+
+  resolveShot(shooter, data, now) {
     if (!shooter.ready || shooter.loadedRound !== this.state.round || shooter.hp <= 0 || !this.canSimulate
         || data?.round !== this.state.round || data?.life !== shooter.life
         || !validVector(data.direction) || Math.abs(Math.hypot(...data.direction) - 1) > .03
@@ -281,7 +298,24 @@ export class MultiplayerSession {
     this.hooks.hitboxes.shot(effect);
     this.shotEffects.push(effect);
     this.hooks.onShot?.(effect);
-    this.tick(now); this.hooks.onState?.(this.state);
+    return true;
+  }
+
+  updateBots(players, now) {
+    const ms = this.lastBotStep == null ? 0 : elapsed(now, this.lastBotStep);
+    if (this.lastBotStep != null && ms < 100) return;
+    this.lastBotStep = now;
+    if (!ms) return;
+    const dt = Math.min(ms, 250) / 1000;
+    for (const bot of players) {
+      if (!bot.bot || bot.hp <= 0) continue;
+      const gun = this.hooks.weapons[bot.slot];
+      if (!this.botBrains.has(bot.id)) this.botBrains.set(bot.id, createBotBrain(bot, gun));
+      const direction = stepBot(bot, this.botBrains.get(bot.id), players, dt, this.hooks, gun);
+      if (direction) this.resolveShot(bot, { round: this.state.round, life: bot.life, slot: bot.slot,
+        direction, seed: Math.floor(Math.random() * 0x80000000) }, now);
+      if (bot.kills >= this.scoreLimit) break;
+    }
   }
 
   updateProjectiles(now) {
@@ -317,6 +351,7 @@ export class MultiplayerSession {
         && elapsed(this.now, this.lastReady) >= 1000) this.request(EVENTS.READY);
     if (!this.isHost) return;
     const players = Object.values(this.state.players);
+    if (this.mapLoaded) for (const p of players) if (p.bot) p.loadedRound = this.state.round;
     if (this.state.phase === "ended") {
       if (elapsed(now, this.state.ended) >= this.rules.intermissionMs) {
         Object.assign(this.state, { round: this.state.round + 1, revision: this.state.revision + 1,
@@ -357,6 +392,8 @@ export class MultiplayerSession {
       ready.forEach(p => this.spawn(p));
       this.publish();
     }
+    if (this.state.phase === "playing" && elapsed(now, this.state.started) < this.rules.roundMs
+        && !players.some(p => p.kills >= this.scoreLimit)) this.updateBots(ready, now);
     this.hooks.hitboxes.sync(this.state.players, now);
     if (this.state.phase !== "ended" && (this.state.phase === "waiting" || elapsed(now, this.state.started) < this.rules.roundMs)) this.updateProjectiles(now);
     if (this.state.phase === "playing" && (
@@ -369,7 +406,7 @@ export class MultiplayerSession {
     }
     let changed = false;
     for (const p of players) {
-      if (p.ready && p.hp <= 0 && elapsed(now, p.died) >= this.rules.respawnMs) changed = this.spawn(p) || changed;
+      if (p.ready && p.hp <= 0 && (!p.death || elapsed(now, p.died) >= this.rules.respawnMs)) changed = this.spawn(p) || changed;
       if (p.protected && elapsed(now, p.protectedAt) >= this.rules.protectionMs) { p.protected = false; changed = true; }
     }
     if (changed || elapsed(now, this.lastSnapshot) >= this.rules.snapshotIntervalMs || this.lastSnapshot === -Infinity) this.publish();

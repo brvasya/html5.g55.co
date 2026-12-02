@@ -19,7 +19,7 @@ export async function startMultiplayerGame(definition, preloader = createPreload
   const ui = Object.fromEntries(["Menu", "Setup", "Room", "Name", "Region", "Map", "Quick", "PlayActions", "Create", "Sound", "Fullscreen", "RegionStatus", "Deploy", "Invite", "Leave", "Status", "Cancel", "RoomCode", "RoomInfo", "Connection", "Notice", "Feed", "Scores", "ScoreRows", "ScoreTitle", "ScoreHint", "RoomPlayers", "RoomScoreTitle"].map(key => [key, $("mp" + key)]));
   let game, session, room, customization, booted = false, roomLoaded = false, loadingToken = 0, poseSequence = 0;
   let loadedMapKey = "", loadingMapKey = "", mapLoadPromise, prefetchedMap = "";
-  let lastPoseAt = 0, scoreHeld = false, lastPhase = "";
+  let lastPoseAt = 0, scoreHeld = false, lastPhase = "", botCount = 0;
   const feed = createRoomFeed(ui.Feed);
   const chat = createRoomChat({
     send: text => session?.sendChat(text) ?? "You are no longer connected to this room.",
@@ -76,7 +76,8 @@ export async function startMultiplayerGame(definition, preloader = createPreload
     ui.Scores.hidden = !session || (!scoreHeld && !roundOver);
   }
   function disconnected(message = "You left the room.", error = false) {
-    loadingToken++; session = null; room = null; roomLoaded = false; lastPhase = "";
+    loadingToken++; session = null; room = null; roomLoaded = false; lastPhase = ""; botCount = 0;
+    delete ui.ScoreRows.dataset.signature;
     loadedMapKey = loadingMapKey = prefetchedMap = "";
     chat.clear();
     game?.leaveRoom(); ui.Setup.hidden = false; ui.Room.hidden = true; ui.Connection.hidden = true;
@@ -125,7 +126,7 @@ export async function startMultiplayerGame(definition, preloader = createPreload
         session = new MultiplayerSession(network, {
           appearanceSchema: game.appearanceSchema,
           hitboxes: game.hitboxes,
-          weapons: game.weapons, spawn: (...args) => game.spawn(...args), wallDistance: (...args) => game.wallDistance(...args),
+          weapons: game.weapons, spawn: game.spawn, wallDistance: game.wallDistance, botRoute: game.botRoute,
           onState: state => {
             syncMap(state);
             if (roomLoaded) game.setState(state);
@@ -178,18 +179,24 @@ export async function startMultiplayerGame(definition, preloader = createPreload
     }).finally(() => clearTimeout(timeout));
     return mapLoadPromise;
   }
+  function roomPopulation() {
+    const online = `${network.actors().length}/${RULES.maxPlayers}`;
+    return botCount ? `${online} online · ${botCount} ${botCount === 1 ? "bot" : "bots"}` : online;
+  }
   function updateRoomInfo() {
     if (!room) return;
-    ui.RoomInfo.textContent = `Free-for-all · ${PHOTON_CONFIG.regions[room.region]} · ${config.maps.items.find(map => map.id === room.map).name} · ${network.actors().length}/${PHOTON_CONFIG.maxPlayers}`;
+    ui.RoomInfo.textContent = `Free-for-all · ${PHOTON_CONFIG.regions[room.region]} · ${config.maps.items.find(map => map.id === room.map).name} · ${roomPopulation()}`;
   }
   function updateState(state) {
     if (!session) return;
     ui.Deploy.disabled = !roomLoaded || state.phase === "loading";
     ui.Deploy.textContent = !roomLoaded || state.phase === "loading" ? "Loading arena…" : session.me?.ready ? "Resume" : "Enter Match";
     const rows = Object.values(state.players).sort((a, b) => b.kills - a.kills || a.deaths - b.deaths || a.id - b.id);
-    const signature = network.id + "|" + rows.map(p => `${p.id}:${p.name}:${p.ready}:${p.kills}:${p.deaths}`).join("|");
+    const signature = network.id + "|" + rows.map(p => `${p.id}:${p.name}:${!!p.bot}:${p.ready}:${p.kills}:${p.deaths}`).join("|");
     if (ui.ScoreRows.dataset.signature !== signature) {
       ui.ScoreRows.dataset.signature = signature;
+      botCount = rows.filter(p => p.bot).length;
+      updateRoomInfo();
       const nodes = [];
       for (const p of rows) {
         const tr = document.createElement("tr"); tr.classList.toggle("is-local", p.id === network.id);
@@ -236,7 +243,7 @@ export async function startMultiplayerGame(definition, preloader = createPreload
     const me = session.me, now = network.now();
     const state = session.state;
     const mapName = id => config.maps.items.find(map => map.id === id)?.name || "";
-    ui.Connection.textContent = `ROOM ${room.code} · ${room.region.toUpperCase()} · ${network.actors().length}/${RULES.maxPlayers} · ${network.ping} ms${session.isHost ? " · HOST" : ""}`;
+    ui.Connection.textContent = `ROOM ${room.code} · ${room.region.toUpperCase()} · ${roomPopulation()} · ${network.ping} ms${session.isHost ? " · HOST" : ""}`;
     let notice = "";
     if (!roomLoaded || state.phase === "loading") notice = `Loading ${mapName(state.map)}…`;
     else if (me?.ready && me.loadedRound !== state.round) notice = "Waiting to enter the map…";
