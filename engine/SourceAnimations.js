@@ -1,6 +1,7 @@
 import * as THREE from "./vendor/three.module.js";
 
 const RAW_POS = 1, RAW_ROT = 2, ANIM_POS = 4, ANIM_ROT = 8, DELTA = 16, RAW_ROT64 = 32;
+const STUDIO_AUTOPLAY = 0x0008;
 const euler = new THREE.Euler(0, 0, 0, "ZYX");
 
 function half(value) { return THREE.DataUtils.fromHalfFloat(value); }
@@ -97,6 +98,8 @@ export function createSourceAnimationSampler(mdl, bones, options = {}, ani = nul
   const count = mdl.i32(180), start = mdl.i32(184);
   mdl.table(start, count, 100);
   const sequences = describeSequences(mdl);
+  const autoplayIndices = [];
+  sequences.forEach((sequence, index) => { if (sequence.flags & STUDIO_AUTOPLAY) autoplayIndices.push(index); });
   const sequenceByName = new Map(sequences.map((seq, index) => [seq.name.toLowerCase(), index]));
   const targetByName = new Map((options.targetBones || bones).map(bone => [bone.name.toLowerCase(), bone]));
   let poses = { ...options.poseParameters };
@@ -287,7 +290,7 @@ export function createSourceAnimationSampler(mdl, bones, options = {}, ani = nul
     applyLayers(incoming, true);
     pose.forEach((bone, boneIndex) => {
       const weight = clamp(amount * seq.boneWeights[boneIndex]);
-      if (!weight) return;
+      if (!bone || !weight) return;
       const sample = incoming[boneIndex];
       if (seq.flags & 4) {
         const rotation = deltaRotation.identity().slerp(sample.quaternion, weight);
@@ -337,6 +340,13 @@ export function createSourceAnimationSampler(mdl, bones, options = {}, ani = nul
     const seq = sequence(indexOf(name)), movement = new THREE.Vector3();
     seq.samples.forEach(({ desc, weight }) => movement.addScaledVector(desc.movement, weight));
     return { name: seq.name, duration: seq.duration, loop: Boolean(seq.flags & 1), movement };
+  }
+  function applyAutoplay(pose, time, values) {
+    parameters(values);
+    for (const index of autoplayIndices) {
+      const cycle = time / sequence(index).duration;
+      accumulate(pose, index, cycle - Math.floor(cycle), time);
+    }
   }
   function bake() {
     parameters();
@@ -401,9 +411,11 @@ export function createSourceAnimationSampler(mdl, bones, options = {}, ani = nul
     return { clips, warnings };
   }
   return { bones, createPose, names: sequences.map(seq => seq.name),
+    autoplay: autoplayIndices.length ? { bones, apply: applyAutoplay } : null,
     has: name => sequenceByName.has(String(name).trim().toLowerCase()), info, sample, bake };
 }
 
 export function parseAnimations(mdl, bones, options = {}, ani = null) {
-  return createSourceAnimationSampler(mdl, bones, options, ani).bake();
+  const sampler = createSourceAnimationSampler(mdl, bones, options, ani);
+  return options.runtimeAnimations ? { clips: [], warnings: [], sampler } : sampler.bake();
 }
