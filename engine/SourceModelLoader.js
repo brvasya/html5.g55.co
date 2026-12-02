@@ -375,7 +375,7 @@ export class SourceModelLoader {
     scene.quaternion.set(-0.5, -0.5, -0.5, 0.5);
     scene.updateMatrixWorld(true);
     const ani = options.ani ? new BinaryReader(options.ani, "ANI") : null;
-    const { clips: animations, warnings } = parseAnimations(mdl, boneData, options, ani);
+    const { clips: animations, warnings, sampler } = parseAnimations(mdl, boneData, options, ani);
     const directories = Array.from({ length: mdl.table(mdl.i32(216), mdl.i32(212), 4) }, (_, i) => mdl.string(mdl.i32(mdl.i32(216) + i * 4)).replaceAll("\\", "/"));
     const includedModels = Array.from({ length: mdl.table(mdl.i32(340), mdl.i32(336), 8) }, (_, i) => mdl.relativeString(mdl.i32(340) + i * 8, 4));
     const proceduralBones = [];
@@ -393,6 +393,6 @@ export class SourceModelLoader {
     if (procedural.length) warnings.push(`Source procedural bones use their bind transforms: ${procedural.map(bone => bone.sourceName).join(", ")}`);
     const metadata = { format: "source-mdl", checksum: mdl.i32(8), version: mdl.i32(4), name: mdl.string(12, 64), bodygroups, materialNames, directories, attachments, includedModels, proceduralBones, sequences: describeSequences(mdl).map(sequence => sequence.name) };
     scene.userData.source = metadata;
-    return { scene, animations, metadata, materials, warnings, boneData, hitboxSets };
+    return { scene, animations, animationSampler: sampler, metadata, materials, warnings, boneData, hitboxSets };
   }
 }

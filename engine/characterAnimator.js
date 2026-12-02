@@ -6,7 +6,12 @@ import { crouchAmount } from "./playerStance.js";
 export function createCharacterAnimator(model, sampler, asset = {}) {
   if (!sampler) throw new Error("Player animation requires a native Source sequence bank.");
   const config = asset.playerAnimation || {}, mixer = new THREE.AnimationMixer(model);
-  const bindings = sampler.bones.map(bone => model.getObjectByName(bone.name));
+  const modelBones = new Map();
+  model.traverse(node => { if (node.isBone) modelBones.set(node.name.toLowerCase(), node); });
+  const targetBones = sampler.autoplay?.bones || sampler.bones;
+  const bindings = targetBones.map(bone => modelBones.get(bone.name.toLowerCase()));
+  const libraryIndices = new Map(sampler.bones.map((bone, i) => [bone.name.toLowerCase(), i]));
+  const sourceIndices = targetBones.map(bone => libraryIndices.get(bone.name.toLowerCase()));
   const upper = new Set(), upperName = THREE.PropertyBinding.sanitizeNodeName(config.upperBodyBone || "ValveBiped.Bip01_Spine");
   sampler.bones.forEach((bone, i) => { if (bone.name === upperName || upper.has(bone.parent)) upper.add(i); });
   const profiles = new Map();
@@ -122,13 +127,20 @@ export function createCharacterAnimator(model, sampler, asset = {}) {
       pose.forEach((bone, i) => { bone.position.lerp(other[i].position, weight); bone.quaternion.slerp(other[i].quaternion, weight); });
     }
     blend = Math.min(1, blend + delta / (config.transitionSeconds || .12));
-    pose.forEach((bone, i) => {
-      if (transition && blend < 1) {
+    if (transition && blend < 1) {
+      pose.forEach((bone, i) => {
         bone.position.lerp(transition[i].position, 1 - blend);
         bone.quaternion.slerp(transition[i].quaternion, 1 - blend);
-      }
-      bindings[i]?.position.copy(bone.position); bindings[i]?.quaternion.copy(bone.quaternion);
+      });
+    }
+    // Start from the freshly blended pose (or bind pose for model-only bones)
+    // each frame. Autoplay must never feed back into transitions or later frames.
+    bindings.forEach((binding, i) => {
+      if (!binding) return;
+      const source = pose[sourceIndices[i]] || targetBones[i];
+      binding.position.copy(source.position); binding.quaternion.copy(source.quaternion);
     });
+    sampler.autoplay?.apply(bindings, mixer.time, poseParameters);
     if (blend === 1) transition = null;
     lastPose = pose;
     Object.assign(state, { sequence, holdType, speed, playbackRate: rate, cycle, crouch, overlays: overlays.map(layer => layer.name) });

@@ -122,8 +122,8 @@ export async function loadCharacterAsset(src, asset = {}) {
     throw new Error("Character models must use a Source/Garry's Mod .mdl file.");
   }
   const [result, library] = await Promise.all([
-    new SourceModelLoader().loadAsync(src, { ...characterBodygroupOptions(asset), animations: [] }),
-    loadCharacterAnimations(asset.animations || src, asset.animations ? asset.animationSource : asset.source)
+    new SourceModelLoader().loadAsync(src, { ...characterBodygroupOptions(asset), runtimeAnimations: true }),
+    asset.animations ? loadCharacterAnimations(asset.animations, asset.animationSource) : null
   ]);
   // Character hit detection always uses this model's native set, never the
   // shared animation library's hitboxes. Source defaults to set zero.
@@ -135,9 +135,13 @@ export async function loadCharacterAsset(src, asset = {}) {
     throw new Error(`Character requires a nonempty native MDL hitbox set (${selectedHitboxSet}): ${src}`);
   }
   result.hitboxSet = hitboxSet;
-  result.animationSampler = createSourceAnimationSampler(library.mdl, library.bones,
-    { targetBones: result.boneData }, library.ani);
-  result.metadata.sequences = library.sequences;
+  if (library) {
+    // A shared movement bank drives the base pose. Autoplay corrections such as
+    // proportions belong to the player MDL and use that MDL's bone order.
+    const motion = createSourceAnimationSampler(library.mdl, library.bones, { targetBones: result.boneData }, library.ani);
+    result.animationSampler = { ...motion, autoplay: result.animationSampler.autoplay };
+  }
+  result.metadata.sequences = result.animationSampler.names;
   result.metadata.animationLibrary = asset.animations || src;
   // Keep the native Source axis conversion inside an outer placement group.
   // Player scale/rotation edits must never overwrite the Z-up -> Y-up transform.
