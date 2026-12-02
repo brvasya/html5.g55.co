@@ -2,7 +2,7 @@
 // Upper catwalks, the highway deck and roof ducts are scenery, not spawn surfaces:
 // the supplied navigation has a single X/Z layer and no ladder/crouch traversal.
 export const WORLD_SETTINGS = {
-  seed: 19990627, size: 96, spawn: [0, 1.75, 38], spawnYaw: 0,
+  seed: 19990627, spawn: [0, 1.75, 38], spawnYaw: 0,
   sky: { top: 0x315574, mid: 0x8eaab4, horizon: 0xd8c8ab, fogColor: 0xb5bbba, fogNear: 68, fogFar: 158 },
   lighting: {
     hemisphereSky: 0xd6e6ed, hemisphereGround: 0x737774, hemisphereIntensity: 1.35,
@@ -69,8 +69,7 @@ export function createWorld({ THREE, scene }) {
     paintYellow: standard(0xd6b761, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }),
     paintWhite: standard(0xc6cdc8, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }),
     red: standard(0xa85c42), van: standard(0x566d7d, { metalness: 0.22 }),
-    lamp: standard(0xeaf1d6, { emissive: 0xd6ecc5, emissiveIntensity: 1.05 }),
-    amber: standard(0xe8b669, { emissive: 0xffae48, emissiveIntensity: 0.8 })
+    lamp: standard(0xeaf1d6, { emissive: 0xd6ecc5, emissiveIntensity: 1.05 })
   };
   const world = {
     map: root, colliders, floorObjects,

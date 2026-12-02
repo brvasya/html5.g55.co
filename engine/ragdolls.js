@@ -561,6 +561,5 @@ export function createRagdolls({ colliders = [], floorObjects = [], config = {},
     world = null;
   }
 
-  return { initialize, loadModel, loadWeapon, trackPose, create, update, remove, dispose,
-    get count() { return records.length; } };
+  return { initialize, loadModel, loadWeapon, trackPose, create, update, remove, dispose };
 }

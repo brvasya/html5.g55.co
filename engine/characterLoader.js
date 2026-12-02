@@ -1,7 +1,7 @@
 import * as THREE from "./vendor/three.module.js";
 import { SourceModelLoader, parseSourceBones } from "./SourceModelLoader.js";
 import { BinaryReader } from "./BinaryReader.js";
-import { describeSequences, createSourceAnimationSampler } from "./SourceAnimations.js";
+import { createSourceAnimationSampler } from "./SourceAnimations.js";
 import { clone } from "./vendor/SkeletonUtils.js";
 import { createCharacterAnimator } from "./characterAnimator.js";
 
@@ -109,7 +109,7 @@ export async function loadCharacterAnimations(src, options = {}) {
           : src.replace(/\.mdl(?=([?#]|$))/i, ".ani"));
         ani = new BinaryReader(await read(companion), companion);
       }
-      return { mdl, ani, bones: parseSourceBones(mdl), sequences: describeSequences(mdl).map(seq => seq.name) };
+      return { mdl, ani, bones: parseSourceBones(mdl) };
     })();
     animationLibraries.set(key, promise);
     promise.catch(() => animationLibraries.delete(key));

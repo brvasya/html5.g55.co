@@ -108,6 +108,7 @@ export class LocalMatch {
     const direction = [...data.direction];
     const origin = [...shooter.p];
     const projectileSettings = getProjectileSettings(gun);
+    const tracerEnds = [];
     if (projectileSettings) {
       if (this.state.projectiles.length >= this.rules.maxProjectiles) this.state.projectiles.shift();
       this.state.projectiles.push(launchProjectile(++this.projectileId, shooter, data.slot, direction, gun, projectileSettings));
@@ -116,6 +117,8 @@ export class LocalMatch {
       // must not make later pellets pass through that body onto the wall.
       const hits = shotDirections(direction, gun.spread, gun.pellets, data.seed).map(ray => {
         const wall = this.hooks.wallDistance(origin, ray);
+        const distance = Math.min(160, wall);
+        tracerEnds.push(origin.map((value, i) => value + ray[i] * distance));
         return { ray, hit: this.hooks.hitboxes.trace(origin, ray, this.state.players, shooter.id, wall) };
       });
       for (const { ray, hit } of hits) {
@@ -130,7 +133,7 @@ export class LocalMatch {
         else target.hp -= damage;
       }
     }
-    const effect = { actor: shooter.id, life: shooter.life, origin, direction, slot: data.slot, seed: data.seed };
+    const effect = { actor: shooter.id, life: shooter.life, origin, direction, slot: data.slot, seed: data.seed, tracerEnds };
     this.hooks.hitboxes.shot(effect);
     this.hooks.onShot?.(effect);
   }

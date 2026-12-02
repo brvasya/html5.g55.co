@@ -1,7 +1,7 @@
 // cs_office-inspired winter office complex. Entire environment is procedural.
 // Flat playable floor; the supplied collision, navigation and spawn API is retained.
 export const WORLD_SETTINGS = {
-  seed: 52375200, size: 96, spawn: [-14, 1.75, 31], spawnYaw: -0.65,
+  seed: 52375200, spawn: [-14, 1.75, 31], spawnYaw: -0.65,
   sky: { top: 0x819aaf, mid: 0xb5c6d0, horizon: 0xdce4e6, fogColor: 0xc0cdd4, fogNear: 64, fogFar: 170 },
   lighting: {
     hemisphereSky: 0xdfeaf2, hemisphereGround: 0x959a9b, hemisphereIntensity: 1.65,
@@ -47,8 +47,7 @@ export function createWorld({ THREE, scene }) {
     white: standard(0xd3d9d9), tire: standard(0x2b3033),
     tube: new THREE.MeshBasicMaterial({ color: 0xe8f5ee, toneMapped: false }),
     warmTube: new THREE.MeshBasicMaterial({ color: 0xf0dfbc, toneMapped: false }),
-    indicator: new THREE.MeshBasicMaterial({ color: 0x82bb9b }),
-    amber: new THREE.MeshBasicMaterial({ color: 0xdb9d56 })
+    indicator: new THREE.MeshBasicMaterial({ color: 0x82bb9b })
   };
   worldBrickMapping(mat.brick); worldBrickMapping(mat.brickDark);
   const labels = createLabels();

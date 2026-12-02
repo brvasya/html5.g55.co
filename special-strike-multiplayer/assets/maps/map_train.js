@@ -11,7 +11,7 @@
 // All combat/spawning stays on the original flat navigation surface. High-level
 // offices, ladders, water tower and roof structures are architectural scenery.
 export const WORLD_SETTINGS = {
-  seed: 19991105, size: 96, spawn: [38, 1.75, 4], spawnYaw: Math.PI * 0.35,
+  seed: 19991105, spawn: [38, 1.75, 4], spawnYaw: Math.PI * 0.35,
   sky: { top: 0x657f93, mid: 0xa8b7be, horizon: 0xd3cbb8, fogColor: 0xb0b8b8, fogNear: 72, fogFar: 195 },
   lighting: {
     hemisphereSky: 0xd6e3eb, hemisphereGround: 0xb5b3a6, hemisphereIntensity: 2.05,

@@ -1,7 +1,7 @@
 // de_inferno-inspired Mediterranean village. Procedural geometry/textures only.
 // Ground-level adaptation: Banana, Mid, Second Mid, Apartments, A/B and CT loop.
 export const WORLD_SETTINGS = {
-  seed: 19991105, size: 96, spawn: [0, 1.75, 37], spawnYaw: 0,
+  seed: 19991105, spawn: [0, 1.75, 37], spawnYaw: 0,
   sky: { top: 0x659ac5, mid: 0xb4d2e2, horizon: 0xf0e7d2,
     fogColor: 0xd1dbd9, fogNear: 65, fogFar: 185 },
   lighting: {
@@ -31,10 +31,10 @@ export function createWorld({ THREE, scene }) {
     roofLight: standard(0xb56947), roofDark: standard(0x7e4634), wood: standard(0x8c7150),
     woodLight: standard(0xa18a64), woodDark: standard(0x594d3b), iron: standard(0x3c4540),
     shutter: standard(0x596e5b), shutterLight: standard(0x70816c), glass: standard(0x354952),
-    blue: standard(0x567c90), blueDark: standard(0x3c606f), sandbag: standard(0xb5a47c),
+    blue: standard(0x567c90), sandbag: standard(0xb5a47c),
     foliage: standard(0x697c47), foliageLight: standard(0x87935a), soil: standard(0x796849),
     water: standard(0x729c97, { roughness: 0.23, metalness: 0.22 }),
-    white: standard(0xe4dcc6), red: standard(0xa45138), brass: standard(0x8e7a44),
+    white: standard(0xe4dcc6), brass: standard(0x8e7a44),
     skyHill: standard(0x9aa99b), hill: standard(0x7f9582)
   };
   // Authored footprints. Every solid mass is shared by collision and navigation.

@@ -98,7 +98,7 @@ export async function createMatchActors({ scene, world, asset, weaponSlots, loca
     const materials = ownMaterials(model);
     root.add(model); const nameplate = makeLabel(p.name); root.add(nameplate);
     root.position.set(p.p[0], p.p[1] - playerEyeHeight(p.motion, rules), p.p[2]); root.rotation.y = p.yaw + Math.PI;
-    Object.assign(root.userData, { model, mixer, animation: animator.state, appearance, ragdollDefinition: entry.physics, isDead: false });
+    Object.assign(root.userData, { model, mixer, appearance, ragdollDefinition: entry.physics, isDead: false });
     const actor = { root, model, animator, nameplate, appearance, materials, slot: null, weaponMaterials: [],
       target: root.position.clone(), yaw: root.rotation.y, pose: p, life: p.life, id: p.id };
     actors.set(p.id, actor); visuals.set(root, actor); scene.add(root);
@@ -178,7 +178,7 @@ export async function createMatchActors({ scene, world, asset, weaponSlots, loca
   function clear() {
     [...visuals.keys()].forEach(disposeRoot); deadLives.clear();
   }
-  return { pose, sync, update, clear, dispose() { clear(); physics.dispose(); },
+  return { sync, update, clear, dispose() { clear(); physics.dispose(); },
     getMuzzlePosition(shot, target) {
       const a = actors.get(shot.actor);
       if (!a?.root.visible || !a.muzzle || (shot.life != null && shot.life !== a.life) || shot.slot !== a.slot) return null;
@@ -191,7 +191,6 @@ export async function createMatchActors({ scene, world, asset, weaponSlots, loca
         if (a.id !== localId) muzzleEffects?.trigger(a.root);
       }
     },
-    appearanceSchema, characterModels,
-    getWeaponTemplate(slot) { return (worldWeapons.get(slot) || worldWeapons.get(defaultSlot)).template; },
-    get corpseCount() { return physics.count; } };
+    appearanceSchema, characterModels
+  };
 }

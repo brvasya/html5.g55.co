@@ -2,7 +2,7 @@
 // ground-level combat. Upper storeys are scenery; all active routes are level.
 // Shared FFA spawning uses this map's walkable grid and cover queries.
 export const WORLD_SETTINGS = {
-  seed: 20000608, size: 96, spawn: [6, 1.75, 36], spawnYaw: -0.55,
+  seed: 20000608, spawn: [6, 1.75, 36], spawnYaw: -0.55,
   sky: { top: 0x5791bd, mid: 0x9fc4d4, horizon: 0xe3e2cf, fogColor: 0xd0d8d1, fogNear: 58, fogFar: 165 },
   lighting: {
     hemisphereSky: 0xddeafa, hemisphereGround: 0x9a8063, hemisphereIntensity: 1.65,
@@ -57,7 +57,7 @@ export function createWorld({ THREE, scene }) {
     leaf: standard(0x627452), leafLight: standard(0x81916b), trunk: standard(0x77674b),
     pot: standard(0xb16e4c), white: standard(0xe4ddc6), chickenDark: standard(0x796d52),
     water: standard(0x6f9e9b, { roughness: 0.28, metalness: 0.22 }),
-    distant: standard(0x8fa49a), hill: standard(0x91a78c),
+    hill: standard(0x91a78c),
     lamp: standard(0xe1c79a, { emissive: 0xc5a377, emissiveIntensity: 0.14 })
   };
   const world = {

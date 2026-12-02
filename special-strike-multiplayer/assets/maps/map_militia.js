@@ -13,7 +13,7 @@
 // buried beneath the western ridge at ground level, with no ladders or drops.
 // No environment downloads, renderer changes, or new gameplay/navigation rules.
 export const WORLD_SETTINGS = {
-  seed: 19990914, size: 96, spawn: [4, 1.75, 35], spawnYaw: 0,
+  seed: 19990914, spawn: [4, 1.75, 35], spawnYaw: 0,
   sky: { top: 0x739dbd, mid: 0xb6cbd5, horizon: 0xe4dfcd, fogColor: 0xc4c7b3, fogNear: 70, fogFar: 185 },
   lighting: {
     hemisphereSky: 0xd8e7f1, hemisphereGround: 0x777151, hemisphereIntensity: 1.65,
@@ -55,11 +55,10 @@ export function createWorld({ THREE, scene }) {
     metal: standard(0x545b53, { roughness: 0.72, metalness: 0.4 }),
     zinc: standard(0x9ba398, { roughness: 0.62, metalness: 0.38 }),
     dark: standard(0x343c39), glass: standard(0x506777, { roughness: 0.3, metalness: 0.32 }),
-    red: standard(0x914d3c), olive: standard(0x737b59), rust: standard(0x83583c),
+    olive: standard(0x737b59), rust: standard(0x83583c),
     leaf: standard(0x526246), leafLight: standard(0x6c7850), leafDark: standard(0x3c5040),
     sandbag: standard(0x9a916e), rubber: standard(0x303630), water: standard(0x668780, { roughness: 0.4, metalness: 0.2 }),
-    lamp: new THREE.MeshBasicMaterial({ color: 0xffe2a5, toneMapped: false }),
-    white: standard(0xd3cbb4)
+    lamp: new THREE.MeshBasicMaterial({ color: 0xffe2a5, toneMapped: false })
   };
   const world = {
     map: root, colliders, floorObjects,

@@ -102,6 +102,33 @@ test("all six available weapons fire and respawning bots refill an underrepresen
   assert.notEqual(bot.slot, original); assert.equal(bot.botAmmo, weapons[bot.slot].magazineSize);
 });
 
+test("shotgun tracers reuse each pellet's wall intersection and range", () => {
+  const wallDistances = [8, Infinity, 3, 0, 200, 42];
+  const expectedEnds = [], damageLimits = [];
+  let shot;
+  const match = matchWith({ maxPlayers: 2, defaultWeaponSlot: 4 }, {
+    wallDistance(origin, ray) {
+      const distance = wallDistances[expectedEnds.length];
+      const endpoint = new THREE.Vector3(...origin).addScaledVector(new THREE.Vector3(...ray), Math.min(160, distance));
+      expectedEnds.push(endpoint.toArray());
+      return distance;
+    },
+    onShot(effect) { shot = effect; }
+  });
+  match.startRound();
+  const target = bots(match)[0];
+  target.protected = false;
+  match.hooks.hitboxes.trace = (_origin, _ray, _players, _shooter, limit) => {
+    damageLimits.push(limit);
+    return damageLimits.length === 1 ? { id: target.id, distance: 2 } : null;
+  };
+  fire(match);
+  assert.deepEqual(damageLimits, wallDistances);
+  assert.equal(expectedEnds.length, wallDistances.length);
+  assert.deepEqual(shot.tracerEnds, expectedEnds);
+  assert.equal(target.hp, 100 - weapons[4].damage);
+});
+
 test("grenade impacts credit the shooter and preserve self damage and spawn protection", () => {
   const match = matchWith({ maxPlayers: 2, defaultWeaponSlot: 6, weaponSlots: [6], protectionMs: 500, respawnMs: 300 }, { weapons: { 6: { ...weapons[6], damage: 160 } } });
   match.startRound(); const bot = bots(match)[0];

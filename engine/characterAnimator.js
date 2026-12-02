@@ -42,7 +42,6 @@ export function createCharacterAnimator(model, sampler, asset = {}) {
   let grounded = true, fire = null, landing = null, reload = null;
   let forward = 0, sideways = 0, pitch = 0, aimYaw = 0;
   const poseParameters = { ...asset.poseParameters };
-  const state = { sequence: set.idle, holdType, speed: 0, playbackRate: 1, cycle: 0, parameters: poseParameters, overlays: [] };
   const currentPose = sampler.createPose(), otherPose = sampler.createPose(), transitionPose = sampler.createPose();
   function copyTransition(pose) {
     for (let i = 0; i < pose.length; i++) {
@@ -143,10 +142,9 @@ export function createCharacterAnimator(model, sampler, asset = {}) {
     sampler.autoplay?.apply(bindings, mixer.time, poseParameters);
     if (blend === 1) transition = null;
     lastPose = pose;
-    Object.assign(state, { sequence, holdType, speed, playbackRate: rate, cycle, crouch, overlays: overlays.map(layer => layer.name) });
   }
   update(0);
-  return { mixer, state, setHoldType, trigger, update,
+  return { mixer, setHoldType, trigger, update,
     snap(input) { lastPose = transition = sequence = null; blend = 1; update(0, input); },
     dispose() { mixer.stopAllAction(); mixer.uncacheRoot(model); lastPose = transition = null; } };
 }

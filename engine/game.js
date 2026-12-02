@@ -1,5 +1,4 @@
 import { importEngine } from "./importEngine.js";
-import { shotDirections } from "./rules.js";
 import { createMatchActors } from "./actors.js";
 import { createPlayerHitboxes } from "./hitboxes.js";
 
@@ -244,8 +243,8 @@ export async function createGame(hooks, config) {
       if (d < 65) sounds.playShoot(assets.weaponSlots.find(s => s.id === shot.slot).asset, Math.max(.02, .22 * (1 - d / 65)));
     }
     if (gun.projectile) return;
-    for (const dir of shotDirections(shot.direction, gun.spread, gun.pellets, shot.seed)) {
-      const end = new THREE.Vector3(...shot.origin).addScaledVector(new THREE.Vector3(...dir), Math.min(160, wallDistance(shot.origin, dir)));
+    for (const endpoint of shot.tracerEnds) {
+      const end = new THREE.Vector3(...endpoint);
       const start = new THREE.Vector3(...shot.origin);
       const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([start, end]), new THREE.LineBasicMaterial({ color: 0xffdf93, transparent: true, opacity: .7 }));
       // Resolve the muzzle after this frame's animation and camera transforms.
