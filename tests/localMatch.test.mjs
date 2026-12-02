@@ -102,43 +102,83 @@ test("all six available weapons fire and respawning bots refill an underrepresen
   assert.notEqual(bot.slot, original); assert.equal(bot.botAmmo, weapons[bot.slot].magazineSize);
 });
 
-test("shotgun tracers reuse each pellet's wall intersection and range", () => {
+test("a shotgun volley shares its wall checks with tracers, blood and debris", () => {
   const wallDistances = [8, Infinity, 3, 0, 200, 42];
-  const expectedEnds = [], damageLimits = [];
-  let shot;
+  const expectedEnds = [], damageLimits = [], impacts = [];
+  const normal = [0, 1, 0];
+  let shot, hitPoint;
   const match = matchWith({ maxPlayers: 2, defaultWeaponSlot: 4 }, {
-    wallDistance(origin, ray) {
+    wallDistance(origin, ray, range, surface) {
       const distance = wallDistances[expectedEnds.length];
       const endpoint = new THREE.Vector3(...origin).addScaledVector(new THREE.Vector3(...ray), Math.min(160, distance));
       expectedEnds.push(endpoint.toArray());
+      if (distance <= range) Object.assign(surface, { point: endpoint.toArray(), normal });
       return distance;
     },
-    onShot(effect) { shot = effect; }
+    onShot(effect) { shot = effect; },
+    onImpact(effect) { impacts.push(effect); }
   });
   match.startRound();
   const target = bots(match)[0];
   target.protected = false;
-  match.hooks.hitboxes.trace = (_origin, _ray, _players, _shooter, limit) => {
+  match.hooks.hitboxes.trace = (origin, ray, _players, _shooter, limit) => {
     damageLimits.push(limit);
-    return damageLimits.length === 1 ? { id: target.id, distance: 2 } : null;
+    if (damageLimits.length !== 1) return null;
+    hitPoint = new THREE.Vector3(...origin).addScaledVector(new THREE.Vector3(...ray), 2).toArray();
+    return { id: target.id, distance: 2, point: hitPoint };
   };
   fire(match);
   assert.deepEqual(damageLimits, wallDistances);
   assert.equal(expectedEnds.length, wallDistances.length);
   assert.deepEqual(shot.tracerEnds, expectedEnds);
   assert.equal(target.hp, 100 - weapons[4].damage);
+  assert.deepEqual(impacts.map(i => i.type), ["blood", "surface", "surface", "surface"]);
+  assert.deepEqual(impacts[0].point, hitPoint);
+  assert.deepEqual(impacts.slice(1), [2, 3, 5].map(i => ({ type: "surface", point: expectedEnds[i], normal })));
+});
+
+test("a protected body blocks debris and only damaging pellets produce blood", () => {
+  const impacts = [];
+  const match = matchWith({ maxPlayers: 2, defaultWeaponSlot: 4 }, {
+    wallDistance(_origin, _ray, _range, surface) {
+      Object.assign(surface, { point: [0, 1, -8], normal: [0, 0, 1] });
+      return 8;
+    },
+    onImpact(effect) { impacts.push(effect); }
+  });
+  match.startRound();
+  const human = match.me, bot = bots(match)[0], point = [0, 1, -2];
+  match.hooks.hitboxes.trace = (_origin, _ray, _players, shooter) =>
+    ({ id: shooter === human.id ? bot.id : human.id, distance: 2, point, headshot: true });
+  fire(match);
+  assert.deepEqual(impacts, []);
+  assert.equal(bot.hp, 100);
+  bot.slot = 4;
+  human.hp = 1;
+  match.resolveShot(bot, { direction: [0, 0, -1], slot: 4, seed: 1 });
+  assert.equal(human.hp, 0);
+  assert.equal(impacts.length, 1);
+  assert.equal(impacts[0].type, "blood");
+  assert.deepEqual(impacts[0].point, point);
+  assert.equal(impacts[0].headshot, true);
 });
 
 test("grenade impacts credit the shooter and preserve self damage and spawn protection", () => {
-  const match = matchWith({ maxPlayers: 2, defaultWeaponSlot: 6, weaponSlots: [6], protectionMs: 500, respawnMs: 300 }, { weapons: { 6: { ...weapons[6], damage: 160 } } });
+  const impacts = [];
+  const match = matchWith({ maxPlayers: 2, defaultWeaponSlot: 6, weaponSlots: [6], protectionMs: 500, respawnMs: 300 }, {
+    weapons: { 6: { ...weapons[6], damage: 160 } }, onImpact(effect) { impacts.push(effect); }
+  });
   match.startRound(); const bot = bots(match)[0];
   match.hooks.hitboxes.trace = () => ({ id: bot.id, distance: 0 });
   fire(match); match.tick(100); assert.equal(bot.hp, 100);
+  assert.deepEqual(impacts, []);
   match.tick(1500); match.hooks.hitboxes.samples = id => id === match.me.id ? [[...match.me.p]] : [];
   fire(match); match.tick(100);
   assert.equal(bot.hp, 0); assert.equal(match.me.hp, 0); assert.equal(match.me.kills, 1);
   assert(match.state.feed.some(f => f.killer === match.me.name && f.victim === bot.name));
   assert(match.state.feed.some(f => f.killer === "Explosion" && f.victim === match.me.name));
+  assert.deepEqual(impacts.map(i => i.type), ["blood", "blood"]);
+  assert.deepEqual(impacts.map(i => i.point), [match.me.death.point, bot.death.point]);
 });
 
 test("bots run, walk and stop at player speeds and respect blocked sight and reloads", () => {

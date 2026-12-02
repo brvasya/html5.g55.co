@@ -1,5 +1,5 @@
 import { RULES } from "./config.js";
-import { cleanName, shotDirections } from "./rules.js";
+import { cleanName, HITSCAN_RANGE, shotDirections } from "./rules.js";
 import { getProjectileSettings } from "./projectiles.js";
 import { launchProjectile, advanceProjectile, explosionHits } from "./projectileSimulation.js";
 import { chooseBotNames, chooseBotWeapon, createBotBrain, stepBot } from "./bots.js";
@@ -93,6 +93,13 @@ export class LocalMatch {
     this.state.feed = this.state.feed.slice(-5);
   }
 
+  damagePlayer(target, attacker, impact) {
+    if (target.hp <= 0 || (target.protected && this.now - target.protectedAt < this.rules.protectionMs)) return;
+    if (impact.damage >= target.hp) this.kill(target, attacker, impact.headshot, impact);
+    else target.hp -= impact.damage;
+    this.hooks.onImpact?.({ type: "blood", ...impact });
+  }
+
   fire(shot) {
     if (!this.playing || this.me.hp <= 0 || this.me.life !== shot.life) return;
     this.resolveShot(this.me, shot);
@@ -116,21 +123,21 @@ export class LocalMatch {
       // Resolve the whole volley before applying damage: a lethal early pellet
       // must not make later pellets pass through that body onto the wall.
       const hits = shotDirections(direction, gun.spread, gun.pellets, data.seed).map(ray => {
-        const wall = this.hooks.wallDistance(origin, ray);
-        const distance = Math.min(160, wall);
+        const surface = this.hooks.onImpact && { type: "surface" };
+        const wall = this.hooks.wallDistance(origin, ray, HITSCAN_RANGE, surface);
+        const distance = Math.min(HITSCAN_RANGE, wall);
         tracerEnds.push(origin.map((value, i) => value + ray[i] * distance));
-        return { ray, hit: this.hooks.hitboxes.trace(origin, ray, this.state.players, shooter.id, wall) };
+        return { ray, surface, hit: this.hooks.hitboxes.trace(origin, ray, this.state.players, shooter.id, wall) };
       });
-      for (const { ray, hit } of hits) {
-        if (!hit) continue;
-        const target = this.state.players[hit.id];
-        if (target.hp <= 0) continue;
-        if (target.protected && this.now - target.protectedAt < this.rules.protectionMs) continue;
-        const damage = gun.damage * (hit.headshot ? 2 : 1);
-        if (damage >= target.hp) this.kill(target, shooter, hit.headshot, {
-          point: origin.map((n, i) => n + ray[i] * hit.distance), direction: [...ray], damage
-        });
-        else target.hp -= damage;
+      for (const { ray, surface, hit } of hits) {
+        if (hit) {
+          this.damagePlayer(this.state.players[hit.id], shooter, {
+            point: hit.point ?? origin.map((n, i) => n + ray[i] * hit.distance), direction: ray,
+            damage: gun.damage * (hit.headshot ? 2 : 1), headshot: hit.headshot, pellets: gun.pellets
+          });
+        } else if (surface?.point) {
+          this.hooks.onImpact(surface);
+        }
       }
     }
     const effect = { actor: shooter.id, life: shooter.life, origin, direction, slot: data.slot, seed: data.seed, tracerEnds };
@@ -158,12 +165,9 @@ export class LocalMatch {
       this.state.explosions.push({ id: projectile.id, p: impact.p, radius: projectile.radius, at: this.now });
       const owner = this.state.players[projectile.actor];
       for (const hit of explosionHits(projectile, impact, this.state.players, this.hooks.wallDistance, this.hooks.hitboxes)) {
-        const target = hit.player, self = target === owner;
-        if (target.protected && (this.now - target.protectedAt) < this.rules.protectionMs) continue;
-        if (hit.damage >= target.hp) this.kill(target, self ? null : owner, false, {
+        this.damagePlayer(hit.player, hit.player === owner ? null : owner, {
           point: hit.point, direction: hit.direction, damage: hit.damage, cause: "Explosion"
         });
-        else target.hp -= hit.damage;
       }
     }
     this.state.projectiles = remaining;

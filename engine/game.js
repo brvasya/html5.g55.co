@@ -1,6 +1,7 @@
 import { importEngine } from "./importEngine.js";
 import { createMatchActors } from "./actors.js";
 import { createPlayerHitboxes } from "./hitboxes.js";
+import { HITSCAN_RANGE } from "./rules.js";
 
 const MAX_RENDER_PIXELS = 1280 * 720;
 
@@ -8,12 +9,12 @@ export async function createGame(hooks, config) {
   const { assets, rules } = config;
   const [THREE, { createPlayer }, { createWeaponSystem }, { createMapWorld }, { createHud },
     { createSounds }, { createTouchControls }, { createPlayerSpawns }, { createProjectiles },
-    { createCharacterPreview }, { createWorldMuzzleFlashes }] = await Promise.all([
+    { createCharacterPreview }, { createWorldMuzzleFlashes }, { createImpactParticles }] = await Promise.all([
     importEngine("vendor/three.module.js"), importEngine("player.js"), importEngine("weapon.js"),
     importEngine("mapManager.js"), importEngine("hud.js"), importEngine("sounds.js"), importEngine("touchControls.js"),
     importEngine("spawnPoints.js"), importEngine("projectiles.js"),
     importEngine("characterPreview.js"),
-    importEngine("muzzleFlash.js")
+    importEngine("muzzleFlash.js"), importEngine("impactParticles.js")
   ]);
   hooks.progress?.(5);
   const scene = new THREE.Scene(), weaponScene = new THREE.Scene();
@@ -35,11 +36,13 @@ export async function createGame(hooks, config) {
   const weapons = Object.fromEntries(assets.weaponSlots.map(s => [s.id, { ...s.asset.behavior }]));
   const projectiles = createProjectiles({ THREE, scene });
   const muzzleEffects = createWorldMuzzleFlashes({ THREE, scene, capacity: rules.maxPlayers - 1 });
+  const impacts = createImpactParticles({ THREE, scene });
   const seenExplosions = new Set();
   let projectileRound = null;
   const traces = [];
   const tracerStart = new THREE.Vector3();
   const raycaster = new THREE.Raycaster(), origin = new THREE.Vector3(), direction = new THREE.Vector3();
+  const wallNormal = new THREE.Vector3(), normalMatrix = new THREE.Matrix3(), instanceMatrix = new THREE.Matrix4();
   let ready = false, paused = true, inMatch = false, local = null, localLife = -1;
   let scoped = false, arena, actors, hitboxes;
   let mapLoad = Promise.resolve(), mapLoadId = 0;
@@ -77,6 +80,7 @@ export async function createGame(hooks, config) {
     await loadMap(world.mapId);
     hooks.progress?.(99);
   } catch (error) {
+    impacts.dispose();
     sounds.dispose();
     throw error;
   } finally {
@@ -116,7 +120,7 @@ export async function createGame(hooks, config) {
     if (!config.maps.items.some(m => m.id === id)) throw new Error("Unknown map.");
     local = null; localLife = -1;
     actors.clear(); hitboxes.clear();
-    clearTraces();
+    clearShotEffects();
     projectiles.clear(); seenExplosions.clear(); projectileRound = null;
     if (world.mapId !== id) await world.selectMap(id);
     scene.updateMatrixWorld(true);
@@ -132,11 +136,24 @@ export async function createGame(hooks, config) {
     if (!point) return null;
     return { p: [point.x, point.y + rules.playerHeight, point.z], yaw: arena.facing(point) };
   }
-  function wallDistance(p, d, maxDistance = 160) {
+  function wallDistance(p, d, maxDistance = HITSCAN_RANGE, surface) {
     origin.fromArray(p); direction.fromArray(d);
     raycaster.set(origin, direction); raycaster.near = 0; raycaster.far = maxDistance;
     const hit = raycaster.intersectObjects(world.colliders, false)[0];
-    return hit?.face ? hit.distance : Infinity;
+    if (!hit?.face) return Infinity;
+    // Only hitscan impacts need the contact. Sight and projectile queries use distance alone.
+    if (surface) {
+      let matrix = hit.object.matrixWorld;
+      if (hit.instanceId != null) {
+        hit.object.getMatrixAt(hit.instanceId, instanceMatrix);
+        matrix = instanceMatrix.premultiply(matrix);
+      }
+      wallNormal.copy(hit.face.normal).applyNormalMatrix(normalMatrix.getNormalMatrix(matrix));
+      if (wallNormal.dot(direction) > 0) wallNormal.negate();
+      surface.point = hit.point.toArray();
+      surface.normal = wallNormal.toArray();
+    }
+    return hit.distance;
   }
   function label(name) {
     const canvas = document.createElement("canvas"); canvas.width = 256; canvas.height = 48;
@@ -160,7 +177,7 @@ export async function createGame(hooks, config) {
     const me = state.players[hooks.localId];
     actors.sync(state.players);
     if (projectileRound !== state.round) {
-      clearTraces();
+      clearShotEffects();
       projectiles.clear(); seenExplosions.clear(); projectileRound = state.round;
     }
     projectiles.sync(state.projectiles);
@@ -278,7 +295,8 @@ export async function createGame(hooks, config) {
       }
     }
   }
-  function clearTraces() {
+  function clearShotEffects() {
+    impacts.clear();
     for (const { line } of traces) { line.removeFromParent(); line.geometry.dispose(); line.material.dispose(); }
     traces.length = 0;
   }
@@ -302,6 +320,7 @@ export async function createGame(hooks, config) {
     actors.update(delta);
     muzzleEffects.update(delta);
     projectiles.update(delta);
+    impacts.update(delta);
     hud.update({ ...weapon.getHudState(), health: local?.hp ?? 100, timer: hooks.timerText() });
     hud.setCrosshairVisible(local?.hp > 0 && !hooks.isEnded());
     const originalPitch = camera.rotation.x;
@@ -345,7 +364,8 @@ export async function createGame(hooks, config) {
     const slots = assets.weaponSlots.map(s => s.id), index = slots.indexOf(current);
     switchWeapon(slots[(index + (e.deltaY > 0 ? 1 : slots.length - 1)) % slots.length]);
   }, { passive: false });
-  return { weapons, hitboxes, spawn, wallDistance, setState, setAppearance, showShot, loadMap, capture, setPaused, toggleSound,
+  return { weapons, hitboxes, spawn, wallDistance, setState, setAppearance, showShot, showImpact: impacts.showImpact,
+    loadMap, capture, setPaused, toggleSound,
     botRoute: (from, to) => arena.route(from, to),
     appearanceSchema: actors.appearanceSchema,
     createCharacterPreview(container) {
@@ -361,7 +381,7 @@ export async function createGame(hooks, config) {
       return { ...player.getPose(), slot: status.weaponSlot, motion, life: localLife };
     },
     enterMatch() { inMatch = true; localLife = -1; },
-    leaveMatch() { inMatch = false; local = null; localLife = -1; setPaused(true); sounds.stopAll(); actors.clear(); hitboxes.clear(); projectiles.clear(); clearTraces(); seenExplosions.clear(); projectileRound = null; world.resetPlayer(player); },
-    dispose() { cancelAnimationFrame(frame); sounds.dispose(); previews.forEach(preview => preview.dispose()); clearTraces(); actors.dispose(); hitboxes.clear(); muzzleEffects.dispose(); projectiles.dispose(); renderer.dispose(); renderer.domElement.remove(); }
+    leaveMatch() { inMatch = false; local = null; localLife = -1; setPaused(true); sounds.stopAll(); actors.clear(); hitboxes.clear(); projectiles.clear(); clearShotEffects(); seenExplosions.clear(); projectileRound = null; world.resetPlayer(player); },
+    dispose() { cancelAnimationFrame(frame); sounds.dispose(); previews.forEach(preview => preview.dispose()); clearShotEffects(); actors.dispose(); hitboxes.clear(); muzzleEffects.dispose(); projectiles.dispose(); impacts.dispose(); renderer.dispose(); renderer.domElement.remove(); }
   };
 }

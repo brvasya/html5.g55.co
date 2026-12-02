@@ -1,5 +1,7 @@
 export const cleanName = value => String(value || "Player").replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, 20) || "Player";
 
+export const HITSCAN_RANGE = 160;
+
 export function shotDirections(direction, spread, pellets, seed) {
   let s = seed >>> 0;
   const random = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296 - .5; };

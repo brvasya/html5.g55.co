@@ -120,7 +120,7 @@ export async function startGame(definition, preloader = createPreloader()) {
         const name = cleanName(ui.Name.value); ui.Name.value = name; save("name", name);
         match = new LocalMatch(config, { appearanceSchema: game.appearanceSchema, hitboxes: game.hitboxes,
           weapons: game.weapons, spawn: game.spawn, wallDistance: game.wallDistance, botRoute: game.botRoute,
-          onState: updateState, onShot: game.showShot }, { name, map: ui.Map.value, appearance: customization.value });
+          onState: updateState, onShot: game.showShot, onImpact: game.showImpact }, { name, map: ui.Map.value, appearance: customization.value });
         game.enterMatch(); void loadRound(match);
       }
       status(); menu(false);

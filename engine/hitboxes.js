@@ -4,6 +4,7 @@ import { createCharacterHitboxes } from "./characterHitboxes.js";
 import { updateSourceProceduralBones } from "./SourceProcedural.js";
 import { normalizeAppearance, sameAppearance } from "./bodygroups.js";
 import { playerEyeHeight } from "./playerStance.js";
+import { HITSCAN_RANGE } from "./rules.js";
 
 // Dedicated, unrendered collision rigs. Interpolation, menus, hidden local models and
 // ragdoll disposal cannot move or freeze the authoritative collision skeletons.
@@ -56,9 +57,9 @@ export function createPlayerHitboxes({ models, appearanceSchema, weaponSlots, ru
   }
   return {
     sync,
-    trace(origin, direction, players, shooter, maxDistance = 160) {
+    trace(origin, direction, players, shooter, maxDistance = HITSCAN_RANGE) {
       ray.origin.fromArray(origin); ray.direction.fromArray(direction);
-      let hit = null, nearest = Math.min(160, maxDistance);
+      let hit = null, nearest = Math.min(HITSCAN_RANGE, maxDistance);
       for (const [id, rig] of rigs) {
         const player = players[id];
         if (id === shooter || !player || player.hp <= 0 || player.life !== rig.life) continue;
