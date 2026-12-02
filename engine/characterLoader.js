@@ -7,7 +7,7 @@ import { createCharacterAnimator } from "./characterAnimator.js";
 
 export { createCharacterAnimator };
 
-// Visible players and host collision rigs must use identical bodygroup selection,
+// Visible players and collision rigs must use identical bodygroup selection,
 // native axis conversion, scale and initial animation pose.
 export function createCharacterInstance(template, asset, bodygroups, height = 1.9) {
   const model = clone(template.scene);

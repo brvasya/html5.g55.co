@@ -537,7 +537,7 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
   return {
     velocity,
     inputState,
-    // Network positions are stance-adjusted eye positions without camera bob.
+    // Gameplay positions are stance-adjusted eye positions without camera bob.
     // Replicas and hitboxes subtract the same eye height to recover the feet.
     getPose() { return { p: [camera.position.x, baseCameraY - config.playerHeight + eyeHeight(), camera.position.z], yaw, pitch }; },
     getMotion() { return { velocity: [velocity.x, verticalVelocity, velocity.z],

@@ -1,6 +1,5 @@
 
-// Multiplayer grenade settings and cosmetic replicas. Collision and damage
-// are resolved by the Photon master in projectileSimulation.js.
+// Grenade presentation. The match simulation resolves collision and damage.
 export function getProjectileSettings(behavior = {}) {
   const type = behavior.projectile;
   if (type !== "grenade") return null;
@@ -19,7 +18,7 @@ export function getProjectileSettings(behavior = {}) {
 export function createProjectiles({ THREE, scene }) {
   const MAX_PROJECTILES = 48;
   const MAX_PARTICLES = 240;
-  const networkProjectiles = new Map();
+  const visibleProjectiles = new Map();
   const particles = [];
   const particlePool = [];
   const root = new THREE.Group();
@@ -85,23 +84,22 @@ export function createProjectiles({ THREE, scene }) {
     if (projectile.settings.type === "grenade") mesh.rotateX(projectile.age * 9);
   }
 
-  // Multiplayer supplies host-simulated poses. These replicas never trace
-  // collisions or call onExplode; only replicated blasts create their effects.
-  function syncNetwork(states = []) {
+  // Interpolate between simulation steps for smooth flight and trails.
+  function sync(states = []) {
     const ids = new Set(states.map(state => state.id));
-    for (const [id, projectile] of networkProjectiles) if (!ids.has(id)) {
-      root.remove(projectile.mesh); networkProjectiles.delete(id);
+    for (const [id, projectile] of visibleProjectiles) if (!ids.has(id)) {
+      root.remove(projectile.mesh); visibleProjectiles.delete(id);
     }
     for (const state of states) {
       if (!templates[state.type]) continue;
-      let projectile = networkProjectiles.get(state.id);
+      let projectile = visibleProjectiles.get(state.id);
       if (!projectile) {
-        if (networkProjectiles.size >= MAX_PROJECTILES) break;
+        if (visibleProjectiles.size >= MAX_PROJECTILES) break;
         const mesh = templates[state.type].clone(true);
-        mesh.name = `NetworkLauncherProjectile ${state.id}`; root.add(mesh);
+        mesh.name = `LauncherProjectile ${state.id}`; root.add(mesh);
         projectile = { mesh, settings: { type: state.type }, position: new THREE.Vector3(...state.p),
           target: new THREE.Vector3(), velocity: new THREE.Vector3(), trailDistance: 0 };
-        networkProjectiles.set(state.id, projectile);
+        visibleProjectiles.set(state.id, projectile);
       }
       projectile.target.fromArray(state.p); projectile.velocity.fromArray(state.v);
       projectile.gravity = state.gravity; projectile.age = state.age; projectile.lag = 0;
@@ -109,8 +107,8 @@ export function createProjectiles({ THREE, scene }) {
     }
   }
 
-  function updateNetwork(delta) {
-    for (const projectile of networkProjectiles.values()) {
+  function updateMeshes(delta) {
+    for (const projectile of visibleProjectiles.values()) {
       projectile.lag = Math.min(.12, projectile.lag + delta); projectile.age += delta;
       nextPosition.copy(projectile.target).addScaledVector(projectile.velocity, projectile.lag);
       nextPosition.y -= .5 * projectile.gravity * projectile.lag ** 2;
@@ -123,7 +121,7 @@ export function createProjectiles({ THREE, scene }) {
   function update(delta) {
     if (disposed || !Number.isFinite(delta) || delta <= 0) return;
     delta = Math.min(delta, 0.1);
-    updateNetwork(delta);
+    updateMeshes(delta);
     updateParticles(delta);
     lightLife = Math.max(0, lightLife - delta);
     light.intensity = lightLife > 0 ? 95 * Math.pow(lightLife / 0.18, 2) : 0;
@@ -209,8 +207,8 @@ export function createProjectiles({ THREE, scene }) {
   }
 
   function clear({ effects = true } = {}) {
-    for (const projectile of networkProjectiles.values()) root.remove(projectile.mesh);
-    networkProjectiles.clear();
+    for (const projectile of visibleProjectiles.values()) root.remove(projectile.mesh);
+    visibleProjectiles.clear();
     if (effects) {
       while (particles.length) recycleParticle(particles.length - 1);
       lightLife = 0;
@@ -230,6 +228,5 @@ export function createProjectiles({ THREE, scene }) {
     disposed = true;
   }
 
-  return { update, clear, dispose, syncNetwork, showExplosion: spawnExplosion,
-    get networkCount() { return networkProjectiles.size; } };
+  return { update, clear, dispose, sync, showExplosion: spawnExplosion };
 }

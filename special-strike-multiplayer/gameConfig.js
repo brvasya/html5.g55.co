@@ -19,20 +19,16 @@ weaponSlots: [
 { id: 6, asset: LAUNCHER }
 ]
 };
-const GAME_TITLE = "Special Strike Multiplayer";
-const GAME_ID = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(GAME_TITLE))), byte => byte.toString(16).padStart(2, "0")).join("").slice(0, 32);
+const GAME_TITLE = "Special Strike";
+// Keep saved names and model selections from the original release.
+const GAME_ID = "e1ec2c8ee2c044871e6bf0e3c4c7f309";
 
 export const GAME_CONFIG = {
   id: GAME_ID,
   title: GAME_TITLE,
   baseUrl: import.meta.url,
   storagePrefix: `${GAME_ID}:`,
-  ui: { heading: ["Special Strike", "Multiplayer"], font: "./assets/font.woff2", moreGamesUrl: `https://g55.co/?utm_source=moreGamesButton&utm_medium=${encodeURIComponent(GAME_TITLE)}` },
-  photon: {
-    appId: "691099e1-5281-44f0-88c1-5dce00571f34",
-    appVersion: GAME_ID,
-    defaultRegion: "us"
-  },
+  ui: { heading: ["Special", "Strike"], font: "./assets/font.woff2", moreGamesUrl: `https://g55.co/?utm_source=moreGamesButton&utm_medium=${encodeURIComponent(GAME_TITLE)}` },
   rules: { maxPlayers: 8, defaultWeaponSlot: 3, roundMs: 300000, scoreLimit: 20 },
   sounds: { jump: "./assets/sounds/jump.ogg", death: "./assets/sounds/death.ogg", hit: "./assets/sounds/damage.ogg" },
   maps: {

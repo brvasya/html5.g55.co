@@ -1,7 +1,7 @@
 import * as THREE from "./vendor/three.module.js";
 import { crouchAmount } from "./playerStance.js";
 
-// Native Source sequences drive all multiplayer players and previews. Each
+// Native Source sequences drive players, bots and previews. Each
 // player owns its cycles, transitions and bones while sharing the raw bank.
 export function createCharacterAnimator(model, sampler, asset = {}) {
   if (!sampler) throw new Error("Player animation requires a native Source sequence bank.");

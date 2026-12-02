@@ -1,9 +1,5 @@
 import { PLAYER_DEFAULTS } from "./config.js";
 
-export const BOT_SUFFIX = " (bot)";
-// Older clients require this literal name in the snapshot's player record.
-export const BOT_NAME = "Player" + BOT_SUFFIX;
-const FIRST_BOT_ID = 0x40000000;
 const CALLSIGNS = [
   "Atlas", "Beacon", "Blaze", "Bolt", "Cinder", "Comet", "Dash", "Delta",
   "Drift", "Echo", "Ember", "Falcon", "Finch", "Flint", "Fox", "Frost",
@@ -11,24 +7,13 @@ const CALLSIGNS = [
   "Onyx", "Orbit", "Raven", "Reef", "Rook", "Sable", "Vega", "Wren"
 ];
 
-export function roomRoster(members, players, capacity) {
-  const roster = new Map(members.map(member => [member.id, member]));
-  if (!members.some(({ id }) => players[id]?.ready && !players[id].bot)) return roster;
-  for (let id = FIRST_BOT_ID; roster.size < capacity; id++) {
-    if (!roster.has(id)) {
-      const previous = players[id];
-      roster.set(id, { id, name: previous?.bot ? previous.name : BOT_NAME, bot: true });
-    }
-  }
-  const used = new Set(Array.from(roster.values(), p => String(p.name || "").trim().toLowerCase().replace(/ \(bot\)$/, "")));
-  const available = CALLSIGNS.filter(name => !used.has(name.toLowerCase()));
-  for (const p of roster.values()) {
-    if (p.bot && p.name === BOT_NAME) {
-      const index = Math.floor(Math.random() * available.length);
-      p.name = available.splice(index, 1)[0] + BOT_SUFFIX;
-    }
-  }
-  return roster;
+export function chooseBotNames(playerName, count) {
+  const human = playerName.trim().toLowerCase().replace(/ \(bot\)$/, "");
+  const pool = CALLSIGNS.filter(name => name.toLowerCase() !== human);
+  return Array.from({ length: count }, () => {
+    const index = Math.floor(Math.random() * pool.length);
+    return pool.splice(index, 1)[0] + " (bot)";
+  });
 }
 
 export function chooseBotWeapon(slots, activePlayers, previousSlot) {
@@ -77,7 +62,7 @@ function walkPath(bot, brain, distance) {
 
 export function stepBot(bot, brain, contenders, dt, hooks, gun) {
   const motion = { velocity: [0, 0, 0], grounded: true, walking: bot.motion?.walking ?? true, reload: null };
-  bot.motion = motion; bot.seq++;
+  bot.motion = motion;
   brain.thinkIn -= dt; brain.routeIn -= dt; brain.fireIn -= dt;
   const reloadSeconds = 2 / (gun.reloadSpeed || 1);
   if (brain.reloadLeft > 0) {

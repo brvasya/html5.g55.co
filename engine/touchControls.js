@@ -118,7 +118,7 @@ export function createTouchControls(api) {
   }
 
   // A pointer-release action can change the UI before its compatibility click.
-  // Swallow that click even if it lands on a newly opened menu or chat button.
+  // Swallow that click even if it lands on a newly opened menu button.
   let suppressPointerClick = false;
   document.addEventListener("pointerdown", () => { suppressPointerClick = false; }, true);
   document.addEventListener("click", event => {
@@ -240,12 +240,7 @@ export function createTouchControls(api) {
     allowed: () => playable() && !reloadButton.disabled
   });
   bindPress(find("#touchJumpButton"), { start: () => api.jump() });
-  bindTap(find("#touchPauseButton"), () => { reset(); api.pause(); });
-  const chatButton = document.getElementById("mpChatButton");
-  if (chatButton) {
-    chatButton.onclick = null;
-    bindTap(chatButton, () => api.openChat());
-  }
+  bindTap(find("#touchPauseButton"), () => { reset(); api.pause(); }, () => visible && !pickerOpen);
   bindTap(weaponTrigger, () => setPickerOpen(!pickerOpen), () => available() && !api.getStatus().isReloading);
   bindTap(find(".touch-picker-backdrop"), () => setPickerOpen(false), () => available() && pickerOpen);
   bindTap(find(".touch-picker-close"), () => setPickerOpen(false), () => available() && pickerOpen);
@@ -278,7 +273,7 @@ export function createTouchControls(api) {
   }
 
   function update(delta = 0) {
-    const nextVisible = api.isActive() && !document.hidden;
+    const nextVisible = api.inMatch() && !document.hidden;
     if (nextVisible !== visible) {
       visible = nextVisible;
       root.classList.toggle("visible", visible);
@@ -289,7 +284,10 @@ export function createTouchControls(api) {
     const portrait = isPortrait();
     root.classList.toggle("portrait", portrait);
     document.body.classList.toggle("touch-portrait", portrait);
-    if (!visible) return;
+    const canPlay = api.isActive();
+    if (!canPlay && !root.classList.contains("menu-only")) { setPickerOpen(false); reset(); }
+    root.classList.toggle("menu-only", !canPlay);
+    if (!visible || !canPlay) return;
     const status = api.getStatus();
     crouchButton.classList.toggle("selected", Boolean(status.crouched));
     crouchButton.setAttribute("aria-pressed", String(Boolean(status.crouched)));

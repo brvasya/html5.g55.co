@@ -1,7 +1,7 @@
 import { importEngine } from "./importEngine.js";
 const { normalizeAppearance, randomAppearance, appearanceSchemaFor } = await importEngine("bodygroups.js");
 
-// Appearance controls live in the lobby. Every choice saves immediately and the
+// Appearance controls live in the menu. Every choice saves immediately and the
 // preview runs only while the menu and document are visible.
 export function createPlayerCustomization({ game, read, save, onChange }) {
   const $ = id => document.getElementById("mp" + id);

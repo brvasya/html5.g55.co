@@ -3,10 +3,9 @@ export function normalized(vector) {
   return length > 1e-8 ? vector.map(n => n / length) : [0, 1, 0];
 }
 
-// Pure host simulation. All state needed for a master handoff lives in the
-// room snapshot; rendering never determines impacts or damage.
+// Simulate impacts and splash damage against the current arena and player rigs.
 export function launchProjectile(id, shooter, slot, direction, gun, settings) {
-  return { id, actor: shooter.id, name: shooter.name, slot,
+  return { id, actor: shooter.id, slot,
     type: settings.type, p: [...shooter.p], v: direction.map(n => n * settings.speed),
     age: 0, gravity: settings.gravity, lifetime: settings.lifetime,
     radius: settings.radius, damage: gun.damage };
@@ -20,7 +19,7 @@ export function advanceProjectile(projectile, delta, players, wallDistance, hitb
     const distance = Math.hypot(...next.map((n, i) => n - from[i]));
     const direction = normalized(next.map((n, i) => n - from[i]));
     const wall = wallDistance(from, direction, distance);
-    const hit = hitboxes.trace(from, direction, players, projectile.ownerLeft ? null : projectile.actor, Math.min(distance + 1e-6, wall));
+    const hit = hitboxes.trace(from, direction, players, projectile.actor, Math.min(distance + 1e-6, wall));
     projectile.v[1] -= projectile.gravity * step;
     projectile.age += step; remaining -= step;
     if (hit || wall <= distance) {
@@ -39,7 +38,7 @@ export function advanceProjectile(projectile, delta, players, wallDistance, hitb
 export function explosionHits(projectile, impact, players, wallDistance, hitboxes) {
   const hits = [];
   for (const p of Object.values(players)) {
-    if (!p.ready || p.hp <= 0) continue;
+    if (p.hp <= 0) continue;
     let point = null, nearest = projectile.radius;
     if (impact.target === p.id) { point = [...impact.p]; nearest = 0; }
     else for (const sample of hitboxes.samples(p.id, impact.p)) {

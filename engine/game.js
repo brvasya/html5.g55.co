@@ -1,11 +1,11 @@
 import { importEngine } from "./importEngine.js";
 import { shotDirections } from "./rules.js";
-import { createMultiplayerActors } from "./actors.js";
+import { createMatchActors } from "./actors.js";
 import { createPlayerHitboxes } from "./hitboxes.js";
 
 const MAX_RENDER_PIXELS = 1280 * 720;
 
-export async function createMultiplayerGame(hooks, config) {
+export async function createGame(hooks, config) {
   const { assets, rules } = config;
   const [THREE, { createPlayer }, { createWeaponSystem }, { createMapWorld }, { createHud },
     { createSounds }, { createTouchControls }, { createPlayerSpawns }, { createProjectiles },
@@ -41,19 +41,20 @@ export async function createMultiplayerGame(hooks, config) {
   const traces = [];
   const tracerStart = new THREE.Vector3();
   const raycaster = new THREE.Raycaster(), origin = new THREE.Vector3(), direction = new THREE.Vector3();
-  let ready = false, paused = true, chatting = false, inRoom = false, local = null, localLife = -1;
+  let ready = false, paused = true, inMatch = false, local = null, localLife = -1;
   let scoped = false, arena, actors, hitboxes;
   let mapLoad = Promise.resolve(), mapLoadId = 0;
   let lastFrame = performance.now(), frame, viewPunch = 0;
   const lightPairs = [];
   const previews = new Set();
   const touch = createTouchControls({
-    isActive: () => inRoom && !paused && !chatting && local?.hp > 0 && !hooks.isEnded(),
+    inMatch: () => inMatch && !paused,
+    isActive: () => inMatch && !paused && local?.hp > 0 && !hooks.isEnded(),
     setMove: (x, y) => player.setTouchMove(x, y), setFire: active => { player.setFiring(active); if (active) fire(); },
     look: (x, y) => player.addLookDelta(x, y, scoped ? .2 : .72), jump: () => player.queueJump(),
     toggleCrouch: () => { if (active()) player.toggleCrouch(); },
     reload: () => reload(), toggleScope: () => secondary(!scoped), clearScope: () => secondary(false),
-    pause: () => hooks.pause(), openChat: () => hooks.openChat(), getWeapons: () => weapon.getWeaponList(),
+    pause: () => hooks.pause(), getWeapons: () => weapon.getWeaponList(),
     switchWeapon: slot => switchWeapon(slot), getStatus: () => ({ ...weapon.getHudState(),
       crouched: player.inputState.crouched,
       canScope: weapon.hasScope() || weapon.hasFlashlightAttachment(), scoped: scoped || weapon.isFlashlightActive(),
@@ -66,7 +67,7 @@ export async function createMultiplayerGame(hooks, config) {
     if (total > 0) hooks.progress?.(5 + loaded / total * 90);
   };
   try {
-    const models = createMultiplayerActors({ scene, world, asset: assets.character, weaponSlots: assets.weaponSlots,
+    const models = createMatchActors({ scene, world, asset: assets.character, weaponSlots: assets.weaponSlots,
       rules, localId: hooks.localId, makeLabel: label, muzzleEffects })
       .then(value => { actors = value; });
     await Promise.all([world.ready, weapon.preloadAll(), models,
@@ -113,7 +114,7 @@ export async function createMultiplayerGame(hooks, config) {
     return next;
   }
   async function prepareMap(id, token) {
-    if (!config.maps.items.some(m => m.id === id)) throw new Error("This room uses an unknown map.");
+    if (!config.maps.items.some(m => m.id === id)) throw new Error("Unknown map.");
     local = null; localLife = -1;
     actors.clear(); hitboxes.clear();
     clearTraces();
@@ -123,11 +124,12 @@ export async function createMultiplayerGame(hooks, config) {
     arena = createPlayerSpawns({ THREE, navigation: world.navigation, floorObjects: world.floorObjects,
       colliders: world.colliders, spawn: world.spawn, playerHeight: rules.playerHeight });
     lights(); world.resetPlayer(player);
+    lastFrame = performance.now();
     ready = token === mapLoadId;
   }
   function spawn(_id, others) {
     const point = arena.getSpawnPoint(others.map(p => new THREE.Vector3(...p.p)));
-    // The host retries a blocked respawn; never fall back onto an occupied start.
+    // Retry a blocked spawn on the next simulation step.
     if (!point) return null;
     return { p: [point.x, point.y + rules.playerHeight, point.z], yaw: arena.facing(point) };
   }
@@ -150,23 +152,19 @@ export async function createMultiplayerGame(hooks, config) {
     const sprite = new THREE.Sprite(material); sprite.position.y = 2.2; sprite.scale.set(2, .375, 1);
     return sprite;
   }
-  function poseActor(p) {
-    actors.pose(p);
-  }
   function setAppearance(appearance) {
     const index = actors.appearanceSchema.models.findIndex(entry => entry.model === appearance?.model);
     weapon.setHandsModel(Math.max(0, index));
   }
   function setState(state) {
     if (!ready) return;
-    const me = state.players[hooks.localId()];
-    actors.sync(state.phase === "loading" ? {} : Object.fromEntries(Object.entries(state.players)
-      .filter(([, p]) => p.loadedRound === state.round && (p.hp > 0 || p.death))));
+    const me = state.players[hooks.localId];
+    actors.sync(state.players);
     if (projectileRound !== state.round) {
       clearTraces();
       projectiles.clear(); seenExplosions.clear(); projectileRound = state.round;
     }
-    projectiles.syncNetwork(state.projectiles);
+    projectiles.sync(state.projectiles);
     for (const blast of state.explosions) {
       if (seenExplosions.has(blast.id)) continue;
       seenExplosions.add(blast.id);
@@ -191,20 +189,17 @@ export async function createMultiplayerGame(hooks, config) {
       local = { ...me };
     }
   }
-  function running(allowPicker = false) { return ready && inRoom && !paused && local?.hp > 0 && !hooks.isEnded() && !document.hidden && (allowPicker || !touch.isPickerOpen) && !touch.isPortrait(); }
-  function active(allowPicker = false) { return !chatting && running(allowPicker); }
-  function setChatting(value) {
-    chatting = value; player.clearMovement(); touch.reset(); secondary(false);
-    touch.update();
-    if (value && document.pointerLockElement) document.exitPointerLock();
-  }
+  function active(allowPicker = false) { return ready && inMatch && !paused && local?.hp > 0 && !hooks.isEnded() && !document.hidden && (allowPicker || !touch.isPickerOpen) && !touch.isPortrait(); }
   function setPaused(value) {
     paused = value; player.clearMovement(); touch.reset(); secondary(false);
-    if (value) chatting = false;
+    lastFrame = performance.now();
+    touch.update();
+    if (value) sounds.stopAll();
     if (value && document.pointerLockElement) document.exitPointerLock();
   }
   async function capture() {
     sounds.resume(true);
+    lastFrame = performance.now();
     if (touch.enabled) { paused = false; return true; }
     try {
       await renderer.domElement.requestPointerLock();
@@ -235,16 +230,16 @@ export async function createMultiplayerGame(hooks, config) {
     if (!shot.ok) { if (shot.reason === "empty") reload(); return; }
     const direction = camera.getWorldDirection(new THREE.Vector3()).toArray();
     const data = { direction, slot: shot.slot, seed: (Math.random() * 0x7fffffff) | 0, life: localLife };
-    sounds.playShoot(weapon.getCurrentAsset()); hud.setCrosshairFire(); viewPunch = .012;
-    showShot({ actor: hooks.localId(), origin: camera.position.toArray(), ...data }, true);
     hooks.fire(data);
     if (!shot.ammo) reload();
   }
-  function showShot(shot, predicted = false) {
-    if (!ready || (!predicted && shot.actor === hooks.localId())) return;
+  function showShot(shot) {
+    if (!ready) return;
     const gun = weapons[shot.slot]; if (!gun) return;
     actors.showShot(shot);
-    if (!predicted) {
+    if (shot.actor === hooks.localId) {
+      sounds.playShoot(weapon.getCurrentAsset()); hud.setCrosshairFire(); viewPunch = .012;
+    } else {
       const d = camera.position.distanceTo(new THREE.Vector3(...shot.origin));
       if (d < 65) sounds.playShoot(assets.weaponSlots.find(s => s.id === shot.slot).asset, Math.max(.02, .22 * (1 - d / 65)));
     }
@@ -263,7 +258,7 @@ export async function createMultiplayerGame(hooks, config) {
       const trace = traces[i], shot = trace.shot;
       if (shot) {
         tracerStart.fromArray(shot.origin);
-        if (shot.actor === hooks.localId()) {
+        if (shot.actor === hooks.localId) {
           if (!scoped && local?.hp > 0 && shot.life === localLife && shot.slot === weapon.getHudState().weaponSlot
               && weapon.getMuzzlePosition(tracerStart)) {
             // Match the viewmodel's screen position in the world camera while
@@ -291,18 +286,20 @@ export async function createMultiplayerGame(hooks, config) {
   function animate(now) {
     frame = requestAnimationFrame(animate);
     if (paused && now - lastFrame < 1000 / 30) return;
-    const delta = Math.min(.05, (now - lastFrame) / 1000); lastFrame = now;
+    const elapsedMs = Math.max(0, now - lastFrame); lastFrame = now;
+    const delta = Math.min(.05, elapsedMs / 1000);
     if (document.hidden) return;
-    // DOM loading/countdown UI must keep updating while rendering is suspended.
-    hooks.frame?.();
-    if (!ready) return;
-    // Chat blocks controls, while gravity, other players and the match continue.
-    const playing = running();
+    // Bots, round timers and the player's weapon advance on the same gameplay clock.
+    const rotate = inMatch && touch.isPortrait();
+    hooks.frame?.(paused || rotate ? 0 : delta * 1000);
+    if (!ready || (inMatch && paused)) return;
+    if (rotate) { touch.update(); return; }
+    const playing = active();
     player.update(delta, playing); world.update(delta, camera); touch.update(delta);
     if (playing && player.inputState.footstep) sounds.playFootstep(player.inputState.walking, player.inputState.speed01);
     if (playing && player.inputState.jumped) sounds.playJump();
     if (playing && player.inputState.mouseDown) fire();
-    weapon.update(delta, inRoom && local?.hp > 0 && !hooks.isEnded(), player.inputState);
+    weapon.update(delta, inMatch && local?.hp > 0 && !hooks.isEnded(), player.inputState);
     actors.update(delta);
     muzzleEffects.update(delta);
     projectiles.update(delta);
@@ -315,7 +312,7 @@ export async function createMultiplayerGame(hooks, config) {
     camera.updateMatrixWorld(true); weaponRoot.updateMatrixWorld(true); weaponCamera.updateMatrixWorld(true); weapon.syncWorldEffects();
     updateTraces(delta);
     renderer.clear(); renderer.render(scene, camera);
-    if (inRoom && local?.hp > 0 && !scoped) { renderer.clearDepth(); renderer.render(weaponScene, weaponCamera); }
+    if (inMatch && local?.hp > 0 && !scoped) { renderer.clearDepth(); renderer.render(weaponScene, weaponCamera); }
     camera.rotation.x = originalPitch;
   }
   window.addEventListener("resize", () => {
@@ -324,14 +321,13 @@ export async function createMultiplayerGame(hooks, config) {
     camera.aspect = weaponCamera.aspect = innerWidth / innerHeight;
     camera.updateProjectionMatrix(); weaponCamera.updateProjectionMatrix();
   });
-  document.addEventListener("pointerlockchange", () => { if (inRoom && !touch.enabled && !document.pointerLockElement && !paused && !chatting) hooks.pause(); });
-  document.addEventListener("visibilitychange", () => { if (document.hidden) { sounds.stopAll(); if (inRoom) hooks.pause(); } });
-  window.addEventListener("blur", () => { player.clearMovement(); });
+  document.addEventListener("pointerlockchange", () => { if (inMatch && !touch.enabled && !document.pointerLockElement && !paused) hooks.pause(); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { sounds.stopAll(); if (inMatch) hooks.pause(); } });
+  window.addEventListener("blur", () => { player.clearMovement(); if (inMatch && !paused) hooks.pause(); });
   document.addEventListener("keydown", e => {
-    if (chatting) return;
     if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) || e.target.isContentEditable) return;
-    if (e.code === "Tab" && inRoom && !paused) { e.preventDefault(); hooks.scores(true); return; }
-    if (e.code === "Escape" && inRoom && !paused) { hooks.pause(); return; }
+    if (e.code === "Tab" && inMatch && !paused) { e.preventDefault(); hooks.scores(true); return; }
+    if (e.code === "Escape" && inMatch && !paused) { hooks.pause(); return; }
     if (!active()) return;
     player.onKeyDown(e);
     if (e.code === "KeyR") reload();
@@ -350,7 +346,7 @@ export async function createMultiplayerGame(hooks, config) {
     const slots = assets.weaponSlots.map(s => s.id), index = slots.indexOf(current);
     switchWeapon(slots[(index + (e.deltaY > 0 ? 1 : slots.length - 1)) % slots.length]);
   }, { passive: false });
-  return { weapons, hitboxes, spawn, wallDistance, poseActor, setState, setAppearance, showShot, loadMap, capture, setPaused, setChatting, toggleSound,
+  return { weapons, hitboxes, spawn, wallDistance, setState, setAppearance, showShot, loadMap, capture, setPaused, toggleSound,
     botRoute: (from, to) => arena.route(from, to),
     appearanceSchema: actors.appearanceSchema,
     createCharacterPreview(container) {
@@ -359,14 +355,14 @@ export async function createMultiplayerGame(hooks, config) {
       previews.add(preview); return preview;
     },
     get touch() { return touch.enabled; },
-    getPose(seq) {
+    getPose() {
       const status = weapon.getHudState(), motion = player.getMotion();
-      if (!running()) { motion.velocity = [0, 0, 0]; motion.grounded = true; }
+      if (!active()) { motion.velocity = [0, 0, 0]; motion.grounded = true; }
       motion.reload = status.isReloading ? status.reloadProgress : null;
-      return { ...player.getPose(), slot: status.weaponSlot, motion, seq, life: localLife };
+      return { ...player.getPose(), slot: status.weaponSlot, motion, life: localLife };
     },
-    enterRoom() { inRoom = true; localLife = -1; },
-    leaveRoom() { inRoom = false; local = null; localLife = -1; setPaused(true); sounds.stopAll(); actors.clear(); hitboxes.clear(); projectiles.clear(); clearTraces(); seenExplosions.clear(); projectileRound = null; world.resetPlayer(player); },
+    enterMatch() { inMatch = true; localLife = -1; },
+    leaveMatch() { inMatch = false; local = null; localLife = -1; setPaused(true); sounds.stopAll(); actors.clear(); hitboxes.clear(); projectiles.clear(); clearTraces(); seenExplosions.clear(); projectileRound = null; world.resetPlayer(player); },
     dispose() { cancelAnimationFrame(frame); sounds.dispose(); previews.forEach(preview => preview.dispose()); clearTraces(); actors.dispose(); hitboxes.clear(); muzzleEffects.dispose(); projectiles.dispose(); renderer.dispose(); renderer.domElement.remove(); }
   };
 }

@@ -3,7 +3,7 @@ export function createPlayerSpawns({ THREE, navigation, floorObjects, colliders 
   const grid = navigation?.grid;
   if (!grid?.walkable || !Number.isInteger(grid.width) || grid.width < 1 || !Number.isFinite(grid.cellSize) || grid.cellSize <= 0
       || !Number.isFinite(grid.origin) || grid.walkable.length % grid.width || typeof navigation.hasLineOfSight !== "function") {
-    throw new Error("Multiplayer spawning requires a map with an existing walkable navigation grid.");
+    throw new Error("Spawning requires a map with an existing walkable navigation grid.");
   }
   const { width, cellSize, origin, walkable } = grid;
   const count = walkable.length, height = Math.floor(count / width);

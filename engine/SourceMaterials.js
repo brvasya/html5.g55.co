@@ -24,7 +24,7 @@ function detectAlphaMode(image) {
   }
 }
 
-// This multiplayer package supplies loose WebP textures beside each MDL.
+// This game supplies loose WebP textures beside each MDL.
 // Cache material probes and decoded textures shared by bodygroup variants.
 export async function loadSourceMaterials(metadata, options = {}, manager = THREE.DefaultLoadingManager, usedMaterials = null) {
   const root = (options.textureRoot || "./").replace(/\/?$/, "/");

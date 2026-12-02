@@ -7,7 +7,7 @@ const { createBodygroupSchema, normalizeAppearance, sameAppearance } = await imp
 
 // Living replicas and corpses have different lifetimes. A respawn must never
 // move a corpse or reconnect an animation mixer to a physics-driven skeleton.
-export async function createMultiplayerActors({ scene, world, asset, weaponSlots, localId, makeLabel, muzzleEffects = null, physicsConfig = {}, rules = RULES }) {
+export async function createMatchActors({ scene, world, asset, weaponSlots, localId, makeLabel, muzzleEffects = null, physicsConfig = {}, rules = RULES }) {
   const [THREE, characters, SkeletonUtils, { loadWorldWeaponAsset, findWorldWeaponMuzzle }, { createRagdolls }, { updateSourceProceduralBones }] = await Promise.all([
     importEngine("vendor/three.module.js"), importEngine("characterLoader.js"),
     importEngine("vendor/SkeletonUtils.js"), importEngine("weaponLoader.js"),
@@ -83,7 +83,7 @@ export async function createMultiplayerActors({ scene, world, asset, weaponSlots
     Object.assign(a.root.userData, { weapon, weaponPhysics: entry.physics, weaponSlot: slot });
     a.muzzle = findWorldWeaponMuzzle(weapon, entry.template.muzzleFlash);
     a.bounds = createSkinnedBounds(a.root);
-    if (a.id !== localId()) muzzleEffects?.bind(a.root, a.muzzle);
+    if (a.id !== localId) muzzleEffects?.bind(a.root, a.muzzle);
     // The old weapon's velocity samples belong to a different skeleton/frame.
     delete a.root.userData.weaponHistory;
   }
@@ -93,7 +93,7 @@ export async function createMultiplayerActors({ scene, world, asset, weaponSlots
     const entry = modelsById.get(appearance.model), soldier = entry.template;
     const root = new THREE.Group();
     const { model, animator } = characters.createCharacterInstance(soldier, asset, appearance.bodygroups, 1.9 * rules.playerHeight / 1.75);
-    root.name = `Multiplayer soldier ${p.id}, life ${p.life}`;
+    root.name = `Soldier ${p.id}, life ${p.life}`;
     const { mixer } = animator;
     const materials = ownMaterials(model);
     root.add(model); const nameplate = makeLabel(p.name); root.add(nameplate);
@@ -119,8 +119,8 @@ export async function createMultiplayerActors({ scene, world, asset, weaponSlots
   function die(a, p) {
     deadLives.set(p.id, p.life); actors.delete(p.id);
     muzzleEffects?.remove(a.root);
-    // Use the master's death position even if interpolation or a newer local
-    // movement packet had placed this replica slightly ahead of the lethal hit.
+    // Use the recorded death position even if interpolation or a recent
+    // movement update had placed this replica slightly ahead of the lethal hit.
     const position = p.death?.p || p.p, yaw = p.death?.yaw ?? p.yaw;
     a.root.position.set(position[0], position[1] - playerEyeHeight(p.death?.motion || p.motion, rules), position[2]);
     a.root.rotation.y = yaw + Math.PI; a.root.visible = true; a.nameplate.visible = false;
@@ -129,16 +129,16 @@ export async function createMultiplayerActors({ scene, world, asset, weaponSlots
       direction: new THREE.Vector3(...p.death.direction), point: new THREE.Vector3(...p.death.point), damage: p.death.damage
     } : {};
     if (!physics.create(a.root, a.root.userData.ragdollDefinition, impact)) {
-      console.warn("Could not create multiplayer soldier ragdoll."); disposeRoot(a.root);
+      console.warn("Could not create soldier ragdoll."); disposeRoot(a.root);
     }
   }
 
   function pose(p) {
-    if (!p.ready || p.life < 1) return;
+    if (p.life < 1 || (p.hp <= 0 && !p.death)) return;
     let a = actors.get(p.id);
     if ((deadLives.get(p.id) ?? -1) >= p.life || (a && a.life > p.life)) return;
     const appearance = normalizeAppearance(appearanceSchema, p.hp <= 0 ? p.death?.appearance || p.appearance : p.appearance);
-    if (a && (a.life !== p.life || a.pose.name !== p.name || !sameAppearance(a.appearance, appearance))) { disposeRoot(a.root); a = null; }
+    if (a && (a.life !== p.life || !sameAppearance(a.appearance, appearance))) { disposeRoot(a.root); a = null; }
     const created = !a;
     a ||= create(p);
     setWeapon(a, p.hp <= 0 ? p.death?.slot ?? p.slot : p.slot);
@@ -148,7 +148,7 @@ export async function createMultiplayerActors({ scene, world, asset, weaponSlots
     }
     // Keep a hidden local replica so the local death has a complete, animated
     // skeleton and the same selected physical weapon as every remote death.
-    a.root.visible = p.id !== localId();
+    a.root.visible = p.id !== localId;
     const height = playerEyeHeight(p.motion, rules);
     a.target.set(p.p[0], p.p[1] - height, p.p[2]);
     a.nameplate.position.y = height + .7;
@@ -170,7 +170,7 @@ export async function createMultiplayerActors({ scene, world, asset, weaponSlots
       a.animator.update(delta, { ...a.pose, bodyYaw: a.root.rotation.y - Math.PI }); updateSourceProceduralBones(a.model);
       physics.trackPose(a.root, a.root.userData.ragdollDefinition, delta);
     }
-    // Online menus, deaths and intermission do not pause falling bodies.
+    // Keep falling bodies active during the intermission.
     physics.update(delta);
     for (const a of visuals.values()) if (a.root.visible) a.bounds.update();
   }
@@ -188,7 +188,7 @@ export async function createMultiplayerActors({ scene, world, asset, weaponSlots
       const a = actors.get(shot.actor);
       if (a && (shot.life == null || shot.life === a.life) && shot.slot === a.slot) {
         a.animator.trigger?.("fire");
-        if (a.id !== localId()) muzzleEffects?.trigger(a.root);
+        if (a.id !== localId) muzzleEffects?.trigger(a.root);
       }
     },
     appearanceSchema, characterModels,

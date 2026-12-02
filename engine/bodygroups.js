@@ -1,4 +1,4 @@
-// Pure metadata/selection helpers shared by the menu, replicas and host rules.
+// Pure metadata/selection helpers shared by the menu, character models and match simulation.
 // Numeric group indexes support duplicate, empty and numeric authored names.
 export const MAX_BODYGROUPS = 128;
 
@@ -36,7 +36,7 @@ export function validAppearance(value, schema = null) {
 }
 
 // A catalog retains the default schema's model/groups for single-model callers.
-// Network values can select only an identity in this locally loaded catalog.
+// Resolve selections against the loaded model catalog.
 export function appearanceSchemaFor(schema, model) {
   return schema.models ? schema.models.find(entry => entry.model === model) || null
     : schema.model === model ? schema : null;
@@ -51,7 +51,7 @@ export function normalizeAppearance(schema, value) {
   }) };
 }
 
-// The lobby passes its selected model. A new bot can choose from the full catalog.
+// The menu passes its selected model. A new bot can choose from the full catalog.
 export function randomAppearance(schema) {
   const randomIndex = options => Math.floor(Math.random() * options.length);
   const selected = schema.models ? schema.models[randomIndex(schema.models)] : schema;

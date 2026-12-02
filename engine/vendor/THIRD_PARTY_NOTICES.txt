@@ -29,21 +29,3 @@ that distribution before the local wrapper, apart from trailing whitespace.
 Local modification: the ES module wrapper invokes Ammo.call({}, options) and
 exports the resulting loader as the default export. The existing source marks
 this wrapper as local.
-
-Photon Realtime 4.4.0
---------------------
-File: photon-4.4.0.js
-Licensing notice: photon.LICENSE
-Copyright (C) Exit Games GmbH 2025.
-Package: https://www.npmjs.com/package/photon-realtime/v/4.4.0
-Archive: https://registry.npmjs.org/photon-realtime/-/photon-realtime-4.4.0.tgz
-Upstream license declaration:
-  SEE LICENSE IN https://www.photonengine.com/terms
-Local modification: the Node-only ws adapter/footer is replaced with the
-browser's native WebSocket and a default ES module export. The npm ws package
-is not bundled in this directory.
-The included $jscomp helpers come from Closure Compiler; their Apache 2.0
-license and attribution are also recorded in photon.LICENSE.
-
-License sources were checked against the upstream projects and the published
-Photon 4.4.0 package on 2026-11-11.

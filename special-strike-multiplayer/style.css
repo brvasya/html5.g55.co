@@ -341,6 +341,7 @@ body.touch-device .cs-topbar {
   pointer-events: none;
 }
 #touchControls.visible { display: block; }
+#touchControls.menu-only > :not(.touch-button-row, .rotate-device) { display: none; }
 #touchControls:has(.touch-weapon-picker:not([hidden])) { z-index: 50; }
 #touchControls, #touchControls * {
   box-sizing: border-box;
@@ -476,7 +477,7 @@ body.touch-device .cs-topbar {
 #touchControls.portrait .rotate-device { display: flex; }
 /* Keep all gameplay overlays off the rotate-device screen. */
 body.touch-device.touch-controls-visible.touch-portrait :is(
-  #hud, #mpConnection, #mpNotice, #mpNotifications, #mpScores,
+  #hud, #mpNotice, #mpNotifications, #mpScores,
   #reloadStatus, #sniperScope, #damageFlash
 ) { display: none; }
 @media (max-height: 420px) {
@@ -580,7 +581,7 @@ body button:focus,
 body a:focus,
 [role="dialog"]:focus { outline: none; }
 
-/* Multiplayer menu, room browser, scoreboard, notices, and chat. */
+/* Match menu, scoreboard and gameplay notices. */
 .mp-page { margin: 0; background: var(--ui-bg); color: #e8edf1; font-family: var(--ui-font, system-ui), sans-serif; }
 .mp-page :where(.mp-menu) button, .mp-page :where(.mp-menu) .mp-button,
 .mp-page input, .mp-page select { font: inherit; }
@@ -593,8 +594,8 @@ body a:focus,
 .mp-page .mp-primary:hover:not(:disabled) { background: var(--ui-accent-hover); }
 .mp-page input, .mp-page select { box-sizing: border-box; color: var(--ui-text); background: var(--ui-surface); border: 1px solid #526271; border-radius: 5px; min-width: 0; width: 100%; min-height: 44px; padding: 10px 11px; font-size: 14px; }
 .mp-page input:disabled, .mp-page select:disabled { opacity: .6; }
-/* Keep editing and copying available when chat or the name field is open. */
-.mp-page :is(input, textarea), #mpChat.is-open #mpChatMessages {
+/* Allow editing the player name. */
+.mp-page :is(input, textarea) {
   -webkit-user-select: text;
   user-select: text;
   -webkit-touch-callout: default;
@@ -613,16 +614,13 @@ body a:focus,
 .mp-panel h1 span { color: var(--ui-accent-bright); }
 .mp-header > div { min-width: 0; }
 .mp-header-controls { display: flex; align-items: center; gap: 18px; }
-.mp-region { display: grid; width: 180px; gap: 5px; }
-.mp-region label, .mp-name-field, .mp-create-row label { display: grid; gap: 7px; font-size: 11px; font-weight: 800; color: #bdc9d2; }
-.mp-region-status { font-size: 10px; color: var(--ui-muted); line-height: 1.4; }
+.mp-name-field { display: grid; gap: 7px; font-size: 11px; font-weight: 800; color: #bdc9d2; }
 .mp-utilities { display: grid; grid-template-columns: auto auto; gap: 8px; align-items: center; }
 .mp-page .mp-utilities button { padding: 10px 12px; min-height: 44px; font-size: 12px; white-space: nowrap; }
-.mp-lobby-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-template-areas: "player match"; gap: clamp(12px, 2.5vw, 28px); min-width: 0; min-height: 0; overflow: hidden; }
+.mp-match-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-template-areas: "player match"; gap: clamp(12px, 2.5vw, 28px); min-width: 0; min-height: 0; overflow: hidden; }
 .mp-match-column { grid-area: match; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: auto; padding: 2px; }
 .mp-match-column > * { flex-shrink: 0; }
-#mpSetup, #mpRoom { display: flex; flex-direction: column; flex: 1 0 auto; }
-#mpSetup > *, #mpRoom > * { flex-shrink: 0; }
+#mpSetup { display: grid; gap: 12px; }
 .mp-customization { grid-area: player; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
 .mp-panel h2 { margin: 0; font-size: 13px; letter-spacing: .06em; color: var(--ui-accent-bright); }
 /* Both columns fit the menu; only their content areas may scroll. */
@@ -631,7 +629,7 @@ body a:focus,
 .mp-character-preview canvas { position: absolute; inset: 0; }
 .mp-character-preview.is-rotating { cursor: grabbing; }
 .mp-customization-options { min-width: 0; min-height: 0; margin: 0; padding: 2px 5px 4px 2px; border: 0; overflow-y: auto; }
-.mp-header, .mp-match-column, .mp-customization-options, .mp-room-list, .mp-roster, .mp-score-list, .mp-controls { overscroll-behavior: contain; scrollbar-width: thin; touch-action: pan-y; }
+.mp-header, .mp-match-column, .mp-customization-options, .mp-score-list, .mp-controls { overscroll-behavior: contain; scrollbar-width: thin; touch-action: pan-y; }
 #mpBodygroups { display: grid; gap: 12px; }
 #mpBodygroups label, #mpPlayerModelField { display: grid; gap: 6px; font-size: 11px; font-weight: 700; color: #c5d5e2; overflow-wrap: anywhere; }
 #mpPlayerModelField { margin-bottom: 12px; }
@@ -642,39 +640,17 @@ body a:focus,
 .mp-play-actions .mp-play { flex: 1.45; }
 .mp-page .mp-play { padding: 16px 14px; min-width: 0; font-size: 23px; }
 .mp-page .mp-more-games { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 14px 10px; text-align: center; text-decoration: none; font-size: 16px; }
-.mp-room-browser { outline: none; display: flex; flex-direction: column; flex: 1 0 auto; margin-top: 10px; }
-.mp-room-list { flex: 1 0 auto; height: 0; min-height: 80px; overflow: auto; border: 1px solid #ffffff18; border-radius: 5px; }
-.mp-room-list table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 13px; table-layout: fixed; }
-.mp-room-list th { position: sticky; top: 0; z-index: 1; background: #172735; font-size: 10px; letter-spacing: .04em; color: #92a8ba; text-align: left; }
-.mp-room-list :is(th, td) { padding: 10px 12px; overflow-wrap: anywhere; }
-.mp-room-list :is(th, td):nth-child(2) { width: 76px; text-align: center; white-space: nowrap; overflow-wrap: normal; }
-.mp-room-list :is(th, td):last-child { width: 80px; text-align: right; }
-.mp-room-list td { border-top: 1px solid #ffffff0d; }
-.mp-room-list tr:hover { background: #ffffff05; }
-.mp-room-list td small { display: block; margin-top: 3px; color: #8fa4b5; font-size: 10px; letter-spacing: .06em; }
-.mp-page .mp-room-list button, .mp-page #mpReconnect, .mp-page #mpRoomsToggle { padding: 9px 12px; min-height: 44px; font-size: 12px; }
-#mpRoomsToggle { margin-top: 6px; align-self: stretch; }
-#mpReconnect { align-self: flex-start; margin-top: 6px; flex-shrink: 0; }
-#mpBrowserMessage { margin: 0; padding: 14px 12px; font-size: 12px; line-height: 1.6; color: var(--ui-muted); text-align: center; }
-.mp-create-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px; margin-top: 12px; }
-.mp-page .mp-create-row button { min-height: 44px; font-size: 13px; }
+#mpMatchInfo { color: var(--ui-muted); margin: 14px 0 0; font-size: 14px; }
+#mpQuit { align-self: flex-start; margin-top: 10px; }
 #mpStatus { color: #e1bd73; margin: 10px 0 0; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
 #mpStatus:empty { display: none; }
 #mpStatus.mp-error { color: #ffb2a3; }
-.mp-page #mpCancel { align-self: flex-start; font-size: 12px; padding: 8px 12px; margin-top: 8px; }
 .mp-controls { min-height: 0; max-height: 4.2em; overflow: auto; color: #8f9da9; font-size: 11px; line-height: 1.6; border-top: 1px solid #ffffff18; padding-top: 8px; }
-.mp-room-heading { display: grid; gap: 6px; margin: 0 0 12px; color: #bdc9d2; font-size: 12px; line-height: 1.5; }
-#mpRoomCode { font-size: 22px; letter-spacing: .1em; color: #f1ce8b; margin-left: 8px; overflow-wrap: anywhere; }
-#mpDeploy { width: 100%; }
-.mp-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.mp-actions button { flex: 1; }
-.mp-room-actions { margin-top: 10px; }
-.mp-roster { flex: 1 0 auto; height: 0; min-height: 100px; margin-top: 12px; overflow: auto; }
-.mp-roster table, .mp-score-panel table { border-collapse: collapse; width: 100%; font-size: 13px; }
-:is(.mp-roster, .mp-score-panel) th { color: #8ea7ba; font-size: 10px; text-align: right; padding: 10px 8px; }
-:is(.mp-roster, .mp-score-panel) td { padding: 11px 8px; text-align: right; border-top: 1px solid #ffffff12; }
-:is(.mp-roster, .mp-score-panel) :is(th, td):first-child { text-align: left; overflow-wrap: anywhere; }
-:is(.mp-roster, .mp-score-panel) tr.is-local { color: #f7d282; background: #eec15d0c; }
+.mp-score-panel table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.mp-score-panel th { color: #8ea7ba; font-size: 10px; text-align: right; padding: 10px 8px; }
+.mp-score-panel td { padding: 11px 8px; text-align: right; border-top: 1px solid #ffffff12; }
+.mp-score-panel :is(th, td):first-child { text-align: left; overflow-wrap: anywhere; }
+.mp-score-panel tr.is-local { color: #f7d282; background: #eec15d0c; }
 #mpScores { z-index: 40; display: grid; place-items: center; background: #0b162c88; pointer-events: none; }
 .mp-score-panel { width: min(520px, 100%); min-width: 0; min-height: 0; max-height: 100%; display: flex; flex-direction: column; padding: clamp(12px, 3vh, 25px); border: 1px solid #778fa055; border-radius: 8px; background: #122130f2; box-sizing: border-box; overflow: hidden; pointer-events: auto; }
 .mp-score-panel header { flex-shrink: 0; }
@@ -682,36 +658,12 @@ body a:focus,
 .mp-score-list th { position: sticky; top: 0; background: var(--ui-panel-solid); }
 .mp-score-panel h2 { font-size: 18px; margin: 0 0 16px; color: #ebc779; }
 #mpScoreHint { flex-shrink: 0; color: #a0b1c0; font-size: 12px; margin-bottom: 0; }
-#mpConnection { position: fixed; top: max(12px, env(safe-area-inset-top)); right: max(18px, env(safe-area-inset-right)); z-index: 8; max-width: calc(50vw - 72px); overflow: hidden; text-overflow: ellipsis; text-align: right; font-size: 10px; line-height: 1.2; white-space: nowrap; color: #d7e1e8; text-shadow: 0 1px 3px #000; pointer-events: none; }
-.touch-device #mpConnection { display: none; }
 #mpNotice { position: fixed; top: 20%; left: 50%; transform: translateX(-50%); z-index: 9; border: 1px solid #e7c27877; background: #172634de; color: #ffe2a2; padding: 12px 20px; text-align: center; max-width: 85vw; border-radius: 4px; font-weight: 700; font-size: 14px; pointer-events: none; }
 #mpNotifications { display: contents; }
 #mpFeed { position: fixed; z-index: 8; top: 88px; right: 18px; text-align: right; pointer-events: none; font-size: 12px; }
 #mpFeed div { padding: 6px 10px; margin-bottom: 4px; background: #162433d9; border-right: 2px solid var(--feed-accent, #c5a264); border-radius: 3px; }
-#mpFeed div[data-type="join"] { --feed-accent: #8fcca1; color: #d8efdf; }
-#mpFeed div[data-type="leave"] { --feed-accent: #8795a4; color: #c6ced7; }
 .mp-page .cs-topbar { pointer-events: none; }
 .mp-page.main-menu-active #mpFeed, .mp-page.main-menu-active #mpNotice { display: none; }
-.mp-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-/* Gameplay room chat sits above health; its closed feed never captures clicks. */
-#mpChat { position: fixed; z-index: 45; left: max(28px, env(safe-area-inset-left)); bottom: max(126px, env(safe-area-inset-bottom)); width: min(440px, calc(100% - 56px)); color: #fff; font-size: 14px; line-height: 1.4; pointer-events: none; }
-#mpChatMessages { max-height: 8.4em; overflow: hidden; overflow-wrap: anywhere; text-shadow: 0 1px 3px #000, 1px 0 2px #000; }
-#mpChatMessages p { margin: 3px 0; color: #fff; opacity: 1; transition: opacity .8s; unicode-bidi: plaintext; }
-#mpChatMessages p.is-fading { opacity: 0; }
-#mpChatMessages b { color: #f1ce8b; }
-#mpChat.is-open #mpChatMessages { max-height: min(220px, calc(var(--mp-viewport-height, 100dvh) - 110px)); overflow-y: auto; padding: 8px 10px; background: #101a25d9; border-radius: 5px 5px 0 0; pointer-events: auto; touch-action: pan-y; overscroll-behavior: contain; scrollbar-width: thin; }
-#mpChatForm { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 6px; align-items: center; padding: 6px; background: #101a25ee; border: 1px solid #e1bd6c88; border-radius: 5px; pointer-events: auto; }
-#mpChatForm label { color: #f1ce8b; font-weight: 700; padding-left: 4px; }
-.mp-page #mpChatInput { min-height: 44px; font-size: 16px; padding: 8px; }
-#mpChatForm button, #mpChatButton { min-height: 44px; padding: 8px 10px; border: 1px solid #e1bd6c88; border-radius: 4px; background: #23313de8; color: #fff0bd; font: inherit; font-weight: 700; cursor: pointer; touch-action: manipulation; }
-#mpChatForm button[type="submit"] { background: var(--ui-accent); color: var(--ui-primary-ink); }
-#mpChatForm #mpChatClose { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; }
-#mpChatClose svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; pointer-events: none; }
-#mpChatStatus { grid-column: 1 / -1; font-size: 12px; color: #ffcf9a; overflow-wrap: anywhere; }
-#mpChatStatus:empty { display: none; }
-#mpChatButton { display: none; position: fixed; top: max(8px, env(safe-area-inset-top, 0px) + 4px); right: calc(max(16px, env(safe-area-inset-right, 0px) + 10px) + 54px); pointer-events: auto; }
-.touch-device.touch-controls-visible #mpChatButton { display: block; }
-/* Stack kills and passive chat below health, keeping both above the joystick. */
 .touch-device #mpNotifications {
   --notifications-top: max(56px, env(safe-area-inset-top, 0px) + 52px);
   --notifications-bottom: calc(max(24px, env(safe-area-inset-bottom, 0px) + 12px) + 112px);
@@ -723,11 +675,6 @@ body a:focus,
 .touch-device #mpFeed:empty { display: none; }
 .touch-device #mpFeed div { width: fit-content; max-width: 100%; padding: 3px 6px; margin-bottom: 4px; border-right: 0; border-left: 2px solid var(--feed-accent, #c5a264); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .touch-device #mpFeed div:last-child { margin-bottom: 0; }
-.touch-device #mpChat { position: static; display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; width: 100%; font-size: 12px; }
-.touch-device #mpChatMessages { min-height: 0; max-height: min(8.4em, 25dvh); }
-.touch-device #mpChat.is-open { position: fixed; display: block; left: calc(var(--mp-viewport-left, 0px) + 12px); top: calc(var(--mp-viewport-top, 0px) + var(--mp-viewport-height, 100dvh) - max(8px, env(safe-area-inset-bottom))); bottom: auto; transform: translateY(-100%); width: calc(var(--mp-viewport-width, 100vw) - 24px); }
-.touch-device #mpChat.is-open #mpChatMessages { max-height: min(160px, max(0px, calc(var(--mp-viewport-height, 100dvh) - 110px))); }
-.touch-device.mp-chat-active #mpFeed { display: none; }
 @media (max-height: 420px) {
   .touch-device #mpNotifications { --notifications-bottom: calc(max(24px, env(safe-area-inset-bottom, 0px) + 12px) + 100px); }
 }
@@ -735,25 +682,18 @@ body a:focus,
   /* The compact weapon panel sits below health on the left. */
   .touch-device #mpNotifications { --notifications-top: max(112px, env(safe-area-inset-top, 0px) + 108px); --notifications-bottom: calc(max(16px, env(safe-area-inset-bottom, 0px) + 8px) + 90px); }
 }
-.mp-chat-active #touchControls, .main-menu-active #mpChat { display: none !important; }
 @media (max-width: 1000px), (max-height: 700px) {
   .mp-panel { gap: 10px; }
   .mp-header { gap: 12px; padding-bottom: 8px; }
   .mp-panel h1 { font-size: clamp(22px, 3vw, 32px); }
   .mp-header-controls { gap: 10px; }
-  .mp-region { width: 150px; }
-  .mp-lobby-grid { gap: 12px; }
+  .mp-match-grid { gap: 12px; }
   .mp-customization-body { gap: 8px; }
   #mpBodygroups { gap: 8px; }
   .mp-customization-actions { gap: 6px; margin-top: 10px; }
   .mp-page .mp-play, .mp-page .mp-more-games { padding: 10px; min-height: 44px; }
   .mp-page .mp-play { font-size: 20px; }
   .mp-page .mp-more-games { font-size: 14px; }
-  .mp-create-row { gap: 8px; margin-top: 8px; }
-  .mp-room-list :is(th, td) { padding: 8px; }
-  .mp-room-list :is(th, td):nth-child(2) { width: 64px; }
-  .mp-room-list :is(th, td):last-child { width: 66px; }
-  .mp-page .mp-room-list button { padding: 8px; }
 }
 /* Portrait has one scrolling menu body and a separate, always-reachable action bar. */
 .mp-portrait .mp-panel { max-width: 640px; max-height: none; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; }
@@ -762,21 +702,10 @@ body a:focus,
 .mp-portrait .mp-panel h1 { font-size: clamp(20px, 5vw, 28px); }
 .mp-portrait .mp-header-controls, .mp-portrait .mp-utilities { flex-shrink: 0; gap: 6px; }
 .mp-portrait .mp-utilities button { padding: 8px; font-size: 11px; }
-.mp-portrait .mp-region { width: 100%; margin-bottom: 12px; }
-.mp-portrait .mp-lobby-grid { display: flex; flex-direction: column; gap: 14px; overflow: visible; }
+.mp-portrait .mp-match-grid { display: flex; flex-direction: column; gap: 14px; overflow: visible; }
 .mp-portrait .mp-match-column, .mp-portrait .mp-customization-options { overflow: visible; }
-.mp-portrait #mpSetup, .mp-portrait #mpRoom, .mp-portrait .mp-room-browser { flex: none; }
 .mp-portrait .mp-name-field { grid-template-columns: minmax(0, 1fr); }
 .mp-portrait input, .mp-portrait select { font-size: 16px; }
-.mp-portrait .mp-room-browser { margin-top: 12px; }
-.mp-portrait .mp-room-list, .mp-portrait .mp-roster { height: auto; min-height: 0; flex: none; overflow: visible; }
-.mp-portrait .mp-room-list th { position: static; }
-.mp-portrait .mp-room-list :is(th, td) { padding: 8px; }
-.mp-portrait .mp-room-list :is(th, td):nth-child(2) { width: 72px; }
-.mp-portrait .mp-room-list :is(th, td):last-child { width: 60px; }
-.mp-portrait .mp-room-list button { padding: 8px; }
-.mp-portrait .mp-create-row { gap: 8px; }
-.mp-portrait .mp-create-row button { padding: 10px; }
 .mp-portrait .mp-customization { gap: 12px; }
 .mp-portrait .mp-customization-body { display: flex; flex-direction: column; flex: none; gap: 12px; }
 .mp-portrait .mp-character-preview { height: clamp(220px, 40svh, 340px); flex: none; touch-action: pan-y; }
@@ -786,13 +715,8 @@ body a:focus,
 @media (max-height: 500px) {
   .mp-panel { gap: 8px; }
   .mp-header { padding-bottom: 6px; }
-  .mp-region { gap: 3px; }
-  .mp-region-status { font-size: 9px; }
   .mp-controls { max-height: 2.6em; padding-top: 4px; }
   .mp-name-field { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
-  .mp-room-heading { gap: 2px; margin-bottom: 8px; }
-  #mpRoomCode { font-size: 18px; }
-  .mp-roster { margin-top: 8px; }
 }
 @media (pointer: coarse) {
   .mp-page input, .mp-page select { font-size: 16px; }
@@ -800,6 +724,6 @@ body a:focus,
 
 @media (prefers-reduced-motion: reduce) {
   body.main-menu-active > canvas { animation: none; }
-  .touch-hint, #mpChatMessages p { transition: none; }
+  .touch-hint { transition: none; }
   button, a { transition: none !important; }
 }

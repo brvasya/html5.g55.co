@@ -45,8 +45,7 @@ export function createMapWorld({ THREE, scene, maps, mapId }) {
   return world;
 
   function selectMap(id) {
-    // A player may leave and join another room before its previous map loads.
-    // Serialize changes so the later room reliably becomes the active arena.
+    // A new match can start before the previous map finishes loading.
     const next = pending.catch(() => {}).then(() => loadMap(id));
     pending = next;
     return next;
