@@ -1,3 +1,5 @@
+import { PLAYER_DEFAULTS } from "./config.js";
+
 // These are snapshot participants. Positive IDs also render on existing clients.
 export const BOT_NAME = "Player (bot)";
 const FIRST_BOT_ID = 0x40000000;
@@ -24,11 +26,13 @@ export function chooseBotWeapon(slots, activePlayers, previousSlot) {
   return choices[Math.floor(Math.random() * choices.length)];
 }
 
-export function createBotBrain(bot, gun) {
+export function createBotBrain(bot, gun, movement = {}) {
   bot.botAmmo ??= gun.magazineSize;
   const reloadLeft = bot.botAmmo === 0 ? (1 - (bot.motion?.reload ?? 0)) * 2 / (gun.reloadSpeed || 1) : 0;
+  const runSpeed = movement.playerSpeed ?? PLAYER_DEFAULTS.playerSpeed;
+  const walkSpeed = runSpeed * (movement.walkMultiplier ?? PLAYER_DEFAULTS.walkMultiplier);
   return { target: null, thinkIn: 0, routeIn: 0, path: [], waypoint: 0,
-    fireIn: .5, reloadLeft, stopRange: 7 + Math.random() * 6 };
+    fireIn: .5, reloadLeft, stopRange: 7 + Math.random() * 6, walkSpeed, runSpeed };
 }
 
 // Aim at the body. A physical map ray also accounts for cover above the navigation grid.
@@ -55,7 +59,7 @@ function walkPath(bot, brain, distance) {
 }
 
 export function stepBot(bot, brain, contenders, dt, hooks, gun) {
-  const motion = { velocity: [0, 0, 0], grounded: true, walking: true, reload: null };
+  const motion = { velocity: [0, 0, 0], grounded: true, walking: bot.motion?.walking ?? true, reload: null };
   bot.motion = motion; bot.seq++;
   brain.thinkIn -= dt; brain.routeIn -= dt; brain.fireIn -= dt;
   const reloadSeconds = 2 / (gun.reloadSpeed || 1);
@@ -78,13 +82,17 @@ export function stepBot(bot, brain, contenders, dt, hooks, gun) {
   }
   if (!target) return null;
   let aim = sight(bot, target, hooks.wallDistance);
-  if (!aim || Math.hypot(target.p[0] - bot.p[0], target.p[2] - bot.p[2]) > brain.stopRange) {
+  const distance = Math.hypot(target.p[0] - bot.p[0], target.p[2] - bot.p[2]);
+  if (!aim || distance > brain.stopRange) {
     if (brain.routeIn <= 0) {
       brain.path = hooks.botRoute(bot.p, target.p); brain.waypoint = 0;
       brain.routeIn = 1.2 + Math.random() * .6;
     }
     const before = [...bot.p];
-    walkPath(bot, brain, dt * 4.5);
+    // Resume running a little farther out to avoid switching gaits on every small change in distance.
+    const walkRange = brain.stopRange + (motion.walking ? 10 : 7);
+    motion.walking = distance <= walkRange;
+    walkPath(bot, brain, dt * (motion.walking ? brain.walkSpeed : brain.runSpeed));
     motion.velocity = bot.p.map((n, i) => (n - before[i]) / dt);
     aim = sight(bot, target, hooks.wallDistance);
   }

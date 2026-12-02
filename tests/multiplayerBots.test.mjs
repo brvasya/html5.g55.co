@@ -11,7 +11,7 @@ const gun = { magazineSize: 2, fireCooldownMs: 150, damage: 40, pellets: 1, spre
 const config = { maps: { defaultId: "a", items: [{ id: "a" }, { id: "b" }] },
   rules: { maxPlayers: 8, roundMs: 6000, intermissionMs: 500, protectionMs: 200 } };
 
-function room(ruleOverrides = {}, weapons = { 3: gun }) {
+function room(ruleOverrides = {}, weapons = { 3: gun }, player) {
   const shared = { members: [{ id: 1, name: "Player" }], host: 1, now: 1000, checkpoint: null };
   function connect(id) {
     let serial = 0;
@@ -25,7 +25,7 @@ function room(ruleOverrides = {}, weapons = { 3: gun }) {
       weapons, wallDistance: () => Infinity, botRoute: (_from, to) => [[...to]],
       spawn: () => ({ p: [++serial * 3, 1.75, 0], yaw: 0 }),
       hitboxes: { sync() {}, trace: () => null, samples: () => [], shot() {} }
-    }, { ...config, rules: { ...config.rules, ...ruleOverrides } });
+    }, { ...config, player, rules: { ...config.rules, ...ruleOverrides } });
     return session;
   }
   const host = connect(1);
@@ -33,6 +33,39 @@ function room(ruleOverrides = {}, weapons = { 3: gun }) {
   return { shared, host, connect };
 }
 const bots = session => Object.values(session.state.players).filter(p => p.bot);
+
+test("peers see a bot run, walk and stop at the configured player speeds", () => {
+  const movement = { playerSpeed: 10, walkMultiplier: .4 };
+  const { host, shared, connect } = room({ maxPlayers: 3, roundMs: 30000 }, { 3: gun }, movement);
+  shared.members.push({ id: 2, name: "Observer" });
+  host.membersChanged();
+  const peer = connect(2), send = host.network.send;
+  host.network.send = (code, data) => { send(code, data); peer.receive(code, data, 1); };
+  host.hooks.spawn = id => ({ p: [0, 1.75, id === 1 ? -36 : 0], yaw: 0 });
+  host.request(EVENTS.READY);
+  const botId = bots(host)[0].id;
+
+  function nextGait() {
+    const before = peer.state.players[botId].p;
+    shared.now += 100; host.tick();
+    const { p, motion } = peer.state.players[botId];
+    assert.equal(p[1], before[1]);
+    const speed = Math.hypot(...motion.velocity);
+    assert(Math.abs(Math.hypot(p[0] - before[0], p[2] - before[2]) - speed * .1) < 1e-6);
+    if (speed === 0) return "idle";
+    const expected = movement.playerSpeed * (motion.walking ? movement.walkMultiplier : 1);
+    assert(Math.abs(speed - expected) < 1e-6);
+    return motion.walking ? "walk" : "run";
+  }
+  const transitions = [];
+  for (let i = 0; i < 65; i++) {
+    const gait = nextGait();
+    if (gait !== transitions.at(-1)) transitions.push(gait);
+  }
+  assert.deepEqual(transitions, ["run", "walk", "idle"]);
+  host.me.p[2] -= 30;
+  assert.equal(nextGait(), "run");
+});
 
 test("seven bots use the widest available variety and fire their equipped weapons", () => {
   const slots = GAME_ASSETS.weaponSlots.map(s => s.id);

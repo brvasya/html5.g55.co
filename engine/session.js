@@ -16,6 +16,7 @@ export class MultiplayerSession {
       throw new Error("Multiplayer requires native player hitboxes.");
     }
     this.rules = { ...RULES, ...config.rules };
+    this.playerMovement = config.player;
     this.maps = config.maps;
     this.network = network;
     this.hooks = hooks;
@@ -315,7 +316,7 @@ export class MultiplayerSession {
     for (const bot of players) {
       if (!bot.bot || bot.hp <= 0) continue;
       const gun = this.hooks.weapons[bot.slot];
-      if (!this.botBrains.has(bot.id)) this.botBrains.set(bot.id, createBotBrain(bot, gun));
+      if (!this.botBrains.has(bot.id)) this.botBrains.set(bot.id, createBotBrain(bot, gun, this.playerMovement));
       const direction = stepBot(bot, this.botBrains.get(bot.id), players, dt, this.hooks, gun);
       if (direction) this.resolveShot(bot, { round: this.state.round, life: bot.life, slot: bot.slot,
         direction, seed: Math.floor(Math.random() * 0x80000000) }, now);

@@ -11,7 +11,7 @@ export const validMode = mode => mode === "ffa";
 export const validWeaponSlot = (slot, rules = RULES) => Number.isInteger(slot) && rules.weaponSlots.includes(slot);
 
 const REGIONS = Object.freeze({ eu: "Europe", us: "US East", usw: "US West", asia: "Asia", jp: "Japan", au: "Australia", sa: "South America" });
-const PLAYER = Object.freeze({ gravity: 25, jumpPower: 10, playerSpeed: 8.5,
+export const PLAYER_DEFAULTS = Object.freeze({ gravity: 25, jumpPower: 10, playerSpeed: 8.5,
   groundAcceleration: 55, airAcceleration: 12, friction: 14, airFriction: .4, stopSpeed: 1.2,
   walkMultiplier: .55, crouchMultiplier: .34, crouchTransitionSeconds: .16,
   mouseSensitivity: .0022, touchSensitivity: .006 });
@@ -54,7 +54,7 @@ export function resolveGameConfig(input) {
   if (!Number.isFinite(rules.crouchHeight) || rules.crouchHeight <= rules.playerHeight * .3 || rules.crouchHeight >= rules.playerHeight) {
     throw new Error("crouchHeight must be between 30% and 100% of playerHeight.");
   }
-  const player = { ...PLAYER, ...input.player, playerHeight: rules.playerHeight, crouchHeight: rules.crouchHeight };
+  const player = { ...PLAYER_DEFAULTS, ...input.player, playerHeight: rules.playerHeight, crouchHeight: rules.crouchHeight };
   if (!Number.isFinite(player.crouchMultiplier) || player.crouchMultiplier <= 0 || player.crouchMultiplier > 1
       || !Number.isFinite(player.crouchTransitionSeconds) || player.crouchTransitionSeconds <= 0) {
     throw new Error("Invalid crouch movement settings.");
