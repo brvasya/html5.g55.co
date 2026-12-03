@@ -44,10 +44,8 @@ export function mountGameUI(config) {
           <label class="mp-name-field" for="mpName">Player Name<input id="mpName" autocomplete="nickname" maxlength="20" placeholder="Player" disabled></label>
           <label class="mp-name-field" for="mpMap">Map<select id="mpMap" disabled></select></label>
         </div>
-        <p id="mpMatchInfo"></p>
         <div id="mpPlayActions" class="mp-play-actions"><button id="mpPlay" class="mp-primary mp-play" type="button" disabled>Play</button><a id="mpMoreGames" class="mp-button mp-more-games" target="_blank" rel="noopener noreferrer" aria-label="More games (opens in a new tab)" hidden>More Games</a></div>
         <button id="mpQuit" type="button" hidden>End Match</button>
-        <p id="mpStatus" role="status" aria-live="polite"></p>
         <fieldset class="mp-weapon-selection">
           <legend>Weapon</legend>
           <div id="mpWeaponGrid" class="mp-weapon-grid"></div>

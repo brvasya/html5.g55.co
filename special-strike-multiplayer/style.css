@@ -655,14 +655,12 @@ body a:focus,
 .mp-customization-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
 .mp-page .mp-customization-actions button { flex: 1; padding: 10px 8px; min-height: 44px; font-size: 12px; }
 #mpCustomizeMessage { color: var(--ui-muted); font-size: 11px; line-height: 1.5; margin: 10px 0 0; }
-.mp-play-actions { display: flex; gap: 10px; margin-top: 10px; }
+.mp-play-actions { display: flex; gap: 10px; }
+#mpSetup:not([hidden]) + .mp-play-actions { margin-top: 10px; }
 .mp-play-actions .mp-play { flex: 1.45; }
 .mp-page .mp-play { padding: 16px 14px; min-width: 0; font-size: 23px; }
 .mp-page .mp-more-games { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 14px 10px; text-align: center; text-decoration: none; font-size: 16px; }
-#mpMatchInfo { color: var(--ui-muted); margin: 14px 0 0; font-size: 14px; }
 #mpQuit { align-self: flex-start; margin-top: 10px; }
-#mpStatus { color: #e1bd73; margin: 10px 0 0; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
-#mpStatus:empty { display: none; }
 .mp-weapon-selection { min-width: 0; margin: 18px 0 0; padding: 0; border: 0; }
 .mp-weapon-selection legend { margin-bottom: 7px; padding: 0; color: #bdc9d2; font-size: 11px; font-weight: 800; }
 .mp-weapon-grid { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 8px; }
@@ -672,7 +670,6 @@ body a:focus,
 .mp-page .mp-weapon-choice[aria-pressed="true"] { color: #f5d38b; background: #435059; border-color: var(--ui-accent); }
 .mp-weapon-view { display: block; height: clamp(56px, 12vh, 112px); margin: 5px 7px 0; }
 .mp-weapon-caption { padding: 6px 10px 9px; font-size: 12px; line-height: 1.25; overflow-wrap: anywhere; }
-#mpStatus.mp-error { color: #ffb2a3; }
 .mp-controls { min-height: 0; max-height: 4.2em; overflow: auto; color: #8f9da9; font-size: 11px; line-height: 1.6; border-top: 1px solid #ffffff18; padding-top: 8px; }
 .mp-score-panel table { border-collapse: collapse; width: 100%; font-size: 13px; }
 .mp-score-panel th { color: #8ea7ba; font-size: 10px; text-align: right; padding: 10px 8px; }
@@ -692,7 +689,8 @@ body a:focus,
 #mpFeed { position: fixed; z-index: 8; top: 88px; right: 18px; text-align: right; pointer-events: none; font-size: 12px; }
 #mpFeed div { padding: 6px 10px; margin-bottom: 4px; background: #162433d9; border-right: 2px solid var(--feed-accent, #c5a264); border-radius: 3px; }
 .mp-page .cs-topbar { pointer-events: none; }
-.mp-page.main-menu-active #mpFeed, .mp-page.main-menu-active #mpNotice { display: none; }
+.mp-page.main-menu-active #mpFeed { display: none; }
+.mp-page.main-menu-active #mpNotice { z-index: 31; color: #ffb2a3; overflow-wrap: anywhere; }
 .touch-device #mpNotifications {
   --notifications-top: max(56px, env(safe-area-inset-top, 0px) + 52px);
   --notifications-bottom: calc(max(24px, env(safe-area-inset-bottom, 0px) + 12px) + 112px);

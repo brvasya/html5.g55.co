@@ -12,38 +12,36 @@ export async function startGame(definition, preloader = createPreloader()) {
   const config = resolveGameConfig(definition), { rules } = config;
   preloader.setThumbnail(config.ui.preloaderThumbnail);
   mountGameUI(config);
-  const ui = Object.fromEntries(["Menu", "Setup", "Name", "Map", "Play", "Quit", "Sound", "Fullscreen", "MatchInfo", "Status", "Notice", "Feed", "Scores", "ScoreHint"].map(key => [key, document.getElementById("mp" + key)]));
+  const ui = Object.fromEntries(["Menu", "Setup", "Name", "Map", "Play", "Quit", "Sound", "Fullscreen", "Notice", "Feed", "Scores", "ScoreHint"].map(key => [key, document.getElementById("mp" + key)]));
   const feed = createKillFeed(ui.Feed);
   const updateScoreboard = createScoreboard(config.mode, LOCAL_PLAYER_ID);
   const read = key => { try { return localStorage.getItem(config.storagePrefix + key) || ""; } catch { return ""; } };
   const save = (key, value) => { try { localStorage.setItem(config.storagePrefix + key, value); } catch {} };
   const mapName = id => config.maps.items.find(map => map.id === id)?.name || "";
-  const tdm = config.mode === "tdm";
-  const goal = `${tdm ? "First team" : "First"} to ${rules.scoreLimit} kills`;
-  const matchInfo = `${tdm ? "Team deathmatch" : "Free-for-all"} · ${rules.maxPlayers - 1} ${rules.maxPlayers === 2 ? "bot" : "bots"} · ${goal}`;
+  const goal = `${config.mode === "tdm" ? "First team" : "First"} to ${rules.scoreLimit} kills`;
   const savedSlot = Number(read("weapon-slot"));
   let startingSlot = validWeaponSlot(savedSlot, rules) ? savedSlot : rules.defaultWeaponSlot;
   let game, customization, weaponMenu, match, loadingRound = 0, capturing = false, captureAttempt = 0, scoreHeld = false;
   ui.Menu.setAttribute("inert", "");
   ui.Name.value = read("name") || config.defaultName;
 
-  function status(text = "", error = false) {
-    ui.Status.textContent = text; ui.Status.classList.toggle("mp-error", error);
+  function showNotice(text) {
+    ui.Notice.textContent = text; ui.Notice.hidden = !text;
   }
   function updateMenu() {
     ui.Setup.hidden = !!match; ui.Quit.hidden = !match;
     ui.Play.textContent = match ? "Resume" : "Play";
     ui.Play.disabled = !game || capturing;
     ui.Name.disabled = ui.Map.disabled = !game || capturing;
-    ui.MatchInfo.textContent = match ? `${mapName(match.state.map)} · ${matchInfo}` : matchInfo;
   }
   function scores(show) {
     scoreHeld = show;
     const intermission = match?.state.phase === "ended" || (match?.state.phase === "loading" && match.state.round > 1);
     ui.Scores.hidden = !match || !ui.Menu.hidden || (!show && !intermission);
   }
-  function menu(visible) {
+  function menu(visible, notice = "") {
     ui.Menu.hidden = !visible; document.body.classList.toggle("main-menu-active", visible);
+    showNotice(notice);
     if (match) match.paused = visible;
     if (visible) { game?.setPaused(true); if (game) ui.Play.focus(); }
     customization?.setVisible(visible);
@@ -54,25 +52,23 @@ export async function startGame(definition, preloader = createPreloader()) {
   function pause() {
     captureAttempt++; capturing = false;
     updateMenu(); menu(true);
-    if (match) status("Match paused.");
   }
-  function endMatch(message = "", error = false) {
+  function endMatch(message) {
     captureAttempt++; capturing = false; match = null; loadingRound = 0;
     game.leaveMatch(); feed.reset();
-    ui.Notice.hidden = true; updateMenu(); menu(true); status(message, error);
+    updateMenu(); menu(true, message);
   }
   async function loadRound(current) {
     const { round, map } = current.state;
     if (loadingRound === round) return;
     loadingRound = round;
     try {
-      updateMenu(); status(`Loading ${mapName(map)}…`);
+      updateMenu();
       await game.loadMap(map);
       if (match !== current) return;
       loadingRound = 0; current.startRound();
-      status(current.paused ? "Match paused." : "");
     } catch (error) {
-      if (match === current) endMatch(`Could not load ${mapName(map)}. ${error.message}`, true);
+      if (match === current) endMatch(`Could not load ${mapName(map)}. ${error.message}`);
     }
   }
   function updateState(state) {
@@ -97,7 +93,7 @@ export async function startGame(definition, preloader = createPreloader()) {
     if (state.phase === "loading") notice = `Loading ${mapName(state.map)}…`;
     else if (state.phase === "playing" && me.hp <= 0) notice = `Respawning in ${Math.max(1, Math.ceil((rules.respawnMs - (now - me.died)) / 1000))}…`;
     else if (state.phase === "playing" && me.protected) notice = "Spawn protection · Firing ends protection";
-    ui.Notice.textContent = notice; ui.Notice.hidden = !notice;
+    showNotice(notice);
     ui.ScoreHint.textContent = state.phase === "ended"
       ? `Next map: ${mapName(state.nextMap)} · Starting in ${Math.max(0, Math.ceil((rules.intermissionMs - (now - state.ended)) / 1000))} seconds`
       : state.phase === "loading" ? `Loading ${mapName(state.map)}…` : `Round ${state.round} · ${goal} wins`;
@@ -110,7 +106,7 @@ export async function startGame(definition, preloader = createPreloader()) {
       // Pointer lock needs the original click, including when the chosen map still needs building.
       const captured = await game.capture();
       if (attempt !== captureAttempt) { if (!ui.Menu.hidden) game.setPaused(true); return; }
-      if (!captured) { game.setPaused(true); status(`Click ${match ? "Resume" : "Play"} to capture the mouse. If embedded, open the game in a new tab.`, true); return; }
+      if (!captured) { game.setPaused(true); showNotice(`Click ${match ? "Resume" : "Play"} to capture the mouse. If embedded, open the game in a new tab.`); return; }
       if (!match) {
         const name = cleanName(ui.Name.value); ui.Name.value = name; save("name", name);
         match = new LocalMatch(config, { appearanceSchema: game.appearanceSchema, hitboxes: game.hitboxes, ragdolls: game.ragdolls,
@@ -119,15 +115,15 @@ export async function startGame(definition, preloader = createPreloader()) {
           { name, map: ui.Map.value, appearance: customization.value, weaponSlot: startingSlot });
         game.enterMatch(); void loadRound(match);
       }
-      status(); menu(false);
-    } catch (error) { endMatch(`Could not start the match. ${error.message}`, true); }
+      menu(false);
+    } catch (error) { endMatch(`Could not start the match. ${error.message}`); }
     finally { if (attempt === captureAttempt) { capturing = false; updateMenu(); } }
   };
   ui.Quit.onclick = () => endMatch();
   ui.Sound.onclick = () => game?.toggleSound();
   function fullscreen() {
     const request = document.fullscreenElement ? document.exitFullscreen?.() : document.documentElement.requestFullscreen?.();
-    request?.catch?.(() => status("Fullscreen is unavailable here. Try opening the game in a new tab.", true));
+    request?.catch?.(() => showNotice("Fullscreen is unavailable here. Try opening the game in a new tab."));
   }
   function updateFullscreen() {
     ui.Fullscreen.textContent = document.fullscreenElement ? "Exit Fullscreen" : "Fullscreen";
