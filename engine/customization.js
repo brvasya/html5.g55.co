@@ -1,9 +1,10 @@
 import { importEngine } from "./importEngine.js";
+import { MODEL_TEAMS } from "./rules.js";
 const { normalizeAppearance, randomAppearance, appearanceSchemaFor } = await importEngine("bodygroups.js");
 
 // Appearance controls live in the menu. Every choice saves immediately and the
 // preview runs only while the menu and document are visible.
-export function createPlayerCustomization({ game, read, save, onChange }) {
+export function createPlayerCustomization({ game, mode, read, save, onChange }) {
   const $ = id => document.getElementById("mp" + id);
   const fields = $("Bodygroups"), controls = $("AppearanceControls"), message = $("CustomizeMessage"), panel = $("CustomizationBody");
   const catalog = game.appearanceSchema, schemas = catalog.models || [catalog];
@@ -21,7 +22,9 @@ export function createPlayerCustomization({ game, read, save, onChange }) {
   modelSelect.replaceChildren(); $("PlayerModelField").hidden = schemas.length < 2;
   for (const [index, entry] of schemas.entries()) {
     const option = document.createElement("option");
-    option.value = entry.model; option.textContent = entry.label || `Player ${index + 1}`; modelSelect.appendChild(option);
+    const label = entry.label || `Player ${index + 1}`;
+    option.value = entry.model; option.textContent = mode === "tdm" ? `${MODEL_TEAMS[index]} team · ${label}` : label;
+    modelSelect.appendChild(option);
   }
   function updatePreview() {
     try { preview?.setAppearance(current); }

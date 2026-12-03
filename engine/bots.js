@@ -1,4 +1,5 @@
 import { PLAYER_DEFAULTS } from "./config.js";
+import { isOnTeam } from "./rules.js";
 
 const CALLSIGNS = [
   "Atlas", "Beacon", "Blaze", "Bolt", "Cinder", "Comet", "Dash", "Delta",
@@ -71,10 +72,11 @@ export function stepBot(bot, brain, contenders, dt, hooks, gun) {
     else bot.botAmmo = gun.magazineSize;
   }
 
-  let target = contenders.find(p => p.id === brain.target && p.hp > 0);
+  const isOpponent = p => p.id !== bot.id && p.hp > 0 && !isOnTeam(p, bot.team);
+  let target = contenders.find(p => p.id === brain.target && isOpponent(p));
   if (brain.thinkIn <= 0 || !target) {
     const range = p => Math.hypot(p.p[0] - bot.p[0], p.p[2] - bot.p[2]);
-    const others = contenders.filter(p => p.id !== bot.id && p.hp > 0).sort((a, b) => range(a) - range(b));
+    const others = contenders.filter(isOpponent).sort((a, b) => range(a) - range(b));
     target = others.find(p => sight(bot, p, hooks.wallDistance)) || others[0];
     brain.thinkIn = .55 + Math.random() * .35;
     if (target?.id !== brain.target) {

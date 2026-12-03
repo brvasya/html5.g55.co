@@ -96,7 +96,7 @@ export async function createMatchActors({ scene, world, asset, weaponSlots, loca
     root.name = `Soldier ${p.id}, life ${p.life}`;
     const { mixer } = animator;
     const materials = ownMaterials(model);
-    root.add(model); const nameplate = makeLabel(p.name); root.add(nameplate);
+    root.add(model); const nameplate = makeLabel(p.name, p.team); root.add(nameplate);
     root.position.set(p.p[0], p.p[1] - playerEyeHeight(p.motion, rules), p.p[2]); root.rotation.y = p.yaw + Math.PI;
     Object.assign(root.userData, { model, mixer, appearance, ragdollDefinition: entry.physics, isDead: false });
     const actor = { root, model, animator, nameplate, appearance, materials, slot: null, weaponMaterials: [],

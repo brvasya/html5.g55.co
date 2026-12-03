@@ -36,10 +36,10 @@ export function resolveGameConfig(input) {
     throw new Error("Character models must be unique Source MDL paths.");
   }
   const hands = input.assets.hands.model;
-  const handsModels = Array.isArray(hands) ? [...hands] : [hands];
+  const handsModels = Array.isArray(hands) ? hands : [hands];
   if (handsModels.some(model => typeof model !== "string" || !/\.mdl(?:[?#]|$)/i.test(model))
-      || Array.isArray(hands) && hands.length !== character.models.length) {
-    throw new Error("Hands model must be a Source MDL path or an array with one MDL path per character model, in the same order.");
+      || (handsModels.length !== 1 && handsModels.length !== character.models.length)) {
+    throw new Error("Provide one shared hands MDL or one hands MDL per character model, in the same order.");
   }
   const slots = input.assets.weaponSlots.map(slot => slot.id);
   if (new Set(slots).size !== slots.length || slots.some(id => !Number.isInteger(id) || id < 1 || id > 9)
@@ -63,7 +63,7 @@ export function resolveGameConfig(input) {
   }
   if (!Number.isInteger(rules.maxPlayers) || rules.maxPlayers < 2 || rules.maxPlayers > 16) throw new Error("maxPlayers must be 2–16.");
   if (!Number.isInteger(rules.scoreLimit) || rules.scoreLimit < 1) throw new Error("scoreLimit must be a positive integer.");
-  return { ...input, rules, maps: resolveMapConfig(input.maps),
+  return { ...input, mode: character.models.length === 2 ? "tdm" : "ffa", rules, maps: resolveMapConfig(input.maps),
     storagePrefix: input.storagePrefix || input.id + ":", defaultName: input.defaultName || "Player",
     player,
     assets: resolveAssets(input.assets, base), sounds: resolveAssets(input.sounds || {}, base),

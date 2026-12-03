@@ -11,15 +11,160 @@ const config = resolveGameConfig(GAME_CONFIG);
 const weapons = Object.fromEntries(config.assets.weaponSlots.map(s => [s.id, s.asset.behavior]));
 const gun = { magazineSize: 2, fireCooldownMs: 150, damage: 40, pellets: 1, spread: 0 };
 const bots = match => Object.values(match.state.players).filter(p => p.bot);
-function matchWith(rules = {}, hooks = {}, options = {}) {
+function matchWith(rules = {}, hooks = {}, options = {}, base = config) {
   let spawnIndex = 0;
-  return new LocalMatch({ ...config, rules: { ...config.rules, ...rules } }, {
+  return new LocalMatch({ ...base, rules: { ...base.rules, ...rules } }, {
     weapons, wallDistance: () => Infinity, botRoute: (_from, to) => [[...to]],
     spawn: () => ({ p: [++spawnIndex * 3, 1.75, 0], yaw: 0 }),
     hitboxes: { sync() {}, trace: () => null, samples: () => [], shot() {} }, ...hooks
   }, options);
 }
 const fire = match => match.fire({ direction: [0, 0, -1], slot: match.me.slot, seed: 1, life: match.me.life });
+
+const modelPaths = ["./zulu.mdl", "./alpha.mdl"];
+const modelSchemas = modelPaths.map((path, i) => ({ model: "native:" + path,
+  groups: [{ index: 0, default: 0, options: Array.from({ length: i + 2 }, () => ({})) }] }));
+const catalog = { ...modelSchemas[0], models: modelSchemas };
+function withModels(models, hands = GAME_CONFIG.assets.hands.model) {
+  const assets = GAME_CONFIG.assets;
+  return resolveGameConfig({ ...GAME_CONFIG, assets: { ...assets,
+    character: { ...assets.character, models }, hands: { ...assets.hands, model: hands } } });
+}
+function teamMatch(rules = {}, hooks = {}, options = {}) {
+  return matchWith(rules, { appearanceSchema: catalog, ...hooks }, options, withModels(modelPaths));
+}
+
+test("the ordered player MDLs alone select the mode and support shared or per-model hands", () => {
+  assert.equal(withModels(modelPaths.slice(0, 1)).mode, "ffa");
+  assert.equal(withModels(modelPaths).mode, "tdm");
+  assert.equal(withModels(modelPaths, "./hands.mdl").mode, "tdm");
+  assert.equal(withModels(modelPaths, ["./blue-hands.mdl", "./red-hands.mdl"]).mode, "tdm");
+  const three = [...modelPaths, "./third.mdl"];
+  assert.equal(withModels(three).mode, "ffa");
+  assert.throws(() => withModels(three, ["./a.mdl", "./b.mdl"]), /hands MDL/);
+  assert.throws(() => withModels([modelPaths[0], modelPaths[0]]), /unique Source MDL/);
+  const ffa = matchWith(); ffa.startRound();
+  assert.equal(ffa.state.teamScores, null);
+  assert(Object.values(ffa.state.players).every(p => p.team === null));
+});
+
+test("the selected team model determines balanced rosters with model-specific bodygroups", t => {
+  let n = 0; t.mock.method(Math, "random", () => (++n % 13) / 13);
+  const botGroups = new Set();
+  for (const [index, team] of ["Blue", "Red"].entries()) {
+    const appearance = { model: modelSchemas[index].model, bodygroups: [index + 1] };
+    for (const maxPlayers of [2, 5, 8]) {
+      const match = teamMatch({ maxPlayers }, {}, { appearance }); match.startRound();
+      const players = Object.values(match.state.players);
+      assert.equal(match.me.team, team); assert.deepEqual(match.me.appearance, appearance);
+      assert.equal(players.filter(p => p.team === team).length, Math.ceil(maxPlayers / 2));
+      for (const p of players) {
+        const model = modelSchemas[p.team === "Blue" ? 0 : 1];
+        assert.equal(p.appearance.model, model.model);
+        assert(p.appearance.bodygroups[0] >= 0 && p.appearance.bodygroups[0] < model.groups[0].options.length);
+        if (p.bot) botGroups.add(p.appearance.bodygroups[0]);
+      }
+    }
+  }
+  assert(botGroups.size > 1);
+  assert.equal(teamMatch({}, {}, { appearance: { model: "retired" } }).me.team, "Blue");
+});
+
+test("team changes keep earned points on their original side through respawns and reset at map rotation", () => {
+  const match = teamMatch({ maxPlayers: 4, roundMs: 1000, intermissionMs: 500 }, {}, { map: "map_train" });
+  match.startRound();
+  const [human, red, blue, otherRed] = Object.values(match.state.players);
+  match.kill(otherRed, human);
+  match.paused = true;
+  match.setAppearance({ model: modelSchemas[1].model, bodygroups: [2] });
+  assert.deepEqual([human.team, red.team, blue.team, otherRed.team], ["Red", "Blue", "Blue", "Red"]);
+  assert.equal(red.appearance.model, modelSchemas[0].model);
+  assert.deepEqual(match.state.teamScores, { Blue: 1, Red: 0 });
+  assert.equal(human.kills, 1);
+  const roster = structuredClone(Object.values(match.state.players).map(p => [p.team, p.appearance]));
+  match.paused = false; match.spawn(otherRed); match.kill(blue, human);
+  assert.deepEqual(match.state.teamScores, { Blue: 1, Red: 1 });
+  match.tick(1000); assert.equal(match.state.phase, "ended");
+  match.tick(500); match.startRound(); assert.equal(match.state.map, "map_office");
+  assert.deepEqual(match.state.teamScores, { Blue: 0, Red: 0 });
+  assert.deepEqual(Object.values(match.state.players).map(p => [p.team, p.appearance]), roster);
+});
+
+test("bots abandon allied targets immediately and never choose a closer teammate", () => {
+  const match = teamMatch({ maxPlayers: 4 }); match.startRound();
+  const [human, bot, enemy, ally] = Object.values(match.state.players);
+  bot.p = [0, 1.75, 0]; ally.p = [0, 1.75, -1]; human.p = [0, 1.75, -6]; enemy.p = [0, 1.75, -12];
+  const brain = createBotBrain(bot, gun);
+  const step = () => stepBot(bot, brain, [bot, ally, enemy, human], .1, match.hooks, gun);
+  step(); assert.equal(brain.target, human.id);
+  match.setAppearance({ model: modelSchemas[1].model }); // The targeting bot trades sides with the human.
+  assert.equal(bot.team, "Blue"); assert.equal(enemy.team, bot.team);
+  brain.target = enemy.id; brain.thinkIn = 1;
+  step(); assert.equal(brain.target, ally.id);
+  ally.hp = human.hp = 0;
+  assert.equal(step(), null); assert.equal(brain.target, undefined);
+});
+
+test("friendly bodies stop gunfire and kills by separate teammates can win the round", () => {
+  const impacts = [], shots = [];
+  const match = teamMatch({ maxPlayers: 4, scoreLimit: 2, weaponSlots: [3] }, {
+    weapons: { 3: { ...gun, damage: 100 } }, onImpact: e => impacts.push(e), onShot: s => shots.push(s)
+  });
+  match.startRound(); const [human, enemy, ally, otherEnemy] = Object.values(match.state.players);
+  for (const p of Object.values(match.state.players)) p.protected = false;
+  let target = ally;
+  match.hooks.hitboxes.trace = () => ({ id: target.id, distance: 2 });
+  fire(match); assert.equal(ally.hp, 100); assert.deepEqual(impacts, []);
+  assert.deepEqual(shots.at(-1).tracerEnds, [[human.p[0], human.p[1], human.p[2] - 2]]);
+  match.kill(ally, human); assert.equal(ally.hp, 100); assert.equal(human.kills, 0);
+  target = enemy; fire(match);
+  assert.equal(match.state.phase, "playing"); assert.equal(match.state.teamScores.Blue, 1);
+  target = otherEnemy; match.resolveShot(ally, { slot: 3, direction: [0, 0, -1], seed: 1 });
+  assert.equal(match.state.phase, "ended"); assert.equal(match.state.nextMap, "map_assault");
+  assert.deepEqual([human.kills, ally.kills], [1, 1]);
+  match.damagePlayer(human, otherEnemy, { damage: 100 });
+  assert.equal(human.hp, 100); assert.deepEqual(match.state.teamScores, { Blue: 2, Red: 0 });
+});
+
+test("a grenade keeps its launch team after a model switch and can still harm its owner", () => {
+  const match = teamMatch({ maxPlayers: 6, defaultWeaponSlot: 6 }, { weapons: { 6: { ...weapons[6], damage: 160 } } });
+  match.startRound(); const [human, swapped, ally, foe, otherAlly, otherFoe] = Object.values(match.state.players);
+  for (const p of Object.values(match.state.players)) p.protected = false;
+  fire(match); match.setAppearance({ model: modelSchemas[1].model });
+  match.hooks.hitboxes.trace = () => ({ id: foe.id, distance: 0 });
+  match.hooks.hitboxes.samples = (_id, from) => [[...from]];
+  match.updateProjectiles(.1);
+  assert.equal(human.team, "Red"); assert.equal(swapped.team, "Blue");
+  assert.deepEqual([human.hp, foe.hp, otherFoe.hp], [0, 0, 0]);
+  assert.deepEqual([swapped.hp, ally.hp, otherAlly.hp], [100, 100, 100]);
+  assert.equal(human.kills, 2); assert.deepEqual(match.state.teamScores, { Blue: 2, Red: 0 });
+});
+
+test("a TDM winning detonation closes scoring before the other team's queued detonation", () => {
+  const match = teamMatch({ maxPlayers: 4, scoreLimit: 1, defaultWeaponSlot: 6, weaponSlots: [6] },
+    { weapons: { 6: { ...weapons[6], damage: 160 } } });
+  match.startRound(); const [human, foe, ally, otherFoe] = Object.values(match.state.players);
+  for (const p of Object.values(match.state.players)) p.protected = false;
+  fire(match); match.resolveShot(foe, { slot: 6, direction: [0, 0, -1], seed: 1 });
+  match.hooks.hitboxes.trace = (_p, _d, _players, id) => ({ id: id === human.id ? otherFoe.id : ally.id, distance: 0 });
+  assert.equal(match.state.projectiles.length, 2);
+  match.tick(100);
+  assert.equal(match.state.phase, "ended"); assert.deepEqual(match.state.teamScores, { Blue: 1, Red: 0 });
+  assert.equal(match.state.explosions.length, 1); assert.equal(match.state.projectiles.length, 0);
+  assert.equal(ally.hp, 100); assert.equal(otherFoe.hp, 0);
+});
+
+test("FFA keeps all individual kills from the final grenade blast", () => {
+  const match = matchWith({ maxPlayers: 3, scoreLimit: 1, defaultWeaponSlot: 6, weaponSlots: [6] },
+    { weapons: { 6: { ...weapons[6], damage: 160 } } });
+  match.startRound(); const [first, second] = bots(match);
+  first.protected = second.protected = false;
+  match.hooks.hitboxes.trace = () => ({ id: first.id, distance: 0 });
+  match.hooks.hitboxes.samples = (id, from) => id === second.id ? [[...from]] : [];
+  fire(match); match.tick(100);
+  assert.equal(match.state.phase, "ended"); assert.equal(match.me.kills, 2);
+  assert.equal(first.hp, 0); assert.equal(second.hp, 0); assert.equal(match.state.teamScores, null);
+});
 
 test("a local match starts on the selected map with one human and seven distinct bots", t => {
   t.mock.method(Math, "random", () => 0);

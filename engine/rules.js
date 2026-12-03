@@ -1,6 +1,11 @@
 export const cleanName = value => String(value || "Player").replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, 20) || "Player";
 
 export const HITSCAN_RANGE = 160;
+export const MODEL_TEAMS = Object.freeze(["Blue", "Red"]);
+
+export function isOnTeam(player, team) {
+  return team != null && player?.team === team;
+}
 
 export function shotDirections(direction, spread, pellets, seed) {
   let s = seed >>> 0;

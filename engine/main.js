@@ -5,18 +5,22 @@ import { createGame } from "./game.js";
 import { createPlayerCustomization } from "./customization.js";
 import { mountGameUI } from "./ui.js";
 import { createKillFeed } from "./killFeed.js";
+import { createScoreboard } from "./scoreboard.js";
 import { createPreloader } from "./preloader.js";
 
 export async function startGame(definition, preloader = createPreloader()) {
   const config = resolveGameConfig(definition), { rules } = config;
   preloader.setThumbnail(config.ui.preloaderThumbnail);
   mountGameUI(config);
-  const ui = Object.fromEntries(["Menu", "Setup", "Name", "Map", "Play", "Quit", "Sound", "Fullscreen", "MatchInfo", "Status", "Notice", "Feed", "Scores", "ScoreRows", "ScoreTitle", "ScoreHint"].map(key => [key, document.getElementById("mp" + key)]));
+  const ui = Object.fromEntries(["Menu", "Setup", "Name", "Map", "Play", "Quit", "Sound", "Fullscreen", "MatchInfo", "Status", "Notice", "Feed", "Scores", "ScoreHint"].map(key => [key, document.getElementById("mp" + key)]));
   const feed = createKillFeed(ui.Feed);
+  const updateScoreboard = createScoreboard(config.mode, LOCAL_PLAYER_ID);
   const read = key => { try { return localStorage.getItem(config.storagePrefix + key) || ""; } catch { return ""; } };
   const save = (key, value) => { try { localStorage.setItem(config.storagePrefix + key, value); } catch {} };
   const mapName = id => config.maps.items.find(map => map.id === id)?.name || "";
-  const matchInfo = `Free-for-all · ${rules.maxPlayers - 1} ${rules.maxPlayers === 2 ? "bot" : "bots"} · First to ${rules.scoreLimit} kills`;
+  const tdm = config.mode === "tdm";
+  const goal = `${tdm ? "First team" : "First"} to ${rules.scoreLimit} kills`;
+  const matchInfo = `${tdm ? "Team deathmatch" : "Free-for-all"} · ${rules.maxPlayers - 1} ${rules.maxPlayers === 2 ? "bot" : "bots"} · ${goal}`;
   let game, customization, match, loadingRound = 0, capturing = false, captureAttempt = 0, scoreHeld = false;
   ui.Menu.setAttribute("inert", "");
   ui.Name.value = read("name") || config.defaultName;
@@ -50,7 +54,7 @@ export async function startGame(definition, preloader = createPreloader()) {
   }
   function endMatch(message = "", error = false) {
     captureAttempt++; capturing = false; match = null; loadingRound = 0;
-    game.leaveMatch(); feed.reset(); delete ui.ScoreRows.dataset.signature;
+    game.leaveMatch(); feed.reset();
     ui.Notice.hidden = true; updateMenu(); menu(true); status(message, error);
   }
   async function loadRound(current) {
@@ -68,22 +72,9 @@ export async function startGame(definition, preloader = createPreloader()) {
     }
   }
   function updateState(state) {
-    if (state.phase === "loading") { ui.ScoreTitle.textContent = "LOADING NEXT MAP"; void loadRound(match); scores(scoreHeld); return; }
+    updateScoreboard(state);
+    if (state.phase === "loading") { void loadRound(match); scores(scoreHeld); return; }
     game.setState(state);
-    const rows = Object.values(state.players).sort((a, b) => b.kills - a.kills || a.deaths - b.deaths || a.id - b.id);
-    const signature = rows.map(p => `${p.id}:${p.kills}:${p.deaths}`).join("|");
-    if (ui.ScoreRows.dataset.signature !== signature) {
-      ui.ScoreRows.dataset.signature = signature;
-      ui.ScoreRows.replaceChildren(...rows.map(p => {
-        const tr = document.createElement("tr"); tr.classList.toggle("is-local", p.id === LOCAL_PLAYER_ID);
-        for (const text of [p.bot ? p.name : p.name + " (you)", p.kills, p.deaths]) {
-          const td = document.createElement("td"); td.textContent = text; tr.appendChild(td);
-        }
-        return tr;
-      }));
-    }
-    ui.ScoreTitle.textContent = state.phase !== "ended" ? "SCOREBOARD"
-      : rows[0].kills === rows[1].kills ? "DRAW" : `${rows[0].name} WINS`;
     scores(scoreHeld); feed.kills(state.feed, state.round, match.now);
   }
   function timerText() {
@@ -105,7 +96,7 @@ export async function startGame(definition, preloader = createPreloader()) {
     ui.Notice.textContent = notice; ui.Notice.hidden = !notice;
     ui.ScoreHint.textContent = state.phase === "ended"
       ? `Next map: ${mapName(state.nextMap)} · Starting in ${Math.max(0, Math.ceil((rules.intermissionMs - (now - state.ended)) / 1000))} seconds`
-      : state.phase === "loading" ? `Loading ${mapName(state.map)}…` : `Round ${state.round} · First to ${rules.scoreLimit} kills wins`;
+      : state.phase === "loading" ? `Loading ${mapName(state.map)}…` : `Round ${state.round} · ${goal} wins`;
   }
   ui.Play.onclick = async () => {
     if (!game || capturing) return;
@@ -154,7 +145,7 @@ export async function startGame(definition, preloader = createPreloader()) {
     soundChanged: muted => { ui.Sound.textContent = muted ? "Sound: Off" : "Sound: On"; ui.Sound.setAttribute("aria-pressed", String(!muted)); },
     fire: data => { if (match?.playing) { match.pose(game.getPose()); match.fire(data); } }
   }, config), Promise.all(config.maps.items.map(map => map.load()))]);
-  customization = createPlayerCustomization({ game, read, save, onChange: appearance => match?.setAppearance(appearance) });
+  customization = createPlayerCustomization({ game, mode: config.mode, read, save, onChange: appearance => match?.setAppearance(appearance) });
   customization.setVisible(true); customization.setEnabled(true);
   if (game.touch) document.querySelector(".mp-controls").textContent = "Left stick move · Swipe right to aim · Hold Fire · Tap weapon to switch · Use landscape for play";
   ui.Sound.disabled = false; updateMenu(); preloader.finish(); ui.Menu.removeAttribute("inert");

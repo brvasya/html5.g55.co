@@ -18,8 +18,10 @@ export function mountGameUI(config) {
   menuWindow.visualViewport?.addEventListener("scroll", fitViewport);
   document.body.insertAdjacentHTML("afterbegin", `<div id="hud">
   <div id="crosshair"></div>
-  <div id="mpPersonalHud" class="cs-topbar cs-ffa-topbar">
+  <div id="mpPersonalHud" class="cs-topbar">
+    ${config.mode === "tdm" ? '<span class="cs-team-score" data-team="Blue" id="mpBlueScore">Blue 0</span>' : ""}
     <div id="mpTimer" class="cs-match-timer" aria-label="Match time remaining">5:00</div>
+    ${config.mode === "tdm" ? '<span class="cs-team-score" data-team="Red" id="mpRedScore">Red 0</span>' : ""}
   </div>
   <div class="cs-bottom-left"><div class="cs-label">HEALTH</div><div class="cs-big"><span id="health">100</span></div></div>
   <div class="cs-bottom-right"><div class="cs-label"><span id="weaponSlot"></span> · <span id="weaponName"></span></div><div class="cs-ammo"><span id="ammo">30</span><small>/ <span id="reserve">90</span></small></div></div>
@@ -67,7 +69,7 @@ export function mountGameUI(config) {
 </section>
 <section id="mpScores" hidden aria-label="Scoreboard">
   <div class="mp-score-panel"><header><h2 id="mpScoreTitle">SCOREBOARD</h2></header>
-    <div class="mp-score-list" role="region" aria-label="Match standings" tabindex="0"><table><thead><tr><th>PLAYER</th><th>KILLS</th><th>DEATHS</th></tr></thead><tbody id="mpScoreRows"></tbody></table></div>
+    <div class="mp-score-list" role="region" aria-label="Match standings" tabindex="0"><table id="mpScoreTable"><thead><tr><th>PLAYER</th><th>KILLS</th><th>DEATHS</th></tr></thead></table></div>
     <p id="mpScoreHint"></p>
   </div>
 </section>

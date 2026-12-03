@@ -158,10 +158,10 @@ export async function createGame(hooks, config) {
     }
     return hit.distance;
   }
-  function label(name) {
+  function label(name, team) {
     const canvas = document.createElement("canvas"); canvas.width = 256; canvas.height = 48;
     const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#fff0bd";
+    ctx.fillStyle = team === "Blue" ? "#75bbff" : team === "Red" ? "#ff8984" : "#fff0bd";
     ctx.font = "600 23px system-ui"; ctx.textAlign = "center";
     ctx.strokeStyle = "#000"; ctx.lineWidth = 4; ctx.lineJoin = "round";
     const text = name.slice(0, 20);

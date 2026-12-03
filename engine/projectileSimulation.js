@@ -5,7 +5,7 @@ export function normalized(vector) {
 
 // Simulate impacts and splash damage against the current arena and player rigs.
 export function launchProjectile(id, shooter, slot, direction, gun, settings) {
-  return { id, actor: shooter.id, slot,
+  return { id, actor: shooter.id, team: shooter.team, slot,
     type: settings.type, p: [...shooter.p], v: direction.map(n => n * settings.speed),
     age: 0, gravity: settings.gravity, lifetime: settings.lifetime,
     radius: settings.radius, damage: gun.damage };

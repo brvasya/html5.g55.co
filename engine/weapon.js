@@ -217,7 +217,7 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
   // characters. Swapping only this rig preserves weapon animation and ammo.
   function setHandsModel(index) {
     if (!Number.isInteger(index) || index < 0) return false;
-    const path = Array.isArray(handsAsset.model) ? handsModels[index] : handsModels[0];
+    const path = handsModels.length === 1 ? handsModels[0] : handsModels[index];
     if (!path || path === handsPath) return false;
     handsPath = path;
     boneMergePairs = [];

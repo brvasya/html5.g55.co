@@ -519,16 +519,20 @@ button:disabled { cursor: default; }
 #reloadStatus.visible { opacity: 1; }
 body.touch-device #reloadStatus, body.main-menu-active #reloadStatus { display: none; }
 
-body .cs-topbar.cs-ffa-topbar {
+#mpPersonalHud {
   width: max-content;
   min-width: 96px;
   min-height: 44px;
   padding: 0;
   font-variant-numeric: tabular-nums;
 }
-.cs-ffa-topbar .cs-match-timer { width: 100%; border: 0; }
+[data-team="Blue"] { --team-color: #82c2ff; }
+[data-team="Red"] { --team-color: #ff9791; }
+.cs-team-score { padding: 0 10px; color: var(--team-color); white-space: nowrap; }
+.cs-team-score.is-local { text-decoration: underline; text-underline-offset: 3px; }
 
 .cs-match-timer {
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -544,7 +548,7 @@ body .cs-topbar.cs-ffa-topbar {
 }
 
 @media (max-height: 500px), (max-width: 600px) {
-  body .cs-topbar.cs-ffa-topbar { min-height: 36px; }
+  #mpPersonalHud { min-height: 36px; }
   .cs-match-timer { min-height: 36px; }
 }
 * { box-sizing: border-box; }
@@ -655,7 +659,8 @@ body a:focus,
 .mp-score-panel { width: min(520px, 100%); min-width: 0; min-height: 0; max-height: 100%; display: flex; flex-direction: column; padding: clamp(12px, 3vh, 25px); border: 1px solid #778fa055; border-radius: 8px; background: #122130f2; box-sizing: border-box; overflow: hidden; pointer-events: auto; }
 .mp-score-panel header { flex-shrink: 0; }
 .mp-score-list { min-height: 0; overflow: auto; }
-.mp-score-list th { position: sticky; top: 0; background: var(--ui-panel-solid); }
+.mp-score-list thead th { position: sticky; top: 0; background: var(--ui-panel-solid); }
+.mp-score-panel th[scope="rowgroup"] { color: var(--team-color); border-top: 1px solid var(--ui-line); font-size: 12px; }
 .mp-score-panel h2 { font-size: 18px; margin: 0 0 16px; color: #ebc779; }
 #mpScoreHint { flex-shrink: 0; color: #a0b1c0; font-size: 12px; margin-bottom: 0; }
 #mpNotice { position: fixed; top: 20%; left: 50%; transform: translateX(-50%); z-index: 9; border: 1px solid #e7c27877; background: #172634de; color: #ffe2a2; padding: 12px 20px; text-align: center; max-width: 85vw; border-radius: 4px; font-weight: 700; font-size: 14px; pointer-events: none; }
