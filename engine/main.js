@@ -3,7 +3,7 @@ import { LocalMatch, LOCAL_PLAYER_ID } from "./session.js";
 import { cleanName } from "./rules.js";
 import { createGame } from "./game.js";
 import { createPlayerCustomization } from "./customization.js";
-import { mountGameUI } from "./ui.js";
+import { formatRoundTime, mountGameUI } from "./ui.js";
 import { createKillFeed } from "./killFeed.js";
 import { createScoreboard } from "./scoreboard.js";
 import { createPreloader } from "./preloader.js";
@@ -79,8 +79,7 @@ export async function startGame(definition, preloader = createPreloader()) {
   function timerText() {
     if (match?.state.phase === "ended") return "ROUND OVER";
     if (match?.state.phase === "loading") return "LOADING";
-    const seconds = Math.ceil((match?.timeRemaining ?? rules.roundMs) / 1000);
-    return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+    return formatRoundTime(match?.timeRemaining ?? rules.roundMs);
   }
   function frame(deltaMs) {
     if (!match || match.paused) return;

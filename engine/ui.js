@@ -1,3 +1,8 @@
+export function formatRoundTime(milliseconds) {
+  const seconds = Math.ceil(milliseconds / 1000);
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+}
+
 // Match setup, pause menu, gameplay HUD and scoreboard.
 export function mountGameUI(config) {
   if (document.getElementById("mpMenu")) throw new Error("A game is already mounted on this page.");
@@ -20,7 +25,7 @@ export function mountGameUI(config) {
   <div id="crosshair"></div>
   <div id="mpPersonalHud" class="cs-topbar">
     ${config.mode === "tdm" ? '<output class="cs-team-score" data-team="Blue" id="mpBlueScore" aria-label="Blue team score" aria-live="off">0</output>' : ""}
-    <div id="mpTimer" class="cs-match-timer" aria-label="Match time remaining">5:00</div>
+    <div id="mpTimer" class="cs-match-timer" aria-label="Match time remaining">${formatRoundTime(config.rules.roundMs)}</div>
     ${config.mode === "tdm" ? '<output class="cs-team-score" data-team="Red" id="mpRedScore" aria-label="Red team score" aria-live="off">0</output>' : ""}
   </div>
   <div class="cs-bottom-left"><div class="cs-label">HEALTH</div><div class="cs-big"><span id="health">100</span></div></div>
