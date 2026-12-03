@@ -22,9 +22,9 @@ export function createScoreboard(mode, localId) {
         header.colSpan = 3; header.scope = "rowgroup"; header.dataset.team = team;
         header.textContent = `${team} team · ${points} ${points === 1 ? "kill" : "kills"}`;
         body.insertRow().append(header);
-        hud.textContent = `${team} ${points}`;
+        hud.value = points;
         hud.classList.toggle("is-local", own);
-        hud.setAttribute("aria-label", `${header.textContent}${own ? ", your team" : ""}`);
+        hud.setAttribute("aria-label", `${team} team score${own ? ", your team" : ""}`);
       }
       for (const p of players) {
         if (p.team !== team) continue;

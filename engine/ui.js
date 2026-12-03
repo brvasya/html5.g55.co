@@ -19,9 +19,9 @@ export function mountGameUI(config) {
   document.body.insertAdjacentHTML("afterbegin", `<div id="hud">
   <div id="crosshair"></div>
   <div id="mpPersonalHud" class="cs-topbar">
-    ${config.mode === "tdm" ? '<span class="cs-team-score" data-team="Blue" id="mpBlueScore">Blue 0</span>' : ""}
+    ${config.mode === "tdm" ? '<output class="cs-team-score" data-team="Blue" id="mpBlueScore" aria-label="Blue team score" aria-live="off">0</output>' : ""}
     <div id="mpTimer" class="cs-match-timer" aria-label="Match time remaining">5:00</div>
-    ${config.mode === "tdm" ? '<span class="cs-team-score" data-team="Red" id="mpRedScore">Red 0</span>' : ""}
+    ${config.mode === "tdm" ? '<output class="cs-team-score" data-team="Red" id="mpRedScore" aria-label="Red team score" aria-live="off">0</output>' : ""}
   </div>
   <div class="cs-bottom-left"><div class="cs-label">HEALTH</div><div class="cs-big"><span id="health">100</span></div></div>
   <div class="cs-bottom-right"><div class="cs-label"><span id="weaponSlot"></span> · <span id="weaponName"></span></div><div class="cs-ammo"><span id="ammo">30</span><small>/ <span id="reserve">90</span></small></div></div>
