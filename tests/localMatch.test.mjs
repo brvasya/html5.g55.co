@@ -21,6 +21,23 @@ function matchWith(rules = {}, hooks = {}, options = {}, base = config) {
 }
 const fire = match => match.fire({ direction: [0, 0, -1], slot: match.me.slot, seed: 1, life: match.me.life });
 
+test("a selected menu weapon equips the human on play, resume and subsequent rounds", () => {
+  const match = matchWith({ roundMs: 1000, intermissionMs: 100 }, {}, { weaponSlot: 5 });
+  match.startRound(); assert.equal(match.me.slot, 5);
+  const others = bots(match).map(p => p.slot);
+  match.paused = true; match.selectWeapon(2); match.selectWeapon(99); match.paused = false;
+  assert.equal(match.me.slot, 2); assert.deepEqual(bots(match).map(p => p.slot), others);
+  match.kill(match.me, null);
+  match.selectWeapon(1);
+  assert.equal(match.me.death.slot, 2);
+  match.spawn(match.me); assert.equal(match.me.slot, 1);
+  match.pose({ ...match.me, slot: 4 }); assert.equal(match.me.slot, 4);
+  match.tick(1000); match.tick(100); match.startRound();
+  assert.equal(match.me.slot, 1);
+  const stale = matchWith({}, {}, { weaponSlot: 99 }); stale.startRound();
+  assert.equal(stale.me.slot, config.rules.defaultWeaponSlot);
+});
+
 const modelPaths = ["./zulu.mdl", "./alpha.mdl"];
 const modelSchemas = modelPaths.map((path, i) => ({ model: "native:" + path,
   groups: [{ index: 0, default: 0, options: Array.from({ length: i + 2 }, () => ({})) }] }));

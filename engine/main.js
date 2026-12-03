@@ -1,4 +1,4 @@
-import { resolveGameConfig } from "./config.js";
+import { resolveGameConfig, validWeaponSlot } from "./config.js";
 import { LocalMatch, LOCAL_PLAYER_ID } from "./session.js";
 import { cleanName } from "./rules.js";
 import { createGame } from "./game.js";
@@ -21,7 +21,9 @@ export async function startGame(definition, preloader = createPreloader()) {
   const tdm = config.mode === "tdm";
   const goal = `${tdm ? "First team" : "First"} to ${rules.scoreLimit} kills`;
   const matchInfo = `${tdm ? "Team deathmatch" : "Free-for-all"} · ${rules.maxPlayers - 1} ${rules.maxPlayers === 2 ? "bot" : "bots"} · ${goal}`;
-  let game, customization, match, loadingRound = 0, capturing = false, captureAttempt = 0, scoreHeld = false;
+  const savedSlot = Number(read("weapon-slot"));
+  let startingSlot = validWeaponSlot(savedSlot, rules) ? savedSlot : rules.defaultWeaponSlot;
+  let game, customization, weaponMenu, match, loadingRound = 0, capturing = false, captureAttempt = 0, scoreHeld = false;
   ui.Menu.setAttribute("inert", "");
   ui.Name.value = read("name") || config.defaultName;
 
@@ -45,6 +47,8 @@ export async function startGame(definition, preloader = createPreloader()) {
     if (match) match.paused = visible;
     if (visible) { game?.setPaused(true); if (game) ui.Play.focus(); }
     customization?.setVisible(visible);
+    const slot = match?.state.phase === "playing" ? (match.me.hp > 0 ? game.equippedSlot : match.me.slot) : startingSlot;
+    weaponMenu?.setVisible(visible, slot);
     scores(false);
   }
   function pause() {
@@ -111,7 +115,8 @@ export async function startGame(definition, preloader = createPreloader()) {
         const name = cleanName(ui.Name.value); ui.Name.value = name; save("name", name);
         match = new LocalMatch(config, { appearanceSchema: game.appearanceSchema, hitboxes: game.hitboxes, ragdolls: game.ragdolls,
           weapons: game.weapons, spawn: game.spawn, wallDistance: game.wallDistance, botRoute: game.botRoute,
-          onState: updateState, onShot: game.showShot, onImpact: game.showImpact }, { name, map: ui.Map.value, appearance: customization.value });
+          onState: updateState, onShot: game.showShot, onImpact: game.showImpact },
+          { name, map: ui.Map.value, appearance: customization.value, weaponSlot: startingSlot });
         game.enterMatch(); void loadRound(match);
       }
       status(); menu(false);
@@ -136,7 +141,7 @@ export async function startGame(definition, preloader = createPreloader()) {
     if (e.shiftKey && document.activeElement === nodes[0]) { e.preventDefault(); nodes.at(-1)?.focus(); }
     else if (!e.shiftKey && document.activeElement === nodes.at(-1)) { e.preventDefault(); nodes[0]?.focus(); }
   });
-  window.addEventListener("pagehide", () => { pause(); customization?.setVisible(false); });
+  window.addEventListener("pagehide", () => { pause(); customization?.setVisible(false); weaponMenu?.setVisible(false); });
   window.addEventListener("pageshow", e => { if (e.persisted) pause(); });
   updateMenu();
   // Load the small procedural map modules with the models. All six arenas can then be played offline.
@@ -147,6 +152,12 @@ export async function startGame(definition, preloader = createPreloader()) {
   }, config), Promise.all(config.maps.items.map(map => map.load()))]);
   customization = createPlayerCustomization({ game, mode: config.mode, read, save, onChange: appearance => match?.setAppearance(appearance) });
   customization.setVisible(true); customization.setEnabled(true);
+  weaponMenu = game.createWeaponMenu(document.getElementById("mpWeaponGrid"), slot => {
+    startingSlot = slot; save("weapon-slot", String(slot));
+    if (match?.state.phase === "playing" && match.me.hp > 0) game.equipWeapon(slot);
+    match?.selectWeapon(slot);
+  });
+  weaponMenu.setVisible(true, startingSlot);
   if (game.touch) document.querySelector(".mp-controls").textContent = "Left stick move · Swipe right to aim · Hold Fire · Tap weapon to switch · Use landscape for play";
   ui.Sound.disabled = false; updateMenu(); preloader.finish(); ui.Menu.removeAttribute("inert");
 }

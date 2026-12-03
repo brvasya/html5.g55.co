@@ -192,6 +192,6 @@ export async function createMatchActors({ scene, world, asset, weaponSlots, loca
         if (a.id !== localId) muzzleEffects?.trigger(a.root);
       }
     },
-    appearanceSchema, characterModels
+    appearanceSchema, characterModels, worldWeapons
   };
 }

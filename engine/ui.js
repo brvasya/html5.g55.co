@@ -48,6 +48,10 @@ export function mountGameUI(config) {
         <div id="mpPlayActions" class="mp-play-actions"><button id="mpPlay" class="mp-primary mp-play" type="button" disabled>Play</button><a id="mpMoreGames" class="mp-button mp-more-games" target="_blank" rel="noopener noreferrer" aria-label="More games (opens in a new tab)" hidden>More Games</a></div>
         <button id="mpQuit" type="button" hidden>End Match</button>
         <p id="mpStatus" role="status" aria-live="polite"></p>
+        <fieldset class="mp-weapon-selection">
+          <legend>Weapon</legend>
+          <div id="mpWeaponGrid" class="mp-weapon-grid"></div>
+        </fieldset>
       </div>
       <section id="mpCustomization" class="mp-customization" aria-label="Player customization">
         <button id="mpCustomizeToggle" type="button" aria-expanded="false" aria-controls="mpCustomizationBody" hidden>Customize player</button>

@@ -2,6 +2,7 @@ import { clone } from "./vendor/SkeletonUtils.js";
 import { applyCharacterBodygroups, createCharacterAnimator } from "./characterLoader.js";
 import { normalizeAppearance } from "./bodygroups.js";
 import { updateSourceProceduralBones } from "./SourceProcedural.js";
+import { createPreviewScene, visibleModelBounds } from "./previewScene.js";
 
 // Uses the already loaded character pool. No model URLs, group names, bone names
 // or variant counts are baked into the preview. Its pose is independent of combat.
@@ -9,14 +10,10 @@ export function createCharacterPreview({ THREE, container, schema, models }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
   renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio || 1, 1.5));
   renderer.domElement.setAttribute("aria-hidden", "true"); container.appendChild(renderer.domElement);
-  const scene = new THREE.Scene(); scene.name = "Character customization preview"; scene.background = new THREE.Color(0x10202d);
+  const scene = createPreviewScene(THREE, "Character customization preview"); scene.background = new THREE.Color(0x10202d);
   const camera = new THREE.PerspectiveCamera(36, 1, .01, 100);
   const pivot = new THREE.Group(); scene.add(pivot);
   let model, animator, selected, frontYaw = 0;
-  const hemi = new THREE.HemisphereLight(0xddefff, 0x607080, 2.2);
-  const key = new THREE.DirectionalLight(0xffedda, 2.5); key.position.set(3, 5, 4);
-  const rim = new THREE.DirectionalLight(0x7ebeff, 2); rim.position.set(-3, 2, -3);
-  scene.add(hemi, key, rim);
   const target = new THREE.Vector3(), bounds = new THREE.Box3(), size = new THREE.Vector3(), point = new THREE.Vector3();
   let active = false, frame = null, previous = 0, width = 0, height = 0, drag = null;
 
@@ -43,14 +40,7 @@ export function createCharacterPreview({ THREE, container, schema, models }) {
   function visibleBounds() {
     // updateWorldMatrix bypasses SkinnedMesh's bind-inverse update. Use the same
     // update as the renderer, then measure the current pose, never cached boxes.
-    scene.updateMatrixWorld(true); bounds.makeEmpty();
-    model.traverseVisible(object => {
-      if (!object.isMesh) return;
-      for (let i = 0; i < object.geometry.attributes.position.count; i++) {
-        object.getVertexPosition(i, point).applyMatrix4(object.matrixWorld);
-        bounds.expandByPoint(point);
-      }
-    });
+    scene.updateMatrixWorld(true); visibleModelBounds(model, bounds, point);
     if (bounds.isEmpty()) bounds.set(new THREE.Vector3(-.5, 0, -.5), new THREE.Vector3(.5, 1.9, .5));
     return bounds;
   }

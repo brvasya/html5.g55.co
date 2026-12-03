@@ -1,4 +1,4 @@
-import { RULES } from "./config.js";
+import { RULES, validWeaponSlot } from "./config.js";
 import { cleanName, HITSCAN_RANGE, isOnTeam, MODEL_TEAMS, shotDirections } from "./rules.js";
 import { getProjectileSettings } from "./projectiles.js";
 import { launchProjectile, advanceProjectile, explosionHits } from "./projectileSimulation.js";
@@ -9,8 +9,9 @@ export const LOCAL_PLAYER_ID = 1;
 const SIMULATION_INTERVAL_MS = 100;
 
 export class LocalMatch {
-  constructor(config, hooks, { name, map = config.maps.defaultId, appearance } = {}) {
+  constructor(config, hooks, { name, map = config.maps.defaultId, appearance, weaponSlot } = {}) {
     this.rules = { ...RULES, ...config.rules };
+    this.startingWeaponSlot = validWeaponSlot(weaponSlot, this.rules) ? weaponSlot : this.rules.defaultWeaponSlot;
     this.maps = config.maps.items;
     this.playerMovement = config.player;
     this.hooks = hooks;
@@ -34,7 +35,7 @@ export class LocalMatch {
       const team = this.teamModels ? MODEL_TEAMS[teamIndex] : null;
       const look = bot && schema ? randomAppearance(this.teamModels?.[teamIndex] ?? schema) : selected;
       players[id] = { id, name, bot, team, appearance: look,
-        p: [0, this.rules.playerHeight, 0], yaw: 0, pitch: 0, slot: this.rules.defaultWeaponSlot,
+        p: [0, this.rules.playerHeight, 0], yaw: 0, pitch: 0, slot: bot ? this.rules.defaultWeaponSlot : this.startingWeaponSlot,
         kills: 0, deaths: 0, hp: 0, life: 0, died: 0, protected: false, death: null, motion: null };
     }
     this.state = { round: 1, map, phase: "loading", nextMap: "", started: 0, ended: 0,
@@ -54,7 +55,8 @@ export class LocalMatch {
     this.botBrains.clear();
     const players = Object.values(this.state.players);
     for (const p of players) {
-      Object.assign(p, { hp: 0, kills: 0, deaths: 0, death: null, motion: null, slot: this.rules.defaultWeaponSlot });
+      Object.assign(p, { hp: 0, kills: 0, deaths: 0, death: null, motion: null,
+        slot: p.bot ? this.rules.defaultWeaponSlot : this.startingWeaponSlot });
     }
     for (const p of players) this.spawn(p);
     this.hooks.onState?.(this.state);
@@ -70,6 +72,12 @@ export class LocalMatch {
       [this.me.team, bot.team] = [bot.team, this.me.team];
     }
     this.me.appearance = next;
+    this.hooks.onState?.(this.state);
+  }
+
+  selectWeapon(slot) {
+    if (!validWeaponSlot(slot, this.rules)) return;
+    this.startingWeaponSlot = this.me.slot = slot;
     this.hooks.onState?.(this.state);
   }
 

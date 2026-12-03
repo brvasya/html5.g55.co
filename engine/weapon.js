@@ -124,7 +124,7 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
     return {
       id: slotConfig.id,
       asset: slotConfig.asset,
-      name: String(slotConfig.asset.name).toUpperCase(),
+      name: String(slotConfig.asset.name || `Weapon ${slotConfig.id}`).toUpperCase(),
       magazineSize: behavior.magazineSize,
       ammo: behavior.magazineSize,
       reserveAmmo,

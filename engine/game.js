@@ -2,6 +2,7 @@ import { importEngine } from "./importEngine.js";
 import { createMatchActors } from "./actors.js";
 import { createPlayerHitboxes } from "./hitboxes.js";
 import { HITSCAN_RANGE } from "./rules.js";
+import { createWeaponMenu } from "./weaponMenu.js";
 
 const MAX_RENDER_PIXELS = 1280 * 720;
 
@@ -238,7 +239,8 @@ export async function createGame(hooks, config) {
     if (!pressed) scoped = false;
     camera.fov = scoped ? (weapon.getCurrentAsset().behavior.zoomFov ?? 22) : 75; camera.updateProjectionMatrix(); hud.setScope(scoped);
   }
-  function switchWeapon(slot) { if (!active(true)) return false; secondary(false); return weapon.switchSlot(slot); }
+  function equipWeapon(slot) { secondary(false); return weapon.switchSlot(slot); }
+  function switchWeapon(slot) { return active(true) && equipWeapon(slot); }
   function toggleSound() {
     const muted = sounds.toggleMute(); sounds.resume(true); hooks.soundChanged?.(muted); return muted;
   }
@@ -374,13 +376,18 @@ export async function createGame(hooks, config) {
     switchWeapon(slots[(index + (e.deltaY > 0 ? 1 : slots.length - 1)) % slots.length]);
   }, { passive: false });
   return { weapons, hitboxes, ragdolls: actors.ragdolls, spawn, wallDistance, setState, setAppearance, showShot, showImpact,
-    loadMap, capture, setPaused, toggleSound,
+    loadMap, capture, setPaused, toggleSound, equipWeapon,
+    get equippedSlot() { return weapon.getHudState().weaponSlot; },
     botRoute: (from, to) => arena.route(from, to),
     appearanceSchema: actors.appearanceSchema,
     createCharacterPreview(container) {
       const preview = createCharacterPreview({ THREE, container, models: actors.characterModels,
         schema: actors.appearanceSchema });
       previews.add(preview); return preview;
+    },
+    createWeaponMenu(grid, onSelect) {
+      const menu = createWeaponMenu({ THREE, grid, slots: assets.weaponSlots, worldWeapons: actors.worldWeapons, onSelect });
+      previews.add(menu); return menu;
     },
     get touch() { return touch.enabled; },
     getPose() {
