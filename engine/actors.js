@@ -154,7 +154,6 @@ export async function createMatchActors({ scene, world, asset, weaponSlots, loca
     a.target.set(p.p[0], p.p[1] - height, p.p[2]);
     a.nameplate.position.y = height + .7;
     a.yaw = p.yaw + Math.PI; a.pose = { ...p, motion: p.motion && structuredClone(p.motion) };
-    a.nameplate.material?.color?.set(p.protected ? 0x9cdbff : 0xffffff);
   }
 
   function sync(players) {
