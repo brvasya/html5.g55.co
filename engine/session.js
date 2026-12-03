@@ -113,11 +113,7 @@ export class LocalMatch {
     victim.hp = 0; victim.deaths++; victim.died = this.now;
     if (attacker) {
       attacker.kills++;
-      const scores = this.state.teamScores;
-      if (scores) {
-        scores[firingTeam]++;
-        if (scores[firingTeam] >= this.rules.scoreLimit) this.endRound();
-      }
+      if (this.state.teamScores) this.state.teamScores[firingTeam]++;
     }
     this.state.feed.push({ id: ++this.feedId, killer: attacker?.name || impact?.cause || "Fall", victim: victim.name, headshot });
     this.state.feed = this.state.feed.slice(-5);
@@ -136,7 +132,6 @@ export class LocalMatch {
   fire(shot) {
     if (!this.playing || this.me.hp <= 0 || this.me.life !== shot.life) return;
     this.resolveShot(this.me, shot);
-    if (!this.teamModels && this.me.kills >= this.rules.scoreLimit) this.endRound();
     this.hooks.onState?.(this.state);
   }
 
@@ -192,7 +187,7 @@ export class LocalMatch {
       const direction = stepBot(bot, this.botBrains.get(bot.id), players, dt, this.hooks, gun);
       if (direction) this.resolveShot(bot, { slot: bot.slot,
         direction, seed: Math.floor(Math.random() * 0x80000000) });
-      if (!this.playing || (!this.teamModels && bot.kills >= this.rules.scoreLimit)) break;
+      if (!this.playing) break;
     }
   }
 
@@ -252,7 +247,6 @@ export class LocalMatch {
         this.hooks.hitboxes.sync(this.state.players, this.now);
         this.updateProjectiles(dt);
       }
-      if (!this.teamModels && players.some(p => p.kills >= this.rules.scoreLimit)) this.endRound();
     } else this.endRound();
     this.hooks.onState?.(this.state);
   }

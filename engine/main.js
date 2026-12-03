@@ -18,7 +18,6 @@ export async function startGame(definition, preloader = createPreloader()) {
   const read = key => { try { return localStorage.getItem(config.storagePrefix + key) || ""; } catch { return ""; } };
   const save = (key, value) => { try { localStorage.setItem(config.storagePrefix + key, value); } catch {} };
   const mapName = id => config.maps.items.find(map => map.id === id)?.name || "";
-  const goal = `${config.mode === "tdm" ? "First team" : "First"} to ${rules.scoreLimit} kills`;
   const savedSlot = Number(read("weapon-slot"));
   let startingSlot = validWeaponSlot(savedSlot, rules) ? savedSlot : rules.defaultWeaponSlot;
   let game, customization, weaponMenu, match, loadingRound = 0, capturing = false, captureAttempt = 0, scoreHeld = false;
@@ -96,7 +95,7 @@ export async function startGame(definition, preloader = createPreloader()) {
     showNotice(notice);
     ui.ScoreHint.textContent = state.phase === "ended"
       ? `Next map: ${mapName(state.nextMap)} · Starting in ${Math.max(0, Math.ceil((rules.intermissionMs - (now - state.ended)) / 1000))} seconds`
-      : state.phase === "loading" ? `Loading ${mapName(state.map)}…` : `Round ${state.round} · ${goal} wins`;
+      : state.phase === "loading" ? `Loading ${mapName(state.map)}…` : `Round ${state.round}`;
   }
   ui.Play.onclick = async () => {
     if (!game || capturing) return;

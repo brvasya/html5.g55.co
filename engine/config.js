@@ -2,7 +2,7 @@ import { resolveMapConfig } from "./mapManager.js";
 import { CROUCH_HEIGHT_RATIO } from "./playerStance.js";
 
 export const RULES = Object.freeze({
-  scoreLimit: 20, roundMs: 300000, intermissionMs: 12000, respawnMs: 3000, protectionMs: 2000,
+  roundMs: 300000, intermissionMs: 12000, respawnMs: 3000, protectionMs: 2000,
   playerHeight: 1.75, crouchHeight: 1,
   maxProjectiles: 48, maxExplosions: 16, maxPlayers: 8,
   weaponSlots: Object.freeze([1, 2, 3, 4, 5, 6]), defaultWeaponSlot: 3
@@ -62,7 +62,6 @@ export function resolveGameConfig(input) {
     if (!Number.isFinite(rules[key]) || rules[key] <= 0) throw new Error(`Invalid match rule: ${key}.`);
   }
   if (!Number.isInteger(rules.maxPlayers) || rules.maxPlayers < 2 || rules.maxPlayers > 16) throw new Error("maxPlayers must be 2–16.");
-  if (!Number.isInteger(rules.scoreLimit) || rules.scoreLimit < 1) throw new Error("scoreLimit must be a positive integer.");
   return { ...input, mode: character.models.length === 2 ? "tdm" : "ffa", rules, maps: resolveMapConfig(input.maps),
     storagePrefix: input.storagePrefix || input.id + ":", defaultName: input.defaultName || "Player",
     player,
