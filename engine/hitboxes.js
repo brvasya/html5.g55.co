@@ -8,7 +8,7 @@ import { HITSCAN_RANGE } from "./rules.js";
 
 // Dedicated, unrendered collision rigs. Interpolation, menus, hidden local models and
 // ragdoll disposal cannot move or freeze the authoritative collision skeletons.
-export function createPlayerHitboxes({ models, appearanceSchema, weaponSlots, rules, traceRagdoll }) {
+export function createPlayerHitboxes({ models, appearanceSchema, weaponSlots, rules, movement, traceRagdoll }) {
   const rigs = new Map(), modelsById = new Map(models.map(entry => [entry.schema.model, entry]));
   const holdTypes = new Map(weaponSlots.map(slot => [slot.id, slot.asset.holdType]));
   const ray = new THREE.Ray();
@@ -27,7 +27,7 @@ export function createPlayerHitboxes({ models, appearanceSchema, weaponSlots, ru
       if (rig && (rig.life !== player.life || !sameAppearance(rig.appearance, appearance))) { remove(player.id); rig = null; }
       if (!rig) {
         const entry = modelsById.get(appearance.model);
-        const { model, animator } = createCharacterInstance(entry.template, entry.asset, appearance.bodygroups, 1.9 * rules.playerHeight / 1.75);
+        const { model, animator } = createCharacterInstance(entry.template, entry.asset, appearance.bodygroups, movement, 1.9 * rules.playerHeight / 1.75);
         const root = new THREE.Group(); root.add(model);
         animator.setHoldType?.(holdTypes.get(player.slot));
         if (animator.snap) animator.snap(player); else animator.update(0, player);

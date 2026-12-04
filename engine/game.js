@@ -7,7 +7,7 @@ import { createWeaponMenu } from "./weaponMenu.js";
 const MAX_RENDER_PIXELS = 1280 * 720;
 
 export async function createGame(hooks, config) {
-  const { assets, rules } = config;
+  const { assets, rules, player: movement } = config;
   const [THREE, { createPlayer }, { createWeaponSystem }, { createMapWorld }, { createHud },
     { createSounds }, { createTouchControls }, { createPlayerSpawns }, { createProjectiles },
     { createCharacterPreview }, { createWorldMuzzleFlashes }, { createImpactParticles }, { createBulletHoles }] = await Promise.all([
@@ -27,11 +27,11 @@ export async function createGame(hooks, config) {
   renderer.shadowMap.enabled = false; renderer.autoClear = false;
   document.body.appendChild(renderer.domElement);
   const world = createMapWorld({ THREE, scene, maps: config.maps });
-  const player = createPlayer({ THREE, camera, colliders: world.colliders, lockTarget: renderer.domElement, config: config.player });
+  const player = createPlayer({ THREE, camera, colliders: world.colliders, lockTarget: renderer.domElement, config: movement });
   const sounds = createSounds(config.sounds);
   const hud = createHud();
   const weapon = createWeaponSystem({ THREE, weaponScene: weaponRoot, worldScene: scene, weaponCamera,
-    playerVelocity: player.velocity, handsAsset: assets.hands,
+    playerVelocity: player.velocity, playerSpeed: movement.playerSpeed, handsAsset: assets.hands,
     weaponSlots: assets.weaponSlots,
     onReloadStart: () => sounds.playReload(), onShootSecondaryStart: () => sounds.playReload() });
   const weapons = Object.fromEntries(assets.weaponSlots.map(s => [s.id, { ...s.asset.behavior }]));
@@ -72,13 +72,13 @@ export async function createGame(hooks, config) {
   };
   try {
     const models = createMatchActors({ scene, world, asset: assets.character, weaponSlots: assets.weaponSlots,
-      rules, localId: hooks.localId, makeLabel: label, muzzleEffects })
+      rules, movement, localId: hooks.localId, makeLabel: label, muzzleEffects })
       .then(value => { actors = value; });
     await Promise.all([world.ready, weapon.preloadAll(), models,
       sounds.preload(assets.weaponSlots.map(slot => slot.asset.fireSound))]);
     hooks.progress?.(95);
     hitboxes = createPlayerHitboxes({ models: actors.characterModels, appearanceSchema: actors.appearanceSchema,
-      weaponSlots: assets.weaponSlots, rules, traceRagdoll: actors.ragdolls.trace });
+      weaponSlots: assets.weaponSlots, rules, movement, traceRagdoll: actors.ragdolls.trace });
     await loadMap(world.mapId);
     hooks.progress?.(99);
   } catch (error) {
@@ -378,7 +378,7 @@ export async function createGame(hooks, config) {
     botRoute: (from, to) => arena.route(from, to),
     appearanceSchema: actors.appearanceSchema,
     createCharacterPreview(container) {
-      const preview = createCharacterPreview({ THREE, container, models: actors.characterModels,
+      const preview = createCharacterPreview({ THREE, container, models: actors.characterModels, movement,
         schema: actors.appearanceSchema, worldWeapons: actors.worldWeapons, defaultWeaponSlot: rules.defaultWeaponSlot });
       previews.add(preview); return preview;
     },

@@ -5,7 +5,7 @@ import { updateSourceProceduralBones } from "./SourceProcedural.js";
 import { createPreviewScene, visibleModelBounds } from "./previewScene.js";
 
 // Preview instances share the loaded player and world-weapon assets with the match.
-export function createCharacterPreview({ THREE, container, schema, models, worldWeapons, defaultWeaponSlot }) {
+export function createCharacterPreview({ THREE, container, schema, models, movement, worldWeapons, defaultWeaponSlot }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
   renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio || 1, 1.5));
   renderer.domElement.setAttribute("aria-hidden", "true"); container.appendChild(renderer.domElement);
@@ -33,7 +33,7 @@ export function createCharacterPreview({ THREE, container, schema, models, world
     const previewAsset = { ...asset, playerAnimation: {
       ...asset.playerAnimation, sets: { ...asset.playerAnimation?.sets, all: { idle, ...asset.playerAnimation?.sets?.all } }
     } };
-    animator = createCharacterAnimator(model, template.animationSampler, previewAsset);
+    animator = createCharacterAnimator(model, template.animationSampler, previewAsset, movement);
     // Source's +X forward becomes +Z in the loader, towards the preview camera.
     frontYaw = Number.isFinite(asset.previewYaw) ? asset.previewYaw : 0;
     pivot.rotation.y = frontYaw; updateSourceProceduralBones(model);

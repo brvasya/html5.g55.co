@@ -9,11 +9,11 @@ export { createCharacterAnimator };
 
 // Visible players and collision rigs must use identical bodygroup selection,
 // native axis conversion, scale and initial animation pose.
-export function createCharacterInstance(template, asset, bodygroups, height = 1.9) {
+export function createCharacterInstance(template, asset, bodygroups, movement, height = 1.9) {
   const model = clone(template.scene);
   applyCharacterBodygroups(model, bodygroups);
   model.scale.setScalar(.0254);
-  const animator = createCharacterAnimator(model, template.animationSampler, asset);
+  const animator = createCharacterAnimator(model, template.animationSampler, asset, movement);
   model.updateMatrixWorld(true);
   const bounds = new THREE.Box3().setFromObject(model), nativeHeight = bounds.max.y - bounds.min.y;
   if (nativeHeight > 0) {

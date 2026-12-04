@@ -1,4 +1,3 @@
-import { PLAYER_DEFAULTS } from "./config.js";
 import { isOnTeam } from "./rules.js";
 
 const CALLSIGNS = [
@@ -29,13 +28,11 @@ export function chooseBotWeapon(slots, activePlayers, previousSlot) {
   return choices[Math.floor(Math.random() * choices.length)];
 }
 
-export function createBotBrain(bot, gun, movement = {}) {
+export function createBotBrain(bot, gun, { playerSpeed, walkSpeed }) {
   bot.botAmmo ??= gun.magazineSize;
   const reloadLeft = bot.botAmmo === 0 ? (1 - (bot.motion?.reload ?? 0)) * 2 / (gun.reloadSpeed || 1) : 0;
-  const runSpeed = movement.playerSpeed ?? PLAYER_DEFAULTS.playerSpeed;
-  const walkSpeed = runSpeed * (movement.walkMultiplier ?? PLAYER_DEFAULTS.walkMultiplier);
   return { target: null, thinkIn: 0, routeIn: 0, path: [], waypoint: 0,
-    fireIn: .5, reloadLeft, stopRange: 7 + Math.random() * 6, walkSpeed, runSpeed };
+    fireIn: .5, reloadLeft, stopRange: 7 + Math.random() * 6, walkSpeed, runSpeed: playerSpeed };
 }
 
 // Aim at the body. A physical map ray also accounts for cover above the navigation grid.

@@ -7,7 +7,7 @@ const { createBodygroupSchema, normalizeAppearance, sameAppearance } = await imp
 
 // Living replicas and corpses have different lifetimes. A respawn must never
 // move a corpse or reconnect an animation mixer to a physics-driven skeleton.
-export async function createMatchActors({ scene, world, asset, weaponSlots, localId, makeLabel, muzzleEffects = null, physicsConfig = {}, rules = RULES }) {
+export async function createMatchActors({ scene, world, asset, weaponSlots, movement, localId, makeLabel, muzzleEffects = null, physicsConfig = {}, rules = RULES }) {
   const [THREE, characters, SkeletonUtils, { loadWorldWeaponAsset, findWorldWeaponMuzzle }, { createRagdolls }, { updateSourceProceduralBones }] = await Promise.all([
     importEngine("vendor/three.module.js"), importEngine("characterLoader.js"),
     importEngine("vendor/SkeletonUtils.js"), importEngine("weaponLoader.js"),
@@ -92,7 +92,7 @@ export async function createMatchActors({ scene, world, asset, weaponSlots, loca
     const appearance = normalizeAppearance(appearanceSchema, p.hp <= 0 ? p.death?.appearance || p.appearance : p.appearance);
     const entry = modelsById.get(appearance.model), soldier = entry.template;
     const root = new THREE.Group();
-    const { model, animator } = characters.createCharacterInstance(soldier, asset, appearance.bodygroups, 1.9 * rules.playerHeight / 1.75);
+    const { model, animator } = characters.createCharacterInstance(soldier, asset, appearance.bodygroups, movement, 1.9 * rules.playerHeight / 1.75);
     root.name = `Soldier ${p.id}, life ${p.life}`;
     const { mixer } = animator;
     const materials = ownMaterials(model);

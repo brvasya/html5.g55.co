@@ -3,7 +3,7 @@ import { loadWeaponAsset } from "./weaponLoader.js";
 import { createMuzzleFlashTexture } from "./muzzleFlash.js";
 import * as SkeletonUtils from "./vendor/SkeletonUtils.js";
 
-export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamera, playerVelocity, weaponSlots, handsAsset, onReloadStart, onShootSecondaryStart }) {
+export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamera, playerVelocity, playerSpeed, weaponSlots, handsAsset, onReloadStart, onShootSecondaryStart }) {
   const handsModels = Array.isArray(handsAsset.model) ? handsAsset.model : [handsAsset.model];
   let handsPath = handsModels[0];
   const VALVEBIPED_SOURCE_PREFIX = "ValveBiped.Bip01";
@@ -963,7 +963,7 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
     updateMuzzleFlash(delta);
 
     const horizontalSpeed = Math.hypot(playerVelocity.x, playerVelocity.z);
-    const moveFactor = Math.min(horizontalSpeed / 8.5, 1);
+    const moveFactor = Math.min(horizontalSpeed / playerSpeed, 1);
     const moving = Boolean(inputState?.moving && isPlaying);
     const walking = Boolean(inputState?.walking);
 
@@ -985,8 +985,8 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
 
     const bobX = Math.sin(bobTime) * settings.bobAmount * moveFactor;
     const bobY = Math.abs(Math.cos(bobTime * 2)) * settings.bobAmount * moveFactor;
-    const lag = THREE.MathUtils.clamp(Math.hypot(playerVelocity.x, playerVelocity.z) / 8.5, 0, 1) * settings.lagAmount;
-    const strafeTilt = THREE.MathUtils.clamp(playerVelocity.x / 8.5, -1, 1) * settings.tiltAmount * moveFactor;
+    const lag = moveFactor * settings.lagAmount;
+    const strafeTilt = THREE.MathUtils.clamp(playerVelocity.x / playerSpeed, -1, 1) * settings.tiltAmount * moveFactor;
 
     targetPosition.x += bobX + swayX;
     targetPosition.y += bobY + swayY;

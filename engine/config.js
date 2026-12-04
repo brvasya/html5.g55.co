@@ -9,9 +9,9 @@ export const RULES = Object.freeze({
 });
 export const validWeaponSlot = (slot, rules = RULES) => Number.isInteger(slot) && rules.weaponSlots.includes(slot);
 
-export const PLAYER_DEFAULTS = Object.freeze({ gravity: 25, jumpPower: 10, playerSpeed: 8.5,
+export const PLAYER_DEFAULTS = Object.freeze({ gravity: 25, jumpPower: 10,
   groundAcceleration: 55, airAcceleration: 12, friction: 14, airFriction: .4, stopSpeed: 1.2,
-  walkMultiplier: .55, crouchMultiplier: .34, crouchTransitionSeconds: .16,
+  crouchMultiplier: .34, crouchTransitionSeconds: .16,
   mouseSensitivity: .0022, touchSensitivity: .006 });
 
 // Paths belong to the config module, not the engine or page embedding the game.
@@ -52,6 +52,13 @@ export function resolveGameConfig(input) {
     throw new Error("crouchHeight must be between 30% and 100% of playerHeight.");
   }
   const player = { ...PLAYER_DEFAULTS, ...input.player, playerHeight: rules.playerHeight, crouchHeight: rules.crouchHeight };
+  if (!Number.isFinite(player.playerSpeed) || player.playerSpeed <= 0) {
+    throw new Error("player.playerSpeed must be a positive number.");
+  }
+  if (!Number.isFinite(player.walkMultiplier) || player.walkMultiplier < 0 || player.walkMultiplier > 1) {
+    throw new Error("player.walkMultiplier must be a number between 0 and 1.");
+  }
+  player.walkSpeed = player.playerSpeed * player.walkMultiplier;
   if (!Number.isFinite(player.crouchMultiplier) || player.crouchMultiplier <= 0 || player.crouchMultiplier > 1
       || !Number.isFinite(player.crouchTransitionSeconds) || player.crouchTransitionSeconds <= 0) {
     throw new Error("Invalid crouch movement settings.");

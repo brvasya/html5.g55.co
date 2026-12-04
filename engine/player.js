@@ -3,7 +3,7 @@ import { playerEyeHeight } from "./playerStance.js";
 export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
   const MOVE_TUNING = {
     maxGroundSpeed: config.playerSpeed,
-    maxWalkSpeed: config.playerSpeed * config.walkMultiplier,
+    maxWalkSpeed: config.walkSpeed,
     groundAcceleration: config.groundAcceleration * 1.12,
     airAcceleration: config.airAcceleration * 0.72,
     friction: config.friction * 1.18,

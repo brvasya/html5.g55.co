@@ -3,7 +3,7 @@ import { crouchAmount } from "./playerStance.js";
 
 // Native Source sequences drive players, bots and previews. Each
 // player owns its cycles, transitions and bones while sharing the raw bank.
-export function createCharacterAnimator(model, sampler, asset = {}) {
+export function createCharacterAnimator(model, sampler, asset = {}, { playerSpeed, walkSpeed }) {
   if (!sampler) throw new Error("Player animation requires a native Source sequence bank.");
   const config = asset.playerAnimation || {}, mixer = new THREE.AnimationMixer(model);
   const modelBones = new Map();
@@ -80,7 +80,7 @@ export function createCharacterAnimator(model, sampler, asset = {}) {
     poseParameters.aim_pitch = -THREE.MathUtils.radToDeg(pitch);
     poseParameters.aim_yaw = THREE.MathUtils.radToDeg(aimYaw);
     poseParameters.vertical_velocity = THREE.MathUtils.clamp(velocity[1] / (config.jumpSpeed || 10), -1, 1);
-    const walking = motion?.walking ?? speed < (config.walkSpeed || 4.675) + .1;
+    const walking = motion?.walking ?? speed < walkSpeed + .1;
     const crouch = crouchAmount(motion);
     const standingSequence = !onGround && set.jump ? set.jump : speed > .15 ? (walking ? set.walk || set.run : set.run || set.walk) || set.idle : set.idle;
     const crouchSequence = onGround && speed > .15 ? set.crouchWalk || set.crouchIdle || standingSequence
@@ -94,7 +94,8 @@ export function createCharacterAnimator(model, sampler, asset = {}) {
     const info = sampler.info(sequence, poseParameters);
     const locomotion = onGround && speed > .15 && sequence !== set.idle && sequence !== set.crouchIdle;
     const nativeSpeed = Math.hypot(info.movement.x, info.movement.y) * model.scale.x / info.duration;
-    const nominal = nativeSpeed > .05 ? nativeSpeed : walking ? config.walkSpeed || 4.675 : config.runSpeed || 8.5;
+    const gaitSpeed = walking && walkSpeed > 0 ? walkSpeed : playerSpeed;
+    const nominal = nativeSpeed > .05 ? nativeSpeed : gaitSpeed;
     const rate = locomotion ? THREE.MathUtils.clamp(speed / nominal, .15, 3) : 1;
     cycle += delta * rate / info.duration;
     cycle = info.loop ? cycle % 1 : Math.min(1, cycle);
