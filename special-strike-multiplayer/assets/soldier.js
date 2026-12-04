@@ -8,8 +8,6 @@ weaponScale: 1,
 playerAnimation: {
 defaultHoldType: "ar2",
 upperBodyBone: "ValveBiped.Bip01_Spine",
-walkSpeed: 4.675,
-runSpeed: 8.5,
 jumpSpeed: 10,
 transitionSeconds: 0.12
 },

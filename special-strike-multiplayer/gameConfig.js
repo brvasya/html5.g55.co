@@ -26,6 +26,7 @@ export const GAME_CONFIG = {
   baseUrl: import.meta.url,
   ui: { heading: ["Special", "Strike"], font: "./assets/font.woff2", moreGamesUrl: `https://g55.co/?utm_source=moreGamesButton&utm_medium=${encodeURIComponent(GAME_TITLE)}` },
   rules: { maxPlayers: 8, defaultWeaponSlot: 3 },
+  player: { playerSpeed: 8, walkMultiplier: 0.5 },
   sounds: { jump: "./assets/sounds/jump.ogg", death: "./assets/sounds/death.ogg", hit: "./assets/sounds/damage.ogg" },
   maps: {
     defaultId: "map_office",
