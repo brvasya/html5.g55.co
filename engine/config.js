@@ -2,7 +2,7 @@ import { resolveMapConfig } from "./mapManager.js";
 import { CROUCH_HEIGHT_RATIO } from "./playerStance.js";
 
 export const RULES = Object.freeze({
-  roundMs: 180000, intermissionMs: 12000, respawnMs: 3000, protectionMs: 2000,
+  roundMs: 180000, intermissionMs: 10000, respawnMs: 3000, protectionMs: 2000,
   playerHeight: 1.75, crouchHeight: 1,
   maxProjectiles: 48, maxExplosions: 16, maxPlayers: 8,
   weaponSlots: Object.freeze([1, 2, 3, 4, 5, 6]), defaultWeaponSlot: 3
