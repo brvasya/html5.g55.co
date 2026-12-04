@@ -1,6 +1,6 @@
 export const LAUNCHER = {
 holdType: "shotgun",
-name: "Grenade Launcher",
+name: "Grenade",
 attachment: "1",
 attachmentRotation: [0, Math.PI/2, 0],
 muzzleFlash: "1",
@@ -15,12 +15,12 @@ spread: 0,
 projectile: "grenade"
 },
 anim: {
-deploy: "draw",
+deploy: "deploy",
 idle: "idle",
-shoot: "fire",
-reload: "reload"
+shoot: "throw",
+reload: "deploy"
 },
-model: "./assets/launcher/c_iw4_thumper.mdl",
+model: "./assets/launcher/v_eq_fraggrenade.mdl",
 projectileModel: "./assets/launcher/w_eq_fraggrenade.mdl",
-fireSound: "./assets/launcher/c_iw4_thumper.ogg"
+fireSound: "./assets/launcher/v_eq_fraggrenade.ogg"
 };
