@@ -4,19 +4,16 @@ const { normalizeAppearance, randomAppearance, appearanceSchemaFor } = await imp
 
 // Appearance controls live in the menu. Every choice saves immediately and the
 // preview runs only while the menu and document are visible.
-export function createPlayerCustomization({ game, mode, read, save, onChange }) {
+export function createPlayerCustomization({ game, mode, readSettings, updateSettings, onChange }) {
   const $ = id => document.getElementById("mp" + id);
   const fields = $("Bodygroups"), controls = $("AppearanceControls"), message = $("CustomizeMessage"), panel = $("CustomizationBody");
   const catalog = game.appearanceSchema, schemas = catalog.models || [catalog];
-  const modelSelect = $("PlayerModel"), selectedKey = "appearance-model";
-  const storageKey = schema => "appearance:" + schema.model;
-  function savedAppearance(schema) {
-    let value;
-    try { value = JSON.parse(read(storageKey(schema))); } catch { /* Use model defaults for old or missing preferences. */ }
-    return normalizeAppearance(schema, value);
+  const modelSelect = $("PlayerModel");
+  function savedAppearance(schema, settings) {
+    return normalizeAppearance(schema, settings.appearances?.[schema.model]);
   }
-  let current = savedAppearance(appearanceSchemaFor(catalog, read(selectedKey)) || schemas[0]);
-  const appearances = new Map([[current.model, current]]);
+  const saved = readSettings();
+  let current = savedAppearance(appearanceSchemaFor(catalog, saved.selectedModel) || schemas[0], saved);
   let schema, preview, visible = false, resetView = true;
   const selects = new Map();
   modelSelect.replaceChildren(); $("PlayerModelField").hidden = schemas.length < 2;
@@ -57,15 +54,18 @@ export function createPlayerCustomization({ game, mode, read, save, onChange }) 
   }
   function commit() {
     current = normalizeAppearance(catalog, current);
-    appearances.set(current.model, current);
-    save(storageKey(schema), JSON.stringify(current)); save(selectedKey, current.model);
+    updateSettings(settings => {
+      settings.selectedModel = current.model;
+      settings.appearances = { ...settings.appearances, [current.model]: current };
+    });
     sync(); onChange(normalizeAppearance(catalog, current));
   }
   modelSelect.onchange = () => {
     if (controls.disabled) return;
     const selected = appearanceSchemaFor(catalog, modelSelect.value);
     if (!selected) return;
-    current = appearances.get(selected.model) || savedAppearance(selected); buildFields(); commit();
+    current = savedAppearance(selected, readSettings());
+    buildFields(); commit();
   };
   $("CustomizeReset").onclick = () => { if (!controls.disabled) { current = normalizeAppearance(schema); commit(); } };
   $("CustomizeRandom").onclick = () => {

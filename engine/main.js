@@ -15,14 +15,34 @@ export async function startGame(definition, preloader = createPreloader()) {
   const ui = Object.fromEntries(["Menu", "Setup", "Name", "Map", "Play", "Quit", "Sound", "Fullscreen", "Notice", "Feed", "Scores", "ScoreHint"].map(key => [key, document.getElementById("mp" + key)]));
   const feed = createKillFeed(ui.Feed);
   const updateScoreboard = createScoreboard(config.mode, LOCAL_PLAYER_ID);
-  const read = key => { try { return localStorage.getItem(config.storagePrefix + key) || ""; } catch { return ""; } };
-  const save = (key, value) => { try { localStorage.setItem(config.storagePrefix + key, value); } catch {} };
+  let settings = {}, lastStored = null;
+  function readSettings() {
+    try {
+      const raw = localStorage.getItem(config.settingsKey);
+      if (raw !== lastStored) {
+        const saved = JSON.parse(raw);
+        settings = saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
+        lastStored = raw;
+      }
+    } catch { /* Keep the current settings if the stored record is unavailable. */ }
+    return settings;
+  }
+  function updateSettings(edit) {
+    // Apply the edit to the latest record in case another tab saved a change.
+    edit(readSettings());
+    try {
+      const raw = JSON.stringify(settings);
+      localStorage.setItem(config.settingsKey, raw);
+      lastStored = raw;
+    } catch { /* The edit still applies for this session. */ }
+  }
   const mapName = id => config.maps.items.find(map => map.id === id)?.name || "";
-  const savedSlot = Number(read("weapon-slot"));
+  const saved = readSettings();
+  const savedSlot = saved.weaponSlot;
   let startingSlot = validWeaponSlot(savedSlot, rules) ? savedSlot : rules.defaultWeaponSlot;
   let game, customization, weaponMenu, match, loadingRound = 0, capturing = false, captureAttempt = 0, scoreHeld = false;
   ui.Menu.setAttribute("inert", "");
-  ui.Name.value = read("name") || config.defaultName;
+  ui.Name.value = typeof saved.name === "string" && saved.name ? saved.name : config.defaultName;
 
   function showNotice(text) {
     ui.Notice.textContent = text; ui.Notice.hidden = !text;
@@ -106,7 +126,9 @@ export async function startGame(definition, preloader = createPreloader()) {
       if (attempt !== captureAttempt) { if (!ui.Menu.hidden) game.setPaused(true); return; }
       if (!captured) { game.setPaused(true); showNotice(`Click ${match ? "Resume" : "Play"} to capture the mouse. If embedded, open the game in a new tab.`); return; }
       if (!match) {
-        const name = cleanName(ui.Name.value); ui.Name.value = name; save("name", name);
+        const name = cleanName(ui.Name.value);
+        ui.Name.value = name;
+        updateSettings(settings => { settings.name = name; });
         match = new LocalMatch(config, { appearanceSchema: game.appearanceSchema, hitboxes: game.hitboxes, ragdolls: game.ragdolls,
           weapons: game.weapons, spawn: game.spawn, wallDistance: game.wallDistance, botRoute: game.botRoute,
           onState: updateState, onShot: game.showShot, onImpact: game.showImpact },
@@ -144,10 +166,12 @@ export async function startGame(definition, preloader = createPreloader()) {
     soundChanged: muted => { ui.Sound.textContent = muted ? "Sound: Off" : "Sound: On"; ui.Sound.setAttribute("aria-pressed", String(!muted)); },
     fire: data => { if (match?.playing) { match.pose(game.getPose()); match.fire(data); } }
   }, config), Promise.all(config.maps.items.map(map => map.load()))]);
-  customization = createPlayerCustomization({ game, mode: config.mode, read, save, onChange: appearance => match?.setAppearance(appearance) });
+  customization = createPlayerCustomization({ game, mode: config.mode, readSettings, updateSettings,
+    onChange: appearance => match?.setAppearance(appearance) });
   customization.setVisible(true); customization.setEnabled(true);
   weaponMenu = game.createWeaponMenu(document.getElementById("mpWeaponGrid"), slot => {
-    startingSlot = slot; save("weapon-slot", String(slot));
+    startingSlot = slot;
+    updateSettings(settings => { settings.weaponSlot = slot; });
     if (match?.state.phase === "playing" && match.me.hp > 0) game.equipWeapon(slot);
     match?.selectWeapon(slot);
   });

@@ -20,14 +20,10 @@ weaponSlots: [
 ]
 };
 const GAME_TITLE = "Special Strike";
-// Keep saved names and model selections from the original release.
-const GAME_ID = "e1ec2c8ee2c044871e6bf0e3c4c7f309";
 
 export const GAME_CONFIG = {
-  id: GAME_ID,
   title: GAME_TITLE,
   baseUrl: import.meta.url,
-  storagePrefix: `${GAME_ID}:`,
   ui: { heading: ["Special", "Strike"], font: "./assets/font.woff2", moreGamesUrl: `https://g55.co/?utm_source=moreGamesButton&utm_medium=${encodeURIComponent(GAME_TITLE)}` },
   rules: { maxPlayers: 8, defaultWeaponSlot: 3 },
   sounds: { jump: "./assets/sounds/jump.ogg", death: "./assets/sounds/death.ogg", hit: "./assets/sounds/damage.ogg" },

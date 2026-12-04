@@ -23,8 +23,7 @@ function resolveAssets(value, base) {
 }
 
 export function resolveGameConfig(input) {
-  if (!/^[a-z0-9][a-z0-9-]{0,47}$/.test(input?.id || "")) throw new Error("Game config needs a unique lowercase id.");
-  if (typeof input.title !== "string" || !input.title.trim()) throw new Error("Game config needs a title.");
+  if (typeof input?.title !== "string" || !input.title.trim()) throw new Error("Game config needs a title.");
   if (typeof input.baseUrl !== "string") throw new Error("Game config needs baseUrl: import.meta.url.");
   const base = new URL("./", input.baseUrl);
   if (!input.assets?.character?.models?.length || !input.assets?.hands?.model || !input.assets?.weaponSlots?.length) {
@@ -63,7 +62,7 @@ export function resolveGameConfig(input) {
   }
   if (!Number.isInteger(rules.maxPlayers) || rules.maxPlayers < 2 || rules.maxPlayers > 16) throw new Error("maxPlayers must be 2–16.");
   return { ...input, mode: character.models.length === 2 ? "tdm" : "ffa", rules, maps: resolveMapConfig(input.maps),
-    storagePrefix: input.storagePrefix || input.id + ":", defaultName: input.defaultName || "Player",
+    settingsKey: base.pathname, defaultName: input.defaultName || "Player",
     player,
     assets: resolveAssets(input.assets, base), sounds: resolveAssets(input.sounds || {}, base),
     ui: resolveAssets(input.ui || {}, base) };
