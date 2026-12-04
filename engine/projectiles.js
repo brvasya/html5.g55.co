@@ -15,7 +15,35 @@ export function getProjectileSettings(behavior = {}) {
   };
 }
 
-export function createProjectiles({ THREE, scene }) {
+async function loadProjectileModel(THREE, url) {
+  const { loadWeaponAsset } = await import("./weaponLoader.js");
+  const { scene, materials } = await loadWeaponAsset({ model: url });
+  const template = new THREE.Group(), resources = new Set(materials);
+  for (const material of materials) if (material.map) resources.add(material.map);
+
+  // Projectiles tumble as rigid objects. Share the MDL's bind-pose meshes across shots.
+  scene.traverseVisible(part => {
+    if (!part.isMesh) return;
+    part.geometry.deleteAttribute("skinIndex");
+    part.geometry.deleteAttribute("skinWeight");
+    const mesh = new THREE.Mesh(part.geometry, part.material);
+    mesh.name = part.name;
+    mesh.applyMatrix4(part.matrixWorld);
+    template.add(mesh);
+    resources.add(part.geometry);
+  });
+  const dispose = () => { for (const item of resources) item.dispose(); };
+  if (!template.children.length) {
+    dispose();
+    throw new Error("Projectile MDL contains no visible meshes.");
+  }
+  const center = new THREE.Box3().setFromObject(template, true).getCenter(new THREE.Vector3());
+  for (const mesh of template.children) mesh.position.sub(center);
+  template.scale.setScalar(.0254); // Source inches to world meters.
+  return { template, dispose };
+}
+
+export function createProjectiles({ THREE, scene, weaponSlots = [] }) {
   const MAX_PROJECTILES = 48;
   const MAX_PARTICLES = 240;
   const visibleProjectiles = new Map();
@@ -39,6 +67,19 @@ export function createProjectiles({ THREE, scene }) {
   scene.add(light);
   let lightLife = 0;
   let disposed = false;
+  const modelPaths = new Map(), models = new Map();
+  for (const { id, asset } of weaponSlots) {
+    if (asset.projectileModel && templates[asset.behavior?.projectile]) modelPaths.set(id, asset.projectileModel);
+  }
+  const ready = Promise.all([...new Set(modelPaths.values())].map(async url => {
+    try {
+      const model = await loadProjectileModel(THREE, url);
+      if (disposed) model.dispose();
+      else models.set(url, model);
+    } catch (error) {
+      console.warn(`Could not load projectile model ${url}. Using the default projectile.`, error);
+    }
+  }));
 
   function geometry(value) { geometries.push(value); return value; }
   function material(value) { materials.push(value); return value; }
@@ -95,7 +136,8 @@ export function createProjectiles({ THREE, scene }) {
       let projectile = visibleProjectiles.get(state.id);
       if (!projectile) {
         if (visibleProjectiles.size >= MAX_PROJECTILES) break;
-        const mesh = templates[state.type].clone(true);
+        const template = models.get(modelPaths.get(state.slot))?.template ?? templates[state.type];
+        const mesh = template.clone(true);
         mesh.name = `LauncherProjectile ${state.id}`; root.add(mesh);
         projectile = { mesh, settings: { type: state.type }, position: new THREE.Vector3(...state.p),
           target: new THREE.Vector3(), velocity: new THREE.Vector3(), trailDistance: 0 };
@@ -222,11 +264,13 @@ export function createProjectiles({ THREE, scene }) {
     for (const particle of particlePool) particle.sprite.material.dispose();
     for (const item of geometries) item.dispose();
     for (const item of materials) item.dispose();
+    for (const model of models.values()) model.dispose();
+    models.clear();
     glowTexture.dispose();
     scene.remove(root, light);
     particlePool.length = 0;
     disposed = true;
   }
 
-  return { update, clear, dispose, sync, showExplosion: spawnExplosion };
+  return { ready, update, clear, dispose, sync, showExplosion: spawnExplosion };
 }

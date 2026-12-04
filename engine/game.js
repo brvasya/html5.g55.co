@@ -35,7 +35,7 @@ export async function createGame(hooks, config) {
     weaponSlots: assets.weaponSlots,
     onReloadStart: () => sounds.playReload(), onShootSecondaryStart: () => sounds.playReload() });
   const weapons = Object.fromEntries(assets.weaponSlots.map(s => [s.id, { ...s.asset.behavior }]));
-  const projectiles = createProjectiles({ THREE, scene });
+  const projectiles = createProjectiles({ THREE, scene, weaponSlots: assets.weaponSlots });
   const muzzleEffects = createWorldMuzzleFlashes({ THREE, scene, capacity: rules.maxPlayers - 1 });
   const impacts = createImpactParticles({ THREE, scene });
   const bulletHoles = createBulletHoles({ THREE, scene });
@@ -74,7 +74,7 @@ export async function createGame(hooks, config) {
     const models = createMatchActors({ scene, world, asset: assets.character, weaponSlots: assets.weaponSlots,
       rules, movement, localId: hooks.localId, makeLabel: label, muzzleEffects })
       .then(value => { actors = value; });
-    await Promise.all([world.ready, weapon.preloadAll(), models,
+    await Promise.all([world.ready, weapon.preloadAll(), models, projectiles.ready,
       sounds.preload(assets.weaponSlots.map(slot => slot.asset.fireSound))]);
     hooks.progress?.(95);
     hitboxes = createPlayerHitboxes({ models: actors.characterModels, appearanceSchema: actors.appearanceSchema,
@@ -82,6 +82,7 @@ export async function createGame(hooks, config) {
     await loadMap(world.mapId);
     hooks.progress?.(99);
   } catch (error) {
+    projectiles.dispose();
     bulletHoles.dispose();
     impacts.dispose();
     sounds.dispose();

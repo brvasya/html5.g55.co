@@ -21,5 +21,6 @@ shoot: "fire",
 reload: "reload"
 },
 model: "./assets/launcher/c_iw4_thumper.mdl",
+projectileModel: "./assets/launcher/w_eq_fraggrenade.mdl",
 fireSound: "./assets/launcher/c_iw4_thumper.ogg"
 };
