@@ -21,12 +21,15 @@ export function createCharacterAnimator(model, sampler, asset = {}, { playerSpee
     type = ({ smg: "smg1", dual: "dual", normal: "all" })[type] || type;
     if (!profiles.has(type)) {
       const custom = config.sets?.[type] || {}, fallback = config.defaultHoldType || "ar2";
-      const idle = first([custom.idle, `idle_${type}`, `idle_${fallback}`, "idle_all_01"]);
+      const fallbackIdle = `idle_${fallback}`;
+      const idle = first([custom.idle, `idle_${type}`, fallbackIdle, "idle_all_01"]);
       if (!idle) throw new Error(`No idle animation for hold type "${type}".`);
       const set = { idle };
-      for (const state of ["walk", "run", "jump", "reload"]) {
+      for (const state of ["walk", "run", "jump"]) {
         set[state] = first([custom[state], `${state}_${type}`, `${state}_${fallback}`]);
       }
+      // A thrown item can have its own hold and throw but no reload gesture.
+      set.reload = first([custom.reload, `reload_${type}`, idle === fallbackIdle && `reload_${fallback}`]);
       set.crouchIdle = first([custom.crouchIdle, `cidle_${type}`, `cidle_${fallback}`]);
       set.crouchWalk = first([custom.crouchWalk, `cwalk_${type}`, `cwalk_${fallback}`]);
       set.fire = first([custom.fire, `range_${type}`, `range_${fallback}`]);

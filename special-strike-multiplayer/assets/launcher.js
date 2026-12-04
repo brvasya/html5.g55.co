@@ -1,5 +1,5 @@
 export const LAUNCHER = {
-holdType: "shotgun",
+holdType: "grenade",
 name: "Grenade",
 attachment: "1",
 attachmentRotation: [0, Math.PI/2, 0],
