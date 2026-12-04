@@ -24,7 +24,7 @@ export async function createGame(hooks, config) {
   const weaponRoot = new THREE.Group(); weaponRoot.scale.setScalar(.0254); weaponScene.add(weaponRoot);
   const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1, Math.sqrt(MAX_RENDER_PIXELS / (innerWidth * innerHeight)))); renderer.setSize(innerWidth, innerHeight);
-  renderer.shadowMap.enabled = true; renderer.autoClear = false;
+  renderer.shadowMap.enabled = false; renderer.autoClear = false;
   document.body.appendChild(renderer.domElement);
   const world = createMapWorld({ THREE, scene, maps: config.maps });
   const player = createPlayer({ THREE, camera, colliders: world.colliders, lockTarget: renderer.domElement, config: config.player });
@@ -99,12 +99,9 @@ export async function createGame(hooks, config) {
     const hemi = new THREE.HemisphereLight(l.hemisphereSky ?? 0xffffff, l.hemisphereGround ?? 0x666666, l.hemisphereIntensity ?? 1.5);
     const sun = new THREE.DirectionalLight(l.sunColor ?? 0xffffff, l.sunIntensity ?? 1.5);
     sun.position.set(...(l.sunPosition || [10, 30, 8]));
-    sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
-    Object.assign(sun.shadow.camera, { left: -65, right: 65, top: 65, bottom: -65, near: .5, far: 180 });
-    sun.shadow.bias = -.00025; sun.shadow.normalBias = .06;
     for (const source of [hemi, sun]) {
       scene.add(source);
-      const copy = source.clone(); copy.castShadow = false;
+      const copy = source.clone();
       weaponScene.add(copy); if (copy.target) weaponScene.add(copy.target);
       lightPairs.push({ source, copy });
     }

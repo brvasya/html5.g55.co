@@ -72,18 +72,12 @@ export function createMapWorld({ THREE, scene, maps, mapId }) {
         throw new Error(`Map ${id} does not provide the existing world interface.`);
       }
       nodes = scene.children.filter(node => !previousChildren.has(node));
-      let depthMaterial;
       // Maps can attach scenery directly to the scene alongside their main group.
       for (const root of new Set([next.map, ...nodes])) {
         root.traverse(object => {
           if (!object.isMesh) return;
           const materials = Array.isArray(object.material) ? object.material : [object.material];
           for (const material of materials) configureSurfaceTexture(THREE, material?.map);
-
-          // Own shadow uniforms with the map so disposed textures stay released.
-          if (root !== next.map || !object.castShadow || object.customDepthMaterial) return;
-          depthMaterial ||= new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
-          object.customDepthMaterial = depthMaterial;
         });
       }
     } catch (error) {
