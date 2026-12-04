@@ -379,7 +379,7 @@ export async function createGame(hooks, config) {
     appearanceSchema: actors.appearanceSchema,
     createCharacterPreview(container) {
       const preview = createCharacterPreview({ THREE, container, models: actors.characterModels,
-        schema: actors.appearanceSchema });
+        schema: actors.appearanceSchema, worldWeapons: actors.worldWeapons, defaultWeaponSlot: rules.defaultWeaponSlot });
       previews.add(preview); return preview;
     },
     createWeaponMenu(grid, onSelect) {

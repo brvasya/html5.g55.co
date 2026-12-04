@@ -58,14 +58,17 @@ export async function startGame(definition, preloader = createPreloader()) {
     const intermission = match?.state.phase === "ended" || (match?.state.phase === "loading" && match.state.round > 1);
     ui.Scores.hidden = !match || !ui.Menu.hidden || (!show && !intermission);
   }
+  function menuWeaponSlot() {
+    if (match?.state.phase !== "playing") return startingSlot;
+    return match.me.hp > 0 ? game.equippedSlot : match.me.slot;
+  }
   function menu(visible, notice = "") {
     ui.Menu.hidden = !visible; document.body.classList.toggle("main-menu-active", visible);
     showNotice(notice);
     if (match) match.paused = visible;
     if (visible) { game?.setPaused(true); if (game) ui.Play.focus(); }
     customization?.setVisible(visible);
-    const slot = match?.state.phase === "playing" ? (match.me.hp > 0 ? game.equippedSlot : match.me.slot) : startingSlot;
-    weaponMenu?.setVisible(visible, slot);
+    weaponMenu?.setVisible(visible, menuWeaponSlot());
     scores(false);
   }
   function pause() {
@@ -166,7 +169,7 @@ export async function startGame(definition, preloader = createPreloader()) {
     soundChanged: muted => { ui.Sound.textContent = muted ? "Sound: Off" : "Sound: On"; ui.Sound.setAttribute("aria-pressed", String(!muted)); },
     fire: data => { if (match?.playing) { match.pose(game.getPose()); match.fire(data); } }
   }, config), Promise.all(config.maps.items.map(map => map.load()))]);
-  customization = createPlayerCustomization({ game, mode: config.mode, readSettings, updateSettings,
+  customization = createPlayerCustomization({ game, mode: config.mode, readSettings, updateSettings, getWeaponSlot: menuWeaponSlot,
     onChange: appearance => match?.setAppearance(appearance) });
   customization.setVisible(true); customization.setEnabled(true);
   weaponMenu = game.createWeaponMenu(document.getElementById("mpWeaponGrid"), slot => {
@@ -174,6 +177,7 @@ export async function startGame(definition, preloader = createPreloader()) {
     updateSettings(settings => { settings.weaponSlot = slot; });
     if (match?.state.phase === "playing" && match.me.hp > 0) game.equipWeapon(slot);
     match?.selectWeapon(slot);
+    customization.updatePreview();
   });
   weaponMenu.setVisible(true, startingSlot);
   if (game.touch) document.querySelector(".mp-controls").textContent = "Left stick move · Swipe right to aim · Hold Fire · Tap weapon to switch · Use landscape for play";

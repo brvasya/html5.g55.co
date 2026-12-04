@@ -4,7 +4,7 @@ const { normalizeAppearance, randomAppearance, appearanceSchemaFor } = await imp
 
 // Appearance controls live in the menu. Every choice saves immediately and the
 // preview runs only while the menu and document are visible.
-export function createPlayerCustomization({ game, mode, readSettings, updateSettings, onChange }) {
+export function createPlayerCustomization({ game, mode, readSettings, updateSettings, getWeaponSlot, onChange }) {
   const $ = id => document.getElementById("mp" + id);
   const fields = $("Bodygroups"), controls = $("AppearanceControls"), message = $("CustomizeMessage"), panel = $("CustomizationBody");
   const catalog = game.appearanceSchema, schemas = catalog.models || [catalog];
@@ -22,10 +22,6 @@ export function createPlayerCustomization({ game, mode, readSettings, updateSett
     const label = entry.label || `Player ${index + 1}`;
     option.value = entry.model; option.textContent = mode === "tdm" ? `${MODEL_TEAMS[index]} team · ${label}` : label;
     modelSelect.appendChild(option);
-  }
-  function updatePreview() {
-    try { preview?.setAppearance(current); }
-    catch { message.textContent = "Preview unavailable. Appearance choices still save."; }
   }
   function sync() {
     for (const [index, select] of selects) select.value = current.bodygroups[index];
@@ -72,20 +68,22 @@ export function createPlayerCustomization({ game, mode, readSettings, updateSett
     if (controls.disabled) return;
     current = randomAppearance(schema); commit();
   };
-  function showPreview() {
+  function updatePreview() {
     if (!visible || document.hidden || panel.hidden) { preview?.stop(); return; }
     try {
-      if (!preview) { preview = game.createCharacterPreview($("CharacterPreview")); preview.setAppearance(current); }
+      preview ||= game.createCharacterPreview($("CharacterPreview"));
+      preview.setAppearance(current, getWeaponSlot?.());
       preview.start({ resetView });
       resetView = false;
     } catch { message.textContent = "Preview unavailable. Appearance choices still save."; }
   }
-  document.addEventListener("visibilitychange", showPreview);
-  panel.addEventListener("mpvisibilitychange", () => { if (!panel.hidden) resetView = true; showPreview(); });
+  document.addEventListener("visibilitychange", updatePreview);
+  panel.addEventListener("mpvisibilitychange", () => { if (!panel.hidden) resetView = true; updatePreview(); });
   buildFields();
   return {
+    updatePreview,
     setEnabled(enabled) { controls.disabled = !enabled; },
-    setVisible(value) { if (value && !visible) resetView = true; visible = value; showPreview(); },
+    setVisible(value) { if (value && !visible) resetView = true; visible = value; updatePreview(); },
     get value() { return normalizeAppearance(catalog, current); }
   };
 }
