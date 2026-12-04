@@ -77,8 +77,7 @@ export function createCharacterAnimator(model, sampler, asset = {}) {
     // Source move_y=+1 travels along -Y, which becomes the player's right
     // after the native Source-to-Three conversion and actor facing rotation.
     poseParameters.move_y = speed > .05 ? sideways / speed : 0;
-    // Raise the native neutral aiming pose by 12.5 degrees for every hold type.
-    poseParameters.aim_pitch = -THREE.MathUtils.radToDeg(pitch) - 12.5;
+    poseParameters.aim_pitch = -THREE.MathUtils.radToDeg(pitch);
     poseParameters.aim_yaw = THREE.MathUtils.radToDeg(aimYaw);
     poseParameters.vertical_velocity = THREE.MathUtils.clamp(velocity[1] / (config.jumpSpeed || 10), -1, 1);
     const walking = motion?.walking ?? speed < (config.walkSpeed || 4.675) + .1;
