@@ -1,7 +1,7 @@
 export const RIFLE = {
 holdType: "ar2",
 name: "Assault Rifle",
-attachment: "3",
+attachment: "1",
 attachmentRotation: [0, Math.PI/2, 0],
 muzzleFlash: "1",
 shellEject: "2",
@@ -14,11 +14,11 @@ pellets: 1,
 spread: 0.05,
 },
 anim: {
-deploy: "draw",
-idle: "idle",
-shoot: "fire",
-reload: "reload_empty"
+deploy: "ak47_draw",
+idle: "ak47_idle",
+shoot: "ak47_fire1",
+reload: "ak47_reload"
 },
-model: "./assets/rifle/c_iw5_m16a4.mdl",
-fireSound: "./assets/rifle/c_iw5_m16a4.ogg"
+model: "./assets/rifle/v_rif_ak47.mdl",
+fireSound: "./assets/sounds/rifle.ogg"
 };

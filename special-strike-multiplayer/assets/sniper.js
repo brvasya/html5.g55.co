@@ -1,7 +1,7 @@
 export const SNIPER = {
 holdType: "ar2",
 name: "Sniper Rifle",
-attachment: "3",
+attachment: "1",
 attachmentRotation: [0, Math.PI/2, 0],
 muzzleFlash: "1",
 shellEject: "2",
@@ -16,11 +16,11 @@ isSniper: true,
 zoomFov: 10
 },
 anim: {
-deploy: "draw",
-idle: "idle",
-shoot: ["fire", "bolt"],
-reload: "reload_empty"
+deploy: "awp_draw",
+idle: "awp_idle",
+shoot: ["awp_fire"],
+reload: "awp_reload"
 },
-model: "./assets/sniper/c_iw5_l96a1.mdl",
-fireSound: "./assets/sniper/c_iw5_l96a1.ogg"
+model: "./assets/sniper/v_snip_awp.mdl",
+fireSound: "./assets/sounds/sniper.ogg"
 };

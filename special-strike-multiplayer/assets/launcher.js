@@ -22,5 +22,5 @@ reload: "deploy"
 },
 model: "./assets/launcher/v_eq_fraggrenade.mdl",
 projectileModel: "./assets/launcher/w_eq_fraggrenade.mdl",
-fireSound: "./assets/launcher/v_eq_fraggrenade.ogg"
+fireSound: "./assets/sounds/launcher.ogg"
 };

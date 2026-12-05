@@ -1,7 +1,7 @@
 export const SHOTGUN = {
 holdType: "shotgun",
 name: "Shotgun",
-attachment: "3",
+attachment: "1",
 attachmentRotation: [0, Math.PI/2, 0],
 muzzleFlash: "1",
 shellEject: "2",
@@ -20,5 +20,5 @@ shoot: ["shoot1"],
 reload: ["start_reload", "insert", "after_reload"]
 },
 model: "./assets/shotgun/v_shot_xm1014.mdl",
-fireSound: "./assets/shotgun/v_shot_xm1014.ogg"
+fireSound: "./assets/sounds/shotgun.ogg"
 };
