@@ -71,8 +71,7 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
   let pitch = 0;
   let verticalVelocity = 0;
   let canJump = true;
-  let stepTimer = 0;
-  let bobTime = 0;
+  let stepPhase = null;
   let cameraBobOffset = 0;
   let cameraRollOffset = 0;
   let cameraRollApplied = 0;
@@ -213,8 +212,7 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     pitch = 0;
     verticalVelocity = 0;
     canJump = true;
-    stepTimer = 0;
-    bobTime = 0;
+    stepPhase = null;
     cameraBobOffset = 0;
     cameraRollOffset = 0;
     cameraRollApplied = 0;
@@ -379,22 +377,7 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     inputState.grounded = canJump;
     inputState.speed01 = Math.min(currentMoveSpeed / config.playerSpeed, 1);
 
-    if (inputState.moving && inputState.grounded) {
-      const speedFactor = Math.max(0.45, inputState.speed01);
-      const stepInterval = (inputState.walking ? MOVE_TUNING.stepWalkInterval : MOVE_TUNING.stepRunInterval) / speedFactor;
-
-      stepTimer -= delta;
-
-      if (stepTimer <= 0) {
-        stepTimer = stepInterval;
-        inputState.footstep = true;
-        stepDip = MOVE_TUNING.stepDipAmount * inputState.speed01;
-      }
-    } else {
-      stepTimer = 0;
-    }
-
-    updateCameraBob(delta);
+    updateFootstepsAndBob(delta);
 
     camera.position.y = baseCameraY - config.playerHeight + eyeHeight() + cameraBobOffset;
 
@@ -509,23 +492,38 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     return false;
   }
 
-  function updateCameraBob(delta) {
-    const moving = inputState.moving && inputState.grounded;
+  function stepsPerSecond(speed01) {
+    // Keyboard and touch follow the same cadence at the same ground speed.
+    const walk = config.walkMultiplier;
+    const runRate = 1 / MOVE_TUNING.stepRunInterval;
+    if (walk <= 0 || walk >= 1) return speed01 * runRate;
+    const walkRate = 1 / MOVE_TUNING.stepWalkInterval;
+    if (speed01 <= walk) return walkRate * (speed01 / walk);
+    return THREE.MathUtils.lerp(walkRate, runRate, (speed01 - walk) / (1 - walk));
+  }
 
-    if (moving) {
-      bobTime += delta * (inputState.walking ? 7.8 : 11.2) * Math.max(0.45, inputState.speed01);
+  function updateFootstepsAndBob(delta) {
+    if (inputState.moving && inputState.grounded) {
+      // One cycle spans two footfalls. Keep fractional progress when speed changes.
+      const previous = stepPhase;
+      stepPhase = previous === null ? 0 : (previous + delta * stepsPerSecond(inputState.speed01)) % 2;
+      inputState.footstep = previous === null || Math.floor(stepPhase) !== Math.floor(previous);
+      if (inputState.footstep) stepDip = MOVE_TUNING.stepDipAmount * inputState.speed01;
 
+      const bobAngle = stepPhase * Math.PI;
+      const sway = Math.sin(bobAngle) * inputState.speed01;
       const bobAmount = inputState.walking ? MOVE_TUNING.walkBobAmount : MOVE_TUNING.runBobAmount;
       const rollAmount = inputState.walking ? MOVE_TUNING.walkRollAmount : MOVE_TUNING.runRollAmount;
       const yawAmount = inputState.walking ? 0.0007 : 0.0011;
 
-      const baseBob = Math.abs(Math.sin(bobTime)) * bobAmount * inputState.speed01 - bobAmount * 0.45 * inputState.speed01;
-      const subtleVertical = Math.sin(bobTime * 2) * (bobAmount * 0.35) * inputState.speed01;
+      const baseBob = Math.abs(sway) * bobAmount - bobAmount * 0.45 * inputState.speed01;
+      const subtleVertical = Math.sin(bobAngle * 2) * (bobAmount * 0.35) * inputState.speed01;
 
       cameraBobOffset = baseBob + subtleVertical - stepDip;
-      cameraRollOffset = Math.sin(bobTime) * rollAmount * inputState.speed01;
-      cameraYawOffset = Math.sin(bobTime) * yawAmount * inputState.speed01;
+      cameraRollOffset = sway * rollAmount;
+      cameraYawOffset = sway * yawAmount;
     } else {
+      stepPhase = null;
       cameraBobOffset = THREE.MathUtils.lerp(cameraBobOffset, 0, 1 - Math.exp(-16 * delta));
       cameraRollOffset = THREE.MathUtils.lerp(cameraRollOffset, 0, 1 - Math.exp(-16 * delta));
       cameraYawOffset = THREE.MathUtils.lerp(cameraYawOffset, 0, 1 - Math.exp(-16 * delta));
