@@ -4,7 +4,7 @@ import { createPlayerHitboxes } from "./hitboxes.js";
 import { HITSCAN_RANGE } from "./rules.js";
 import { createWeaponMenu } from "./weaponMenu.js";
 
-const MAX_RENDER_PIXELS = 1280 * 720;
+const MAX_RENDER_PIXELS = 960 * 540;
 
 export async function createGame(hooks, config) {
   const { assets, rules, player: movement } = config;
