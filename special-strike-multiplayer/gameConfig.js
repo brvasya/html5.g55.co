@@ -31,7 +31,8 @@ export const GAME_CONFIG = {
     jump: "./assets/sounds/jump.ogg",
     death: "./assets/sounds/death.ogg",
     hit: "./assets/sounds/damage.ogg",
-    deploy: "./assets/sounds/deploy.ogg"
+    deploy: "./assets/sounds/deploy.ogg",
+    explosion: "./assets/sounds/explosion.ogg"
   },
   maps: {
     defaultId: "map_office",
