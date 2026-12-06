@@ -15,6 +15,8 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     walkBobAmount: 0.0035,
     runRollAmount: 0.0014,
     walkRollAmount: 0.0008,
+    runYawAmount: 0.0011,
+    walkYawAmount: 0.0007,
     stepDipAmount: 0.006,
     stepHeight: 0.48,
     groundSnapDistance: 0.28,
@@ -74,9 +76,7 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
   let stepPhase = null;
   let cameraBobOffset = 0;
   let cameraRollOffset = 0;
-  let cameraRollApplied = 0;
   let cameraYawOffset = 0;
-  let cameraYawApplied = 0;
   let stepDip = 0;
   let baseCameraY = config.playerHeight;
   let groundY = null;
@@ -151,9 +151,8 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
   }
 
   function applyCameraRotation() {
-    camera.rotation.order = "YXZ";
-    camera.rotation.y = yaw;
-    camera.rotation.x = pitch;
+    // Rebuild the view from the player's look direction so sway never accumulates.
+    camera.rotation.set(pitch, yaw + cameraYawOffset, cameraRollOffset, "YXZ");
   }
 
   function addLookDelta(deltaX, deltaY, sensitivityMultiplier = 1) {
@@ -215,9 +214,7 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     stepPhase = null;
     cameraBobOffset = 0;
     cameraRollOffset = 0;
-    cameraRollApplied = 0;
     cameraYawOffset = 0;
-    cameraYawApplied = 0;
     stepDip = 0;
     groundY = null;
     crouchWanted = false; crouch = 0;
@@ -380,14 +377,7 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     updateFootstepsAndBob(delta);
 
     camera.position.y = baseCameraY - config.playerHeight + eyeHeight() + cameraBobOffset;
-
-    camera.rotation.y -= cameraYawApplied;
-    camera.rotation.y += cameraYawOffset;
-    cameraYawApplied = cameraYawOffset;
-
-    camera.rotation.z -= cameraRollApplied;
-    camera.rotation.z += cameraRollOffset;
-    cameraRollApplied = cameraRollOffset;
+    applyCameraRotation();
   }
 
   function hitsCeiling(fromY, toY) {
@@ -492,32 +482,34 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     return false;
   }
 
-  function stepsPerSecond(speed01) {
-    // Keyboard and touch follow the same cadence at the same ground speed.
-    const walk = config.walkMultiplier;
-    const runRate = 1 / MOVE_TUNING.stepRunInterval;
-    if (walk <= 0 || walk >= 1) return speed01 * runRate;
-    const walkRate = 1 / MOVE_TUNING.stepWalkInterval;
-    if (speed01 <= walk) return walkRate * (speed01 / walk);
-    return THREE.MathUtils.lerp(walkRate, runRate, (speed01 - walk) / (1 - walk));
-  }
-
   function updateFootstepsAndBob(delta) {
     if (inputState.moving && inputState.grounded) {
+      // Use the same speed blend for step timing and camera motion on every input device.
+      const { speed01 } = inputState;
+      const walk = config.walkMultiplier;
+      const runRate = 1 / MOVE_TUNING.stepRunInterval;
+      let runBlend = 1;
+      let stepRate = speed01 * runRate;
+      if (walk > 0 && walk < 1) {
+        const walkRate = 1 / MOVE_TUNING.stepWalkInterval;
+        runBlend = Math.max(0, (speed01 - walk) / (1 - walk));
+        stepRate = speed01 <= walk ? walkRate * (speed01 / walk) : THREE.MathUtils.lerp(walkRate, runRate, runBlend);
+      }
+
       // One cycle spans two footfalls. Keep fractional progress when speed changes.
       const previous = stepPhase;
-      stepPhase = previous === null ? 0 : (previous + delta * stepsPerSecond(inputState.speed01)) % 2;
+      stepPhase = previous === null ? 0 : (previous + delta * stepRate) % 2;
       inputState.footstep = previous === null || Math.floor(stepPhase) !== Math.floor(previous);
-      if (inputState.footstep) stepDip = MOVE_TUNING.stepDipAmount * inputState.speed01;
+      if (inputState.footstep) stepDip = MOVE_TUNING.stepDipAmount * speed01;
 
       const bobAngle = stepPhase * Math.PI;
-      const sway = Math.sin(bobAngle) * inputState.speed01;
-      const bobAmount = inputState.walking ? MOVE_TUNING.walkBobAmount : MOVE_TUNING.runBobAmount;
-      const rollAmount = inputState.walking ? MOVE_TUNING.walkRollAmount : MOVE_TUNING.runRollAmount;
-      const yawAmount = inputState.walking ? 0.0007 : 0.0011;
+      const sway = Math.sin(bobAngle) * speed01;
+      const bobAmount = THREE.MathUtils.lerp(MOVE_TUNING.walkBobAmount, MOVE_TUNING.runBobAmount, runBlend);
+      const rollAmount = THREE.MathUtils.lerp(MOVE_TUNING.walkRollAmount, MOVE_TUNING.runRollAmount, runBlend);
+      const yawAmount = THREE.MathUtils.lerp(MOVE_TUNING.walkYawAmount, MOVE_TUNING.runYawAmount, runBlend);
 
-      const baseBob = Math.abs(sway) * bobAmount - bobAmount * 0.45 * inputState.speed01;
-      const subtleVertical = Math.sin(bobAngle * 2) * (bobAmount * 0.35) * inputState.speed01;
+      const baseBob = Math.abs(sway) * bobAmount - bobAmount * 0.45 * speed01;
+      const subtleVertical = Math.sin(bobAngle * 2) * (bobAmount * 0.35) * speed01;
 
       cameraBobOffset = baseBob + subtleVertical - stepDip;
       cameraRollOffset = sway * rollAmount;
