@@ -688,11 +688,7 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
       disposeModel(model);
     }
 
-    muzzleFlashSprite.material.opacity = 0;
-    muzzleLight.intensity = 0;
-    muzzleFlashTime = 0;
-    flashlightActive = false;
-    flashlight.intensity = 0;
+    resetLights();
     attachmentBone = null;
     muzzleFlashBone = null;
 
@@ -1147,6 +1143,13 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
     setFlashlight(false);
   }
 
+  function resetLights() {
+    muzzleFlashTime = 0;
+    muzzleFlashSprite.material.opacity = 0;
+    muzzleLight.intensity = 0;
+    setFlashlight(false);
+  }
+
   function triggerMuzzleFlash() {
     if (!muzzleFlashBone) return;
 
@@ -1273,6 +1276,7 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
     getWeaponList,
     getCurrentAsset,
     getMuzzlePosition,
+    resetLights,
     setFlashlight,
     hasScope,
     hasFlashlightAttachment,

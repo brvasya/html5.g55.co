@@ -34,7 +34,8 @@ export function createHud() {
     refs.mpTimer.textContent = state.timer;
     refs.weaponSlot.textContent = state.weaponSlot;
     refs.weaponName.textContent = state.weaponName;
-    reloadStatus.textContent = state.isReloading ? "Reloading…"
+    reloadStatus.textContent = state.health <= 0 ? ""
+      : state.isReloading ? "Reloading…"
       : state.ammo > 0 ? ""
       : state.reserveAmmo <= 0 ? "Out of ammo"
       : touch ? "Tap Reload" : "Press R to reload";

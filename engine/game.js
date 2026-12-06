@@ -181,6 +181,25 @@ export async function createGame(hooks, config) {
       clearShotEffects();
       projectiles.clear(); seenExplosions.clear(); projectileRound = state.round;
     }
+    if (me) {
+      if (!local || me.appearance?.model !== local.appearance?.model) setAppearance(me.appearance);
+      if (me.life !== localLife && me.hp > 0) {
+        // Same-tick explosions must use the new camera position.
+        viewPunch = 0;
+        localLife = me.life; player.reset({ position: new THREE.Vector3(...me.p), yaw: me.yaw });
+        weapon.resetSlots(); weapon.switchSlot(me.slot || rules.defaultWeaponSlot); secondary(false);
+      }
+      if (local && me.hp < local.hp) {
+        sounds.playPlayerHit();
+        const flash = document.getElementById("damageFlash"); flash.style.opacity = ".6";
+        setTimeout(() => { flash.style.opacity = "0"; }, 160);
+        if (me.hp === 0) {
+          sounds.playPlayerDie(); player.clearMovement(); secondary(false);
+          weapon.resetLights();
+        }
+      }
+      local = { ...me };
+    }
     projectiles.sync(state.projectiles);
     for (const blast of state.explosions) {
       if (seenExplosions.has(blast.id)) continue;
@@ -190,20 +209,6 @@ export async function createGame(hooks, config) {
       const distance = camera.position.distanceTo(position);
       sounds.playExplosion(distance);
       viewPunch = Math.max(viewPunch, .04 * Math.max(0, 1 - distance / 18));
-    }
-    if (me) {
-      if (!local || me.appearance?.model !== local.appearance?.model) setAppearance(me.appearance);
-      if (me.life !== localLife && me.hp > 0) {
-        localLife = me.life; player.reset({ position: new THREE.Vector3(...me.p), yaw: me.yaw });
-        weapon.resetSlots(); weapon.switchSlot(me.slot || rules.defaultWeaponSlot); secondary(false);
-      }
-      if (local && me.hp < local.hp) {
-        sounds.playPlayerHit();
-        const flash = document.getElementById("damageFlash"); flash.style.opacity = ".6";
-        setTimeout(() => { flash.style.opacity = "0"; }, 160);
-        if (me.hp === 0) { sounds.playPlayerDie(); player.clearMovement(); secondary(false); }
-      }
-      local = { ...me };
     }
   }
   function active(allowPicker = false) { return ready && inMatch && !paused && local?.hp > 0 && !hooks.isEnded() && !document.hidden && (allowPicker || !touch.isPickerOpen) && !touch.isPortrait(); }
