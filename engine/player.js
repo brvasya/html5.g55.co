@@ -369,12 +369,13 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     }
 
     const currentMoveSpeed = Math.hypot(velocity.x, velocity.z);
-    inputState.moving = hasInput && currentMoveSpeed > 0.35;
+    const aboveStepThreshold = currentMoveSpeed > 0.35;
+    inputState.moving = hasInput && aboveStepThreshold;
     inputState.walking = keys.walking || inputState.crouched;
     inputState.grounded = canJump;
     inputState.speed01 = Math.min(currentMoveSpeed / config.playerSpeed, 1);
 
-    updateFootstepsAndBob(delta);
+    updateFootstepsAndBob(delta, aboveStepThreshold && inputState.grounded);
 
     camera.position.y = baseCameraY - config.playerHeight + eyeHeight() + cameraBobOffset;
     applyCameraRotation();
@@ -482,8 +483,8 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     return false;
   }
 
-  function updateFootstepsAndBob(delta) {
-    if (inputState.moving && inputState.grounded) {
+  function updateFootstepsAndBob(delta, movingOnGround) {
+    if (movingOnGround && inputState.moving) {
       // Use the same speed blend for step timing and camera motion on every input device.
       const { speed01 } = inputState;
       const walk = config.walkMultiplier;
@@ -515,7 +516,8 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
       cameraRollOffset = sway * rollAmount;
       cameraYawOffset = sway * yawAmount;
     } else {
-      stepPhase = null;
+      // Brief input gaps should pause the stride while the player is still coasting.
+      if (!movingOnGround) stepPhase = null;
       cameraBobOffset = THREE.MathUtils.lerp(cameraBobOffset, 0, 1 - Math.exp(-16 * delta));
       cameraRollOffset = THREE.MathUtils.lerp(cameraRollOffset, 0, 1 - Math.exp(-16 * delta));
       cameraYawOffset = THREE.MathUtils.lerp(cameraYawOffset, 0, 1 - Math.exp(-16 * delta));
