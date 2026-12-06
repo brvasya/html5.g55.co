@@ -129,8 +129,8 @@ export function createSounds(assets = {}) {
     playFromAsset(assets.hit);
   }
 
-  function playFootstep(walking = false, speed01 = 1) {
-    playFromAsset(walking ? assets.walk : assets.run, Math.max(0.65, speed01));
+  function playFootstep(speed01 = 1) {
+    playFromAsset(assets.footsteps, Math.max(0.65, speed01));
   }
 
   function playJump() {

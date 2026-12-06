@@ -321,7 +321,7 @@ export async function createGame(hooks, config) {
     if (rotate) { touch.update(); return; }
     const playing = active();
     player.update(delta, playing); world.update(delta, camera); touch.update(delta);
-    if (playing && player.inputState.footstep) sounds.playFootstep(player.inputState.walking, player.inputState.speed01);
+    if (playing && player.inputState.footstep) sounds.playFootstep(player.inputState.speed01);
     if (playing && player.inputState.jumped) sounds.playJump();
     if (playing && player.inputState.mouseDown) fire();
     weapon.update(delta, inMatch && local?.hp > 0 && !hooks.isEnded(), player.inputState);
