@@ -28,10 +28,13 @@ export const GAME_CONFIG = {
   rules: { maxPlayers: 8, defaultWeaponSlot: 3 },
   player: { playerSpeed: 8, walkMultiplier: 0.5 },
   sounds: {
+    walk: "./assets/sounds/walk.ogg",
+    run: "./assets/sounds/run.ogg",
     jump: "./assets/sounds/jump.ogg",
     death: "./assets/sounds/death.ogg",
     hit: "./assets/sounds/damage.ogg",
     deploy: "./assets/sounds/deploy.ogg",
+    reload: "./assets/sounds/reload.ogg",
     explosion: "./assets/sounds/explosion.ogg"
   },
   maps: {

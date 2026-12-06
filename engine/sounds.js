@@ -13,11 +13,6 @@ export function createSounds(assets = {}) {
     return { gain, source: null, audio: null, src: "", active: false, volume: 0, order: 0, token: 0, timer: null };
   });
   let muted = false, disposed = false, serial = 0, resuming = null;
-  const JUMP_SOUND = assets.jump;
-  const DEATH_SOUND = assets.death;
-  const HIT_SOUND = assets.hit;
-  const DEPLOY_SOUND = assets.deploy;
-  const EXPLOSION_SOUND = assets.explosion;
 
   if (masterGain) {
     masterGain.gain.value = 1.0;
@@ -97,8 +92,8 @@ export function createSounds(assets = {}) {
 
   function preload(sources = []) {
     if (disposed) return Promise.resolve();
-    return Promise.all([...new Set([JUMP_SOUND, DEATH_SOUND, HIT_SOUND, DEPLOY_SOUND, EXPLOSION_SOUND, ...sources].filter(Boolean))]
-      .map(src => loadClip(src).promise));
+    const urls = new Set([...Object.values(assets), ...sources].filter(Boolean));
+    return Promise.all(Array.from(urls, src => loadClip(src).promise));
   }
 
   function acquireVoice(volume) {
@@ -113,119 +108,37 @@ export function createSounds(assets = {}) {
     return voice;
   }
 
-  function now() {
-    return ctx ? ctx.currentTime : 0;
-  }
-
   function playShoot(asset, volume = 1.0) {
     if (asset?.fireSound) playFromAsset(asset.fireSound, volume);
   }
 
-  function canPlayProcedural() {
-    if (!ctx || disposed || muted || document.hidden) return false;
-    resume();
-    return ctx.state === "running";
-  }
-
   function playExplosion(distance = 0) {
     const volume = 0.75 / (1 + Math.max(0, distance) / 18);
-    playFromAsset(EXPLOSION_SOUND, volume);
+    playFromAsset(assets.explosion, volume);
   }
 
   function playDeploy() {
-    playFromAsset(DEPLOY_SOUND);
+    playFromAsset(assets.deploy);
   }
 
   function playReload() {
-    if (!canPlayProcedural()) return;
-
-    const t = now();
-    playClick(t, 1.0, 900, 0.08);
-    playClick(t + 0.28, 1.0, 650, 0.08);
-    playClick(t + 0.58, 1.0, 1200, 0.1);
+    playFromAsset(assets.reload);
   }
 
   function playPlayerHit() {
-    playFromAsset(HIT_SOUND, 1.0);
+    playFromAsset(assets.hit);
   }
 
   function playFootstep(walking = false, speed01 = 1) {
-    if (!canPlayProcedural()) return;
-
-    const t = now();
-
-    const low = ctx.createOscillator();
-    const lowGain = ctx.createGain();
-    const source = ctx.createBufferSource();
-    const filter = ctx.createBiquadFilter();
-    const gain = ctx.createGain();
-
-    source.buffer = createNoiseBuffer(0.095);
-
-    filter.type = "bandpass";
-    filter.frequency.setValueAtTime(walking ? 150 : 230, t);
-    filter.Q.setValueAtTime(0.9, t);
-
-    const volume = 1.0;
-
-    gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.exponentialRampToValueAtTime(volume * Math.max(0.65, speed01), t + 0.005);
-    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
-
-    source.connect(filter);
-    filter.connect(gain);
-    gain.connect(masterGain);
-
-    source.onended = () => { source.disconnect(); filter.disconnect(); gain.disconnect(); };
-    source.start(t);
-    source.stop(t + 0.12);
-
-    low.type = "sine";
-    low.frequency.setValueAtTime(walking ? 85 : 105, t);
-    low.frequency.exponentialRampToValueAtTime(walking ? 55 : 70, t + 0.06);
-
-    lowGain.gain.setValueAtTime(0.6, t);
-    lowGain.gain.exponentialRampToValueAtTime(0.001, t + 0.075);
-
-    low.connect(lowGain);
-    lowGain.connect(masterGain);
-
-    low.onended = () => { low.disconnect(); lowGain.disconnect(); };
-    low.start(t);
-    low.stop(t + 0.085);
+    playFromAsset(walking ? assets.walk : assets.run, Math.max(0.65, speed01));
   }
 
   function playJump() {
-    playFromAsset(JUMP_SOUND, 1.0);
+    playFromAsset(assets.jump);
   }
 
   function playPlayerDie() {
-    playFromAsset(DEATH_SOUND, 1.0);
-  }
-
-  function playClick(startTime, volume, frequency, duration) {
-    if (!canPlayProcedural()) return;
-
-    const noise = createNoiseBuffer(duration);
-    const source = ctx.createBufferSource();
-    const filter = ctx.createBiquadFilter();
-    const gain = ctx.createGain();
-
-    source.buffer = noise;
-
-    filter.type = "highpass";
-    filter.frequency.setValueAtTime(frequency, startTime);
-
-    gain.gain.setValueAtTime(volume, startTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
-
-    source.connect(filter);
-    filter.connect(gain);
-    gain.connect(masterGain);
-
-    source.onended = () => { source.disconnect(); filter.disconnect(); gain.disconnect(); };
-    source.start(startTime);
-    source.stop(startTime + duration);
+    playFromAsset(assets.death);
   }
 
   function playFromAsset(src, volume = 1.0) {
@@ -285,19 +198,6 @@ export function createSounds(assets = {}) {
     masterGain?.disconnect();
     ctx?.removeEventListener("statechange", contextChanged);
     if (ctx && ctx.state !== "closed") ctx.close().catch(() => {});
-  }
-
-  function createNoiseBuffer(duration) {
-    const sampleRate = ctx.sampleRate;
-    const length = Math.max(1, Math.floor(sampleRate * duration));
-    const buffer = ctx.createBuffer(1, length, sampleRate);
-    const data = buffer.getChannelData(0);
-
-    for (let i = 0; i < length; i++) {
-      data[i] = Math.random() * 2 - 1;
-    }
-
-    return buffer;
   }
 
   return {
