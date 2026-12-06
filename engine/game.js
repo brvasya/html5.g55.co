@@ -31,8 +31,7 @@ export async function createGame(hooks, config) {
   const sounds = createSounds(config.sounds);
   const hud = createHud();
   const weapon = createWeaponSystem({ THREE, weaponScene: weaponRoot, worldScene: scene, weaponCamera,
-    playerVelocity: player.velocity, playerSpeed: movement.playerSpeed, handsAsset: assets.hands,
-    weaponSlots: assets.weaponSlots, onDeployStart: () => sounds.playDeploy(),
+    handsAsset: assets.hands, weaponSlots: assets.weaponSlots, onDeployStart: () => sounds.playDeploy(),
     onReloadStart: () => sounds.playReload(), onShootSecondaryStart: () => sounds.playReload() });
   const weapons = Object.fromEntries(assets.weaponSlots.map(s => [s.id, { ...s.asset.behavior }]));
   const projectiles = createProjectiles({ THREE, scene, weaponSlots: assets.weaponSlots });

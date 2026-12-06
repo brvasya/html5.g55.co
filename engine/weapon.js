@@ -3,7 +3,7 @@ import { loadWeaponAsset } from "./weaponLoader.js";
 import { createMuzzleFlashTexture } from "./muzzleFlash.js";
 import * as SkeletonUtils from "./vendor/SkeletonUtils.js";
 
-export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamera, playerVelocity, playerSpeed, weaponSlots, handsAsset, onDeployStart, onReloadStart, onShootSecondaryStart }) {
+export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamera, weaponSlots, handsAsset, onDeployStart, onReloadStart, onShootSecondaryStart }) {
   const handsModels = Array.isArray(handsAsset.model) ? handsAsset.model : [handsAsset.model];
   let handsPath = handsModels[0];
   const VALVEBIPED_SOURCE_PREFIX = "ValveBiped.Bip01";
@@ -12,8 +12,7 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
 
   const settings = {
     bobAmount: 0.018,
-    bobSpeed: 10.5,
-    swayAmount: 0.00085,
+    swayAmount: 0.01,
     swayMax: 0.035,
     tiltAmount: 0.045,
     lagAmount: 0.08,
@@ -36,6 +35,7 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
 
   const actions = new Map();
   const targetPosition = new THREE.Vector3();
+  const smoothPosition = new THREE.Vector3();
   const targetRotation = new THREE.Euler();
   const shellGeometry = new THREE.CylinderGeometry(0.18, 0.18, 0.8, 8);
   const shellMaterial = new THREE.MeshStandardMaterial({
@@ -52,7 +52,6 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
   let activeAction = null;
   let returnTimer = null;
   let reloadTimer = null;
-  let bobTime = 0;
   let swayX = 0;
   let swayY = 0;
   let currentState = "idle";
@@ -279,6 +278,8 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
   }
 
   function resetSlots() {
+    swayX = 0;
+    swayY = 0;
     slots.forEach(slot => {
       slot.ammo = slot.magazineSize;
       slot.reserveAmmo = slot.defaultReserveAmmo;
@@ -964,38 +965,26 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
     syncValveBipedBoneMerge();
     updateMuzzleFlash(delta);
 
-    const horizontalSpeed = Math.hypot(playerVelocity.x, playerVelocity.z);
-    const moveFactor = Math.min(horizontalSpeed / playerSpeed, 1);
-    const moving = Boolean(inputState?.moving && isPlaying);
-    const walking = Boolean(inputState?.walking);
-
-    if (moving && inputState?.grounded) bobTime += delta * settings.bobSpeed * (walking ? 0.72 : 1);
-    else bobTime = THREE.MathUtils.lerp(bobTime, 0, 1 - Math.exp(-8 * delta));
-
-    const swayTargetX = THREE.MathUtils.clamp(-(inputState?.mouseDeltaX ?? 0) * settings.swayAmount, -settings.swayMax, settings.swayMax);
-    const swayTargetY = THREE.MathUtils.clamp(-(inputState?.mouseDeltaY ?? 0) * settings.swayAmount, -settings.swayMax, settings.swayMax);
-
-    swayX = THREE.MathUtils.lerp(swayX, swayTargetX, 1 - Math.exp(-18 * delta));
-    swayY = THREE.MathUtils.lerp(swayY, swayTargetY, 1 - Math.exp(-18 * delta));
-
-    applyMotion(delta, moveFactor);
+    applyMotion(delta, inputState);
   }
 
-  function applyMotion(delta, moveFactor) {
+  function applyMotion(delta, inputState) {
     getBasePosition(targetPosition);
     getBaseRotation(targetRotation);
 
-    const bobX = Math.sin(bobTime) * settings.bobAmount * moveFactor;
-    const bobY = Math.abs(Math.cos(bobTime * 2)) * settings.bobAmount * moveFactor;
-    const lag = moveFactor * settings.lagAmount;
-    const strafeTilt = THREE.MathUtils.clamp(playerVelocity.x / playerSpeed, -1, 1) * settings.tiltAmount * moveFactor;
+    const blend = 1 - Math.exp(-settings.motionBlend * delta);
+    const moveFactor = inputState?.speed01 ?? 0;
+    const swayTargetX = THREE.MathUtils.clamp((inputState?.yawRate ?? 0) * settings.swayAmount, -settings.swayMax, settings.swayMax);
+    const swayTargetY = THREE.MathUtils.clamp((inputState?.pitchRate ?? 0) * settings.swayAmount, -settings.swayMax, settings.swayMax);
+    swayX = THREE.MathUtils.lerp(swayX, swayTargetX, blend);
+    swayY = THREE.MathUtils.lerp(swayY, swayTargetY, blend);
 
-    targetPosition.x += bobX + swayX;
-    targetPosition.y += bobY + swayY;
-    targetPosition.z += lag;
+    targetPosition.x += swayX;
+    targetPosition.y += swayY;
+    targetPosition.z += moveFactor * settings.lagAmount;
 
     targetRotation.y += swayX * 0.55;
-    targetRotation.z += strafeTilt + swayX * 0.4;
+    targetRotation.z += (inputState?.strafe ?? 0) * settings.tiltAmount * moveFactor + swayX * 0.4;
 
     if (currentState === "reload") {
       const reloadDuration = Math.max(currentStateDuration / 1000, 0.001);
@@ -1004,8 +993,10 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
       targetRotation.z += 0.12 * k;
     }
 
-    const blend = 1 - Math.exp(-settings.motionBlend * delta);
-    rig.position.lerp(targetPosition, blend);
+    // Apply the shared stride after smoothing so each footfall stays in phase.
+    rig.position.copy(smoothPosition.lerp(targetPosition, blend));
+    rig.position.x += (inputState?.strideSway ?? 0) * settings.bobAmount;
+    rig.position.y += (inputState?.strideLift ?? 0) * settings.bobAmount;
     rig.rotation.x = THREE.MathUtils.lerp(rig.rotation.x, targetRotation.x, blend);
     rig.rotation.y = THREE.MathUtils.lerp(rig.rotation.y, targetRotation.y, blend);
     rig.rotation.z = THREE.MathUtils.lerp(rig.rotation.z, targetRotation.z, blend);
@@ -1014,6 +1005,7 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
   function resetRigTransform() {
     getBasePosition(targetPosition);
     getBaseRotation(targetRotation);
+    smoothPosition.copy(targetPosition);
     rig.position.copy(targetPosition);
     rig.rotation.copy(targetRotation);
     rig.scale.set(1, 1, 1);

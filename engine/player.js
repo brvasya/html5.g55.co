@@ -39,8 +39,11 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
   };
 
   const inputState = {
-    mouseDeltaX: 0,
-    mouseDeltaY: 0,
+    yawRate: 0,
+    pitchRate: 0,
+    strideSway: 0,
+    strideLift: 0,
+    strafe: 0,
     mouseDown: false,
     moving: false,
     walking: false,
@@ -71,6 +74,8 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
 
   let yaw = 0;
   let pitch = 0;
+  let previousYaw = 0;
+  let previousPitch = 0;
   let verticalVelocity = 0;
   let canJump = true;
   let stepPhase = null;
@@ -142,8 +147,6 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
   }
 
   function rotateView(deltaX, deltaY, sensitivity) {
-    inputState.mouseDeltaX += deltaX;
-    inputState.mouseDeltaY += deltaY;
     yaw -= deltaX * sensitivity;
     pitch -= deltaY * sensitivity;
     pitch = Math.max(-Math.PI / 2 + 0.02, Math.min(Math.PI / 2 - 0.02, pitch));
@@ -200,6 +203,10 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     keys.jumpQueued = false;
     touchInput.moveX = 0;
     touchInput.moveY = 0;
+    previousYaw = yaw;
+    previousPitch = pitch;
+    inputState.yawRate = 0;
+    inputState.pitchRate = 0;
     inputState.mouseDown = false;
   }
 
@@ -233,13 +240,20 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     inputState.grounded = true;
     inputState.crouched = false;
     inputState.speed01 = 0;
+    inputState.strideSway = 0;
+    inputState.strideLift = 0;
+    inputState.strafe = 0;
   }
 
   function update(delta, isPlaying) {
     inputState.footstep = false;
     inputState.jumped = false;
-    inputState.mouseDeltaX = THREE.MathUtils.lerp(inputState.mouseDeltaX, 0, 1 - Math.exp(-30 * delta));
-    inputState.mouseDeltaY = THREE.MathUtils.lerp(inputState.mouseDeltaY, 0, 1 - Math.exp(-30 * delta));
+    // Measure actual look rotation in radians per second, excluding camera bob.
+    const invDelta = isPlaying && delta > 0 ? 1 / delta : 0;
+    inputState.yawRate = (yaw - previousYaw) * invDelta;
+    inputState.pitchRate = (pitch - previousPitch) * invDelta;
+    previousYaw = yaw;
+    previousPitch = pitch;
 
     if (isPlaying) {
       // A crouched jump press only stands up; consume it before the stance
@@ -374,6 +388,8 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     inputState.walking = keys.walking || inputState.crouched;
     inputState.grounded = canJump;
     inputState.speed01 = Math.min(currentMoveSpeed / config.playerSpeed, 1);
+    // The movement basis points left, so positive strafe means moving right.
+    inputState.strafe = THREE.MathUtils.clamp(-velocity.dot(side) / config.playerSpeed, -1, 1);
 
     updateFootstepsAndBob(delta, aboveStepThreshold && inputState.grounded);
 
@@ -505,6 +521,9 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
 
       const bobAngle = stepPhase * Math.PI;
       const sway = Math.sin(bobAngle) * speed01;
+      inputState.strideSway = sway;
+      // A frame can cross the lowest point of the stride between samples.
+      inputState.strideLift = inputState.footstep ? 0 : Math.abs(sway);
       const bobAmount = THREE.MathUtils.lerp(MOVE_TUNING.walkBobAmount, MOVE_TUNING.runBobAmount, runBlend);
       const rollAmount = THREE.MathUtils.lerp(MOVE_TUNING.walkRollAmount, MOVE_TUNING.runRollAmount, runBlend);
       const yawAmount = THREE.MathUtils.lerp(MOVE_TUNING.walkYawAmount, MOVE_TUNING.runYawAmount, runBlend);
@@ -518,9 +537,12 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     } else {
       // Brief input gaps should pause the stride while the player is still coasting.
       if (!movingOnGround) stepPhase = null;
-      cameraBobOffset = THREE.MathUtils.lerp(cameraBobOffset, 0, 1 - Math.exp(-16 * delta));
-      cameraRollOffset = THREE.MathUtils.lerp(cameraRollOffset, 0, 1 - Math.exp(-16 * delta));
-      cameraYawOffset = THREE.MathUtils.lerp(cameraYawOffset, 0, 1 - Math.exp(-16 * delta));
+      const settle = 1 - Math.exp(-16 * delta);
+      inputState.strideSway = THREE.MathUtils.lerp(inputState.strideSway, 0, settle);
+      inputState.strideLift = THREE.MathUtils.lerp(inputState.strideLift, 0, settle);
+      cameraBobOffset = THREE.MathUtils.lerp(cameraBobOffset, 0, settle);
+      cameraRollOffset = THREE.MathUtils.lerp(cameraRollOffset, 0, settle);
+      cameraYawOffset = THREE.MathUtils.lerp(cameraYawOffset, 0, settle);
     }
 
     stepDip = THREE.MathUtils.lerp(stepDip, 0, 1 - Math.exp(-28 * delta));
