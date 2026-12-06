@@ -278,6 +278,7 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
   }
 
   function resetSlots() {
+    clearShells();
     swayX = 0;
     swayY = 0;
     slots.forEach(slot => {
@@ -1092,6 +1093,16 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
     shells.push(shell);
   }
 
+  function disposeShell(shell) {
+    weaponScene.remove(shell);
+    shell.material.dispose();
+  }
+
+  function clearShells() {
+    shells.forEach(disposeShell);
+    shells.length = 0;
+  }
+
   function updateShells(delta) {
     for (let i = shells.length - 1; i >= 0; i--) {
       const shell = shells[i];
@@ -1106,8 +1117,7 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
       shell.material.opacity = alpha;
 
       if (shell.userData.life <= 0) {
-        weaponScene.remove(shell);
-        shell.material.dispose();
+        disposeShell(shell);
         shells.splice(i, 1);
       }
     }
