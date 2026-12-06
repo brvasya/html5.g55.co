@@ -3,7 +3,7 @@ import { loadWeaponAsset } from "./weaponLoader.js";
 import { createMuzzleFlashTexture } from "./muzzleFlash.js";
 import * as SkeletonUtils from "./vendor/SkeletonUtils.js";
 
-export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamera, playerVelocity, playerSpeed, weaponSlots, handsAsset, onReloadStart, onShootSecondaryStart }) {
+export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamera, playerVelocity, playerSpeed, weaponSlots, handsAsset, onDeployStart, onReloadStart, onShootSecondaryStart }) {
   const handsModels = Array.isArray(handsAsset.model) ? handsAsset.model : [handsAsset.model];
   let handsPath = handsModels[0];
   const VALVEBIPED_SOURCE_PREFIX = "ValveBiped.Bip01";
@@ -957,6 +957,8 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
     // Keep the current action/pose so resuming continues rather than restarts.
     if (!isPlaying) return;
 
+    // Preloading and spawn setup can attach several models before the first live frame.
+    if (currentState === "deploy" && currentStateTime === 0 && delta > 0) onDeployStart?.();
     updateAnimationTimers(delta);
     updateShells(delta);
     syncValveBipedBoneMerge();

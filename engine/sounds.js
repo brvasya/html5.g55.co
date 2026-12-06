@@ -16,6 +16,7 @@ export function createSounds(assets = {}) {
   const JUMP_SOUND = assets.jump;
   const DEATH_SOUND = assets.death;
   const HIT_SOUND = assets.hit;
+  const DEPLOY_SOUND = assets.deploy;
 
   if (masterGain) {
     masterGain.gain.value = 1.0;
@@ -95,7 +96,7 @@ export function createSounds(assets = {}) {
 
   function preload(sources = []) {
     if (disposed) return Promise.resolve();
-    return Promise.all([...new Set([JUMP_SOUND, DEATH_SOUND, HIT_SOUND, ...sources].filter(Boolean))]
+    return Promise.all([...new Set([JUMP_SOUND, DEATH_SOUND, HIT_SOUND, DEPLOY_SOUND, ...sources].filter(Boolean))]
       .map(src => loadClip(src).promise));
   }
 
@@ -163,6 +164,10 @@ export function createSounds(assets = {}) {
     low.onended = () => { low.disconnect(); lowGain.disconnect(); };
     low.start(t);
     low.stop(t + 0.5);
+  }
+
+  function playDeploy() {
+    playFromAsset(DEPLOY_SOUND);
   }
 
   function playReload() {
@@ -337,6 +342,7 @@ export function createSounds(assets = {}) {
     dispose,
     playShoot,
     playExplosion,
+    playDeploy,
     playReload,
     playPlayerHit,
     playFootstep,
