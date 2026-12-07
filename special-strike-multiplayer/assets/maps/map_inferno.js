@@ -1,13 +1,24 @@
+import { installEnvironment } from "./environment.js";
+
 // de_inferno-inspired Mediterranean village. Procedural geometry/textures only.
 // Ground-level adaptation: Banana, Mid, Second Mid, Apartments, A/B and CT loop.
 export const WORLD_SETTINGS = {
   seed: 19991105, spawn: [0, 1.75, 37], spawnYaw: 0,
-  sky: { top: 0x659ac5, mid: 0xb4d2e2, horizon: 0xf0e7d2,
-    fogColor: 0xd1dbd9, fogNear: 65, fogFar: 185 },
+  sky: {
+    name: "Mediterranean noon", top: 0x377ec0, mid: 0x84bde7, horizon: 0xf7ebd5,
+    fogColor: 0xd1dbd9, fogNear: 65, fogFar: 185,
+    cover: 0.39, stretch: 0.81, glow: 1.02, disc: 0.96
+  },
   lighting: {
-    hemisphereSky: 0xcde3f2, hemisphereGround: 0x9b8061, hemisphereIntensity: 1.6,
-    sunColor: 0xffe4ba, sunIntensity: 2.65, sunPosition: [-32, 55, 25]
-  }
+    hemisphereSky: 0xd4e9fc, hemisphereGround: 0xc0a487, hemisphereIntensity: 2.22,
+    sunColor: 0xffe7bf, sunIntensity: 2.65, sunPosition: [-32, 55, 25]
+  },
+  rooms: [
+    // Reflected plaster and stone light under the two bridges and the north arch.
+    { bounds: [29.5, 8.5, 5, 9, 3.6], color: 0xffecd2, intensity: 1.52, feather: 1.15 },
+    { bounds: [12.5, 6.5, 9, 4.8, 4], color: 0xffe7cb, intensity: 1.48, feather: 1.15 },
+    { bounds: [12.5, -25.8, 11.4, 2.25, 5], color: 0xfff3df, intensity: 1.43 }
+  ]
 };
 
 export function createWorld({ THREE, scene }) {
@@ -64,12 +75,13 @@ export function createWorld({ THREE, scene }) {
   const world = {
     map: root, colliders, floorObjects,
     isLoaded: false, spawn: new THREE.Vector3(...WORLD_SETTINGS.spawn),
-    lighting: WORLD_SETTINGS.lighting, ready: null, navigation: null,
+    lighting: null, ready: null, navigation: null,
     resetPlayer
   };
-  createSky(); createGround(); createStructures(); createCover();
+  createGround(); createStructures(); createCover();
   createTextures(); dressArchitecture(); createLandmarks(); createVillageDetails(); createBackdrop();
   flushBatches(); root.updateMatrixWorld(true);
+  world.lighting = installEnvironment(THREE, scene, root, WORLD_SETTINGS);
   world.navigation = createNavigation();
   world.isLoaded = true; world.ready = Promise.resolve(world);
   return world;
@@ -580,23 +592,6 @@ export function createWorld({ THREE, scene }) {
       instance(treeGeo,mat.skyHill,x,-4,z,w,h,d,0,.3,0,false);
     const extension=new THREE.Mesh(new THREE.PlaneGeometry(350,350),mat.hill);
     extension.rotation.x=-Math.PI/2;extension.position.y=-.22;extension.name="Town ground beyond boundary";root.add(extension);
-  }
-  function createSky() {
-    const s=WORLD_SETTINGS.sky;
-    scene.background=new THREE.Color(s.fogColor);scene.fog=new THREE.Fog(s.fogColor,s.fogNear,s.fogFar);
-    const geo=new THREE.SphereGeometry(450,24,16),p=geo.attributes.position,colors=[];
-    const top=new THREE.Color(s.top),mid=new THREE.Color(s.mid),horizon=new THREE.Color(s.horizon),c=new THREE.Color();
-    for(let i=0;i<p.count;i++) {
-      const t=Math.max(0,p.getY(i)/450);
-      c.copy(t<0.24?horizon:mid).lerp(t<0.24?mid:top,t<0.24?t/0.24:(t-0.24)/0.76);
-      colors.push(c.r,c.g,c.b);
-    }
-    geo.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));
-    const dome=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide,depthWrite:false,fog:false}));
-    dome.name="Inferno summer sky";dome.renderOrder=-1000;scene.add(dome);
-    const sun=new THREE.Mesh(new THREE.SphereGeometry(4,12,8),new THREE.MeshBasicMaterial({color:0xfff0cf,fog:false,depthWrite:false}));
-    sun.position.set(...WORLD_SETTINGS.lighting.sunPosition).normalize().multiplyScalar(360);
-    sun.name="Sun aligned to directional light";scene.add(sun);
   }
   function blocked(x, z, margin = 0.55) {
     if (Math.abs(x) > 46.2 - margin || Math.abs(z) > 46.2 - margin) return true;
