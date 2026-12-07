@@ -1,13 +1,29 @@
+import { installEnvironment } from "./environment.js";
+
 // Mansion • Villa Aurelia
-// An original, self-contained map for the G55 createWorld interface.
+// An original map for the G55 createWorld interface.
 // +X east, +Z toward the gate. All paths share y=0 with the engine's spawn grid.
 // Registration: { id: "map_mansion", name: "Mansion", load: () => import("./assets/maps/map_mansion.js") }
 export const WORLD_SETTINGS = {
   seed: 41027, spawn: [4.1, 1.75, 30.2], spawnYaw: .21,
+  sky: {
+    name: "Summer sky", top: 0x4589c9, mid: 0x72b7e9, horizon: 0xecf3ee,
+    fogColor: 0xd9e3db, fogNear: 25, fogFar: 116,
+    cover: 0.56, stretch: 1.06, glow: 0.95, disc: 0.92
+  },
   lighting: {
     hemisphereSky: 0xd6ebff, hemisphereGround: 0xafc3d6, hemisphereIntensity: 2.25,
     sunColor: 0xfff2d3, sunIntensity: 2.60, sunPosition: [-34, 48, 28]
-  }
+  },
+  rooms: [
+    // Main hall and gallery share a high ceiling. The two wings are lower.
+    { bounds: [0, -4, 14, 20, 7.54], color: 0xffecd2, intensity: 1.32,
+      lamps: [[0, -0.52], [-3.83, -10.37], [3.83, -10.37]], radius: 4.55, glow: 1.04 },
+    { bounds: [-12, -0.5, 10, 23, 4.53], color: 0xffecd2, intensity: 1.35,
+      lamps: [[-12, 4.44], [-12.02, -7.44]], radius: 5.35, glow: 1 },
+    { bounds: [12, -0.5, 10, 23, 4.53], color: 0xffecd2, intensity: 1.35,
+      lamps: [[12.13, 3.02], [12.13, 4.26], [12.13, 5.5], [12, -7.26]], radius: 5.2, glow: 0.9 }
+  ]
 };
 
 export function createWorld({ THREE, scene }) {
@@ -21,8 +37,6 @@ export function createWorld({ THREE, scene }) {
   const rand = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
   const { sin, cos, PI, abs, min, max } = Math;
   const half = PI / 2, tau = PI * 2, sides = [-1, 1], white = 0xffffff;
-  const [sunX, sunY, sunZ] = WORLD_SETTINGS.lighting.sunPosition;
-  const sx = sunX / sunY, sz = sunZ / sunY;
 
   // All detail is batched into indexed, spatially culled sections. The surface
   // array keeps world-scale tiling independent of the length of each wall.
@@ -215,7 +229,7 @@ export function createWorld({ THREE, scene }) {
   const brass=0xd8a254, rail=0x233f3f, teal=0x26605d, sea=0x39837b, pane=0x385665;
   const pool=paint(white,waterTex,2.3), patterned=paint(white,mosaic,1.45);
   const goldGlow=paint(0xffe6a0,-1), light=paint(0xfff4cf,-1);
-  const chunks = new Map();
+  const chunks = new Map(), linearTint = new THREE.Color();
   let contactFaces = null;
   // Local coordinates for mirror wings and oriented facades.
   let ox=0,oz=0,c=1,s=0;
@@ -246,7 +260,9 @@ export function createWorld({ THREE, scene }) {
     const dst=batch((a[0]+d[0])*.5,(a[2]+d[2])*.5), start=dst.p.length/3;
     const color=typeof m==="number"?m:m[0], layer=typeof m==="number"?0:m[1], scale=typeof m==="number"?1:1/m[2];
     const vertical=abs(ny)<.65, xMajor=abs(nx)>abs(nz);
-    const red=color>>16,green=(color>>8)&255,blue=color&255;
+    // Normalized vertex colors are linear in Three.js. Keep precision in dark tints.
+    linearTint.setHex(color);
+    const red=Math.round(linearTint.r*65535), green=Math.round(linearTint.g*65535), blue=Math.round(linearTint.b*65535);
     for(let i=0;i<points.length;i++){
       const [x,y,z]=points[i];
       dst.p.push(x,y,z);dst.n.push(nx,ny,nz);
@@ -276,7 +292,7 @@ export function createWorld({ THREE, scene }) {
     const [px,py,pz]=at(x,y,z), W=abs(c)*w+abs(s)*d,D=abs(c)*d+abs(s)*w;
     const mesh=new THREE.Mesh(cube,hidden);mesh.name=label;mesh.position.set(px,py,pz);mesh.scale.set(W,h,D);
     colliders.push(mesh);map.add(mesh);
-    if(walk&&y-h/2<1.96&&y+h/2>.1)blocks.push([px-W/2,px+W/2,pz-D/2,pz+D/2,min(y+h/2,3)]);
+    if(walk&&y-h/2<1.96&&y+h/2>.1)blocks.push([px-W/2,px+W/2,pz-D/2,pz+D/2]);
     return mesh;
   }
   // Only irregular objects need triangle collision. Capture their visible faces
@@ -292,7 +308,7 @@ export function createWorld({ THREE, scene }) {
     mesh.name=label;map.add(mesh);colliders.push(mesh);
     // Match the standing-clearance AABB used by the engine's spawn grid.
     const {min:lo,max:hi}=geometry.boundingBox;
-    if(lo.y<1.96&&hi.y>.1)blocks.push([lo.x,hi.x,lo.z,hi.z,min(hi.y,3)]);
+    if(lo.y<1.96&&hi.y>.1)blocks.push([lo.x,hi.x,lo.z,hi.z]);
   }
   function roundCollider(x,z,bottom,top,radius,label) {
     // Used above standing height or inside an existing navigation blocker.
@@ -1025,262 +1041,56 @@ export function createWorld({ THREE, scene }) {
     floor.rotation.x=-half;floor.name="G55FLR_Mansion";floorObjects.push(floor);colliders.push(floor);map.add(floor);
   }
 
-  // Bake an orthographic height field along the sun direction once, with no
-  // renderer access, render targets, or per-frame shadow passes.
-  function sunHeight() {
-    const size=1536, pixels=new Uint8Array(size*size), k=size/88;
-    function raster(p,a,b,c) {
-      const y0=p[a+1],y1=p[b+1],y2=p[c+1];
-      if(max(y0,y1,y2)<.065)return;
-      const ax=(p[a]-y0*sx+44)*k-.5,az=(p[a+2]-y0*sz+44)*k-.5;
-      const bx=(p[b]-y1*sx+44)*k-.5,bz=(p[b+2]-y1*sz+44)*k-.5;
-      const cx=(p[c]-y2*sx+44)*k-.5,cz=(p[c+2]-y2*sz+44)*k-.5;
-      const left=max(0,Math.ceil(min(ax,bx,cx))),right=min(size-1,Math.floor(max(ax,bx,cx)));
-      const top=max(0,Math.ceil(min(az,bz,cz))),bottom=min(size-1,Math.floor(max(az,bz,cz)));
-      if(top>bottom||left>right)return;
-      const det=(bx-ax)*(cz-az)-(bz-az)*(cx-ax);
-      if(abs(det)<.00001)return;
-      const ux=(cz-az)/det,uz=(ax-cx)/det,vx=(az-bz)/det,vz=(bx-ax)/det;
-      for(let z=top;z<=bottom;z++) {
-        let u=(left-ax)*ux+(z-az)*uz,v=(left-ax)*vx+(z-az)*vz,t=z*size+left;
-        for(let x=left;x<=right;x++,t++,u+=ux,v+=vx) {
-          if(u<0||v<0||u+v>1)continue;
-          const h=(max(0,y0+u*(y1-y0)+v*(y2-y0))*15+.5)|0;
-          if(h>pixels[t])pixels[t]=min(h,255);
-        }
-      }
-    }
-    for(const {p,idx} of chunks.values())for(let i=0;i<idx.length;i+=3)raster(p,idx[i]*3,idx[i+1]*3,idx[i+2]*3);
-    const tex=new THREE.DataTexture(pixels,size,size,THREE.RedFormat);
-    tex.needsUpdate=true;return tex;
-  }
-  function contactField() {
-    const size=768,k=size/72, pixels=new Uint8Array(size*size);
-    for(const [l,r,b,t,h] of blocks) {
-      const x0=max(0,Math.floor((l+34)*k)),x1=min(size-1,Math.ceil((r+38)*k));
-      const z0=max(0,Math.floor((b+34)*k)),z1=min(size-1,Math.ceil((t+38)*k));
-      const reach=.47+.39*h;
-      for(let i=z0;i<=z1;i++)for(let j=x0;j<=x1;j++) {
-        const x=(j+.5)/k-36,z=(i+.5)/k-36;
-        const dx=max(l-x,x-r,0),dz=max(b-z,z-t,0);
-        const shade=max(0,1-Math.sqrt(dx*dx+dz*dz)/reach);
-        const index=i*size+j;pixels[index]=max(pixels[index],Math.round(252*shade*shade));
-      }
-    }
-    const tex=new THREE.DataTexture(pixels,size,size,THREE.RedFormat);
-    tex.magFilter=tex.minFilter=THREE.LinearFilter;tex.needsUpdate=true;return tex;
-  }
-  function bake() {
-    const pixels=new Uint8Array(layers.length*256*256*4);
-    layers.forEach((layer,i)=>pixels.set(layer,i*256*256*4));
-    const tiles=new THREE.DataArrayTexture(pixels,256,256,layers.length);
-    tiles.magFilter=THREE.NearestFilter;tiles.minFilter=THREE.NearestMipmapLinearFilter;
-    tiles.wrapS=tiles.wrapT=THREE.RepeatWrapping;tiles.generateMipmaps=true;tiles.needsUpdate=true;
-    const heights=sunHeight(),contact=contactField();
-    // Static and animated surfaces sample the same sunlight, room boundaries
-    // and lamp falloff. The height texture stays owned by the map material.
-    const lightField=`
-        uniform sampler2D heights;
-        uniform vec3 sun;
-        float sunlit(vec3 p) {
-          vec2 uv=(p.xz-p.y*sun.xz)/88.+.5;
-          if(any(lessThan(uv,vec2(.001)))||any(greaterThan(uv,vec2(.999))))return 1.;
-          vec2 q=uv*vec2(textureSize(heights,0))-.5;
-          ivec2 k=ivec2(floor(q));
-          vec4 d=vec4(texelFetch(heights,k,0).r,texelFetch(heights,k+ivec2(1,0),0).r,
-                      texelFetch(heights,k+ivec2(0,1),0).r,texelFetch(heights,k+ivec2(1,1),0).r);
-          vec4 lit=step(d,vec4((p.y+.079)/17.0));
-          vec2 f=fract(q);
-          return mix(mix(lit.x,lit.y,f.x),mix(lit.z,lit.w,f.x),f.y);
-        }
-        vec2 lampResponse(vec3 p,vec3 n,vec2 lamp) {
-          vec2 d=(vec2(abs(p.x),p.z)-lamp)/3.65;
-          vec3 inward=normalize(vec3(lamp.x*sign(p.x),3.62,lamp.y)-p+vec3(.0001));
-          return vec2(1./(1.+dot(d,d)),dot(n,inward)*.116);
-        }
-        vec2 lampPair(vec3 p,vec3 n,float x,vec2 centers,float divider) {
-          float t=smoothstep(divider-.6,divider+.6,p.z);
-          vec2 response=vec2(0.);
-          if(t<1.)response+=(1.-t)*lampResponse(p,n,vec2(x,centers.x));
-          if(t>0.)response+=t*lampResponse(p,n,vec2(x,centers.y));
-          return response;
-        }
-        vec3 skyFill(vec3 n) {
-          return vec3(.678,.747,.813)+vec3(.067,.068,.071)*n.y;
-        }
-        vec3 mansionAmbient(vec3 p,vec3 n,vec3 ambient,bool moving) {
-          float indoor=(1.-smoothstep(6.76,7.35,abs(p.x)))*(1.-smoothstep(9.92,10.7,abs(p.z+4.)));
-          float wing=smoothstep(6.65,7.25,abs(p.x))*(1.-smoothstep(16.7,17.25,abs(p.x)))*
-                     (1.-smoothstep(11.27,11.9,abs(p.z+.5)));
-          float room=min(1.,indoor+wing)*(1.-smoothstep(4.5+indoor*2.94,5.02+indoor*2.94,p.y));
-          if(room<=0.)return ambient;
-          const vec2 hallLamps=vec2(-11.,-.5),wingLamps=vec2(-7.2,4.6);
-          vec2 light=vec2(0.);
-          if(moving) {
-            // Blend light contributions across doorways without moving the lamps.
-            float side=smoothstep(6.4,7.6,abs(p.x));
-            if(side<1.)light+=(1.-side)*lampPair(p,n,0.,hallLamps,-7.);
-            if(side>0.)light+=side*lampPair(p,n,12.,wingLamps,-2.);
-          } else {
-            vec2 lamp=wing>.55?vec2(12.,p.z<-2.?wingLamps.x:wingLamps.y)
-                               :vec2(0.,p.z<-7.?hallLamps.x:hallLamps.y);
-            light=lampResponse(p,n,lamp);
-          }
-          ambient=mix(ambient,vec3(.64,.592,.537)+vec3(.341,.304,.229)*light.x,room);
-          float edge=1.-smoothstep(.0,.67,min(abs(abs(p.x)-6.8),abs(p.z+6.8)));
-          ambient+=room*(vec3(.92,.83,.66)*light.y-vec3(.058)*edge);
-          return ambient;
-        }`;
-    const material=new THREE.ShaderMaterial({
-      name:"Aurelia masonry and foliage",side:THREE.DoubleSide,lights:true,
-      uniforms:{...THREE.UniformsUtils.clone(THREE.UniformsLib.lights),
-        tiles:{value:tiles},heights:{value:heights},contact:{value:contact},
-        sun:{value:new THREE.Vector3(sx,1,sz)}, haze:{value:scene.fog.color}},
-      vertexShader:`
-        attribute vec3 tint;
-        attribute vec3 surface;
-        varying vec3 vTint,vPos,vNormal,vTile;
-        varying vec3 vLightPosition,vLightNormal;
-        void main() {
-          vTint=tint; vTile=surface; vNormal=normal; vPos=position;
-          vLightPosition=(modelViewMatrix*vec4(position,1.)).xyz;
-          vLightNormal=normalMatrix*normal;
-          gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
-        }`,
-      fragmentShader:`
-        precision highp sampler2DArray;
-        #include <common>
-        #include <lights_pars_begin>
-        uniform sampler2DArray tiles;
-        uniform sampler2D contact;
-        uniform vec3 haze;
-        ${lightField}
-        varying vec3 vTint,vPos,vNormal,vTile;
-        varying vec3 vLightPosition,vLightNormal;
+  function flushBatches() {
+    const pixels = new Uint8Array(layers.length * 256 * 256 * 4);
+    layers.forEach((layer, i) => pixels.set(layer, i * 256 * 256 * 4));
+    const tiles = new THREE.DataArrayTexture(pixels, 256, 256, layers.length);
+    tiles.colorSpace = THREE.SRGBColorSpace;
+    tiles.magFilter = THREE.NearestFilter;
+    tiles.minFilter = THREE.NearestMipmapLinearFilter;
+    tiles.wrapS = tiles.wrapT = THREE.RepeatWrapping;
+    tiles.generateMipmaps = true;
+    tiles.needsUpdate = true;
 
-        // Sun and ambient are already baked. Three.js supplies local lights in
-        // view space. Skip inactive lights in the engine's persistent pool.
-        vec3 localIrradiance(vec3 normalVS) {
-          vec3 sum=vec3(0.);
-          IncidentLight light;
-          #pragma unroll_loop_start
-          for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) {
-            if (max3(pointLights[i].color)>0.) {
-              getPointLightInfo(pointLights[i],vLightPosition,light);
-              sum+=light.color*saturate(dot(normalVS,light.direction));
-            }
-          }
-          #pragma unroll_loop_end
-          #pragma unroll_loop_start
-          for ( int i = 0; i < NUM_SPOT_LIGHTS; i ++ ) {
-            if (max3(spotLights[i].color)>0.) {
-              getSpotLightInfo(spotLights[i],vLightPosition,light);
-              sum+=light.color*saturate(dot(normalVS,light.direction));
-            }
-          }
-          #pragma unroll_loop_end
-          return sum;
-        }
-        void main() {
-          vec3 n=gl_FrontFacing?vNormal:-vNormal;
-          vec3 p=vPos;
-          vec3 texel=texture(tiles,vec3(vTile.xy,max(vTile.z,0.))).rgb;
-          vec3 base=vTint*texel;
-          float sunAmount=sunlit(p+.062*n)*max(dot(n,normalize(sun)),0.);
-          float groundAO=texture2D(contact,p.xz/72.+.5).r;
-          float falloff=1.-smoothstep(.0,1.38,max(0.,p.y));
-          float ao=1.-groundAO*falloff*(.25+.24*max(0.,n.y));
-          vec3 ambient=mansionAmbient(p,n,skyFill(n),false);
-          vec3 lit=ambient+vec3(.461,.388,.279)*sunAmount;
-          vec3 rgb=base*lit*ao;
-          if(vTile.z<-.5)rgb=base*1.14;
-          float dist=length(cameraPosition-p);
-          float mist=smoothstep(20.,125.,dist);
-          vec3 linearColor=pow(max(rgb,vec3(0.)),vec3(2.2));
-          if(vTile.z>=0.) {
-            vec3 direct=localIrradiance(gl_FrontFacing?vLightNormal:-vLightNormal);
-            if(max3(direct)>0.)linearColor+=BRDF_Lambert(pow(base,vec3(2.2)))*direct;
-          }
-          gl_FragColor=vec4(mix(linearColor,haze,mist*.94),1.);
-          #include <colorspace_fragment>
-        }`
+    // Keep one material across all tiles. The shared environment wraps this
+    // texture hook after the geometry has been assembled.
+    const material = new THREE.MeshStandardMaterial({
+      name: "Aurelia masonry and foliage", side: THREE.DoubleSide,
+      vertexColors: true, roughness: 0.94, metalness: 0
     });
-    // The engine's map manager finds textures on material properties when
-    // switching rounds. Keep references there as well as in the uniforms.
-    Object.assign(material,{tiles,heights,contact});
-    for(const [key,part] of chunks) {
-      const geometry=new THREE.BufferGeometry();
-      geometry.setAttribute("position",new THREE.Float32BufferAttribute(part.p,3));
-      geometry.setAttribute("normal",new THREE.Float32BufferAttribute(part.n,3));
-      geometry.setAttribute("surface",new THREE.Float32BufferAttribute(part.uv,3));
-      geometry.setAttribute("tint",new THREE.Uint8BufferAttribute(part.rgb,3,true));
-      geometry.setIndex(part.idx);geometry.computeBoundingBox();geometry.computeBoundingSphere();
-      const mesh=new THREE.Mesh(geometry,material);mesh.name="Villa "+key;map.add(mesh);
-    }
-    chunks.clear();layers.length=0;
-
-    // vViewPosition already includes skinning. Reconstruct the surface in
-    // world space for either camera, including limbs crossing a doorway.
-    return function modelShader(shader) {
-      shader.uniforms.heights=material.uniforms.heights;
-      shader.uniforms.sun=material.uniforms.sun;
-      shader.fragmentShader=shader.fragmentShader
-        .replace("#include <lights_pars_begin>",`
-          #include <lights_pars_begin>
-          ${lightField}
-          #if NUM_DIR_LIGHTS > 0
-            void mansionSun(DirectionalLight source,out IncidentLight result,float visibility) {
-              getDirectionalLightInfo(source,result);
-              result.color*=visibility;
-            }
-          #endif`)
-        .replace("#include <lights_fragment_begin>",`
-          vec3 worldPoint=cameraPosition-(vec4(vViewPosition,0.)*viewMatrix).xyz;
-          vec3 worldNormal=inverseTransformDirection(normal,viewMatrix);
-          float sunlight=sunlit(worldPoint+.062*worldNormal);
-          #define getDirectionalLightInfo(L,I) mansionSun(L,I,sunlight)
-          #include <lights_fragment_begin>
-          #undef getDirectionalLightInfo
-          // Convert the map's display-space fill ratio to linear irradiance.
-          // Direct point and spot contributions stay in the standard shader.
-          vec3 outside=skyFill(worldNormal);
-          irradiance*=pow(mansionAmbient(worldPoint,worldNormal,outside,true)/outside,vec3(2.2));`);
+    material.tiles = tiles; // Expose the array to the map manager for disposal.
+    material.customProgramCacheKey = () => "villa-tile-array-v1";
+    material.onBeforeCompile = shader => {
+      shader.uniforms.villaTiles = { value: tiles };
+      shader.vertexShader = "attribute vec3 surface; varying vec3 vTile;\n" + shader.vertexShader;
+      shader.vertexShader = shader.vertexShader.replace("#include <begin_vertex>", `
+        #include <begin_vertex>
+        vTile = surface;`);
+      shader.fragmentShader = "uniform highp sampler2DArray villaTiles; varying vec3 vTile;\n" + shader.fragmentShader;
+      shader.fragmentShader = shader.fragmentShader.replace("#include <map_fragment>", `
+        diffuseColor.rgb *= texture(villaTiles, vec3(vTile.xy, max(vTile.z, 0.0))).rgb;`)
+        .replace("#include <emissivemap_fragment>", `
+          // Negative layers mark the glowing glass in the lamps.
+          if (vTile.z < -0.5) {
+            totalEmissiveRadiance = diffuseColor.rgb * 1.33;
+            diffuseColor.rgb = vec3(0.0);
+          }`);
     };
-  }
-  function sky() {
-    scene.background=new THREE.Color(0xf7e7c8);scene.fog=new THREE.Fog(0xd9e3db,25,116);
-    const geo=new THREE.SphereGeometry(210,48,28);
-    const material=new THREE.ShaderMaterial({
-      side:THREE.BackSide,depthWrite:false,uniforms:{sun:{value:new THREE.Vector3(sx,1,sz).normalize()}},
-      vertexShader:`
-        varying vec3 ray;
-        void main(){
-          ray=position;
-          gl_Position=projectionMatrix*vec4(mat3(modelViewMatrix)*position,1.);
-        }`,
-      fragmentShader:`
-        varying vec3 ray;
-        uniform vec3 sun;
-        float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-        float noise(vec2 p){
-          vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
-          return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);
-        }
-        void main(){
-          vec3 d=normalize(ray);
-          float y=max(.0,d.y),s=max(.0,dot(d,sun));
-          vec3 color=mix(vec3(.84,.895,.859),vec3(.145,.461,.787),smoothstep(-.06,.62,y));
-          color=mix(color,vec3(.059,.252,.584),smoothstep(.39,1.,y));
-          vec2 p=d.xz/max(y,.043)*1.47;
-          float f=noise(p)*.52+noise(p*2.24)*.26+noise(p*4.2)*.145+noise(p*8.6)*.075;
-          float cl=smoothstep(.525,.712,f)*smoothstep(.05,.28,y)*.73;
-          color=mix(color,vec3(1.,.982,.913),cl)+vec3(1.,.76,.48)*(.27*pow(s,24.)+.62*pow(s,740.)+2.*smoothstep(.9997,.99986,s));
-          gl_FragColor=vec4(color,1.);
-          #include <colorspace_fragment>
-        }`
-    });
-    const dome=new THREE.Mesh(geo,material);
-    dome.name="Summer sky";dome.renderOrder=1000;scene.add(dome);
+    for (const [key, part] of chunks) {
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute("position", new THREE.Float32BufferAttribute(part.p, 3));
+      geometry.setAttribute("normal", new THREE.Float32BufferAttribute(part.n, 3));
+      geometry.setAttribute("surface", new THREE.Float32BufferAttribute(part.uv, 3));
+      geometry.setAttribute("color", new THREE.Uint16BufferAttribute(part.rgb, 3, true));
+      geometry.setIndex(part.idx);
+      geometry.computeBoundingBox();
+      geometry.computeBoundingSphere();
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.name = "Villa " + key;
+      map.add(mesh);
+    }
+    chunks.clear();
+    layers.length = 0;
   }
 
   function navigation() {
@@ -1313,11 +1123,12 @@ export function createWorld({ THREE, scene }) {
     return {grid:{width,cellSize,origin,walkable},hasLineOfSight};
   }
 
-  sky();ground();house();interiors();court();westArcade();pergola();rearCourt();boundary();
-  const modelShader=bake();
+  ground();house();interiors();court();westArcade();pergola();rearCourt();boundary();
+  flushBatches();
   scene.add(map);map.updateMatrixWorld(true);
+  const lighting = installEnvironment(THREE, scene, map, WORLD_SETTINGS);
   const world={
-    map,spawn,colliders,floorObjects,navigation:navigation(),lighting:{...WORLD_SETTINGS.lighting,modelShader},isLoaded:true,
+    map,spawn,colliders,floorObjects,navigation:navigation(),lighting,isLoaded:true,
     resetPlayer(player){player.reset({position:spawn.clone(),yaw:WORLD_SETTINGS.spawnYaw});}
   };
   world.ready=Promise.resolve(world);
