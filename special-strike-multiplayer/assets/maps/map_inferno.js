@@ -235,7 +235,7 @@ export function createWorld({ THREE, scene }) {
     const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
     draw(canvas.getContext("2d"),width,height);
     const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
-    texture.anisotropy=4;return texture;
+    return texture;
   }
   function createTextures() {
     function surface(kind) {

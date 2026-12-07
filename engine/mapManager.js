@@ -1,5 +1,3 @@
-import { configureSurfaceTexture } from "./surfaceTextures.js";
-
 // These settings live on the scene, outside the removable map objects.
 function sceneEnvironment(scene) {
   return {
@@ -72,7 +70,7 @@ export function createMapWorld({ THREE, scene, maps, mapId }) {
     }
     const previousChildren = new Set(scene.children);
     const previousEnvironment = sceneEnvironment(scene);
-    let next, nodes;
+    let next;
     try {
       // Give each map its own mutable values. Keep host textures shared.
       Object.assign(scene, defaults, {
@@ -89,21 +87,13 @@ export function createMapWorld({ THREE, scene, maps, mapId }) {
           typeof next.navigation.hasLineOfSight !== "function") {
         throw new Error(`Map ${id} does not provide the existing world interface.`);
       }
-      nodes = scene.children.filter(node => !previousChildren.has(node));
-      // Maps can attach scenery directly to the scene alongside their main group.
-      for (const root of new Set([next.map, ...nodes])) {
-        root.traverse(object => {
-          if (!object.isMesh) return;
-          const materials = Array.isArray(object.material) ? object.material : [object.material];
-          for (const material of materials) configureSurfaceTexture(THREE, material?.map);
-        });
-      }
     } catch (error) {
       disposeNodes(scene.children.filter(node => !previousChildren.has(node)));
       Object.assign(scene, previousEnvironment);
       throw error;
     }
 
+    const nodes = scene.children.filter(node => !previousChildren.has(node));
     if (active) disposeNodes(active.nodes);
     active = { id, world: next, nodes };
     colliders.splice(0, colliders.length, ...next.colliders);

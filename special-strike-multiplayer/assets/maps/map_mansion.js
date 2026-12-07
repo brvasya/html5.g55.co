@@ -1053,10 +1053,7 @@ export function createWorld({ THREE, scene }) {
     layers.forEach((layer, i) => pixels.set(layer, i * 256 * 256 * 4));
     const tiles = new THREE.DataArrayTexture(pixels, 256, 256, layers.length);
     tiles.colorSpace = THREE.SRGBColorSpace;
-    tiles.magFilter = THREE.NearestFilter;
-    tiles.minFilter = THREE.NearestMipmapLinearFilter;
     tiles.wrapS = tiles.wrapT = THREE.RepeatWrapping;
-    tiles.generateMipmaps = true;
     tiles.needsUpdate = true;
 
     // Keep one material across all tiles. The shared environment wraps this

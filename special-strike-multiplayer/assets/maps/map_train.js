@@ -79,7 +79,7 @@ export function createWorld({ THREE, scene }) {
   for (const key of ['plaster', 'concrete']) mat[key].userData.tileSize = 5;
   const atlasCanvas = document.createElement('canvas'); atlasCanvas.width = 2048; atlasCanvas.height = 1024;
   const atlasContext = atlasCanvas.getContext('2d'), signCache = new Map();
-  const atlasTexture = new THREE.CanvasTexture(atlasCanvas); atlasTexture.colorSpace = THREE.SRGBColorSpace; atlasTexture.anisotropy = 4;
+  const atlasTexture = new THREE.CanvasTexture(atlasCanvas); atlasTexture.colorSpace = THREE.SRGBColorSpace;
   const signMaterial = standard(0xffffff, { map: atlasTexture, roughness: 0.92, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
   const world = {
     map: root, colliders, floorObjects,
@@ -131,7 +131,7 @@ export function createWorld({ THREE, scene }) {
       }
     }
     const texture = new THREE.CanvasTexture(canvas); texture.colorSpace = THREE.SRGBColorSpace;
-    texture.wrapS = texture.wrapT = THREE.RepeatWrapping; texture.anisotropy = 4;
+    texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
     if (kind === 'asphalt') texture.repeat.set(32, 32);
     return texture;
   }

@@ -1,5 +1,4 @@
 import * as THREE from "./vendor/three.module.js";
-import { configureSurfaceTexture } from "./surfaceTextures.js";
 
 // Inspect the full decoded image once: downsampling can miss small cutouts
 // or invent partial alpha along otherwise binary edges.
@@ -42,7 +41,6 @@ export async function loadSourceMaterials(metadata, options = {}, manager = THRE
       catch (error) { map.dispose(); throw error; }
       map.wrapS = map.wrapT = THREE.RepeatWrapping;
       map.flipY = false; map.colorSpace = THREE.SRGBColorSpace; map.name = url;
-      configureSurfaceTexture(THREE, map);
       return map;
     })());
     return textures.get(url);
