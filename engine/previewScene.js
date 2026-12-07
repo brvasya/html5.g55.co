@@ -8,14 +8,18 @@ export function createPreviewScene(THREE, name) {
 }
 
 // Call after updateMatrixWorld(true) so skinned meshes use the current pose.
-export function visibleModelBounds(model, bounds, point) {
+export function visibleModelBounds(model, bounds, point, exclude = null) {
   bounds.makeEmpty();
-  model.traverseVisible(object => {
-    if (!object.isMesh) return;
-    for (let i = 0; i < object.geometry.attributes.position.count; i++) {
-      object.getVertexPosition(i, point).applyMatrix4(object.matrixWorld);
-      bounds.expandByPoint(point);
+  function visit(object) {
+    if (!object.visible || object === exclude) return;
+    if (object.isMesh) {
+      for (let i = 0; i < object.geometry.attributes.position.count; i++) {
+        object.getVertexPosition(i, point).applyMatrix4(object.matrixWorld);
+        bounds.expandByPoint(point);
+      }
     }
-  });
+    for (const child of object.children) visit(child);
+  }
+  visit(model);
   return bounds;
 }
