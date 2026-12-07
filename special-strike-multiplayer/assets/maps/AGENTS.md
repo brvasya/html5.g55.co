@@ -1,3 +1,7 @@
+# Surface textures for new maps
+
+Use `THREE.CanvasTexture` for all map surfaces. Leave `magFilter`, `minFilter`, `generateMipmaps` and `anisotropy` at their Three.js defaults. Set color space, wrapping, repeat and orientation as needed for the artwork. Keep lighting and cloud data textures in `environment.js`.
+
 # Lighting for new maps
 
 Use the shared `environment.js` helper for every map in this directory. Keep each map's sky, fog, sunlight, room bounds and lamp positions in its own `WORLD_SETTINGS`. Keep map-specific code out of the shared engine.
