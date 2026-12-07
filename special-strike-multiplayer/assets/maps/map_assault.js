@@ -1,13 +1,25 @@
+import { installEnvironment } from "./environment.js";
+
 // Classic cs_assault: a procedural, ground-level adaptation for multiplayer.
 // Upper catwalks, the highway deck and roof ducts are scenery, not spawn surfaces:
 // the supplied navigation has a single X/Z layer and no ladder/crouch traversal.
 export const WORLD_SETTINGS = {
   seed: 19990627, spawn: [0, 1.75, 38], spawnYaw: 0,
-  sky: { top: 0x315574, mid: 0x8eaab4, horizon: 0xd8c8ab, fogColor: 0xb5bbba, fogNear: 68, fogFar: 158 },
+  sky: {
+    name: "Warehouse district haze", top: 0x476e94, mid: 0x91acbb, horizon: 0xf1d7b6,
+    fogColor: 0xb5bbba, fogNear: 68, fogFar: 158,
+    cover: 0.50, stretch: 0.66, glow: 0.94, disc: 0.78
+  },
   lighting: {
-    hemisphereSky: 0xd6e6ed, hemisphereGround: 0x737774, hemisphereIntensity: 1.35,
-    sunColor: 0xffe2b4, sunIntensity: 2.15, sunPosition: [-36, 60, 28]
-  }
+    hemisphereSky: 0xd8e8f2, hemisphereGround: 0xa9a7a0, hemisphereIntensity: 2.12,
+    sunColor: 0xffe2b4, sunIntensity: 2.40, sunPosition: [-36, 60, 28]
+  },
+  rooms: [
+    { bounds: [0, -13, 40, 38, 10.4], color: 0xe6f4ed, intensity: 1.55,
+      lamps: [-8, 8].flatMap(x => [-25, -15, -5].map(z => [x, z])), radius: 7.5, glow: 0.23 },
+    { bounds: [-12.7, -24.8, 13.9, 13.6, 3.6], color: 0xfff1d8, intensity: 1.65,
+      lamps: [[-12.7, -25]], radius: 6 }
+  ]
 };
 
 // All positions use the original world scale (player spawn eye height: 1.75).
@@ -74,13 +86,14 @@ export function createWorld({ THREE, scene }) {
   const world = {
     map: root, colliders, floorObjects,
     isLoaded: false, spawn: new THREE.Vector3(...WORLD_SETTINGS.spawn),
-    lighting: WORLD_SETTINGS.lighting, ready: null, navigation: null,
+    lighting: null, ready: null, navigation: null,
     resetPlayer
   };
 
-  createSky(); createGround(); createWarehouse(); createSecurityRoom();
+  createGround(); createWarehouse(); createSecurityRoom();
   createCargo(); createOverpass(); createSurroundings(); createYardDetails();
   flushBatches(); root.updateMatrixWorld(true);
+  world.lighting = installEnvironment(THREE, scene, root, WORLD_SETTINGS);
   world.navigation = createNavigation();
   world.isLoaded = true; world.ready = Promise.resolve(world);
   return world;
@@ -624,26 +637,6 @@ export function createWorld({ THREE, scene }) {
     const mesh = new THREE.Mesh(planeGeo, new THREE.MeshStandardMaterial({ map: texture, roughness: 0.86 }));
     mesh.name = title; mesh.position.set(x,y,z); mesh.rotation.y = yaw; mesh.scale.set(w,h,1);
     mesh.receiveShadow = true; root.add(mesh);
-  }
-  function createSky() {
-    const settings = WORLD_SETTINGS.sky;
-    scene.background = new THREE.Color(settings.fogColor);
-    scene.fog = new THREE.Fog(settings.fogColor, settings.fogNear, settings.fogFar);
-    const geometry = new THREE.SphereGeometry(450,24,16), colors = [];
-    const top = new THREE.Color(settings.top), mid = new THREE.Color(settings.mid), horizon = new THREE.Color(settings.horizon);
-    const position = geometry.attributes.position, color = new THREE.Color();
-    for (let i = 0; i < position.count; i++) {
-      const t = Math.max(0, position.getY(i) / 450);
-      color.copy(t < 0.22 ? horizon : mid).lerp(t < 0.22 ? mid : top, t < 0.22 ? t / 0.22 : (t - 0.22) / 0.78);
-      colors.push(color.r,color.g,color.b);
-    }
-    geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors,3));
-    const dome = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, depthWrite: false, fog: false }));
-    dome.name = 'Assault city sky'; dome.renderOrder = -1000; scene.add(dome);
-    const sun = new THREE.Mesh(new THREE.SphereGeometry(2.3,12,8), new THREE.MeshBasicMaterial({ color: 0xffefcf, fog: false }));
-    // The visible sun and host directional light share exactly one direction.
-    sun.position.set(...WORLD_SETTINGS.lighting.sunPosition).normalize().multiplyScalar(240);
-    sun.name = 'Sun aligned with world lighting'; scene.add(sun);
   }
 
   function blocked(x, z, margin = 0.55) {
