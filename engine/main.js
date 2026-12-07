@@ -163,7 +163,7 @@ export async function startGame(definition, preloader = createPreloader()) {
   window.addEventListener("pagehide", () => { pause(); customization?.setVisible(false); weaponMenu?.setVisible(false); });
   window.addEventListener("pageshow", e => { if (e.persisted) pause(); });
   updateMenu();
-  // Load the small procedural map modules with the models. All six arenas can then be played offline.
+  // Preload the configured maps alongside the models.
   [game] = await Promise.all([createGame({ progress: preloader.progress, localId: LOCAL_PLAYER_ID,
     isEnded: () => match?.state.phase !== "playing", timerText, frame, fullscreen, pause, scores,
     soundChanged: muted => { ui.Sound.textContent = muted ? "Sound: Off" : "Sound: On"; ui.Sound.setAttribute("aria-pressed", String(!muted)); },

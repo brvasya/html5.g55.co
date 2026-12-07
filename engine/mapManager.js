@@ -1,5 +1,15 @@
 import { configureSurfaceTexture } from "./surfaceTextures.js";
 
+// These settings live on the scene, outside the removable map objects.
+function sceneEnvironment(scene) {
+  return {
+    background: scene.background, fog: scene.fog, environment: scene.environment,
+    backgroundBlurriness: scene.backgroundBlurriness, backgroundIntensity: scene.backgroundIntensity,
+    backgroundRotation: scene.backgroundRotation, environmentIntensity: scene.environmentIntensity,
+    environmentRotation: scene.environmentRotation
+  };
+}
+
 export function resolveMapConfig(config) {
   if (!Array.isArray(config?.items) || !config.items.length) {
     throw new Error("GAME_CONFIG.maps.items must contain at least one map.");
@@ -21,6 +31,7 @@ export function resolveMapConfig(config) {
 
 export function createMapWorld({ THREE, scene, maps, mapId }) {
   const config = resolveMapConfig(maps);
+  const defaults = sceneEnvironment(scene);
   const definitions = new Map(config.items.map(item => [item.id, item]));
   const initialId = definitions.has(mapId) ? mapId : config.defaultId;
   // Gameplay systems retain these arrays and this navigation object across maps.
@@ -60,9 +71,16 @@ export function createMapWorld({ THREE, scene, maps, mapId }) {
       throw new Error(`Map ${id} must export createWorld({ THREE, scene }).`);
     }
     const previousChildren = new Set(scene.children);
-    const previousBackground = scene.background, previousFog = scene.fog;
+    const previousEnvironment = sceneEnvironment(scene);
     let next, nodes;
     try {
+      // Give each map its own mutable values. Keep host textures shared.
+      Object.assign(scene, defaults, {
+        background: defaults.background?.isColor ? defaults.background.clone() : defaults.background,
+        fog: defaults.fog?.clone() ?? null,
+        backgroundRotation: defaults.backgroundRotation?.clone(),
+        environmentRotation: defaults.environmentRotation?.clone()
+      });
       next = module.createWorld({ THREE, scene });
       await next?.ready;
       if (!next?.map?.isObject3D || !next.isLoaded || !next.spawn?.isVector3 ||
@@ -82,8 +100,7 @@ export function createMapWorld({ THREE, scene, maps, mapId }) {
       }
     } catch (error) {
       disposeNodes(scene.children.filter(node => !previousChildren.has(node)));
-      scene.background = previousBackground;
-      scene.fog = previousFog;
+      Object.assign(scene, previousEnvironment);
       throw error;
     }
 
