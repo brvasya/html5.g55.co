@@ -4,22 +4,35 @@ import { BinaryReader } from "./BinaryReader.js";
 import { createSourceAnimationSampler } from "./SourceAnimations.js";
 import { clone } from "./vendor/SkeletonUtils.js";
 import { createCharacterAnimator } from "./characterAnimator.js";
+import { visibleModelBounds } from "./previewScene.js";
 
 export { createCharacterAnimator };
 
-// Visible players and collision rigs must use identical bodygroup selection,
-// native axis conversion, scale and initial animation pose.
+// These GMod overlays normally lock both feet. Leave the explicitly unlocked
+// jump layer (idle_layer_alt_nofeetlock) and base locomotion untouched.
+const upperBodyLayers = new Set([
+  "gmod_breath_layer", "gmod_breath_layer_lock_right", "gmod_breath_layer_lock_hands",
+  "idle_layer", "idle_layer_alt", "idle_layer_lock_right"
+]);
+const characterFits = new WeakMap();
+
 export function createCharacterInstance(template, asset, bodygroups, movement, height = 1.9) {
   const model = clone(template.scene);
-  applyCharacterBodygroups(model, bodygroups);
-  model.scale.setScalar(.0254);
   const animator = createCharacterAnimator(model, template.animationSampler, asset, movement);
-  model.updateMatrixWorld(true);
-  const bounds = new THREE.Box3().setFromObject(model), nativeHeight = bounds.max.y - bounds.min.y;
-  if (nativeHeight > 0) {
-    const scale = height / nativeHeight;
-    model.scale.multiplyScalar(scale); model.position.y = -bounds.min.y * scale;
+  // Measure the template's default idle appearance before pruning any variants.
+  // Every visible player and collision rig shares this fit, regardless of gear.
+  let fit = characterFits.get(template);
+  if (!fit) {
+    model.updateMatrixWorld(true);
+    const bounds = visibleModelBounds(model, new THREE.Box3(), new THREE.Vector3());
+    if (bounds.isEmpty()) bounds.setFromObject(model, true);
+    const nativeHeight = bounds.max.y - bounds.min.y;
+    fit = nativeHeight > 0 ? { scale: 1 / nativeHeight, offset: -bounds.min.y / nativeHeight } : null;
+    if (fit) characterFits.set(template, fit);
   }
+  applyCharacterBodygroups(model, bodygroups);
+  model.scale.setScalar(fit ? height * fit.scale : .0254);
+  model.position.y = fit ? height * fit.offset : 0;
   return { model, animator };
 }
 
@@ -121,8 +134,12 @@ export async function loadCharacterAsset(src, asset = {}) {
   if (typeof src !== "string" || !/\.mdl(?:[?#]|$)/i.test(src)) {
     throw new Error("Character models must use a Source/Garry's Mod .mdl file.");
   }
+  const upperBody = {
+    bone: THREE.PropertyBinding.sanitizeNodeName(asset.playerAnimation?.upperBodyBone || "ValveBiped.Bip01_Spine"),
+    layers: upperBodyLayers
+  };
   const [result, library] = await Promise.all([
-    new SourceModelLoader().loadAsync(src, { ...characterBodygroupOptions(asset), runtimeAnimations: true }),
+    new SourceModelLoader().loadAsync(src, { ...characterBodygroupOptions(asset), runtimeAnimations: true, upperBody }),
     asset.animations ? loadCharacterAnimations(asset.animations, asset.animationSource) : null
   ]);
   // Character hit detection always uses this model's native set, never the
@@ -138,7 +155,7 @@ export async function loadCharacterAsset(src, asset = {}) {
   if (library) {
     // A shared movement bank drives the base pose. Autoplay corrections such as
     // proportions belong to the player MDL and use that MDL's bone order.
-    const motion = createSourceAnimationSampler(library.mdl, library.bones, { targetBones: result.boneData }, library.ani);
+    const motion = createSourceAnimationSampler(library.mdl, library.bones, { targetBones: result.boneData, upperBody }, library.ani);
     result.animationSampler = { ...motion, autoplay: result.animationSampler.autoplay };
   }
   result.metadata.sequences = result.animationSampler.names;

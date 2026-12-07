@@ -102,6 +102,10 @@ export function createSourceAnimationSampler(mdl, bones, options = {}, ani = nul
   sequences.forEach((sequence, index) => { if (sequence.flags & STUDIO_AUTOPLAY) autoplayIndices.push(index); });
   const sequenceByName = new Map(sequences.map((seq, index) => [seq.name.toLowerCase(), index]));
   const targetByName = new Map((options.targetBones || bones).map(bone => [bone.name.toLowerCase(), bone]));
+  const upperBody = new Set();
+  if (options.upperBody) bones.forEach((bone, i) => {
+    if (bone.name === options.upperBody.bone || upperBody.has(bone.parent)) upperBody.add(i);
+  });
   let poses = { ...options.poseParameters };
   const clamp = value => Math.max(0, Math.min(1, value));
   const descCache = new Map(), seqCache = new Map(), recordCache = new Map(), frameCache = new Map();
@@ -181,7 +185,11 @@ export function createSourceAnimationSampler(mdl, bones, options = {}, ani = nul
     }
     const weights = mdl.i32(offset + 156);
     if (weights) mdl.table(offset + weights, bones.length, 4);
-    const boneWeights = bones.map((_, bone) => weights ? clamp(mdl.f32(offset + weights + bone * 4)) : 1);
+    const upperOnly = upperBody.size && options.upperBody.layers.has(info.name.toLowerCase());
+    const boneWeights = bones.map((_, bone) => {
+      if (upperOnly && !upperBody.has(bone)) return 0;
+      return weights ? clamp(mdl.f32(offset + weights + bone * 4)) : 1;
+    });
     const layerCount = mdl.i32(offset + 148), layerStart = offset + mdl.i32(offset + 152);
     mdl.table(layerStart, layerCount, 24);
     const layers = Array.from({ length: layerCount }, (_, layer) => {
@@ -410,7 +418,7 @@ export function createSourceAnimationSampler(mdl, bones, options = {}, ani = nul
     }
     return { clips, warnings };
   }
-  return { bones, createPose, names: sequences.map(seq => seq.name),
+  return { bones, upperBody, createPose, names: sequences.map(seq => seq.name),
     autoplay: autoplayIndices.length ? { bones, apply: applyAutoplay } : null,
     has: name => sequenceByName.has(String(name).trim().toLowerCase()), info, sample, bake };
 }

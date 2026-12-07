@@ -12,8 +12,7 @@ export function createCharacterAnimator(model, sampler, asset = {}, { playerSpee
   const bindings = targetBones.map(bone => modelBones.get(bone.name.toLowerCase()));
   const libraryIndices = new Map(sampler.bones.map((bone, i) => [bone.name.toLowerCase(), i]));
   const sourceIndices = targetBones.map(bone => libraryIndices.get(bone.name.toLowerCase()));
-  const upper = new Set(), upperName = THREE.PropertyBinding.sanitizeNodeName(config.upperBodyBone || "ValveBiped.Bip01_Spine");
-  sampler.bones.forEach((bone, i) => { if (bone.name === upperName || upper.has(bone.parent)) upper.add(i); });
+  const upper = sampler.upperBody;
   const profiles = new Map();
   const first = names => names.flat().find(name => name && sampler.has(name));
   function profile(type) {
