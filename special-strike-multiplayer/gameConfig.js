@@ -38,7 +38,8 @@ export const GAME_CONFIG = {
       { id: "map_italy", name: "Italy", load: () => import("./assets/maps/map_italy.js") },
       { id: "map_train", name: "Train", load: () => import("./assets/maps/map_train.js") },
       { id: "map_mansion", name: "Mansion", load: () => import("./assets/maps/map_mansion.js") },
-      { id: "map_sunwell", name: "Sunwell", load: () => import("./assets/maps/map_sunwell.js") }
+      { id: "map_sunwell", name: "Sunwell", load: () => import("./assets/maps/map_sunwell.js") },
+      { id: "map_isotope", name: "Isotope", load: () => import("./assets/maps/map_isotope.js") }
     ]
   },
   assets: GAME_ASSETS
