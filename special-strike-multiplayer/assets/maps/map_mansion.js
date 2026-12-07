@@ -469,6 +469,7 @@ export function createWorld({ THREE, scene }) {
     }
   }
   function lamp(x,y,z) {
+    collider(x,y+.08,z+.32,.32,.7,.32,"Wall lantern");
     box(x,y+.12,z+.16,.084,.09,.42,rail);
     box(x,y,z+.32,.24,.4,.24,goldGlow);
     for(const a of sides)for(const b of sides)box(x+a*.12,y,z+.32+b*.12,.029,.43,.029,rail);
@@ -479,9 +480,10 @@ export function createWorld({ THREE, scene }) {
     box(0,y,0,length,.3,.66,cream);box(0,y+.205,0,length,.11,.78,stone);
   }
   function wing(side) {
-    const mid=12*side;
+    // Bury each end face 5 cm inside its side wall to avoid coplanar stucco.
+    const mid=12*side, endLength=10.32;
     frame(mid,11,0,()=>{
-      wall(10.42,8.72);cornice(10.65,4.36);
+      wall(endLength,8.72);cornice(10.65,4.36);
       for(const x of [-2.3,2.3]) {
         french(x,1.86,.21,2.08,3.34);
         windowBay(x,6.48,.21,1.8,2.68);
@@ -498,7 +500,7 @@ export function createWorld({ THREE, scene }) {
       for(const x of [-3.67,0,3.67])box(x,8.4,.34,.25,.42,.42,stone);
     });
     frame(mid,-12,PI,()=>{
-      wall(10.42,8.72,[[0,3.2]]);cornice(10.6,4.36);
+      wall(endLength,8.72,[[0,3.2]]);cornice(10.6,4.36);
       for(const x of [-3.24,3.24]){
         windowBay(x,2.15,.21,1.58,2.37,false);lamp(x*.61,2.67,.25);
       }
@@ -541,8 +543,10 @@ export function createWorld({ THREE, scene }) {
       box(x,5.58,9.96,.49,1.13,.49,stone);box(x,6.14,9.96,.61,.12,.61,cream);
       bud(x,6.44,9.96,.22,.27,cream,9);
     }
-    // Clock belvedere and tiled cap.
-    box(0,8.87,4.7,6.6,5.37,5.68,stucco);
+    // Split the clock tower at the facade. Only the exterior extends below
+    // the top of the hall ceiling (7.78 m).
+    box(0,8.87,6.77,6.6,5.37,1.54,stucco);
+    box(0,9.6675,3.93,6.6,3.775,4.14,stucco);
     for(const d of sides)box(d*3.05,9.3,7.59,.41,4.54,.25,cream);
     box(0,7.76,7.57,6.94,.27,.41,cream);
     box(0,11.14,7.57,6.94,.23,.41,cream);
@@ -683,12 +687,11 @@ export function createWorld({ THREE, scene }) {
     for(const d of sides) {
       for(let i=-1;i<=1;i++) {
         const p=x+i*1.41;
-        box(p,.413,z+d*1.17,.78,.73,.63,mahogany);
-        box(p,.911,z+d*1.47,.82,1.05,.124,walnut);box(p,1.04,z+d*1.54,.65,.53,.052,0xa04737);
+        solid(p,.413,z+d*1.17,.78,.73,.63,mahogany,"Dining seat");
+        solid(p,.911,z+d*1.47,.82,1.05,.124,walnut,"Chair back");
+        box(p,1.04,z+d*1.54,.65,.53,.052,0xa04737);
         cyl(p,1.173,z+d*.646,.24,.035,cream,12);cyl(p+.34,1.226,z+d*.57,.068,.148,brass,8);
       }
-      collider(x,.413,z+d*1.17,3.68,.73,.63,"Dining seats");
-      collider(x,.718,z+d*1.47,3.68,1.436,.124,"Chair backs");
     }
     fruitBowl(x,1.18,z);
   }
@@ -761,7 +764,11 @@ export function createWorld({ THREE, scene }) {
       box(0,.51,0,3.26,1.02,2.51,patterned);
       collider(0,.565,0,3.46,1.13,2.69,"Orangery island");
       box(0,1.06,0,3.46,.14,2.69,cream);
-      for(const d of sides)urn(d*.94,1.13,0,.61);
+      const size=.61, top=1.13;
+      for(const d of sides) {
+        urn(d*.94,top,0,size);
+        roundCollider(d*.94,0,top,top+1.22*size,.29,"Orangery urn");
+      }
       fruitBowl(0,1.14,0);
     });
     for(const x of [-15.1,-8.89])flowerPot(x,-10.74,.62);
