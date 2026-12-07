@@ -5,8 +5,8 @@
 export const WORLD_SETTINGS = {
   seed: 41027, spawn: [4.1, 1.75, 30.2], spawnYaw: .21,
   lighting: {
-    hemisphereSky: 0xfff4e1, hemisphereGround: 0xb7a8a0, hemisphereIntensity: 1.48,
-    sunColor: 0xffedcc, sunIntensity: 2.16, sunPosition: [-34, 48, 28]
+    hemisphereSky: 0xd6ebff, hemisphereGround: 0xafc3d6, hemisphereIntensity: 2.25,
+    sunColor: 0xfff2d3, sunIntensity: 2.60, sunPosition: [-34, 48, 28]
   }
 };
 
