@@ -105,12 +105,18 @@ export function createContactShadows({ scene }) {
         vec2 d = p.xz - shade.xy;
         footprint = vec3(dot(d, axes.xy), dot(d, axes.zw), shade.z);
         gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
+        // Clipped triangles can round behind the floor. Bias clip Z before
+        // perspective division so the extra separation decreases with distance.
+        gl_Position.z -= 0.000005;
       }`,
     fragmentShader: `
       varying vec3 footprint;
       void main() {
+        // Fade as the short axis shrinks to a pixel, even at grazing angles.
+        float pixelSpan = max(length(dFdx(footprint.xy)), length(dFdy(footprint.xy)));
+        float coverage = 1.0 - smoothstep(0.55, 1.5, pixelSpan);
         float f = max(0.0, 1.0 - dot(footprint.xy, footprint.xy));
-        gl_FragColor = vec4(0.0, 0.0, 0.0, footprint.z * f * f);
+        gl_FragColor = vec4(0.0, 0.0, 0.0, footprint.z * f * f * coverage);
       }`
   });
   const mesh = new THREE.Mesh(geometryFor(128), material);
