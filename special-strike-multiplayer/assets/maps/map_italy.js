@@ -1,13 +1,30 @@
+import { installEnvironment } from "./environment.js";
+
 // cs_italy — a procedural Counter-Strike village adapted to this engine's
 // ground-level combat. Upper storeys are scenery; all active routes are level.
 // Shared FFA spawning uses this map's walkable grid and cover queries.
 export const WORLD_SETTINGS = {
   seed: 20000608, spawn: [6, 1.75, 36], spawnYaw: -0.55,
-  sky: { top: 0x5791bd, mid: 0x9fc4d4, horizon: 0xe3e2cf, fogColor: 0xd0d8d1, fogNear: 58, fogFar: 165 },
+  sky: {
+    name: "Sunlit hills and scattered clouds", top: 0x467fb7, mid: 0x8ec4e1, horizon: 0xffebc6,
+    fogColor: 0xd0d8d1, fogNear: 58, fogFar: 165,
+    cover: 0.49, stretch: 1.26, glow: 0.93, disc: 0.9
+  },
   lighting: {
-    hemisphereSky: 0xddeafa, hemisphereGround: 0x9a8063, hemisphereIntensity: 1.65,
+    hemisphereSky: 0xddeafa, hemisphereGround: 0xc4a37d, hemisphereIntensity: 2.17,
     sunColor: 0xffe3b1, sunIntensity: 2.6, sunPosition: [-28, 45, 25]
-  }
+  },
+  rooms: [
+    // Soft daylight falls off from the open doors into the three furnished rooms.
+    { bounds: [-26, 18, 18, 20, 3.72], color: 0xffeed8, intensity: 1.55,
+      lamps: [[-23, 27], [-18, 18], [-27, 9]], radius: 7, glow: 0.31 },
+    { bounds: [-27, -22, 18, 14, 3.72], color: 0xf5e4d3, intensity: 1.31,
+      lamps: [[-27, -16], [-19, -21]], radius: 7, glow: 0.34 },
+    { bounds: [3, -35, 22, 14, 3.72], color: 0xffecd2, intensity: 1.6,
+      lamps: [[3, -29], [-7, -36]], radius: 8, glow: 0.3 },
+    { bounds: [31, -13, 10.4, 28.4, 5.1], color: 0xf6f0e4, intensity: 1.36,
+      lamps: [[27, -14]], radius: 5, glow: 0.19, feather: 1.15 }
+  ]
 };
 
 export function createWorld({ THREE, scene }) {
@@ -63,15 +80,16 @@ export function createWorld({ THREE, scene }) {
   const world = {
     map: root, colliders, floorObjects,
     isLoaded: false, spawn: new THREE.Vector3(...WORLD_SETTINGS.spawn),
-    lighting: WORLD_SETTINGS.lighting, ready: null, navigation: null,
+    lighting: null, ready: null, navigation: null,
     resetPlayer
   };
 
-  createSky(); createGround(); createTown(); createInteriors(); createLongHall();
+  createGround(); createTown(); createInteriors(); createLongHall();
   createCover();
   // Architectural details are built separately from the shared solid footprints.
   createArchitecture(); createMarket(); createStreetDetails(); createBackdrop();
   flushBatches(); root.updateMatrixWorld(true);
+  world.lighting = installEnvironment(THREE, scene, root, WORLD_SETTINGS);
   world.navigation = createNavigation();
   world.isLoaded = true; world.ready = Promise.resolve(world);
   return world;
@@ -578,25 +596,6 @@ export function createWorld({ THREE, scene }) {
     cylinder(-18, 24.2, -57, 0.72, 0.95, mat.iron, 0, 0, 0, false);
     roof(-18, -57, 5.4, 5.4, 26.7, 2.4, false);
     for (const [x, z, s] of [[-51, -12, 1.9], [49, -19, 2.1], [48, 43, 1.8], [-48, 45, 1.9], [-36, -54, 1.7]]) tree(x, z, s, false);
-  }
-  function createSky() {
-    const settings = WORLD_SETTINGS.sky;
-    scene.background = new THREE.Color(settings.fogColor);
-    scene.fog = new THREE.Fog(settings.fogColor, settings.fogNear, settings.fogFar);
-    const geometry = new THREE.SphereGeometry(450, 24, 16), colors = [];
-    const top = new THREE.Color(settings.top), mid = new THREE.Color(settings.mid), horizon = new THREE.Color(settings.horizon);
-    const position = geometry.attributes.position, color = new THREE.Color();
-    for (let i = 0; i < position.count; i++) {
-      const t = Math.max(0, position.getY(i) / 450);
-      color.copy(t < 0.22 ? horizon : mid).lerp(t < 0.22 ? mid : top, t < 0.22 ? t / 0.22 : (t - 0.22) / 0.78);
-      colors.push(color.r, color.g, color.b);
-    }
-    geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
-    const dome = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, depthWrite: false, fog: false }));
-    dome.name = "Italy daylight sky"; dome.renderOrder = -1000; scene.add(dome);
-    const sun = new THREE.Mesh(new THREE.SphereGeometry(2.1, 16, 10), new THREE.MeshBasicMaterial({ color: 0xfff2d4, fog: false }));
-    sun.position.set(...WORLD_SETTINGS.lighting.sunPosition).normalize().multiplyScalar(200);
-    sun.name = "Sun aligned with world lighting"; scene.add(sun);
   }
   function blocked(x, z, margin = 0.55) {
     if (Math.abs(x) > 46.2 - margin || Math.abs(z) > 46.2 - margin) return true;
