@@ -216,6 +216,7 @@ export function createWorld({ THREE, scene }) {
   const pool=paint(white,waterTex,2.3), patterned=paint(white,mosaic,1.45);
   const goldGlow=paint(0xffe6a0,-1), light=paint(0xfff4cf,-1);
   const chunks = new Map();
+  let contactFaces = null;
   // Local coordinates for mirror wings and oriented facades.
   let ox=0,oz=0,c=1,s=0;
   function frame(x,z,angle,draw) {
@@ -238,6 +239,10 @@ export function createWorld({ THREE, scene }) {
     const len=Math.sqrt(nx*nx+ny*ny+nz*nz);
     if(len<1e-8)return;
     nx/=len;ny/=len;nz/=len;
+    if(contactFaces) {
+      contactFaces.push(...a,...b,...d);
+      if(points.length===4)contactFaces.push(...a,...d,...points[3]);
+    }
     const dst=batch((a[0]+d[0])*.5,(a[2]+d[2])*.5), start=dst.p.length/3;
     const color=typeof m==="number"?m:m[0], layer=typeof m==="number"?0:m[1], scale=typeof m==="number"?1:1/m[2];
     const vertical=abs(ny)<.65, xMajor=abs(nx)>abs(nz);
@@ -273,6 +278,29 @@ export function createWorld({ THREE, scene }) {
     colliders.push(mesh);map.add(mesh);
     if(walk&&y-h/2<1.96&&y+h/2>.1)blocks.push([px-W/2,px+W/2,pz-D/2,pz+D/2,min(y+h/2,3)]);
     return mesh;
+  }
+  // Only irregular objects need triangle collision. Capture their visible faces
+  // in world coordinates, before batching, so gaps remain open for jumps.
+  function detailed(label,draw) {
+    const previous=contactFaces, vertices=[];
+    contactFaces=vertices;
+    try { draw(); } finally { contactFaces=previous; }
+    const geometry=new THREE.BufferGeometry();
+    geometry.setAttribute("position",new THREE.Float32BufferAttribute(vertices,3));
+    geometry.computeBoundingBox();geometry.computeBoundingSphere();
+    const mesh=new THREE.Mesh(geometry,hidden);
+    mesh.name=label;map.add(mesh);colliders.push(mesh);
+    // Match the standing-clearance AABB used by the engine's spawn grid.
+    const {min:lo,max:hi}=geometry.boundingBox;
+    if(lo.y<1.96&&hi.y>.1)blocks.push([lo.x,hi.x,lo.z,hi.z,min(hi.y,3)]);
+  }
+  function roundCollider(x,z,bottom,top,radius,label) {
+    // Used above standing height or inside an existing navigation blocker.
+    const geometry=new THREE.CylinderGeometry(radius,radius,top-bottom,16);
+    geometry.computeBoundingBox();
+    const mesh=new THREE.Mesh(geometry,hidden);
+    mesh.name=label;mesh.position.set(...at(x,(bottom+top)/2,z));
+    map.add(mesh);colliders.push(mesh);
   }
   function solid(x,y,z,w,h,d,m,name) {
     box(x,y,z,w,h,d,m);return collider(x,y,z,w,h,d,name);
@@ -361,6 +389,9 @@ export function createWorld({ THREE, scene }) {
     }
   }
   function arcade(x,z,r,y,rise,top,depth,m) {
+    detailed("Stone arch",()=>archSpan(x,z,r,y,rise,top,depth,m));
+  }
+  function archSpan(x,z,r,y,rise,top,depth,m) {
     const segments=18;
     function point(i,d,high) {
       const a=PI*i/segments;
@@ -462,7 +493,7 @@ export function createWorld({ THREE, scene }) {
       const openings=[[entry1,3.4],[entry2,3.2]].map(([z,w])=>[-side*(z+.5),w]).sort((a,b)=>a[0]-b[0]);
       wall(23,8.72,openings);cornice(23,4.36);
       for(let j=-2;j<=2;j++)windowBay(j*4.52,6.52,.21,1.85,2.58);
-      for(const z of [-9.95,-3.55,.25,9.33]) windowBay(-side*(z+.5),2.18,.21,1.72,2.32,false);
+      for(const z of [-10.33,-3.55,.25,9.33]) windowBay(-side*(z+.5),2.18,.21,1.72,2.32,false);
       for(const [q,w] of openings)for(const d of sides)lamp(q+d*(w/2+.32),2.68,.24);
     });
     frame(7*side,-.5,side*half,()=>{
@@ -489,7 +520,6 @@ export function createWorld({ THREE, scene }) {
     for(const x of [-6.72,-2.35,2.35,6.72])column(x,9.42,3.17,.35);
     for(const x of [-4.54,0,4.54])arcade(x,9.42,x===0?2.31:2.17,3.15,1.31,4.75,.58,stucco);
     solid(0,4.77,8.04,14,.38,4.25,stone,"Loggia");
-    collider(0,3.79,9.42,14,1.33,.53,"Arcade");
     box(0,5,8.04,14.3,.11,4.4,cream);balustrade(0,5.07,9.96,13.67);
     for(const x of [-6.7,-2.35,2.35,6.7]) {
       box(x,5.58,9.96,.49,1.13,.49,stone);box(x,6.14,9.96,.61,.12,.61,cream);
@@ -537,7 +567,7 @@ export function createWorld({ THREE, scene }) {
   }
 
   // Rooms share the level floor. Decorations sit off the collision faces by
-  // just a few centimetres. Seat groups use a single low proxy per piece.
+  // just a few centimetres.
   function art(x,y,z,w,h,print=painting) {
     box(x,y,z+.058,w+.31,h+.31,.12,mahogany);box(x,y,z+.129,w+.22,h+.22,.06,brass);
     box(x,y,z+.169,w+.095,h+.095,.036,rail);panel(x,y,z+.194,w,h,paint(white,print));
@@ -557,7 +587,11 @@ export function createWorld({ THREE, scene }) {
   function carpet(x,z,w,d) {
     flat(x,z,w,d,paint(white,rugTex),.027,true);
   }
-  function lampTree(x,z,top,drop,r) {
+  function lampTree(x,z,top,drop,r,pendant=.6) {
+    // Keep the low pendant separate from the wider arms. The fine chains
+    // would otherwise add thousands of static collision triangles.
+    roundCollider(x,z,top-drop-pendant-.215,top,.16,"Chandelier pendant");
+    roundCollider(x,z,top-drop-.33,top-drop+.63,r+.14,"Chandelier arms");
     const y=top-drop;
     cyl(x,(top+y)/2,z,.044,drop,brass,8);
     lathe(x,y,z,[[-.57,0],[-.32,.21],[.07,.17],[.28,.34],[.57,.073]],brass,10);
@@ -565,25 +599,24 @@ export function createWorld({ THREE, scene }) {
       const a=i*tau/9,dx=cos(a)*r,dz=sin(a)*r,px=x+dx,pz=z+dz;
       bar([x,y-.26,z],[px,y,z+dz],.041,brass);
       bar([px,y,pz],[px,y+.29,pz],.04,brass);
-      bar([px,y,pz],[x,y+1.34,z],.013,brass,4);
+      bar([px,y,pz],[x,Math.min(top,y+1.34),z],.013,brass,4);
       cyl(px,y+.275,pz,.145,.08,brass,8,.185);
       bud(px,y+.464,pz,.131,.233,light,8);
       bud(px,y-.175,pz,.056,.157,goldGlow,6);
     }
-    bud(x,y-.6,z,.107,.215,light,8);
+    bud(x,y-pendant,z,.107,.215,light,8);
   }
   function sofa(x,z,rotation,color) {
-    frame(x,z,rotation,()=>{
+    frame(x,z,rotation,()=>detailed("Settee",()=>{
       box(0,.23,0,3.35,.35,1.16,mahogany);
       box(0,.78,-.45,3.42,1.03,.37,color);
       for(const q of sides) {
         box(q*1.57,.65,0,.335,.737,1.27,color);
-        box(q*.7,.505,.127,1.38,.285,.888,color);
+        box(q*.7,.505,.127,1.4,.285,.888,color);
         box(q*1.03,.871,-.14,.63,.58,.28,0xe3bd84);
       }
       box(0,.35,.59,3.28,.038,.05,brass);
-      collider(0,.58,0,3.4,1.16,1.2,"Settee");
-    });
+    }));
   }
   function books(length) {
     const n=Math.ceil(length/1.82),width=length/n;
@@ -619,10 +652,12 @@ export function createWorld({ THREE, scene }) {
       for(const j of [-1,0,1])cyl(x+q*1.15,1.077,z+j*2.12,.1,.027,0x1d2821,8);
     }
     for(let i=0;i<10;i++)bud(x+rand()*1.8-.9,1.136,z+rand()*3.8-1.9,.073,.074,[0xf9e7c3,0xca4632,0xefb522,0x20304b][i%4],8);
-    for(let j=-1;j<=1;j++){
-      const p=z+j*1.24;cyl(x,3.95,p,.024,1.14,brass,6);
-      cyl(x,3.27,p,.441,.35,teal,12,.115);cyl(x,3.087,p,.428,.03,light);
-    }
+    detailed("Billiard lights",()=>{
+      for(let j=-1;j<=1;j++){
+        const p=z+j*1.24;cyl(x,3.95,p,.024,1.14,brass,6);
+        cyl(x,3.27,p,.441,.35,teal,12,.115);cyl(x,3.087,p,.428,.03,light);
+      }
+    });
   }
   function dinner(x,z) {
     collider(x,.58,z,4.73,1.16,2.03,"Dining table");
@@ -636,7 +671,8 @@ export function createWorld({ THREE, scene }) {
         box(p,.911,z+d*1.47,.82,1.05,.124,walnut);box(p,1.04,z+d*1.54,.65,.53,.052,0xa04737);
         cyl(p,1.173,z+d*.646,.24,.035,cream,12);cyl(p+.34,1.226,z+d*.57,.068,.148,brass,8);
       }
-      collider(x,.7,z+d*1.255,3.68,1.4,.57,"Dining chairs");
+      collider(x,.413,z+d*1.17,3.68,.73,.63,"Dining seats");
+      collider(x,.718,z+d*1.47,3.68,1.436,.124,"Chair backs");
     }
     fruitBowl(x,1.18,z);
   }
@@ -648,7 +684,8 @@ export function createWorld({ THREE, scene }) {
     }
   }
   function dresser(x,z,w=3) {
-    solid(x,.64,z,w,1.28,.81,walnut,"Sideboard");
+    box(x,.64,z,w,1.28,.81,walnut);
+    collider(x,.6875,z,w+.159,1.375,.943,"Sideboard");
     box(x,1.32,z,w+.159,.11,.943,stone);
     for(const q of sides) {
       box(x+q*w*.245,.666,z+.415,w*.416,.939,.067,mahogany);
@@ -659,7 +696,7 @@ export function createWorld({ THREE, scene }) {
     // Grand salon and transverse gallery
     for(const d of sides) {
       for(const z of [-4.86,3.51])column(d*5.22,z,7.54,.342);
-      frame(d*4.36,-6.71,0,()=>lamp(-1.98*d,2.85,.06));
+      lamp(d*6.12,2.85,-6.79);
       sofa(d*4.12,-.65,-d*half,0x993931);
       frame(d*6.71,-.75,-d*half,()=>{paneling(3.06,5.1,0x42655b);lamp(0,2.93,.17);});
       frame(d*6.71,5.02,-d*half,()=>{paneling(1.768,7.46,0xc99362);lamp(0,2.51,.21);});
@@ -703,9 +740,10 @@ export function createWorld({ THREE, scene }) {
       frame(d*9.64,-2.311,PI,()=>{paneling(4.33,4.53,d===1?0x346464:0xc78348);art(0,2.73,.12,2.49,1.72,d>0?orangeStill:valley);});
       frame(d*15.13,-11.68,0,()=>{paneling(2.93,4.53,0x346464);lamp(0,2.81,.15);});
     }
-    lampTree(12,-7.26,4.524,1.004,1);dinner(11.82,-7.48);carpet(11.82,-7.48,7.42,5.1);
+    lampTree(12,-7.26,4.524,.75,1,.41);dinner(11.82,-7.48);carpet(11.82,-7.48,7.42,5.1);
     frame(-12.02,-7.44,0,()=>{
-      solid(0,.51,0,3.26,1.02,2.51,patterned,"Orangery island");
+      box(0,.51,0,3.26,1.02,2.51,patterned);
+      collider(0,.565,0,3.46,1.13,2.69,"Orangery island");
       box(0,1.06,0,3.46,.14,2.69,cream);
       for(const d of sides)urn(d*.94,1.13,0,.61);
       fruitBowl(0,1.14,0);
@@ -775,17 +813,20 @@ export function createWorld({ THREE, scene }) {
   function fountain(x,z) {
     // Octagonal basin on a low plinth with two carved bowls.
     const oct=PI/8;
-    lathe(x,0,z,[[0,3.38],[.15,3.38],[.22,3.16],[.62,3.1],[.71,3.25],[.84,3.25],[.84,2.93],[.56,2.88],[.55,0]],stone,8,oct);
-    lathe(x,0,z,[[.27,3.17],[.57,3.14]],patterned,8,oct);
-    lathe(x,0,z,[[.733,2.98],[.733,0]],pool,8,oct);
-    for(const d of sides)collider(x+d*2.435,.421,z,1.13,.842,3.92,"Basin rim");
-    collider(x,.421,z,3.88,.842,5.99,"Fountain basin");
+    detailed("Fountain basin",()=>{
+      lathe(x,0,z,[[0,3.38],[.15,3.38],[.22,3.16],[.62,3.1],[.71,3.25],[.84,3.25],[.84,2.93],[.56,2.88],[.55,0]],stone,8,oct);
+      lathe(x,0,z,[[.27,3.17],[.57,3.14]],patterned,8,oct);
+      lathe(x,0,z,[[.733,2.98],[.733,0]],pool,8,oct);
+    });
     lathe(x,0,z,[[.72,.77],[.96,.77],[1.09,.51],[1.24,.364],[1.51,.393],[1.78,1.22],[1.97,1.39],[2.05,1.39],[2.05,1.24],[1.91,.87],[1.91,0]],cream,16);
     lathe(x,0,z,[[2,1.265],[2,0]],pool,16);
     lathe(x,0,z,[[1.98,.449],[2.16,.305],[2.42,.184],[2.64,.27],[2.81,.707],[2.95,.786],[3.01,.786],[3.01,0]],stone,12);
     lathe(x,0,z,[[3.02,.729],[3.02,0]],pool,12);bud(x,3.24,z,.18,.324,brass,9);
-    collider(x,1.867,z,.79,2.222,.79,"Fountain stem");
-    collider(x,1.898,z,2.49,.281,2.49,"Fountain bowl");collider(x,2.924,z,1.34,.177,1.34,"Upper bowl");
+    // The basin already reserves this footprint. Fill the shallow space below
+    // each bowl so a descending player cannot get wedged under its curved lip.
+    roundCollider(x,z,.733,2.05,1.39,"Fountain bowl");
+    roundCollider(x,z,2.05,3.02,.786,"Upper bowl");
+    roundCollider(x,z,3.02,3.564,.18,"Fountain finial");
     for(let i=0;i<12;i++) {
       const a=i*tau/12;
       for(const [origin,width,start,end] of [[1.35,.96,2.04,.745],[.773,.32,3,2.041]]) {
@@ -867,7 +908,6 @@ export function createWorld({ THREE, scene }) {
       frame(x,-1,half,()=>{
         for(let i=-3;i<=3;i++)column(i*4.5,0,3.06,.31);
         for(let i=-3;i<3;i++)arcade(i*4.5+2.25,0,2.25,3.05,1.19,4.51,.42,stucco);
-        collider(0,3.78,0,27,1.45,.42,"Garden arcade");
       });
     }
     solid(-25.3,4.57,-1,6.44,.23,27.65,cream,"Colonnade ceiling");
@@ -888,8 +928,9 @@ export function createWorld({ THREE, scene }) {
       box(x,3.73,-1,.372,.394,26.15,walnut);
       collider(x,3.73,-1,.372,.394,26.15,"Pergola beam");
     }
-    for(let i=-13;i<=13;i++)box(25,3.988,i-1,8.04,.248,.233,walnut);
-    collider(25,3.995,-1,8,.23,26.16,"Pergola canopy");
+    detailed("Pergola rafters",()=>{
+      for(let i=-13;i<=13;i++)box(25,3.988,i-1,8.04,.248,.233,walnut);
+    });
     for(const z of [-10,2,8]){
       frame(21.81,z,-half,()=>flowering(0,3.823,.1,5.8,1.35));
       frame(28.24,z,half,()=>flowering(0,3.87,.2,5.94,1.04));
@@ -902,29 +943,33 @@ export function createWorld({ THREE, scene }) {
   function umbrella(x,z,canvas) {
     const n=16;
     cyl(x,1.64,z,.055,3.26,walnut,8);
-    for(let j=0;j<n;j++){
-      const a=tau*j/n,b=tau*(j+1)/n;
-      const a1=at(x+2.42*cos(a),2.58,z+2.42*sin(a)),b1=at(x+2.42*cos(b),2.58,z+2.42*sin(b));
-      const m=j%2?cream:canvas;
-      face([at(x,3.47,z),b1,a1],m);
-      face([a1,b1,at(x+2.42*cos(b),2.39,z+2.42*sin(b)),at(x+2.42*cos(a),2.39,z+2.42*sin(a))],m);
-    }
+    detailed("Sunshade",()=>{
+      for(let j=0;j<n;j++){
+        const a=tau*j/n,b=tau*(j+1)/n;
+        const a1=at(x+2.42*cos(a),2.58,z+2.42*sin(a)),b1=at(x+2.42*cos(b),2.58,z+2.42*sin(b));
+        const m=j%2?cream:canvas;
+        // The canopy underside faces the upward clearance rays.
+        face([at(x,3.47,z),a1,b1],m);
+        face([a1,b1,at(x+2.42*cos(b),2.39,z+2.42*sin(b)),at(x+2.42*cos(a),2.39,z+2.42*sin(a))],m);
+      }
+    });
     cyl(x,3.5,z,.109,.19,brass,8);
-    cyl(x,.472,z,1.083,.91,teal,10);cyl(x,.983,z,1.175,.142,cream,12);
-    collider(x,.51,z,2.13,1.02,2.13,"Cafe table");
+    detailed("Cafe table",()=>{
+      cyl(x,.472,z,1.083,.91,teal,10);cyl(x,.983,z,1.175,.142,cream,12);
+    });
     collider(x,2.213,z,.126,2.46,.126,"Parasol");
-    // Clearance under the canopy is higher than a standing player.
-    collider(x,2.69,z,4.3,.346,4.3,"Sunshade");
   }
   function rearCourt() {
     // Raised reflecting pond beside the rear gallery, with a clear cross path.
     const x=7.83,z=-21.342;
-    solid(x,.346,z,13.71,.692,5.27,patterned,"Reflecting pool");
-    flat(x,z,13.58,5.16,pool,.709);
-    for(const d of sides){
-      box(x+d*6.742,.711,z,.397,.202,5.55,cream);
-      box(x,.711,z+d*2.597,13.8,.202,.345,cream);
-    }
+    detailed("Reflecting pool",()=>{
+      box(x,.346,z,13.71,.692,5.27,patterned);
+      flat(x,z,13.58,5.16,pool,.709);
+      for(const d of sides){
+        box(x+d*6.742,.711,z,.397,.202,5.55,cream);
+        box(x,.711,z+d*2.597,13.8,.202,.345,cream);
+      }
+    });
     for(const x of [-13.6,-7.17])umbrella(x,-20.27,0xb94835);
     for(const x of [-26.61,-18.44,18.46,26.61]){
       bed(x,-22.72,2.8,4.74,1.09,true);cypress(x,-22.72,7+rand()*2.4);
@@ -1117,7 +1162,10 @@ export function createWorld({ THREE, scene }) {
       side:THREE.BackSide,depthWrite:false,uniforms:{sun:{value:new THREE.Vector3(sx,1,sz).normalize()}},
       vertexShader:`
         varying vec3 ray;
-        void main(){ray=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+        void main(){
+          ray=position;
+          gl_Position=projectionMatrix*vec4(mat3(modelViewMatrix)*position,1.);
+        }`,
       fragmentShader:`
         varying vec3 ray;
         uniform vec3 sun;
