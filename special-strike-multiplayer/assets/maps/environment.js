@@ -3,6 +3,7 @@
 // The margin keeps the outer lanes in bounds even on elevated surfaces.
 const SUN_SPAN = 128, SUN_SIZE = 1536, HEIGHT_UNITS = 512;
 const ROOM_SPAN = 100, ROOM_SIZE = 400;
+const AO_SPAN = 96, AO_SIZE = 1024;
 
 function bakeSun(THREE, root, sun) {
   const depth = new Uint16Array(SUN_SIZE * SUN_SIZE);
@@ -64,6 +65,41 @@ function bakeSun(THREE, root, sun) {
   return map;
 }
 
+// Bake ground contact from individual collision footprints. Render batches
+// can span entire rooms, including open doors and the ground between props.
+function bakeGroundAO(THREE, colliders) {
+  const pixels = new Uint8Array(AO_SIZE * AO_SIZE);
+  const bounds = new THREE.Box3(), scale = AO_SIZE / AO_SPAN;
+  // Keep the outer texels clear so clamping cannot smear shadows onto distant scenery.
+  const start = v => Math.max(1, Math.floor(v * scale + AO_SIZE / 2));
+  const end = v => Math.min(AO_SIZE - 2, Math.ceil(v * scale + AO_SIZE / 2));
+  for (const collider of colliders) {
+    const { min, max } = bounds.setFromObject(collider);
+    // Ignore ground slabs and overhead geometry such as roofs and lintels.
+    if (max.y <= 0.1 || min.y >= 1.96) continue;
+    const reach = 0.47 + 0.39 * Math.min(max.y, 3);
+    const x0 = start(min.x - reach), x1 = end(max.x + reach);
+    const z0 = start(min.z - reach), z1 = end(max.z + reach);
+    for (let j = z0; j <= z1; j++) {
+      const z = (j + 0.5) / scale - AO_SPAN / 2;
+      const dz = Math.max(0, min.z - z, z - max.z);
+      for (let i = x0; i <= x1; i++) {
+        const x = (i + 0.5) / scale - AO_SPAN / 2;
+        const dx = Math.max(0, min.x - x, x - max.x);
+        const shade = Math.max(0, 1 - Math.sqrt(dx*dx + dz*dz) / reach);
+        const k = j * AO_SIZE + i;
+        // Overlapping pieces of one object must not pile up extra darkness.
+        pixels[k] = Math.max(pixels[k], Math.round(252 * shade * shade));
+      }
+    }
+  }
+  const map = new THREE.DataTexture(pixels, AO_SIZE, AO_SIZE, THREE.RedFormat);
+  map.name = "Baked ground occlusion";
+  map.magFilter = map.minFilter = THREE.LinearFilter;
+  map.needsUpdate = true;
+  return map;
+}
+
 // RGB stores a multiplier for the outdoor hemisphere, alpha the ceiling height.
 // Bake smooth edges and fixture pools once, keeping fragment cost independent
 // of the number of rooms. More specific rooms may overlay larger ones.
@@ -118,6 +154,9 @@ function lightingShader(heights, rooms, sun) {
         uniform highp usampler2D sunHeights;
         uniform sampler2D roomFill;
         uniform vec3 sunSlope;
+        #ifdef MAP_GROUND_AO
+          uniform sampler2D groundAO;
+        #endif
         float sunVisibility(vec3 p) {
           vec2 uv = (p.xz - p.y*sunSlope.xz) / ${SUN_SPAN}.0 + 0.5;
           ivec2 size = textureSize(sunHeights, 0);
@@ -139,14 +178,23 @@ function lightingShader(heights, rooms, sun) {
       .replace("#include <lights_fragment_begin>", `
         vec3 mapPoint = cameraPosition - (vec4(vViewPosition,0.0)*viewMatrix).xyz;
         vec3 mapNormal = inverseTransformDirection(normal, viewMatrix);
-        float visibility = sunVisibility(mapPoint + 0.09*mapNormal);
+        float contactLight = 1.0;
+        #ifdef MAP_GROUND_AO
+          if (mapPoint.y < 1.38) {
+            float shade = textureLod(groundAO, mapPoint.xz / ${AO_SPAN}.0 + 0.5, 0.0).r;
+            float fade = 1.0 - smoothstep(0.0, 1.38, mapPoint.y);
+            // Convert the original display-space falloff to linear light.
+            contactLight = pow(1.0 - shade * fade * (0.25 + 0.24 * max(mapNormal.y, 0.0)), 2.2);
+          }
+        #endif
+        float visibility = contactLight * sunVisibility(mapPoint + 0.09*mapNormal);
         #define getDirectionalLightInfo(L,I) mapSun(L,I,visibility)
         #include <lights_fragment_begin>
         #undef getDirectionalLightInfo
         vec4 room = texture(roomFill, mapPoint.xz / ${ROOM_SPAN}.0 + 0.5);
         float ceiling = room.a * 25.5;
         float indoor = 1.0 - smoothstep(ceiling-0.35,ceiling+0.15,mapPoint.y);
-        irradiance *= mix(vec3(1.0),room.rgb*(255.0/64.0),indoor);`);
+        irradiance *= contactLight * mix(vec3(1.0),room.rgb*(255.0/64.0),indoor);`);
   };
 }
 
@@ -235,11 +283,12 @@ function createSkybox(THREE, scene, { sky, lighting, seed }) {
   scene.add(skybox);
 }
 
-export function installEnvironment(THREE, scene, root, settings) {
+export function installEnvironment(THREE, scene, root, settings, colliders = []) {
   const { lighting, rooms } = settings;
   const sun = new THREE.Vector3(...lighting.sunPosition);
   sun.divideScalar(sun.y);
   const heights = bakeSun(THREE, root, sun), fill = bakeRooms(THREE, lighting, rooms);
+  const groundAO = bakeGroundAO(THREE, colliders);
   const modelShader = lightingShader(heights, fill, sun);
   const materials = new Set(), fixtures = [];
   root.traverseVisible(mesh => {
@@ -250,14 +299,18 @@ export function installEnvironment(THREE, scene, root, settings) {
   for (const material of materials) {
     // Preserve map-specific UV shaders and distinguish them in the program cache.
     const prepare = material.onBeforeCompile, key = material.customProgramCacheKey();
+    // Only scenery receives contact shading. Models keep the same sun and room lighting.
+    material.defines.MAP_GROUND_AO = 1;
     material.onBeforeCompile = function (shader, renderer) {
       prepare.call(this, shader, renderer);
       modelShader(shader);
+      shader.uniforms.groundAO = { value: groundAO };
     };
-    material.customProgramCacheKey = () => key + "/baked-sun-v1";
+    material.customProgramCacheKey = () => key + "/baked-sun-ground-ao-v1";
     // Map manager disposes shared texture properties once when switching maps.
     material.sunHeights = heights;
     material.roomFill = fill;
+    material.groundAO = groundAO;
   }
   createSkybox(THREE, scene, settings);
   return { ...lighting, modelShader, fixtures };

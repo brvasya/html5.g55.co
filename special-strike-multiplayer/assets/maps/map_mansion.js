@@ -1126,7 +1126,7 @@ export function createWorld({ THREE, scene }) {
   ground();house();interiors();court();westArcade();pergola();rearCourt();boundary();
   flushBatches();
   scene.add(map);map.updateMatrixWorld(true);
-  const lighting = installEnvironment(THREE, scene, map, WORLD_SETTINGS);
+  const lighting = installEnvironment(THREE, scene, map, WORLD_SETTINGS, colliders);
   const world={
     map,spawn,colliders,floorObjects,navigation:navigation(),lighting,isLoaded:true,
     resetPlayer(player){player.reset({position:spawn.clone(),yaw:WORLD_SETTINGS.spawnYaw});}

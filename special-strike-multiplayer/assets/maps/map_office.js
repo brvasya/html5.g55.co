@@ -75,7 +75,7 @@ export function createWorld({ THREE, scene }) {
   furnishOffices(); createExterior(); createBackdrop(); flushBatches();
   root.updateMatrixWorld(true);
   createSnow();
-  world.lighting = installEnvironment(THREE, scene, root, WORLD_SETTINGS);
+  world.lighting = installEnvironment(THREE, scene, root, WORLD_SETTINGS, colliders);
   world.navigation = createNavigation();
   world.isLoaded = true; world.ready = Promise.resolve(world);
   return world;
