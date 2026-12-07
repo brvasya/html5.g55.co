@@ -16,7 +16,8 @@ export const WORLD_SETTINGS = {
   },
   rooms: [
     { bounds: [0, -13, 40, 38, 10.4], color: 0xe6f4ed, intensity: 1.55,
-      lamps: [-8, 8].flatMap(x => [-25, -15, -5].map(z => [x, z])), radius: 7.5, glow: 0.23 },
+      lamps: [[1, -22], [1, -3], ...[-8, 8].flatMap(x => [-25, -15, -5].map(z => [x, z]))],
+      radius: 8.25, glow: 0.38 },
     { bounds: [-12.7, -24.8, 13.9, 13.6, 3.6], color: 0xfff1d8, intensity: 1.65,
       lamps: [[-12.7, -25]], radius: 6 }
   ]
@@ -364,11 +365,6 @@ export function createWorld({ THREE, scene }) {
         box(x, 8.71, z, 3.45, 0.055, 0.4, mat.lamp, false, '', false, false);
         for (const dx of [-1.4, 1.4]) cylinder(x + dx, 9.55, z, 0.025, 1.3, mat.steel, 0, 0, 0, false);
       }
-    }
-    // Unshadowed local fill only; the host still owns the main sun/hemisphere.
-    for (const z of [-22, -3]) {
-      const light = new THREE.PointLight(0xe3efdc, 26, 24, 2);
-      light.position.set(1, 5.3, z); light.name = 'Warehouse fluorescent fill'; root.add(light);
     }
     box(-12.9, 7.3, -11, 1.4, 1.3, 31, mat.duct, true, 'Overhead ventilation', false);
     box(-12.9, 9.8, 2.8, 1.4, 4, 1.5, mat.duct, true, 'Roof ventilation riser', false);

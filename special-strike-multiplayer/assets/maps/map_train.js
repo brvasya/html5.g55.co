@@ -25,8 +25,9 @@ export const WORLD_SETTINGS = {
   },
   rooms: [
     // Warm suspended lamps in the depot, cooler fill in the five connecting passages.
-    { bounds: [15.9, 30.4, 59.8, 30.8, 10.2], color: 0xffebcd, intensity: 1.58,
-      lamps: [-6, 10, 27, 41].flatMap(x => [[x, 19], [x, 41]]), radius: 7.5, glow: 0.26 },
+    { bounds: [15.9, 30.4, 59.8, 30.8, 10.2], color: 0xffebcd, intensity: 1.65,
+      lamps: [[0, 30], [29, 30], ...[-6, 10, 27, 41].flatMap(x => [[x, 19], [x, 41]])],
+      radius: 8.25, glow: 0.26 },
     ...[[-17, 8, 5.2], [2.5, 7, 4.6], [24, 8, 5.2]].map(([z, depth, ceiling]) => ({
       bounds: [-23, z, 18, depth, ceiling], color: 0xf2f1e3, intensity: 1.34,
       lamps: [[-23, z]], radius: 5.5
@@ -341,9 +342,6 @@ export function createWorld({ THREE, scene }) {
       cylinder(x, 8.6, z, 0.025, 3.1, mat.dark);
       box(x, 7.05, z, 2.7, 0.13, 0.48, mat.metal);
       box(x, 6.97, z, 2.5, 0.025, 0.34, mat.lamp, false, '', false);
-    }
-    for (const x of [0, 29]) {
-      const light = new THREE.PointLight(0xffdc9f, 42, 25, 2); light.position.set(x, 6.6, 30); root.add(light);
     }
   }
   function depotGable(x) {
