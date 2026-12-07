@@ -28,6 +28,8 @@ export function createPlayerSpawns({ THREE, navigation, floorObjects, colliders 
   const ray = new THREE.Raycaster(new THREE.Vector3(), new THREE.Vector3(0, -1, 0), 0, 40);
   const floorNormal = new THREE.Vector3(), normalMatrix = new THREE.Matrix3();
   const bounds = colliders.map(object => new THREE.Box3().setFromObject(object));
+  const sight = floors.length > 1 ? new THREE.Raycaster() : null;
+  const intersections = [];
   const standingHeight = playerHeight * (1 + .19 / 1.75), radius = .45;
   const xAt = i => origin + (i % width + 0.5) * cellSize;
   const zAt = i => origin + (Math.floor((i % floorSize) / width) + 0.5) * cellSize;
@@ -129,6 +131,22 @@ export function createPlayerSpawns({ THREE, navigation, floorObjects, colliders 
     positions.set(cell, point);
     return point;
   }
+  function canSeePlayer(point, position, distance) {
+    if (!sight) return navigation.hasLineOfSight(point, position, .12);
+    // A clear ground path says nothing about visibility through a terrace.
+    // Only test the actual eye-to-eye segment, and stop at the first blocker.
+    sight.ray.origin.copy(point);
+    sight.ray.origin.y += playerHeight;
+    sight.ray.direction.subVectors(position, sight.ray.origin).normalize();
+    sight.far = distance;
+    for (let i = 0; i < colliders.length; i++) {
+      if (!sight.ray.intersectsBox(bounds[i])) continue;
+      intersections.length = 0;
+      if (sight.intersectObject(colliders[i], false, intersections).length) return false;
+    }
+    return true;
+  }
+
   function getSpawnPoint(players = []) {
     let best = null, bestScore = -Infinity;
     // Partial Fisher–Yates samples the entire shared pool without replacement.
@@ -139,11 +157,13 @@ export function createPlayerSpawns({ THREE, navigation, floorObjects, colliders 
       const point = floorPoint(spawnCells[k]);
       let occupied = false, nearestPlayer = 45, exposed = false;
       for (const position of players) {
-        const dy = floors.length > 1 ? point.y + playerHeight - position.y : 0;
-        const d = Math.hypot(point.x - position.x, point.z - position.z, dy);
-        if (d < 1.5) { occupied = true; break; }
+        const dy = sight ? point.y + playerHeight - position.y : 0;
+        const horizontal = Math.hypot(point.x - position.x, point.z - position.z);
+        // Someone jumping or crouching still occupies the same floor space.
+        if (horizontal < 1.5 && Math.abs(dy) < standingHeight) { occupied = true; break; }
+        const d = dy ? Math.hypot(horizontal, dy) : horizontal;
         nearestPlayer = Math.min(nearestPlayer, d);
-        if (d < 28 && navigation.hasLineOfSight(point, position, .12)) exposed = true;
+        if (!exposed && d < 28 && canSeePlayer(point, position, d)) exposed = true;
       }
       if (occupied) continue;
       const score = Math.min(35, nearestPlayer) * 4 - (exposed ? 65 : 0) + Math.random() * 4;

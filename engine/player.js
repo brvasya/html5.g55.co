@@ -183,7 +183,7 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     if (next < crouch) {
       const feet = baseCameraY - config.playerHeight;
       const nextHeight = playerEyeHeight({ crouch: next }, config);
-      const ceiling = ceilingY(feet, feet + nextHeight + headClearance);
+      const ceiling = ceilingY(feet + .05, feet + nextHeight + headClearance);
       if (ceiling !== null) {
         const range = config.playerHeight - playerEyeHeight({ crouch: 1 }, config);
         const minimum = (config.playerHeight - (ceiling - feet - headClearance - .005)) / range;
@@ -402,13 +402,16 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
   }
 
   function hitsCeiling(fromY, toY) {
-    const ceiling = ceilingY(fromY - config.playerHeight, toY - config.playerHeight + eyeHeight() + headClearance);
+    // Sweep only the distance the head moved. A nearby counter or stacked
+    // prop can overlap the player's radius below the head without being a roof.
+    const offset = eyeHeight() + headClearance - config.playerHeight;
+    const ceiling = ceilingY(fromY + offset - .01, toY + offset);
     if (ceiling === null) return false;
-    baseCameraY = ceiling + config.playerHeight - eyeHeight() - headClearance - .005;
+    baseCameraY = Math.max(fromY, ceiling - offset - .005);
     return true;
   }
 
-  function ceilingY(feet, top) {
+  function ceilingY(bottom, top) {
     let nearest = null;
     const candidates = [];
     const samples = headSamples.map(([x, z]) => [camera.position.x + x, camera.position.z + z, candidates]);
@@ -418,19 +421,19 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     for (const collider of colliders) {
       let bounds = ceilingBounds.get(collider);
       if (!bounds) { bounds = new THREE.Box3().setFromObject(collider); ceilingBounds.set(collider, bounds); }
-      if (bounds.max.y <= feet + .05 || bounds.min.y > top) continue;
+      if (bounds.max.y <= bottom || bounds.min.y > top) continue;
       const x = THREE.MathUtils.clamp(camera.position.x, bounds.min.x + .0001, bounds.max.x - .0001);
       const z = THREE.MathUtils.clamp(camera.position.z, bounds.min.z + .0001, bounds.max.z - .0001);
       if (Math.hypot(x - camera.position.x, z - camera.position.z) > r) continue;
       candidates.push(collider);
-      if (bounds.min.y > feet + .05) samples.push([x, z, [collider]]);
+      if (bounds.min.y > bottom) samples.push([x, z, [collider]]);
     }
     // Sample the whole head radius, including an overhang that misses the
-    // centre ray. The ray starts below the head, never inside the ceiling.
+    // centre ray. Trace only the requested vertical interval.
     for (const [x, z, objects] of samples) {
-      ceilingRayOrigin.set(x, feet + .05, z);
+      ceilingRayOrigin.set(x, bottom, z);
       ceilingRaycaster.set(ceilingRayOrigin, ceilingRayDirection);
-      ceilingRaycaster.far = Math.max(0, top - feet - .05);
+      ceilingRaycaster.far = Math.max(0, top - bottom);
       for (const hit of ceilingRaycaster.intersectObjects(objects, true)) {
         if (!hit.face || hit.face.normal.clone().transformDirection(hit.object.matrixWorld).y > -.45) continue;
         nearest = nearest === null ? hit.point.y : Math.min(nearest, hit.point.y);
@@ -478,7 +481,7 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     const feet = baseCameraY - config.playerHeight, height = eyeHeight();
     // A thin slab can fall between the horizontal wall rays. Its underside
     // must also clear the player's whole head before moving beneath it.
-    if (ceilingY(feet, feet + height + headClearance - .005) !== null) return true;
+    if (ceilingY(feet + .05, feet + height + headClearance - .005) !== null) return true;
     const rayHeights = [feet + .35, feet + height * .5, feet + height + headClearance - .02];
 
     for (const y of rayHeights) {
