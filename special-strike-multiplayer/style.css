@@ -643,15 +643,15 @@ body a:focus,
 .mp-customization { grid-area: player; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
 .mp-panel h2 { margin: 0; font-size: 13px; letter-spacing: .06em; color: var(--ui-accent-bright); }
 /* Both columns fit the menu; only their content areas may scroll. */
-.mp-customization-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 12px; flex: 1; min-height: 0; }
-.mp-character-preview { box-sizing: border-box; position: relative; width: 100%; min-height: 0; overflow: hidden; border: 1px solid #ffffff18; border-radius: 6px; background: #10202d; touch-action: none; user-select: none; cursor: grab; }
+.mp-customization-body { display: flex; gap: 12px; flex: 1; min-height: 0; }
+.mp-model-column { display: flex; flex-direction: column; flex: 1.25; min-width: 0; gap: inherit; }
+.mp-character-preview { flex: 1; box-sizing: border-box; position: relative; width: 100%; min-height: 0; overflow: hidden; border: 1px solid #ffffff18; border-radius: 6px; background: #10202d; touch-action: none; user-select: none; cursor: grab; }
 .mp-character-preview canvas { position: absolute; inset: 0; }
 .mp-character-preview.is-rotating { cursor: grabbing; }
-.mp-customization-options { min-width: 0; min-height: 0; margin: 0; padding: 2px 5px 4px 2px; border: 0; overflow-y: auto; }
+.mp-customization-options { flex: 1; min-width: 0; min-height: 0; margin: 0; padding: 2px 5px 4px 2px; border: 0; overflow-y: auto; }
 .mp-header, .mp-match-column, .mp-customization-options, .mp-score-list, .mp-controls { overscroll-behavior: contain; scrollbar-width: thin; touch-action: pan-y; }
 #mpBodygroups { display: grid; gap: 12px; }
 #mpBodygroups label, #mpPlayerModelField { display: grid; gap: 6px; font-size: 11px; font-weight: 700; color: #c5d5e2; overflow-wrap: anywhere; }
-#mpPlayerModelField { margin-bottom: 12px; }
 .mp-customization-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
 .mp-page .mp-customization-actions button { flex: 1; padding: 10px 8px; min-height: 44px; font-size: 12px; }
 #mpCustomizeMessage { color: var(--ui-muted); font-size: 11px; line-height: 1.5; margin: 10px 0 0; }
@@ -737,7 +737,8 @@ body a:focus,
 .mp-portrait .mp-name-field { grid-template-columns: minmax(0, 1fr); }
 .mp-portrait input, .mp-portrait select { font-size: 16px; }
 .mp-portrait .mp-customization { gap: 12px; }
-.mp-portrait .mp-customization-body { display: flex; flex-direction: column; flex: none; gap: 12px; }
+.mp-portrait .mp-customization-body { flex-direction: column; flex: none; gap: 12px; }
+.mp-portrait .mp-model-column, .mp-portrait .mp-customization-options { flex: none; }
 .mp-portrait .mp-character-preview { height: clamp(220px, 40svh, 340px); flex: none; touch-action: pan-y; }
 .mp-portrait .mp-customization-options { padding: 0; }
 .mp-portrait .mp-mobile-actions .mp-play { min-height: 52px; padding: 12px; font-size: 21px; }

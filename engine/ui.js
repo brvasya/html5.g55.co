@@ -60,12 +60,15 @@ export function mountGameUI(config) {
       <section id="mpCustomization" class="mp-customization" aria-label="Player customization">
         <button id="mpCustomizeToggle" type="button" aria-expanded="false" aria-controls="mpCustomizationBody" hidden>Customize player</button>
         <div id="mpCustomizationBody" class="mp-customization-body">
-          <div id="mpCharacterPreview" class="mp-character-preview" role="img" aria-label="Player appearance preview. Drag to rotate."></div>
+          <div class="mp-model-column">
+            <label id="mpPlayerModelField" hidden><span>Player model</span><select id="mpPlayerModel" disabled></select></label>
+            <div id="mpCharacterPreview" class="mp-character-preview" role="img" aria-label="Player appearance preview. Drag to rotate."></div>
+            <span id="mpPreviewError" role="status" hidden>Preview unavailable. Appearance choices still save.</span>
+          </div>
           <fieldset id="mpAppearanceControls" class="mp-customization-options" aria-label="Player appearance" disabled>
-            <label id="mpPlayerModelField"><span>Player model</span><select id="mpPlayerModel"></select></label>
             <div id="mpBodygroups"></div>
             <div class="mp-customization-actions"><button id="mpCustomizeReset" type="button">Reset</button><button id="mpCustomizeRandom" type="button">Randomize</button></div>
-            <p id="mpCustomizeMessage" role="status">Loading player models…</p>
+            <p id="mpCustomizeMessage">Changes save automatically.</p>
           </fieldset>
         </div>
       </section>

@@ -6,7 +6,7 @@ const { normalizeAppearance, randomAppearance, appearanceSchemaFor } = await imp
 // preview runs only while the menu and document are visible.
 export function createPlayerCustomization({ game, mode, readSettings, updateSettings, getWeaponSlot, onChange }) {
   const $ = id => document.getElementById("mp" + id);
-  const fields = $("Bodygroups"), controls = $("AppearanceControls"), message = $("CustomizeMessage"), panel = $("CustomizationBody");
+  const fields = $("Bodygroups"), controls = $("AppearanceControls"), panel = $("CustomizationBody");
   const catalog = game.appearanceSchema, schemas = catalog.models || [catalog];
   const modelSelect = $("PlayerModel");
   function savedAppearance(schema, settings) {
@@ -43,10 +43,8 @@ export function createPlayerCustomization({ game, mode, readSettings, updateSett
       };
       label.append(title, select); fields.appendChild(label); selects.set(group.index, select);
     }
-    const unavailable = selects.size === 0;
-    $("CustomizeRandom").disabled = $("CustomizeReset").disabled = unavailable;
-    message.textContent = unavailable ? "This model has no interchangeable parts." : "Changes save automatically.";
-    sync();
+    controls.hidden = selects.size === 0;
+    controls.scrollTop = 0;
   }
   function commit() {
     current = normalizeAppearance(catalog, current);
@@ -75,14 +73,15 @@ export function createPlayerCustomization({ game, mode, readSettings, updateSett
       preview.setAppearance(current, getWeaponSlot?.());
       preview.start({ resetView });
       resetView = false;
-    } catch { message.textContent = "Preview unavailable. Appearance choices still save."; }
+      $("PreviewError").hidden = true;
+    } catch { $("PreviewError").hidden = false; }
   }
   document.addEventListener("visibilitychange", updatePreview);
   panel.addEventListener("mpvisibilitychange", () => { if (!panel.hidden) resetView = true; updatePreview(); });
-  buildFields();
+  buildFields(); sync();
   return {
     updatePreview,
-    setEnabled(enabled) { controls.disabled = !enabled; },
+    setEnabled(enabled) { modelSelect.disabled = controls.disabled = !enabled; },
     setVisible(value) { if (value && !visible) resetView = true; visible = value; updatePreview(); },
     get value() { return normalizeAppearance(catalog, current); }
   };
