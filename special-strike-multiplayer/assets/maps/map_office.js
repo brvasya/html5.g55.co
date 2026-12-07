@@ -15,8 +15,8 @@ export const WORLD_SETTINGS = {
   },
   rooms: [
     // Bounds are center X/Z, width, depth and ceiling height in world units.
-    { bounds: [0, -8, 54, 40, 4.35], color: 0xfff5e5, intensity: 1.68,
-      lamps: [-20, -11, 1, 12, 21].flatMap(x => [-22, -10, -2, 6].map(z => [x, z])), radius: 5.5, glow: 0.23 },
+    { bounds: [0, -8, 54, 40, 4.35], color: 0xfff5e5, intensity: 1.69,
+      lamps: [-20, -11, 1, 12, 21].flatMap(x => [-22, -10, -2, 6].map(z => [x, z])), radius: 5.5, glow: 0.26 },
     { bounds: [-34, 28, 22, 26, 4.35], color: 0xe4f5f2, intensity: 1.38,
       lamps: [[-42, 28], [-34, 28], [-26, 28]], radius: 6.5 }
   ]
@@ -475,9 +475,6 @@ export function createWorld({ THREE, scene }) {
     for (const x of [-24,-6,18]) {
       box(x,1.38,-4.71,0.25,0.75,0.23,mat.red);
       box(x,1.82,-4.71,0.11,0.12,0.07,mat.dark);
-    }
-    for (const [x,z] of [[1,6],[2,-22],[-18,-21]]) {
-      const light = new THREE.PointLight(0xffead0,8,10,2); light.position.set(x,3.8,z); root.add(light);
     }
   }
   function vendingMachine(x, z, kind) {

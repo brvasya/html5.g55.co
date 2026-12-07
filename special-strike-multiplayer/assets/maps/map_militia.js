@@ -26,11 +26,12 @@ export const WORLD_SETTINGS = {
     sunColor: 0xffe5b1, sunIntensity: 2.53, sunPosition: [-35, 52, 28]
   },
   rooms: [
-    { bounds: [-6, -14, 24, 20, 3.3], color: 0xffedcf, intensity: 1.66 },
+    { bounds: [-6, -14, 24, 20, 3.3], color: 0xffedcf, intensity: 1.68,
+      lamps: [[-3, -11]], radius: 6, glow: 0.64 },
     { bounds: [15, -14, 18, 20, 4.2], color: 0xe9f0e4, intensity: 1.52,
-      lamps: [[11, -11], [20, -11]], radius: 5.5, glow: 0.18 },
-    { bounds: [-39, -1, 9.5, 66.5, 4], color: 0xd5ebdc, intensity: 1.25,
-      lamps: [-30, -20, -10, 0, 10, 20, 30].map(z => [-39, z]), radius: 4.8 },
+      lamps: [[11, -11], [15, -13], [20, -11]], radius: 5.5, glow: 0.37 },
+    { bounds: [-39, -1, 9.5, 66.5, 4], color: 0xd5ebdc, intensity: 1.26,
+      lamps: [-30, -20, -10, 0, 10, 20, 30].map(z => [-39, z]), radius: 4.8, glow: 0.58 },
     { bounds: [31, -31, 9, 9, 3.25], color: 0xffeed5, intensity: 1.32, feather: 1.2 }
   ]
 };
@@ -316,10 +317,6 @@ export function createWorld({ THREE, scene }) {
       box(-39, 3.56, z, 1.3, 0.12, 0.32, mat.lamp);
       for (const x of [-43.36, -34.64]) box(x, 1.9, z, 0.1, 3.8, 0.16, mat.metal);
     }
-    // Bright low-cost local fill; no shadow maps for enclosed service lighting.
-    for (const z of [-22, 0, 22]) {
-      const light = new THREE.PointLight(0xdfe9d5, 18, 18, 2); light.position.set(-39, 2.9, z); root.add(light);
-    }
     cylinder(-43.1, 2.83, -1, 0.2, 64, mat.rust, Math.PI / 2);
   }
   function createYardCover() {
@@ -464,9 +461,6 @@ export function createWorld({ THREE, scene }) {
     box(23.67,2.03,-20.7,.12,1.45,3.2,mat.woodDark);
     for(let k=0;k<5;k++) box(23.54,2.0,-21.8+k*.54,.14,.8,.07,mat.zinc);
     for(const x of [11,20]) {box(x,4,-11,1.1,.13,.34,mat.metal);box(x,3.91,-11,.92,.03,.24,mat.lamp);}
-    // Low-intensity fill makes enemies readable under the existing host lighting.
-    const fill = new THREE.PointLight(0xffe2b5,12,16,2);fill.position.set(-3,2.85,-11);root.add(fill);
-    const garageFill = new THREE.PointLight(0xe4ebd6,12,15,2);garageFill.position.set(15,3.4,-13);root.add(garageFill);
     plaque("KEEP CLEAR",16,3.62,-4.25,2.7,.28,Math.PI,"#514c3c","#d2ba78");
   }
   function createCompoundProps() {
