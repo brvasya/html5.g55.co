@@ -21,6 +21,7 @@ export function mountGameUI(config) {
   menuWindow.addEventListener("resize", fitViewport);
   menuWindow.visualViewport?.addEventListener("resize", fitViewport);
   menuWindow.visualViewport?.addEventListener("scroll", fitViewport);
+  const moreGamesLink = id => `<a id="${id}" class="mp-button mp-more-games" target="_blank" rel="noopener noreferrer" aria-label="More games (opens in a new tab)" hidden>More Games</a>`;
   document.body.insertAdjacentHTML("afterbegin", `<div id="hud">
   <div id="crosshair"></div>
   <div id="mpPersonalHud" class="cs-topbar">
@@ -49,7 +50,7 @@ export function mountGameUI(config) {
           <label class="mp-name-field" for="mpName">Player Name<input id="mpName" autocomplete="nickname" maxlength="20" placeholder="Player" disabled></label>
           <label class="mp-name-field" for="mpMap">Map<select id="mpMap" disabled></select></label>
         </div>
-        <div id="mpPlayActions" class="mp-play-actions"><button id="mpPlay" class="mp-primary mp-play" type="button" disabled>Play</button><a id="mpMoreGames" class="mp-button mp-more-games" target="_blank" rel="noopener noreferrer" aria-label="More games (opens in a new tab)" hidden>More Games</a></div>
+        <div id="mpPlayActions" class="mp-play-actions"><button id="mpPlay" class="mp-primary mp-play" type="button" disabled>Play</button>${moreGamesLink("mpMoreGames")}</div>
         <button id="mpQuit" type="button" hidden>End Match</button>
         <fieldset class="mp-weapon-selection">
           <legend>Weapon</legend>
@@ -78,6 +79,10 @@ export function mountGameUI(config) {
   <div class="mp-score-panel"><header><h2 id="mpScoreTitle">SCOREBOARD</h2></header>
     <div class="mp-score-list" role="region" aria-label="Match standings" tabindex="0"><table id="mpScoreTable"><thead><tr><th>PLAYER</th><th>KILLS</th><th>DEATHS</th></tr></thead></table></div>
     <p id="mpScoreHint"></p>
+    <div id="mpScoreActions" class="mp-play-actions" hidden>
+      <button id="mpNextMap" class="mp-primary mp-play" type="button">Next Map</button>
+      ${moreGamesLink("mpScoreMoreGames")}
+    </div>
   </div>
 </section>
 `);
@@ -85,8 +90,11 @@ export function mountGameUI(config) {
   const title = document.getElementById("mpTitle"), parts = config.ui.heading || [config.title.toUpperCase()];
   title.textContent = parts[0];
   if (parts.length > 1) { const accent = document.createElement("span"); accent.textContent = parts.slice(1).join(" "); title.append(" ", accent); }
-  const moreGames = document.getElementById("mpMoreGames");
-  if (config.ui.moreGamesUrl) { moreGames.href = config.ui.moreGamesUrl; moreGames.hidden = false; }
+  if (config.ui.moreGamesUrl) {
+    for (const link of document.querySelectorAll(".mp-more-games")) {
+      link.href = config.ui.moreGamesUrl; link.hidden = false;
+    }
+  }
   document.getElementById("mpName").placeholder = config.defaultName;
   for (const map of config.maps.items) document.getElementById("mpMap").add(new Option(map.name, map.id));
   document.getElementById("mpMap").value = config.maps.defaultId;

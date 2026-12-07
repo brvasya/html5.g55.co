@@ -206,6 +206,7 @@ export async function createGame(hooks, config) {
   }
   function setState(state) {
     if (!ready) return;
+    if (state.phase === "ended" && document.pointerLockElement === renderer.domElement) document.exitPointerLock();
     const me = state.players[hooks.localId];
     actors.sync(state.players);
     if (projectileRound !== state.round) {
@@ -253,7 +254,7 @@ export async function createGame(hooks, config) {
   async function capture() {
     sounds.resume(true);
     lastFrame = performance.now();
-    if (touch.enabled) { paused = false; return true; }
+    if (touch.enabled || hooks.isIntermission()) { paused = false; return true; }
     try {
       await renderer.domElement.requestPointerLock();
       if (document.pointerLockElement === renderer.domElement) { paused = false; return true; }
@@ -383,12 +384,14 @@ export async function createGame(hooks, config) {
     camera.aspect = weaponCamera.aspect = innerWidth / innerHeight;
     camera.updateProjectionMatrix(); weaponCamera.updateProjectionMatrix();
   });
-  document.addEventListener("pointerlockchange", () => { if (inMatch && !touch.enabled && !document.pointerLockElement && !paused) hooks.pause(); });
+  document.addEventListener("pointerlockchange", () => {
+    if (inMatch && !touch.enabled && !document.pointerLockElement && !paused && !hooks.isIntermission()) hooks.pause();
+  });
   document.addEventListener("visibilitychange", () => { if (document.hidden) { sounds.stopAll(); if (inMatch) hooks.pause(); } });
   window.addEventListener("blur", () => { player.clearMovement(); if (inMatch && !paused) hooks.pause(); });
   document.addEventListener("keydown", e => {
     if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) || e.target.isContentEditable) return;
-    if (e.code === "Tab" && inMatch && !paused) { e.preventDefault(); hooks.scores(true); return; }
+    if (e.code === "Tab" && inMatch && !paused && !hooks.isEnded()) { e.preventDefault(); hooks.scores(true); return; }
     if (e.code === "Escape" && inMatch && !paused) { hooks.pause(); return; }
     if (!active()) return;
     player.onKeyDown(e);

@@ -45,6 +45,10 @@ export class LocalMatch {
   get me() { return this.state.players[LOCAL_PLAYER_ID]; }
   get playing() { return !this.paused && this.state.phase === "playing"; }
   get timeRemaining() { return Math.max(0, this.rules.roundMs - (this.now - this.state.started)); }
+  get intermissionRemaining() {
+    if (this.state.phase !== "ended") return 0;
+    return Math.max(0, this.rules.intermissionMs - (this.now - this.state.ended));
+  }
 
   startRound() {
     if (this.state.phase !== "loading") return;
@@ -219,17 +223,20 @@ export class LocalMatch {
     this.state.projectiles = [];
   }
 
+  advanceMap() {
+    if (this.paused || this.state.phase !== "ended") return;
+    this.state.round++;
+    this.state.map = this.state.nextMap;
+    this.state.nextMap = "";
+    this.state.phase = "loading";
+    this.hooks.onState?.(this.state);
+  }
+
   tick(deltaMs) {
     if (this.paused || this.state.phase === "loading" || deltaMs <= 0) return;
     this.now += deltaMs;
     if (this.state.phase === "ended") {
-      if (this.now - this.state.ended >= this.rules.intermissionMs) {
-        this.state.round++;
-        this.state.map = this.state.nextMap;
-        this.state.nextMap = "";
-        this.state.phase = "loading";
-        this.hooks.onState?.(this.state);
-      }
+      if (this.intermissionRemaining === 0) this.advanceMap();
       return;
     }
     const elapsed = this.now - this.lastStep;

@@ -602,11 +602,11 @@ body a:focus,
 
 /* Match menu, scoreboard and gameplay notices. */
 .mp-page { margin: 0; background: var(--ui-bg); color: #e8edf1; font-family: var(--ui-font, system-ui), sans-serif; }
-.mp-page :where(.mp-menu) button, .mp-page :where(.mp-menu) .mp-button,
+.mp-page :where(.mp-menu, #mpScoreActions) :is(button, .mp-button),
 .mp-page input, .mp-page select { font: inherit; }
 .mp-page button, .mp-page a { -webkit-tap-highlight-color: transparent; }
-.mp-page :where(.mp-menu) :is(button, .mp-button) { cursor: pointer; border: 1px solid var(--ui-line); border-radius: 5px; padding: 12px 16px; background: #293641; color: #f2f6f8; font-weight: 700; }
-.mp-page :where(.mp-menu) :is(button, .mp-button):hover:not(:disabled) { background: #3b4c5a; }
+.mp-page :where(.mp-menu, #mpScoreActions) :is(button, .mp-button) { cursor: pointer; border: 1px solid var(--ui-line); border-radius: 5px; padding: 12px 16px; background: #293641; color: #f2f6f8; font-weight: 700; }
+.mp-page :where(.mp-menu, #mpScoreActions) :is(button, .mp-button):hover:not(:disabled) { background: #3b4c5a; }
 .mp-page :where(.mp-menu) button:disabled { opacity: .5; cursor: default; }
 .mp-page :is(button, input, select, a, [tabindex="0"]):focus-visible { outline: 2px solid #e3b95a; outline-offset: -2px; }
 .mp-page .mp-primary { background: var(--ui-accent); color: var(--ui-primary-ink); border-color: #e1bd6c; }
@@ -684,6 +684,9 @@ body a:focus,
 .mp-score-panel th[scope="rowgroup"] { color: var(--team-color); border-top: 1px solid var(--ui-line); font-size: 12px; }
 .mp-score-panel h2 { font-size: 18px; margin: 0 0 16px; color: #ebc779; }
 #mpScoreHint { flex-shrink: 0; color: #a0b1c0; font-size: 12px; margin-bottom: 0; }
+#mpScoreActions { flex-shrink: 0; margin-top: 12px; }
+#mpScoreActions :is(button, .mp-button) { min-height: 44px; padding: 10px 6px; text-align: center; }
+#mpNextMap { font-size: clamp(14px, 4vw, 18px); font-variant-numeric: tabular-nums; }
 #mpNotice { position: fixed; top: 20%; left: 50%; transform: translateX(-50%); z-index: 9; border: 1px solid #e7c27877; background: #172634de; color: #ffe2a2; padding: 12px 20px; text-align: center; max-width: 85vw; border-radius: 4px; font-weight: 700; font-size: 14px; pointer-events: none; }
 #mpNotifications { display: contents; }
 #mpFeed { position: fixed; z-index: 8; top: 88px; right: 18px; text-align: right; pointer-events: none; font-size: 12px; }
@@ -739,6 +742,11 @@ body a:focus,
 .mp-portrait .mp-customization-options { padding: 0; }
 .mp-portrait .mp-mobile-actions .mp-play { min-height: 52px; padding: 12px; font-size: 21px; }
 .mp-portrait .mp-mobile-actions .mp-more-games { padding: 12px 8px; font-size: 14px; }
+@media (max-height: 600px) {
+  .mp-score-panel h2 { margin-bottom: 4px; }
+  .mp-score-panel :is(th, td) { line-height: 1; padding-block: clamp(1px, 4.5vh - 14px, 10px); }
+  #mpScoreHint, #mpScoreActions { margin-top: 6px; }
+}
 @media (max-height: 500px) {
   .mp-panel { gap: 8px; }
   .mp-header { padding-bottom: 6px; }

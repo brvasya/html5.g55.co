@@ -12,7 +12,8 @@ export async function startGame(definition, preloader = createPreloader()) {
   const config = resolveGameConfig(definition), { rules } = config;
   preloader.setThumbnail(config.ui.preloaderThumbnail);
   mountGameUI(config);
-  const ui = Object.fromEntries(["Menu", "Setup", "Name", "Map", "Play", "Quit", "Sound", "Fullscreen", "Notice", "Feed", "Scores", "ScoreHint"].map(key => [key, document.getElementById("mp" + key)]));
+  const ui = Object.fromEntries(["Menu", "Setup", "Name", "Map", "Play", "Quit", "Sound", "Fullscreen", "Notice", "Feed",
+    "Scores", "ScoreHint", "ScoreActions", "NextMap"].map(key => [key, document.getElementById("mp" + key)]));
   const feed = createKillFeed(ui.Feed);
   const updateScoreboard = createScoreboard(config.mode, LOCAL_PLAYER_ID);
   let settings = {}, lastStored = null;
@@ -53,10 +54,11 @@ export async function startGame(definition, preloader = createPreloader()) {
     ui.Play.disabled = !game || capturing;
     ui.Name.disabled = ui.Map.disabled = !game || capturing;
   }
+  const isIntermission = () => match?.state.phase === "ended";
   function scores(show) {
-    scoreHeld = show;
-    const intermission = match?.state.phase === "ended" || (match?.state.phase === "loading" && match.state.round > 1);
-    ui.Scores.hidden = !match || !ui.Menu.hidden || (!show && !intermission);
+    scoreHeld = show && match?.state.phase === "playing";
+    const loadingNext = match?.state.phase === "loading" && match.state.round > 1;
+    ui.Scores.hidden = !ui.Menu.hidden || !(scoreHeld || isIntermission() || loadingNext);
   }
   function menuWeaponSlot() {
     if (match?.state.phase !== "playing") return startingSlot;
@@ -86,8 +88,11 @@ export async function startGame(definition, preloader = createPreloader()) {
     loadingRound = round;
     try {
       updateMenu();
-      await game.loadMap(map);
+      // Request pointer lock during the Next Map click, before waiting for the map.
+      const [captured] = await Promise.all([round === 1 || game.capture(), game.loadMap(map)]);
       if (match !== current) return;
+      if (current.paused) game.setPaused(true);
+      else if (!captured) pause();
       loadingRound = 0; current.startRound();
     } catch (error) {
       if (match === current) endMatch(`Could not load ${mapName(map)}. ${error.message}`);
@@ -95,6 +100,9 @@ export async function startGame(definition, preloader = createPreloader()) {
   }
   function updateState(state) {
     updateScoreboard(state);
+    ui.ScoreActions.hidden = state.phase !== "ended";
+    ui.ScoreHint.textContent = state.phase === "ended" ? `Up next · ${mapName(state.nextMap)}`
+      : state.phase === "loading" ? `Loading ${mapName(state.map)}…` : `Round ${state.round}`;
     if (state.phase === "loading") { void loadRound(match); scores(scoreHeld); return; }
     game.setState(state);
     scores(scoreHeld); feed.kills(state.feed, state.round, match.now);
@@ -115,10 +123,12 @@ export async function startGame(definition, preloader = createPreloader()) {
     else if (state.phase === "playing" && me.hp <= 0) notice = `Respawning in ${Math.max(1, Math.ceil((rules.respawnMs - (now - me.died)) / 1000))}…`;
     else if (state.phase === "playing" && me.protected) notice = "Spawn protection · Firing ends protection";
     showNotice(notice);
-    ui.ScoreHint.textContent = state.phase === "ended"
-      ? `Next map: ${mapName(state.nextMap)} · Starting in ${Math.max(0, Math.ceil((rules.intermissionMs - (now - state.ended)) / 1000))} seconds`
-      : state.phase === "loading" ? `Loading ${mapName(state.map)}…` : `Round ${state.round}`;
+    if (state.phase === "ended") {
+      const label = `Next Map (${Math.ceil(match.intermissionRemaining / 1000)}s)`;
+      if (ui.NextMap.textContent !== label) ui.NextMap.textContent = label;
+    }
   }
+  ui.NextMap.onclick = () => match?.advanceMap();
   ui.Play.onclick = async () => {
     if (!game || capturing) return;
     const attempt = ++captureAttempt;
@@ -165,7 +175,7 @@ export async function startGame(definition, preloader = createPreloader()) {
   updateMenu();
   // Preload the configured maps alongside the models.
   [game] = await Promise.all([createGame({ progress: preloader.progress, localId: LOCAL_PLAYER_ID,
-    isEnded: () => match?.state.phase !== "playing", timerText, frame, fullscreen, pause, scores,
+    isEnded: () => match?.state.phase !== "playing", isIntermission, timerText, frame, fullscreen, pause, scores,
     soundChanged: muted => { ui.Sound.textContent = muted ? "Sound: Off" : "Sound: On"; ui.Sound.setAttribute("aria-pressed", String(!muted)); },
     fire: data => { if (match?.playing) { match.pose(game.getPose()); match.fire(data); } }
   }, config), Promise.all(config.maps.items.map(map => map.load()))]);
