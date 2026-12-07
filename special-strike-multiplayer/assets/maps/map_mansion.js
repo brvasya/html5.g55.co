@@ -1,5 +1,4 @@
 import { installEnvironment } from "./environment.js";
-import { createTileAtlas } from "./tileAtlas.js";
 
 // Mansion • Villa Aurelia
 // An original map for the G55 createWorld interface.
@@ -39,8 +38,35 @@ export function createWorld({ THREE, scene }) {
   const { sin, cos, PI, abs, min, max } = Math;
   const half = PI / 2, tau = PI * 2, sides = [-1, 1], white = 0xffffff;
 
-  const { surface, createMaterial } = createTileAtlas(THREE, rand);
-  const paint = (color, tile, span = 1) => [color, tile, span];
+  const standard = options => new THREE.MeshStandardMaterial({
+    side: THREE.DoubleSide, vertexColors: true, roughness: 0.94, ...options
+  });
+  const plain = standard();
+  const paint = (color, material, span = 1) => ({ color, material, scale: 1 / span });
+  const lampGlass = emissive => paint(0, standard({ emissive, emissiveIntensity: 1.33 }));
+
+  function surface(draw, grain = 0) {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 256;
+    const g = canvas.getContext("2d", { willReadFrequently: true });
+    g.fillStyle = "#fff";
+    g.fillRect(0, 0, 256, 256);
+    draw(g);
+    if (grain) {
+      const image = g.getImageData(0, 0, 256, 256), data = image.data;
+      for (let i = 0; i < data.length; i += 4) {
+        const d = (rand() + rand() - 1) * grain;
+        data[i] += d; data[i + 1] += d; data[i + 2] += d;
+      }
+      g.putImageData(image, 0, 0);
+    }
+    const map = new THREE.CanvasTexture(canvas);
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.wrapS = map.wrapT = THREE.RepeatWrapping;
+    map.flipY = false;
+    return standard({ map });
+  }
+
   const plaster = surface(g => {
     g.fillStyle = "#fafafa"; g.fillRect(0,0,256,256);
     for (let i=0; i<480; i++) {
@@ -212,7 +238,7 @@ export function createWorld({ THREE, scene }) {
   const hedgeM=paint(0x416d42,hedgeTex,1.9), grass=paint(0x8fad62,grassTex,2.5);
   const brass=0xd8a254, rail=0x233f3f, teal=0x26605d, sea=0x39837b, pane=0x385665;
   const pool=paint(white,waterTex,2.3), patterned=paint(white,mosaic,1.45);
-  const goldGlow=paint(0xffe6a0,-1), light=paint(0xfff4cf,-1);
+  const goldGlow=lampGlass(0xffe6a0), light=lampGlass(0xfff4cf);
   const chunks = new Map(), linearTint = new THREE.Color();
   let contactFaces = null;
   // Local coordinates for mirror wings and oriented facades.
@@ -224,10 +250,15 @@ export function createWorld({ THREE, scene }) {
     draw();[ox,oz,c,s]=old;
   }
   const at=(x,y,z)=>[ox+c*x+s*z,y,oz+c*z-s*x];
-  function batch(x,z) {
-    const key=abs(x)>42||abs(z)>42 ? "hills" : Math.floor(x/14)+","+Math.floor(z/14);
-    let b=chunks.get(key);
-    if(!b){b={p:[],n:[],uv:[],rgb:[],idx:[]};chunks.set(key,b);}
+  function batch(material, x, z) {
+    // Share one batch per finish. Cull dense untextured details by sector.
+    const key = material !== plain ? material.id :
+      abs(x) > 36 || abs(z) > 36 ? "backdrop" : Math.floor(x / 18) + "," + Math.floor(z / 18);
+    let b = chunks.get(key);
+    if (!b) {
+      b = { material, p: [], n: [], uv: [], rgb: [], idx: [] };
+      chunks.set(key, b);
+    }
     return b;
   }
   function face(points,m,uv=null) {
@@ -241,8 +272,8 @@ export function createWorld({ THREE, scene }) {
       contactFaces.push(...a,...b,...d);
       if(points.length===4)contactFaces.push(...a,...d,...points[3]);
     }
-    const dst=batch((a[0]+d[0])*.5,(a[2]+d[2])*.5), start=dst.p.length/3;
-    const color=typeof m==="number"?m:m[0], tile=typeof m==="number"?0:m[1], scale=typeof m==="number"?1:1/m[2];
+    const { color = m, material = plain, scale = 1 } = m;
+    const dst=batch(material,(a[0]+d[0])*.5,(a[2]+d[2])*.5), start=dst.p.length/3;
     const vertical=abs(ny)<.65, xMajor=abs(nx)>abs(nz);
     // Normalized vertex colors are linear in Three.js. Keep precision in dark tints.
     linearTint.setHex(color);
@@ -251,7 +282,7 @@ export function createWorld({ THREE, scene }) {
       const [x,y,z]=points[i];
       dst.p.push(x,y,z);dst.n.push(nx,ny,nz);
       dst.rgb.push(red,green,blue);
-      dst.uv.push(uv?uv[i][0]:(vertical&&xMajor?z:x)*scale,uv?uv[i][1]:(vertical?-y:z)*scale,tile);
+      if(material.map)dst.uv.push(uv?uv[i][0]:(vertical&&xMajor?z:x)*scale,uv?uv[i][1]:(vertical?-y:z)*scale);
     }
     dst.idx.push(start,start+1,start+2);
     if(points.length===4)dst.idx.push(start,start+2,start+3);
@@ -1033,17 +1064,16 @@ export function createWorld({ THREE, scene }) {
   }
 
   function flushBatches() {
-    const material = createMaterial("Aurelia masonry and foliage");
     for (const [key, part] of chunks) {
       const geometry = new THREE.BufferGeometry();
       geometry.setAttribute("position", new THREE.Float32BufferAttribute(part.p, 3));
       geometry.setAttribute("normal", new THREE.Float32BufferAttribute(part.n, 3));
-      geometry.setAttribute("surface", new THREE.Float32BufferAttribute(part.uv, 3));
+      if (part.material.map) geometry.setAttribute("uv", new THREE.Float32BufferAttribute(part.uv, 2));
       geometry.setAttribute("color", new THREE.Uint16BufferAttribute(part.rgb, 3, true));
       geometry.setIndex(part.idx);
       geometry.computeBoundingBox();
       geometry.computeBoundingSphere();
-      const mesh = new THREE.Mesh(geometry, material);
+      const mesh = new THREE.Mesh(geometry, part.material);
       mesh.name = "Villa " + key;
       map.add(mesh);
     }

@@ -1,5 +1,4 @@
 import { installEnvironment } from "./environment.js";
-import { createTileAtlas } from "./tileAtlas.js";
 
 // Sunwell • A caravan market around a public water pavilion.
 // The covered souk is west (-X), the palm garden east, the city gate north (-Z).
@@ -34,8 +33,35 @@ export function createWorld({ THREE, scene }) {
   const { sin, cos, PI, abs, min, max } = Math;
   const half = PI / 2, tau = PI * 2, sides = [-1, 1], white = 0xffffff;
 
-  const { surface, createMaterial } = createTileAtlas(THREE, rand);
-  const paint = (color, tile, span = 1) => [color, tile, span];
+  const standard = options => new THREE.MeshStandardMaterial({
+    side: THREE.DoubleSide, vertexColors: true, roughness: 0.94, ...options
+  });
+  const plain = standard();
+  const paint = (color, material, span = 1) => ({ color, material, scale: 1 / span });
+  const lampGlass = emissive => paint(0, standard({ emissive, emissiveIntensity: 1.33 }));
+
+  function surface(draw, grain = 0) {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 256;
+    const g = canvas.getContext("2d", { willReadFrequently: true });
+    g.fillStyle = "#fff";
+    g.fillRect(0, 0, 256, 256);
+    draw(g);
+    if (grain) {
+      const image = g.getImageData(0, 0, 256, 256), data = image.data;
+      for (let i = 0; i < data.length; i += 4) {
+        const d = (rand() + rand() - 1) * grain;
+        data[i] += d; data[i + 1] += d; data[i + 2] += d;
+      }
+      g.putImageData(image, 0, 0);
+    }
+    const map = new THREE.CanvasTexture(canvas);
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.wrapS = map.wrapT = THREE.RepeatWrapping;
+    map.flipY = false;
+    return standard({ map });
+  }
+
   const plaster = surface(g => {
     g.fillStyle = "#fbf8f5"; g.fillRect(0, 0, 256, 256);
     for (let i = 0; i < 700; i++) {
@@ -140,7 +166,7 @@ export function createWorld({ THREE, scene }) {
   const indigo = paint(0x22516e,boards,2.2), green = paint(0x197978,boards,2.2);
   const mosaic = paint(white,zellige,1.36), turquoise = paint(white,glazed,2.8);
   const water = paint(white,ripple,2.5), rug = paint(white,carpet);
-  const shadow = 0x33232a, brass = 0xf4b754, bronze = 0x734126, glow = paint(0xffda84,-1);
+  const shadow = 0x33232a, brass = 0xf4b754, bronze = 0x734126, glow = lampGlass(0xffda84);
   const ink = 0x153844, red = 0xc6462a, teal = 0x168488, honey = 0xf4a53c;
   const pick = list => list[Math.floor(rand()*list.length)];
 
@@ -156,10 +182,15 @@ export function createWorld({ THREE, scene }) {
     draw();[ox,oz,c,s]=old;
   }
   const at=(x,y,z)=>[ox+c*x+s*z,y,oz+c*z-s*x];
-  function batch(x,z) {
-    const key=abs(x)>42||abs(z)>42 ? "skyline" : Math.floor(x/14)+","+Math.floor(z/14);
-    let b=chunks.get(key);
-    if(!b){b={p:[],n:[],uv:[],rgb:[],idx:[]};chunks.set(key,b);}
+  function batch(material, x, z) {
+    // Share one batch per finish. Cull dense untextured details by sector.
+    const key = material !== plain ? material.id :
+      abs(x) > 36 || abs(z) > 36 ? "backdrop" : Math.floor(x / 18) + "," + Math.floor(z / 18);
+    let b = chunks.get(key);
+    if (!b) {
+      b = { material, p: [], n: [], uv: [], rgb: [], idx: [] };
+      chunks.set(key, b);
+    }
     return b;
   }
   function face(points,m,uv=null) {
@@ -174,8 +205,8 @@ export function createWorld({ THREE, scene }) {
       if(points.length===4)contactFaces.push(...a,...d,...points[3]);
       if (m === null) return; // Collision-only surface, e.g. the continuous stair slope.
     }
-    const dst=batch((a[0]+d[0])*.5,(a[2]+d[2])*.5), start=dst.p.length/3;
-    const color=typeof m==="number"?m:m[0], tile=typeof m==="number"?0:m[1], scale=typeof m==="number"?1:1/m[2];
+    const { color = m, material = plain, scale = 1 } = m;
+    const dst=batch(material,(a[0]+d[0])*.5,(a[2]+d[2])*.5), start=dst.p.length/3;
     const vertical=abs(ny)<.65, xMajor=abs(nx)>abs(nz);
     // Normalized vertex colors are linear in Three.js. Keep precision in dark tints.
     linearTint.setHex(color);
@@ -184,7 +215,7 @@ export function createWorld({ THREE, scene }) {
       const [x,y,z]=points[i];
       dst.p.push(x,y,z);dst.n.push(nx,ny,nz);
       dst.rgb.push(red,green,blue);
-      dst.uv.push(uv?uv[i][0]:(vertical&&xMajor?z:x)*scale,uv?uv[i][1]:(vertical?-y:z)*scale,tile);
+      if(material.map)dst.uv.push(uv?uv[i][0]:(vertical&&xMajor?z:x)*scale,uv?uv[i][1]:(vertical?-y:z)*scale);
     }
     dst.idx.push(start,start+1,start+2);
     if(points.length===4)dst.idx.push(start,start+2,start+3);
@@ -833,17 +864,16 @@ export function createWorld({ THREE, scene }) {
   }
 
   function flushBatches() {
-    const material = createMaterial("Sunwell sandstone and tile");
     for (const [key, part] of chunks) {
       const geometry = new THREE.BufferGeometry();
       geometry.setAttribute("position", new THREE.Float32BufferAttribute(part.p, 3));
       geometry.setAttribute("normal", new THREE.Float32BufferAttribute(part.n, 3));
-      geometry.setAttribute("surface", new THREE.Float32BufferAttribute(part.uv, 3));
+      if (part.material.map) geometry.setAttribute("uv", new THREE.Float32BufferAttribute(part.uv, 2));
       geometry.setAttribute("color", new THREE.Uint16BufferAttribute(part.rgb, 3, true));
       geometry.setIndex(part.idx);
       geometry.computeBoundingBox();
       geometry.computeBoundingSphere();
-      const mesh = new THREE.Mesh(geometry, material);
+      const mesh = new THREE.Mesh(geometry, part.material);
       mesh.name = "Sunwell " + key;
       map.add(mesh);
     }
