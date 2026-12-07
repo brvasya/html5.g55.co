@@ -188,7 +188,7 @@ export function createWorld({ THREE, scene }) {
     if(contactFaces) {
       contactFaces.push(...a,...b,...d);
       if(points.length===4)contactFaces.push(...a,...d,...points[3]);
-      if (m === null) return; // Smooth collision beneath individual treads.
+      if (m === null) return; // Collision-only surface, e.g. the continuous stair slope.
     }
     const dst=batch((a[0]+d[0])*.5,(a[2]+d[2])*.5), start=dst.p.length/3;
     const color=typeof m==="number"?m:m[0], layer=typeof m==="number"?0:m[1], scale=typeof m==="number"?1:1/m[2];
@@ -263,7 +263,7 @@ export function createWorld({ THREE, scene }) {
   function cyl(x,y,z,r,h,m,n=12,rTop=r) {
     lathe(x,y,z,[[-h/2,0],[-h/2,r],[h/2,rTop],[h/2,0]],m,n);
   }
-  function bar(a,b,r,m,n=6) {
+  function bar(a,b,r,m,n=6,capped=false) {
     const start=new THREE.Vector3(...at(...a)),end=new THREE.Vector3(...at(...b));
     const k=end.clone().sub(start).normalize();
     const u=new THREE.Vector3().crossVectors(k,abs(k.y)>.95?new THREE.Vector3(0,0,1):new THREE.Vector3(0,1,0)).normalize();
@@ -272,13 +272,19 @@ export function createWorld({ THREE, scene }) {
     for(let i=0;i<=n;i++) {
       const angle=i*tau/n, delta=u.clone().multiplyScalar(cos(angle)*r).addScaledVector(v,sin(angle)*r);
       const P=start.clone().add(delta).toArray(),Q=end.clone().add(delta).toArray();
-      if(i)face([A,P,Q,B],m);A=P;B=Q;
+      if(i) {
+        face([A,P,Q,B],m);
+        if(capped) {
+          face([start.toArray(),P,A],m);
+          face([end.toArray(),B,Q],m);
+        }
+      }
+      A=P;B=Q;
     }
   }
 
 
-  // A shallow pointed arch. The soffit and both faces also form the collider,
-  // leaving the full curve open for a jump under the crown.
+  // Use the same profile for the opening, projecting stone trim and collision.
   function arch(x, z, radius, spring, rise, top, depth, finish, trim=cream) {
     const f = depth/2;
     function curve(i, band, plane) {
@@ -287,20 +293,24 @@ export function createWorld({ THREE, scene }) {
         spring+(rise+band)*(cos(a)-cos(1.24))/(1-cos(1.24)), z+plane);
     }
     detailed("Vault", () => {
+      flat(x,z,2*radius,depth,finish,top);
       for (let i=0; i<16; i++) {
         for (const sign of sides) {
           const a=curve(i,0,sign*f), b=curve(i+1,0,sign*f);
           const panel=[a,b,[b[0],top,b[2]],[a[0],top,a[2]]];
           face(sign>0 ? panel : panel.reverse(), finish);
+          const plane=sign*(f+.055), m=i%2 ? trim : stone;
+          const outer=curve(i,.22,plane), next=curve(i+1,.22,plane);
+          const stoneFace=[curve(i,0,plane),curve(i+1,0,plane),next,outer];
+          const edge=[outer,next,curve(i+1,.22,sign*f),curve(i,.22,sign*f)];
+          face(sign>0 ? stoneFace : stoneFace.reverse(),m);
+          face(sign>0 ? edge : edge.reverse(),m);
         }
-        face([curve(i,0,f),curve(i,0,-f),curve(i+1,0,-f),curve(i+1,0,f)],stone);
+        const front=f+.055;
+        face([curve(i,0,front),curve(i,0,-front),curve(i+1,0,-front),curve(i+1,0,front)],stone);
       }
+      box(x,spring+rise+.105,z,.34,.37,depth+.18,trim);
     });
-    for (let i=0; i<16; i++) for (const sign of sides) {
-      const t=sign*(f+.055);
-      face([curve(i,0,t),curve(i+1,0,t),curve(i+1,.22,t),curve(i,.22,t)],i%2 ? trim : stone);
-    }
-    box(x,spring+rise+.105,z,.34,.37,depth+.18,trim);
   }
 
   function dome(x, y, z, r, finish) {
@@ -349,16 +359,16 @@ export function createWorld({ THREE, scene }) {
   }
   function windowBay(x,y,color,shutters) {
     box(x,y,.048,1.29,1.72,.106,cream);
-    box(x,y,.112,1.06,1.47,.04,ink);
+    box(x,y,.112,1.10,1.47,.04,ink);
     box(x,y-.88,.134,1.48,.15,.32,stone);
     if (shutters) {
       for(const sign of sides) {
-        box(x+sign*.28,y,.146,.50,1.44,.068,color);
-        for(const dy of [-.54,.53]) box(x+sign*.28,y+dy,.192,.5,.077,.038,bronze);
+        box(x+sign*.28,y,.164,.50,1.44,.072,color);
+        for(const dy of [-.54,.53]) box(x+sign*.28,y+dy,.214,.47,.077,.038,bronze);
       }
     } else {
       for(let i=-2;i<=2;i++) box(x+i*.185,y,.154,.042,1.45,.046,cedar);
-      for(const dy of [-.42,0,.42]) box(x,y+dy,.151,1.1,.045,.055,cedar);
+      for(const dy of [-.42,0,.42]) box(x,y+dy,.176,1.08,.045,.055,cedar);
     }
   }
   function front(w,h,color,hasDoor=true) {
@@ -457,7 +467,18 @@ export function createWorld({ THREE, scene }) {
       face([p(i,1),p(i,1,.18),p(i+1,1,.18),p(i+1,1)],mat);
       face([p(i,1,.18),p(i+.5,1,.29),p(i+1,1,.18)],mat);
     }
-    box(x,y-.643,z+depth-.04,w+.14,.086,.085,cedar);
+    // A single strip per bend spans every stripe. Both sides are needed for
+    // the upward ceiling check and downward ground rays.
+    detailed("Market awning",()=>{
+      for(let j=0; j<4; j++) {
+        const a=j/4, b=(j+1)/4;
+        const strip=[p(0,a),p(0,b),p(n,b),p(n,a)];
+        face(strip,null);
+        face(strip.reverse(),null);
+      }
+      box(x,y-.71,z+depth-.035,w,.18,.07,null);
+    });
+    box(x,y-.643,z+depth-.066,w+.14,.086,.085,cedar);
     for(const side of sides) {
       const xx=x+side*(w/2-.08);
       bar([xx,y-.06,z],[xx,y-.69,z+depth],.062,oak,5);
@@ -473,16 +494,22 @@ export function createWorld({ THREE, scene }) {
   function stall(x,z,angle,color,pottery=false) {
     frame(x,z,angle,()=>{
       canopy(0,3.73,0,4.55,2.12,color);
-      solid(0,.48,1.02,4.16,.96,1.56,oak,"Market counter");
+      box(0,.48,1.02,4.16,.96,1.56,oak);
+      collider(0,.5025,1.02,4.27,1.005,1.67,"Market counter");
       box(0,.94,1.02,4.27,.13,1.67,cedar);
       box(0,.18,1.82,4.28,.13,.09,cedar);
       for(const side of sides) {
-        box(2.01*side,1.56,1.72,.105,3.12,.1,cedar);
+        box(2.01*side,1.575,1.72,.105,3.15,.1,cedar);
         collider(2.01*side,2.035,1.72,.105,2.15,.1,"Canopy support");
       }
       if(pottery) {
-        for(let i=0;i<9;i++) jar((i%5-2)*.77+(i>4?.38:0),1.01,i<5?.65:1.39,.77+rand()*.44,pick([clay,green,stone,rose]));
+        for(let i=0;i<9;i++) {
+          const px=(i%5-2)*.77+(i>4?.38:0), pz=i<5?.65:1.39, size=.77+rand()*.44;
+          jar(px,1.005,pz,size,pick([clay,green,stone,rose]));
+          collider(px,1.005+.42*size,pz,.54*size,.84*size,.54*size,"Pottery");
+        }
       } else {
+        collider(0,1.165,1.05,3.97,.32,1.26,"Produce bins");
         const colors=[0xf9a421,0xc92f20,0x98b436,0xd76216];
         for(let i=0;i<4;i++) {
           const cx=i-1.5;
@@ -496,11 +523,13 @@ export function createWorld({ THREE, scene }) {
     });
   }
   function chest(x,z,y,w,h,d) {
-    solid(x,y+h/2,z,w,h,d,oak,"Shipping crate");
+    // Stop the slats inside the end boards so the lid has one exposed surface.
+    collider(x,y+h/2,z,w+.048,h,d+.052,"Shipping crate");
+    box(x,y+h/2,z,w,h-.28,d,oak);
     for(const sign of sides) {
       const px=x+sign*(w/2-.065), pz=z+sign*(d/2-.065);
-      box(px,y+h/2,z,.115,h,d+.036,cedar);
-      box(x,y+h/2,pz,w+.036,h,.115,cedar);
+      box(px,y+h/2,z,.115,h-.28,d+.036,cedar);
+      box(x,y+h/2,pz,w+.036,h-.28,.115,cedar);
       const py=y+h/2+sign*(h/2-.076);
       box(x,py,z,w+.048,.152,d+.052,0xbd7e45);
       bar([x-w/2+.12,y+.15,pz+.09*sign],[x+w/2-.12,y+h-.15,pz+.09*sign],.074,0xc48a51,4);
@@ -523,17 +552,19 @@ export function createWorld({ THREE, scene }) {
       flat(0,0,7.25,7.25,mosaic,.027);
       flat(0,0,6.72,6.72,stone,.03);
     });
-    solid(0,.47,0,5.25,.94,5.25,stone,"Cistern");
+    box(0,.47,0,5.25,.94,5.25,stone);
+    collider(0,.4875,0,5.37,.975,5.37,"Cistern");
     box(0,.49,0,5.29,.46,5.29,mosaic);
     box(0,.88,0,5.37,.17,5.37,cream);
     flat(0,0,4.94,4.94,water,.975);
     for (const a of [0,half,PI,-half]) frame(0,0,a,()=>{
-      box(0,1.03,2.565,5.36,.16,.245,cream);
+      solid(0,1.03,2.565,4.885,.16,.245,cream,"Pool rim");
+      solid(2.565,1.03,2.565,.245,.16,.245,cream,"Pool corner");
       const x=2.24,z=2.24;
       box(x,1.2,z,.52,.46,.52,stone);
       cyl(x,2.355,z,.172,2.14,cream,10,.147);
       for (const y of [1.45,3.25,3.40]) cyl(x,y,z,.248,.107,brass,10);
-      collider(x,2.32,z,.36,2.71,.36,"Pavilion column");
+      collider(x,2.77,z,.36,3.58,.36,"Pavilion column");
       arch(0,z,2.07,3.18,.98,4.55,.35,cream,apricot);
       box(x,3.98,z,.35,1.16,.35,cream);
       // Brass outlets and short arcs of water entering the pool.
@@ -544,15 +575,19 @@ export function createWorld({ THREE, scene }) {
         bar(stream(i/7),stream((i+1)/7),.034,0x97eff1,5);
       }
     });
-    detailed("Water pillar",()=>lathe(0,.96,0,[[0,1.08],[.31,.99],[.42,.88],[1.56,.88],[1.71,1.06],[1.86,1.06],[1.92,0]],mosaic,8,PI/8));
-    cyl(0,2.87,0,1.09,.14,cream,8);
-    lathe(0,2.92,0,[[0,.64],[.14,.57],[.56,.29],[.86,.16],[1,0]],brass,12);
-    solid(0,4.58,0,5.14,.28,5.14,stone,"Pavilion canopy");
-    box(0,4.58,0,5.19,.175,5.19,mosaic);
-    box(0,4.79,0,5.38,.154,5.38,cream);
-    cyl(0,5.025,0,2.36,.38,turquoise,28);
-    cyl(0,5.21,0,2.405,.088,brass,28);
-    dome(0,5.24,0,2.32,turquoise);
+    detailed("Water pillar",()=>{
+      lathe(0,.96,0,[[0,1.08],[.31,.99],[.42,.88],[1.56,.88],[1.71,1.06],[1.86,1.06],[1.92,0]],mosaic,8,PI/8);
+      cyl(0,2.87,0,1.09,.14,cream,8);
+      lathe(0,2.92,0,[[0,.64],[.14,.57],[.56,.29],[.86,.16],[1,0]],brass,12);
+    });
+    detailed("Pavilion canopy",()=>{
+      box(0,4.58,0,5.14,.28,5.14,stone);
+      box(0,4.58,0,5.19,.175,5.19,mosaic);
+      box(0,4.79,0,5.38,.154,5.38,cream);
+      cyl(0,5.025,0,2.36,.38,turquoise,28);
+      cyl(0,5.21,0,2.405,.088,brass,28);
+      dome(0,5.24,0,2.32,turquoise);
+    });
   }
 
   const deckY=4.4, stairs=[];
@@ -565,7 +600,7 @@ export function createWorld({ THREE, scene }) {
     for(let i=0;i<20;i++){
       const y=(i+.5)*rise, z=sign*(17.75-i*.5);
       box(x,y/2,z,3.56,y,.5,stone);
-      box(x,y-.035,z+sign*.225,3.5,.07,.064,cream);
+      box(x,y-.024,z+sign*.225,3.5,.07,.064,cream);
       if(i%2===0) flight.push(new THREE.Vector3(...xyz(-.5,(i+1)/20)));
     }
     flight.push(new THREE.Vector3(x-.5,deckY,sign*7.5));
@@ -587,7 +622,7 @@ export function createWorld({ THREE, scene }) {
         wall([a,b,B,A],ashlar); wall([c,d,D,C],ashlar);
         wall([d,a,A,D],apricot); wall([b,c,C,B],apricot); wall([A,B,C,D],cream);
       });
-      bar(xyz(dx,0,.95),xyz(dx,1,.95),.158,cream,6);
+      bar(xyz(dx,0,.95),xyz(dx,1,.95),.158,cream,6,true);
     }
   }
   function souk() {
@@ -603,20 +638,20 @@ export function createWorld({ THREE, scene }) {
     }
     frame(-12.5,0,half,()=>{
       for(const x of [-5,0,5]) arch(x,0,2.05,2.48,1.35,4.09,.91,apricot);
-      box(0,4.19,.49,16,.25,.11,mosaic);
+      box(0,4.19,.505,16,.25,.11,mosaic);
       box(0,4.36,.51,16.16,.105,.185,cream);
     });
     for(const sign of sides) {
       staircase(sign);
       solid(-15,deckY+.54,sign*7.8,6,1.08,.4,ashlar,"Terrace end");
       box(-15,deckY+1.1,sign*7.8,6.06,.13,.51,cream);
-      solid(-12.22,deckY+.53,sign*5.62,.44,1.06,4.4,apricot,"Parapet");
-      box(-12.22,deckY+1.07,sign*5.62,.54,.14,4.48,cream);
+      solid(-12.22,deckY+.53,sign*5.51,.44,1.06,4.18,apricot,"Parapet");
+      box(-12.22,deckY+1.07,sign*5.51,.54,.14,4.24,cream);
       box(-17,4.012,sign*7.77,9.48,.15,.38,cedar);
     }
     solid(-12.22,deckY+.42,0,.44,.84,6.84,stone,"Parapet");
     box(-12.22,deckY+.865,0,.54,.1,6.88,cream);
-    for(let j=-3;j<=3;j++) box(-17,3.99,j*2,9.5,.18,.16,cedar);
+    for(let j=-3;j<=3;j++) box(-17,4,j*2,9.5,.2,.16,cedar);
     for(const [x,z] of WORLD_SETTINGS.rooms[0].lamps) lantern(x,z,3.91);
     frame(-22,0,half,()=>{
       door(0,2.16,3.4,indigo);
@@ -658,15 +693,17 @@ export function createWorld({ THREE, scene }) {
     lantern(0,-15.5,5.56);
     flat(0,-15.5,5.8,6,paving,.017);
     for(const sign of sides) {
-      box(2.88*sign,1.11,-15.5,.08,.43,4.55,mosaic);
-      box(2.86*sign,1.38,-15.5,.1,.12,4.55,cream);
+      box(2.85*sign,1.11,-15.5,.11,.43,4.55,mosaic);
+      box(2.83*sign,1.38,-15.5,.13,.12,4.55,cream);
     }
   }
   function garden() {
     for (const sign of sides) {
-      solid(10.6,1.43,sign*5.69,.74,2.86,5.9,ochre,"Garden wall");
-      box(10.6,2.63,sign*5.69,.81,.26,5.94,mosaic);
-      box(10.6,2.91,sign*5.69,.93,.18,6.02,cream);
+      // The north and south houses are set back different distances.
+      const end=sign<0?8.04:9, z=sign*(end+3.13)/2, length=end-3.13;
+      solid(10.6,1.43,z,.74,2.86,length,ochre,"Garden wall");
+      box(10.6,2.63,z,.81,.26,length,mosaic);
+      solid(10.6,2.91,z,.93,.18,length,cream,"Wall coping");
       solid(10.6,2.34,sign*3.13,1.12,4.68,1.03,apricot,"Garden pier");
       box(10.6,.5,sign*3.13,1.19,1,1.11,ashlar);
       box(10.6,4.67,sign*3.13,1.25,.22,1.19,cream);
@@ -674,7 +711,7 @@ export function createWorld({ THREE, scene }) {
     }
     frame(10.6,0,half,()=>{
       arch(0,0,2.62,2.72,1.58,4.72,.95,apricot);
-      box(0,4.73,0,5.5,.19,1.15,cream);
+      solid(0,4.73,0,5.5,.19,1.15,cream,"Garden lintel");
     });
     planter(16.25,-4.92,4.6,3.4,.94,6.42);
     planter(21.33,4.25,5.24,3.48,1.04,7.68);
@@ -685,8 +722,8 @@ export function createWorld({ THREE, scene }) {
     for(const sign of sides) flat(20,2.13*sign,14,.2,mosaic,.02);
     // A recessed tiled drinking fountain closes the garden vista.
     frame(26.98,0,-half,()=>{
-      box(0,2.04,.12,4.28,4.08,.3,cream);
-      box(0,2.04,.30,3.81,3.74,.1,mosaic);
+      solid(0,2.04,.12,4.28,4.08,.3,cream,"Fountain wall");
+      solid(0,2.04,.30,3.81,3.74,.1,mosaic,"Fountain tiles");
       box(0,4.17,.23,4.64,.24,.65,turquoise);
       for(const x of [-1.18,0,1.18]) {
         bar([x,1.63,.33],[x,1.63,.83],.085,brass);
@@ -761,7 +798,7 @@ export function createWorld({ THREE, scene }) {
         for(let i=0;i<8;i++) {
           const w=span/8, x=(i-3.5)*w, h=(k===1?8:6)+rand()*4.62;
           const finish=pick([rose,apricot,lime,ochre]);
-          box(x,h/2,-dist-3.5,w+.03,h,6.8,finish);
+          box(x,h/2,-dist-3.5,w,h,6.8,finish);
           if(k===1) collider(x,(h+5.56)/2,-dist-3.5,w,h-5.56,6.8,"West rooftops");
           box(x,h,-dist-3.5,w+.28,.24,7,cream);
           frame(x,-dist-.1,0,()=>{
@@ -780,7 +817,7 @@ export function createWorld({ THREE, scene }) {
           });
           if(i%2===0) box(x-w/2,2.8,-dist,.42,5.6,.32,stone);
           const rearH=9+rand()*6.5;
-          box(x,rearH/2,-dist-11,w*1.05,rearH,7,pick([apricot,rose,lime]));
+          box(x,rearH/2,-dist-11,w,rearH,7,pick([apricot,rose,lime]));
         }
       });
     }
@@ -878,7 +915,9 @@ export function createWorld({ THREE, scene }) {
         : abs(p.x)<=27-m && abs(p.z)<=24-m;
     }
     function hasLineOfSight(a,b,margin=.12) {
-      const upper = a.y>=deckY-.01 && b.y>=deckY-.01;
+      // This is a horizontal clearance query. Only the stair links change floors.
+      const upper = a.y>=deckY-.01;
+      if(upper !== (b.y>=deckY-.01)) return false;
       if(!inside(a,margin,upper) || !inside(b,margin,upper)) return false;
       const dx=b.x-a.x,dz=b.z-a.z;
       const left=min(a.x,b.x)-margin,right=max(a.x,b.x)+margin;

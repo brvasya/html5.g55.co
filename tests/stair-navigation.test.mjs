@@ -5,18 +5,18 @@ import { createPlayerSpawns } from "../engine/spawnPoints.js";
 
 // A lower passage and an upper gallery occupy the same X/Z cells.
 // The stair runs alongside the passage, outside both spawn masks.
-function gallery({ blocked = false, singleLevel = false } = {}) {
+function gallery({ blocked = false, singleLevel = false, width = 3, upperMask } = {}) {
   const landing = y => new THREE.Vector3(1.5, y, .5);
-  const mask = () => Uint8Array.of(1, 1, 1, 1, 1, 1);
-  const grid = { width: 3, cellSize: 1, origin: 0, walkable: mask() };
+  const mask = () => new Uint8Array(width * 2).fill(1);
+  const grid = { width, cellSize: 1, origin: 0, walkable: mask() };
   const floorObjects = [0, 4].map(y => {
-    const slab = new THREE.Mesh(new THREE.BoxGeometry(3, .2, 2));
-    slab.position.set(1.5, y - .1, 1);
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(width, .2, 2));
+    slab.position.set(width / 2, y - .1, 1);
     slab.updateMatrixWorld();
     return slab;
   });
   if (!singleLevel) {
-    grid.upperFloors = [{ y: 4, walkable: mask() }];
+    grid.upperFloors = [{ y: 4, walkable: upperMask ?? mask() }];
     if (blocked) grid.upperFloors[0].walkable[1] = 0;
     grid.stairs = [[landing(0), new THREE.Vector3(1.5, 2, -2.5), landing(4)]];
   }
@@ -44,6 +44,17 @@ test("spawns respect floor height and exclude stair waypoints", () => {
   assert.ok(Math.abs(arena.getSpawnPoint(occupied(1.75)).y - 4) < 1e-6);
   assert.ok(Math.abs(arena.getSpawnPoint(occupied(5.75)).y) < 1e-6);
   assert.equal(arena.getSpawnPoint([...occupied(1.75), ...occupied(5.75)]), null);
+  assert.equal(arena.getSpawnPoint([...occupied(1.75 + 1.9), ...occupied(5.75)]), null);
+});
+
+test("a solid deck shelters a spawn even when a farther ground cell is open", () => {
+  // Leave only the upper landing free upstairs. Every ground cell has an
+  // open horizontal path to the player, including cells eight units away.
+  const upperMask = new Uint8Array(18);
+  upperMask[1] = 1;
+  const arena = gallery({ width: 9, upperMask });
+  const point = arena.getSpawnPoint([new THREE.Vector3(.5, 1.75, .5)]);
+  assert.ok(Math.abs(point.y - 4) < 1e-6);
 });
 
 test("an obstructed stair landing fails at load time", () => {
