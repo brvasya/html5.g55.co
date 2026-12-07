@@ -13,6 +13,7 @@ function buildWorld() {
     beginPath() {}, moveTo() {}, lineTo() {}, ellipse() {}, arc() {}, fill() {}, stroke() {},
     fillRect() {}, strokeRect() {}, translate() {}, rotate() {},
     createLinearGradient: gradient, createRadialGradient: gradient,
+    putImageData() {},
     getImageData: (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) })
   };
   const previous = globalThis.document;

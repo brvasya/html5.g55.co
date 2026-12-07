@@ -12,6 +12,7 @@ import { createWorld } from "../special-strike-multiplayer/assets/maps/map_sunwe
 function buildWorld() {
   const context = {
     fillRect() {}, beginPath() {}, lineTo() {}, moveTo() {}, closePath() {}, fill() {}, stroke() {},
+    putImageData() {},
     getImageData: (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) })
   };
   const previous = globalThis.document;

@@ -1,4 +1,5 @@
 import { installEnvironment } from "./environment.js";
+import { createTileAtlas } from "./tileAtlas.js";
 
 // Sunwell • A caravan market around a public water pavilion.
 // The covered souk is west (-X), the palm garden east, the city gate north (-Z).
@@ -33,25 +34,8 @@ export function createWorld({ THREE, scene }) {
   const { sin, cos, PI, abs, min, max } = Math;
   const half = PI / 2, tau = PI * 2, sides = [-1, 1], white = 0xffffff;
 
-  // A single texture array keeps all stone, fabrics, wood and glazed tiles
-  // in the same draw call per visible sector. Layer zero is plain white.
-  const layers = [];
-  function surface(draw, grain = 0) {
-    const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = 256;
-    const g = canvas.getContext("2d", { willReadFrequently: true });
-    g.fillStyle = "#fff"; g.fillRect(0, 0, 256, 256);
-    draw(g);
-    const data = g.getImageData(0, 0, 256, 256).data;
-    if (grain) for (let i = 0; i < data.length; i += 4) {
-      const d = (rand() + rand() - 1) * grain;
-      data[i] += d; data[i + 1] += d; data[i + 2] += d;
-    }
-    layers.push(data);
-    return layers.length - 1;
-  }
-  const paint = (color, layer, span = 1) => [color, layer, span];
-  surface(() => {});
+  const { surface, createMaterial } = createTileAtlas(THREE, rand);
+  const paint = (color, tile, span = 1) => [color, tile, span];
   const plaster = surface(g => {
     g.fillStyle = "#fbf8f5"; g.fillRect(0, 0, 256, 256);
     for (let i = 0; i < 700; i++) {
@@ -191,7 +175,7 @@ export function createWorld({ THREE, scene }) {
       if (m === null) return; // Collision-only surface, e.g. the continuous stair slope.
     }
     const dst=batch((a[0]+d[0])*.5,(a[2]+d[2])*.5), start=dst.p.length/3;
-    const color=typeof m==="number"?m:m[0], layer=typeof m==="number"?0:m[1], scale=typeof m==="number"?1:1/m[2];
+    const color=typeof m==="number"?m:m[0], tile=typeof m==="number"?0:m[1], scale=typeof m==="number"?1:1/m[2];
     const vertical=abs(ny)<.65, xMajor=abs(nx)>abs(nz);
     // Normalized vertex colors are linear in Three.js. Keep precision in dark tints.
     linearTint.setHex(color);
@@ -200,7 +184,7 @@ export function createWorld({ THREE, scene }) {
       const [x,y,z]=points[i];
       dst.p.push(x,y,z);dst.n.push(nx,ny,nz);
       dst.rgb.push(red,green,blue);
-      dst.uv.push(uv?uv[i][0]:(vertical&&xMajor?z:x)*scale,uv?uv[i][1]:(vertical?-y:z)*scale,layer);
+      dst.uv.push(uv?uv[i][0]:(vertical&&xMajor?z:x)*scale,uv?uv[i][1]:(vertical?-y:z)*scale,tile);
     }
     dst.idx.push(start,start+1,start+2);
     if(points.length===4)dst.idx.push(start,start+2,start+3);
@@ -849,37 +833,7 @@ export function createWorld({ THREE, scene }) {
   }
 
   function flushBatches() {
-    const pixels = new Uint8Array(layers.length * 256 * 256 * 4);
-    layers.forEach((layer, i) => pixels.set(layer, i * 256 * 256 * 4));
-    const tiles = new THREE.DataArrayTexture(pixels, 256, 256, layers.length);
-    tiles.colorSpace = THREE.SRGBColorSpace;
-    tiles.wrapS = tiles.wrapT = THREE.RepeatWrapping;
-    tiles.needsUpdate = true;
-
-    // Keep one material across all tiles. The shared environment wraps this
-    // texture hook after the geometry has been assembled.
-    const material = new THREE.MeshStandardMaterial({
-      name: "Sunwell sandstone and tile", side: THREE.DoubleSide,
-      vertexColors: true, roughness: 0.94, metalness: 0
-    });
-    material.tiles = tiles; // Expose the array to the map manager for disposal.
-    material.customProgramCacheKey = () => "sunwell-tile-array-v1";
-    material.onBeforeCompile = shader => {
-      shader.uniforms.sunwellTiles = { value: tiles };
-      shader.vertexShader = "attribute vec3 surface; varying vec3 vTile;\n" + shader.vertexShader;
-      shader.vertexShader = shader.vertexShader.replace("#include <begin_vertex>", `
-        #include <begin_vertex>
-        vTile = surface;`);
-      shader.fragmentShader = "uniform highp sampler2DArray sunwellTiles; varying vec3 vTile;\n" + shader.fragmentShader;
-      shader.fragmentShader = shader.fragmentShader.replace("#include <map_fragment>", `
-        diffuseColor.rgb *= texture(sunwellTiles, vec3(vTile.xy, max(vTile.z, 0.0))).rgb;`)
-        .replace("#include <emissivemap_fragment>", `
-          // Negative layers mark the glowing glass in the lamps.
-          if (vTile.z < -0.5) {
-            totalEmissiveRadiance = diffuseColor.rgb * 1.33;
-            diffuseColor.rgb = vec3(0.0);
-          }`);
-    };
+    const material = createMaterial("Sunwell sandstone and tile");
     for (const [key, part] of chunks) {
       const geometry = new THREE.BufferGeometry();
       geometry.setAttribute("position", new THREE.Float32BufferAttribute(part.p, 3));
@@ -894,7 +848,6 @@ export function createWorld({ THREE, scene }) {
       map.add(mesh);
     }
     chunks.clear();
-    layers.length = 0;
   }
 
 
