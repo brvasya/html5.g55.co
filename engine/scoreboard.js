@@ -1,9 +1,9 @@
 import { MODEL_TEAMS } from "./rules.js";
 
 export function createScoreboard(mode, localId) {
-  const table = document.getElementById("mpScoreTable"), title = document.getElementById("mpScoreTitle");
-  const groups = (mode === "tdm" ? MODEL_TEAMS : [null]).map(team => ({
-    team, body: table.createTBody(), hud: team && document.getElementById(`mp${team}Score`)
+  const body = document.getElementById("mpScoreTable").createTBody(), title = document.getElementById("mpScoreTitle");
+  const teamHud = (mode === "tdm" ? MODEL_TEAMS : []).map(team => ({
+    team, hud: document.getElementById(`mp${team}Score`)
   }));
   let previous;
 
@@ -14,26 +14,23 @@ export function createScoreboard(mode, localId) {
     if (signature === previous) return;
     previous = signature;
     players.sort((a, b) => b.kills - a.kills || a.deaths - b.deaths || a.id - b.id);
-    for (const { team, body, hud } of groups) {
-      body.replaceChildren();
-      if (team) {
-        const points = state.teamScores[team], own = state.players[localId].team === team;
-        const header = document.createElement("th");
-        header.colSpan = 3; header.scope = "rowgroup"; header.dataset.team = team;
-        header.textContent = `${team} team · ${points} ${points === 1 ? "kill" : "kills"}`;
-        body.insertRow().append(header);
-        hud.value = points;
-        hud.classList.toggle("is-local", own);
-        hud.setAttribute("aria-label", `${team} team score${own ? ", your team" : ""}`);
+    for (const { team, hud } of teamHud) {
+      const own = state.players[localId].team === team;
+      hud.value = state.teamScores[team];
+      hud.classList.toggle("is-local", own);
+      hud.setAttribute("aria-label", `${team} team score${own ? ", your team" : ""}`);
+    }
+    body.replaceChildren();
+    for (const p of players) {
+      const row = body.insertRow(), name = row.insertCell();
+      row.classList.toggle("is-local", p.id === localId);
+      name.textContent = p.id === localId ? p.name + " (you)" : p.name;
+      if (p.team) {
+        name.dataset.team = p.team;
+        name.setAttribute("aria-label", `${name.textContent}, ${p.team} team`);
       }
-      for (const p of players) {
-        if (p.team !== team) continue;
-        const row = body.insertRow();
-        row.classList.toggle("is-local", p.id === localId);
-        row.insertCell().textContent = p.id === localId ? p.name + " (you)" : p.name;
-        row.insertCell().textContent = p.kills;
-        row.insertCell().textContent = p.deaths;
-      }
+      row.insertCell().textContent = p.kills;
+      row.insertCell().textContent = p.deaths;
     }
     title.textContent = "SCOREBOARD";
     if (state.phase !== "ended") return;
