@@ -681,7 +681,7 @@ body a:focus,
 .mp-score-panel header { flex-shrink: 0; }
 .mp-score-list { min-height: 0; overflow: auto; }
 .mp-score-list thead th { position: sticky; top: 0; background: var(--ui-panel-solid); }
-.mp-score-panel td[data-team] { color: var(--team-color); }
+.mp-score-panel td[data-team], #mpFeed [data-team] { color: var(--team-color); }
 .mp-score-panel h2 { font-size: 18px; margin: 0 0 16px; color: #ebc779; }
 #mpScoreHint { flex-shrink: 0; color: #a0b1c0; font-size: 12px; margin-bottom: 0; }
 #mpScoreActions { flex-shrink: 0; margin-top: 12px; }

@@ -119,7 +119,8 @@ export class LocalMatch {
       attacker.kills++;
       if (this.state.teamScores) this.state.teamScores[firingTeam]++;
     }
-    this.state.feed.push({ id: ++this.feedId, killer: attacker?.name || impact?.cause || "Fall", victim: victim.name, headshot });
+    this.state.feed.push({ id: ++this.feedId, killer: attacker?.name || impact?.cause || "Fall",
+      killerTeam: attacker ? firingTeam : null, victim: victim.name, victimTeam: victim.team, headshot });
     this.state.feed = this.state.feed.slice(-5);
     // Other shots and detonations in this simulation tick can already hit the body.
     this.hooks.ragdolls?.onDeath(victim);

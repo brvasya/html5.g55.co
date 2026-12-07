@@ -8,10 +8,18 @@ export function createKillFeed(root) {
   function update(now) {
     while (entries.length && entries[0].expires <= now) entries.shift().node.remove();
   }
-  function add(text, now) {
+  function playerName(text, team) {
+    if (!team) return text;
+    const span = root.ownerDocument.createElement("span");
+    span.dataset.team = team;
+    span.textContent = text;
+    return span;
+  }
+  function add(item, now) {
     update(now);
     const node = root.ownerDocument.createElement("div");
-    node.textContent = text;
+    node.append(playerName(item.killer, item.killerTeam), " → ", playerName(item.victim, item.victimTeam));
+    if (item.headshot) node.append(" · HEADSHOT");
     entries.push({ node, expires: now + VISIBLE_MS });
     root.appendChild(node);
     while (entries.length > VISIBLE_LIMIT) entries.shift().node.remove();
@@ -27,7 +35,7 @@ export function createKillFeed(root) {
       for (const item of items) {
         if (item.id <= seenKill) continue;
         seenKill = item.id;
-        add(`${item.killer} → ${item.victim}${item.headshot ? " · HEADSHOT" : ""}`, now);
+        add(item, now);
       }
     },
     update
