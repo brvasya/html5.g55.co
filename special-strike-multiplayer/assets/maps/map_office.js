@@ -1,12 +1,25 @@
+import { installEnvironment } from "./environment.js";
+
 // cs_office-inspired winter office complex. Entire environment is procedural.
 // Flat playable floor; the supplied collision, navigation and spawn API is retained.
 export const WORLD_SETTINGS = {
   seed: 52375200, spawn: [-14, 1.75, 31], spawnYaw: -0.65,
-  sky: { top: 0x819aaf, mid: 0xb5c6d0, horizon: 0xdce4e6, fogColor: 0xc0cdd4, fogNear: 64, fogFar: 170 },
+  sky: {
+    name: "Winter overcast", top: 0x728ea8, mid: 0xa9bfce, horizon: 0xe4e9ea,
+    fogColor: 0xc0cdd4, fogNear: 64, fogFar: 170,
+    cover: 0.66, stretch: 0.64, glow: 0.46, disc: 0.06
+  },
   lighting: {
-    hemisphereSky: 0xdfeaf2, hemisphereGround: 0x959a9b, hemisphereIntensity: 1.65,
-    sunColor: 0xe5edf4, sunIntensity: 2.05, sunPosition: [-28, 45, 22]
-  }
+    hemisphereSky: 0xdcecfb, hemisphereGround: 0xb3c1ca, hemisphereIntensity: 2.05,
+    sunColor: 0xfff7e9, sunIntensity: 1.55, sunPosition: [-28, 45, 22]
+  },
+  rooms: [
+    // Bounds are center X/Z, width, depth and ceiling height in world units.
+    { bounds: [0, -8, 54, 40, 4.35], color: 0xfff5e5, intensity: 1.68,
+      lamps: [-20, -11, 1, 12, 21].flatMap(x => [-22, -10, -2, 6].map(z => [x, z])), radius: 5.5, glow: 0.23 },
+    { bounds: [-34, 28, 22, 26, 4.35], color: 0xe4f5f2, intensity: 1.38,
+      lamps: [[-42, 28], [-34, 28], [-26, 28]], radius: 6.5 }
+  ]
 };
 
 export function createWorld({ THREE, scene }) {
@@ -54,14 +67,15 @@ export function createWorld({ THREE, scene }) {
   const world = {
     map: root, colliders, floorObjects,
     isLoaded: false, spawn: new THREE.Vector3(...WORLD_SETTINGS.spawn),
-    lighting: WORLD_SETTINGS.lighting, ready: null, navigation: null,
+    lighting: null, ready: null, navigation: null,
     resetPlayer, update
   };
 
-  createSky(); createGround(); createOfficeShell(); createGarage();
+  createGround(); createOfficeShell(); createGarage();
   furnishOffices(); createExterior(); createBackdrop(); flushBatches();
   root.updateMatrixWorld(true);
   createSnow();
+  world.lighting = installEnvironment(THREE, scene, root, WORLD_SETTINGS);
   world.navigation = createNavigation();
   world.isLoaded = true; world.ready = Promise.resolve(world);
   return world;
@@ -628,21 +642,6 @@ export function createWorld({ THREE, scene }) {
     for (const [x,z,h] of [[-51,-39,12],[-52,-9,15],[-51,5,11],[51,-31,12],[52,-15,16],[52,5,13],[-37,-51,11],[-13,-51,14],[8,-51,12],[36,-52,15],[-28,52,12],[34,53,13]]) pine(x,z,h);
     // A broad non-colliding snow apron hides the playable ground's square edges.
     surface(0,0,210,210,mat.snow,-0.09);
-  }
-  function createSky() {
-    const settings = WORLD_SETTINGS.sky;
-    scene.background=new THREE.Color(settings.fogColor); scene.fog=new THREE.Fog(settings.fogColor,settings.fogNear,settings.fogFar);
-    const geo=new THREE.SphereGeometry(450,24,12), colors=[], position=geo.attributes.position;
-    const top=new THREE.Color(settings.top), mid=new THREE.Color(settings.mid), horizon=new THREE.Color(settings.horizon), color=new THREE.Color();
-    for (let i=0;i<position.count;i++) {
-      const t=Math.max(0,position.getY(i)/450);
-      color.copy(t<0.26?horizon:mid).lerp(t<0.26?mid:top,t<0.26?t/0.26:(t-0.26)/0.74);
-      colors.push(color.r,color.g,color.b);
-    }
-    geo.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));
-    const dome=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide,depthWrite:false,fog:false}));
-    dome.name="Overcast winter sky"; dome.renderOrder=-1000; scene.add(dome);
-    // Overcast sky has no visible sun/moon disk to disagree with the game's light direction.
   }
   function createSnow() {
     const points=[];

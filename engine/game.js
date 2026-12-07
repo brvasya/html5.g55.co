@@ -112,7 +112,10 @@ export async function createGame(hooks, config) {
   }
   function lights() {
     applyViewLighting(weapon.rig, true);
-    for (const { source, copy } of lightPairs) { source.removeFromParent(); copy.removeFromParent(); copy.target?.removeFromParent(); source.dispose?.(); }
+    for (const { source, copy } of lightPairs) {
+      source?.removeFromParent(); source?.dispose?.();
+      copy.removeFromParent(); copy.target?.removeFromParent(); copy.dispose?.();
+    }
     lightPairs.length = 0;
     const l = world.lighting || {};
     const hemi = new THREE.HemisphereLight(l.hemisphereSky ?? 0xffffff, l.hemisphereGround ?? 0x666666, l.hemisphereIntensity ?? 1.5);
@@ -123,6 +126,14 @@ export async function createGame(hooks, config) {
       const copy = source.clone();
       weaponScene.add(copy); if (copy.target) weaponScene.add(copy.target);
       lightPairs.push({ source, copy });
+    }
+    // Fixed indoor fixtures belong to the map. Only own their first-person
+    // copies, so restarting a round cannot detach the originals.
+    for (const fixture of l.fixtures || []) {
+      const copy = fixture.clone();
+      fixture.getWorldPosition(copy.position);
+      weaponScene.add(copy);
+      lightPairs.push({ copy });
     }
   }
   function loadMap(id) {
