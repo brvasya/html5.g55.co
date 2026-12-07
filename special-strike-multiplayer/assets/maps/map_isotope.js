@@ -214,6 +214,42 @@ export function createWorld({ THREE, scene }) {
     draw(cube, matrix, finish);
     if (name) return collision(cube, matrix, name);
   }
+  // For pieces sharing one footprint, preserve openings in the collision
+  // mesh without creating a separate physics body for every trim or post.
+  function assembly(name, parts) {
+    const xyz = [], indices = [];
+    for (const [x, y, z, w, h, d, finish] of parts) {
+      matrix.makeScale(w, h, d).setPosition(x, y, z);
+      draw(cube, matrix, finish);
+      const offset = xyz.length/3;
+      for (let i = 0; i < cube.attributes.position.count; i++) {
+        p.fromBufferAttribute(cube.attributes.position, i).applyMatrix4(matrix);
+        xyz.push(p.x, p.y, p.z);
+      }
+      for (const index of cube.index.array) indices.push(offset+index);
+    }
+    const shape = new THREE.BufferGeometry();
+    shape.setAttribute("position", new THREE.Float32BufferAttribute(xyz, 3));
+    shape.setIndex(indices);
+    collision(shape, matrix.identity(), name);
+  }
+  // Travel goes from the high-Z end to the low-Z end for a positive run.
+  // Both the stairs and submerged ramps have flat bottoms and sloping tops.
+  function slope(x, z, width, run, bottom, start, end, finish, name) {
+    // Static physics treats BoxGeometry as a solid cuboid regardless of
+    // vertex edits. Use triangles so ragdolls see the same incline as players.
+    const shape = new THREE.BufferGeometry().copy(cube);
+    shape.scale(width, 1, Math.abs(run));
+    const vertices = shape.attributes.position;
+    for (let i = 0; i < vertices.count; i++) {
+      const top = vertices.getZ(i)*run > 0 ? start : end;
+      vertices.setY(i, vertices.getY(i) > 0 ? top : bottom);
+    }
+    shape.computeVertexNormals();
+    matrix.makeTranslation(x, 0, z);
+    if (finish) draw(shape, matrix, finish);
+    return collision(shape, matrix, name);
+  }
   function pipe(a, b, radius, finish, segments = 10, name) {
     const axis = new THREE.Vector3(...b).sub(new THREE.Vector3(...a));
     const length = axis.length();
@@ -240,24 +276,35 @@ export function createWorld({ THREE, scene }) {
   }
 
   function ground() {
-    // A shallow, open-ended raceway. The submerged bed is also a real floor,
-    // and the 22 cm step at each end is low enough to walk straight out.
+    // Centre a separate ramp panel on each navigation cell. This keeps the
+    // high end of the ramp out of the low end's standing-clearance bounds.
+    function canalRamp(z, direction) {
+      const edges = [0, .5, 1.5, 2.5, 3];
+      for (let i = 1; i < edges.length; i++) {
+        const a = edges[i-1], b = edges[i];
+        floorObjects.push(slope(0, z-direction*(a+b)/2, 6, direction*(b-a),
+          -.52, -.22*a/3, -.22*b/3, grate, "Canal ramp"));
+      }
+    }
     const slab = (x, z, w, d, y, finish, label) =>
       floorObjects.push(box(x, y-.15, z, w, .3, d, finish, label));
     for (const side of sides) {
       slab(14.5*side, 0, 23, 44, 0, asphalt, "Service road");
-      slab(0, 17.5*side, 6, 9, 0, asphalt, "Canal exit");
-      slab(0, 7.75*side, 6, 10.5, -.22, concrete, "Canal bed");
+      slab(0, 17.75*side, 6, 8.5, 0, asphalt, "Canal exit");
+      slab(0, 8*side, 6, 5, -.22, concrete, "Canal bed");
+      canalRamp(13.5*side, side);
+      canalRamp(2.5*side, -side);
       box(0, -.09, 7.75*side, 5.64, .03, 10.5, [white, mat.water, 4.8]);
-      box(0, .008, 13.28*side, 6, .016, .55, grate);
       box(0, .011, 13.65*side, 6, .022, .14, yellow);
       for (const bank of sides) {
         const x = 2.89*bank;
         box(x, .22, 7.75*side, .22, .88, 10.5, concrete, "Canal wall");
-        box(x, .69, 7.75*side, .26, .06, 10.5, navy);
         box(x, .46, 7.75*side, .24, .14, 10.46, hazard);
-        box(x, .98, 7.75*side, .085, .09, 10.5, yellow, "Canal handrail");
-        for (let i = 0; i <= 5; i++) box(x, .83, (2.58 + 2.07*i)*side, .09, .28, .09, yellow);
+        assembly("Canal handrail", [
+          [x, .69, 7.75*side, .26, .06, 10.5, navy],
+          [x, .98, 7.75*side, .085, .09, 10.5, yellow],
+          ...Array.from({ length: 6 }, (_, i) => [x, .83, (2.58 + 2.07*i)*side, .09, .28, .09, yellow])
+        ]);
         box(3.34*bank, .007, 7.75*side, .105, .014, 10.5, ivory);
         // The broken line follows the open route around both ends of the canal.
         for (let i = 0; i < 5; i++) box((4.7+1.9*i)*bank, .009, side*17.55, 1.04, .018, .12, yellow);
@@ -269,10 +316,12 @@ export function createWorld({ THREE, scene }) {
       box(4.7*side, .012, 0, 3.4, .024, 4.4, floor);
       box(side*26.35, 2.9, 0, .7, 5.8, 44, concrete, "Perimeter");
       box(0, 2.9, side*22.35, 53.4, 5.8, .7, concrete, "Perimeter");
-      box(0, 5.82, side*22.35, 53.6, .19, .92, navy);
-      box(side*26.35, 5.82, 0, .92, .19, 44, navy);
-      for (let i = -24; i <= 24; i += 6) box(i, 2.9, side*22, .35, 5.8, .28, silver);
-      for (let i = -18; i <= 18; i += 6) box(side*26, 2.9, i, .28, 5.8, .35, silver);
+      box(0, 5.82, side*22.35, 53.6, .19, .92, navy, "Perimeter cap");
+      box(side*26.35, 5.82, 0, .92, .19, 43.78, navy, "Perimeter cap");
+      for (let i = -24; i <= 24; i += 6) box(i, 2.9, side*22, .35, 5.8, .28, silver, "Perimeter pier");
+      for (let i = -18; i <= 18; i += 6) {
+        if (Math.abs(i) > (side < 0 ? 16 : 10)) box(side*26, 2.9, i, .28, 5.8, .35, silver, "Perimeter pier");
+      }
     }
   }
 
@@ -281,32 +330,22 @@ export function createWorld({ THREE, scene }) {
   function stair(side) {
     const x = -14*side, at = t => side*(14-9*t);
     const path = [new THREE.Vector3(x+.5, 0, side*14.5)];
+    // Begin and end the rise at the actual foot and crest. The first and
+    // last half-metre to the landing cells are horizontal.
+    for (let i = 0; i <= 9; i++) path.push(new THREE.Vector3(x+.5, deck*i/9, at(i/9)));
+    path.push(new THREE.Vector3(x+.5, deck, side*4.5));
+    stairs.push(path);
     for (let i = 0; i < 18; i++) {
       const t = (i+.5)/18, y = deck*t;
       box(x, y/2, at(t), 3.66, y, .5, i%2 ? steel : 0x94a4aa);
       box(x, y-.026, at(t)+side*.216, 3.65, .062, .079, yellow);
-      if (i%2 === 0) path.push(new THREE.Vector3(x+.5, deck*t, at(t)));
     }
-    path.push(new THREE.Vector3(x+.5, deck, side*4.5));
-    stairs.push(path);
-    function wedge(dx, width, extra, finish, label) {
-      const shape = new THREE.BoxGeometry(width, 1, 9);
-      const vertices = shape.attributes.position;
-      for (let i = 0; i < vertices.count; i++) {
-        const y = deck*(.5 - side*vertices.getZ(i)/9);
-        vertices.setY(i, vertices.getY(i) > 0 ? y+extra : -.02);
-      }
-      shape.computeVertexNormals();
-      matrix.makeTranslation(x+dx, 0, at(.5));
-      if (finish) draw(shape, matrix, finish);
-      collision(shape, matrix, label);
-    }
-    wedge(0, 3.66, 0, null, "Stair flight");
+    slope(x, at(.5), 3.66, 9*side, -.02, 0, deck, null, "Stair flight");
     // Close the small last riser on the underside of the landing.
     box(x, (deck-.4)/2, 4.99*side, 3.66, deck-.4, .02, navy, "Stair back");
     for (const edge of sides) {
       const dx = 1.91*edge;
-      wedge(dx, .18, .86, clad(blue), "Stair wall");
+      slope(x+dx, at(.5), .18, 9*side, -.02, .86, deck+.86, clad(blue), "Stair wall");
       const point = (t, h) => [x+dx, deck*t+h, at(t)];
       pipe(point(0, .93), point(1, .93), .088, yellow, 8, "Stair rail");
       pipe(point(0, .64), point(1, .64), .105, navy, 6);
@@ -328,6 +367,12 @@ export function createWorld({ THREE, scene }) {
   function bridge() {
     const slab = (x, w, d, name) =>
       floorObjects.push(box(x, deck-.2, 0, w, .4, d, floor, name));
+    function parapet(name, x, z, w, d, h, finish, alongZ = false) {
+      assembly(name, [
+        [x, deck+h/2, z, w, h, d, finish],
+        [x, deck+h+.0425, z, alongZ ? w+.03 : w, .085, alongZ ? d : d+.04, yellow]
+      ]);
+    }
     slab(-12, 8, 10, "Turbine gallery");
     slab(0, 16, 6, "Glass bridge");
     slab(13, 10, 10, "Pump gallery");
@@ -354,17 +399,13 @@ export function createWorld({ THREE, scene }) {
       const west = side === 1;
       const end = west ? -12 : 13;
       // Leave the full four-metre stair throat open at each landing.
-      box(end, deck+.55, -4.88*side, west ? 8 : 10, 1.1, .24, clad(blue), "Gallery wall");
-      box(end, deck+1.1425, -4.88*side, west ? 8 : 10, .085, .28, yellow);
-      box(-10*side, deck+.55, 4.88*side, 4, 1.1, .24, clad(blue), "Landing wall");
-      box(-10*side, deck+1.1425, 4.88*side, 4, .085, .28, yellow);
-      if (!west) box(17, deck+.55, -4.88, 2, 1.1, .24, clad(blue), "Landing wall");
-      box(8.12, deck+.55, side*3.88, .24, 1.1, 1.76, navy, "Pump overlook");
-      box(8.12, deck+1.1425, side*3.88, .27, .085, 1.76, yellow);
+      parapet("Gallery wall", end, -4.88*side, west ? 8 : 10, .24, 1.1, clad(blue));
+      parapet("Landing wall", -10*side, 4.88*side, 4, .24, 1.1, clad(blue));
+      if (!west) parapet("Landing wall", 17, -4.88, 2, .24, 1.1, clad(blue));
+      parapet("Pump overlook", 8.12, side*3.87, .24, 1.74, 1.1, navy, true);
       cabinet(-12.7*side, deck, -3.67*side, 2.7, 1.46, 1.81, west ? orange : teal);
     }
-    box(-15.88, deck+.53, .12, .24, 1.06, 9.76, navy, "Turbine overlook");
-    box(-15.88, deck+1.1025, .12, .27, .085, 9.76, yellow);
+    parapet("Turbine overlook", -15.88, .12, .24, 9.76, 1.06, navy, true);
     pane(0, 8.28, 0, 16, 5.8, "Glass roof", true);
     for (let i = -2; i <= 2; i++) {
       const x = i*3.98;
@@ -395,7 +436,7 @@ export function createWorld({ THREE, scene }) {
     }
     for (const end of sides) {
       drum(3.515*end, .15, 1.35, steel, "End bell");
-      drum(3.61*end, .08, 1.08, ink);
+      drum(3.61*end, .08, 1.08, ink, "Shaft collar");
       drum(3.68*end, .13, .78, orange, "Shaft cap");
       drum(3.77*end, .07, .52, navy);
       drum(3.81*end, .04, .3, silver);
@@ -404,7 +445,7 @@ export function createWorld({ THREE, scene }) {
         pipe([bx, by, z+3.59*end], [bx, by, z+3.66*end], .066, ivory, 6);
       }
       box(x+2.44*end, .42, z, .048, .27, 7.65, hazard);
-      pipe([x+1.85*end, 1, z-3], [x+1.85*end, 1, z+3], .12, orange, 8);
+      pipe([x+1.85*end, 1, z-3], [x+1.85*end, 1, z+3], .12, orange, 8, "Generator pipe");
     }
     box(x+1.67, 2.18, z, .23, .96, 2.74, navy, "Generator panel");
     sign(side > 0 ? 6 : 7, x+1.8, 2.18, z, 2.7, .87, quarter);
@@ -413,7 +454,7 @@ export function createWorld({ THREE, scene }) {
   function hall() {
     box(-25.9, 5.65, 0, .22, 11.3, 31.2, clad(silver), "Turbine hall wall");
     box(-25.75, 1.55, 0, .12, 3.1, 31.2, clad(blue), "Wall lining");
-    box(-25.66, 3.19, 0, .06, .18, 31.2, yellow);
+    box(-25.66, 3.19, 0, .06, .18, 31.2, yellow, "Wall trim");
     box(-17, .004, 0, 17.6, .008, 31.9, floor);
     box(-17, .013, 0, .15, .01, 31.2, yellow);
     box(-24.34, .013, 0, .15, .01, 31.2, yellow);
@@ -424,9 +465,13 @@ export function createWorld({ THREE, scene }) {
       box(-9, 5.5, z, 2, 11, .4, clad(ivory), "Hall end");
       box(-15, 7.9, z, 10, 6.2, .4, clad(ivory), "Hall lintel");
       box(-17, 8.82, z, 18.16, 3.04, .46, clad(blue));
+      // Keep the outside of each post clear of the lane along the facade.
+      const postZ = 15.73*side;
       for (const dx of [-20.16, -9.84]) {
-        box(dx, 2.4, z, .3, 4.8, .54, navy);
-        box(dx, .83, z, .34, 1.66, .58, hazard);
+        assembly("Hall door post", [
+          [dx, 2.4, postZ, .3, 4.8, .56, navy],
+          [dx, .83, postZ, .34, 1.66, .575, hazard]
+        ]);
       }
       box(-15, 4.97, z, 10.6, .35, .56, orange);
       sign(1, -15, 6.13, side*16.02, 7.5, 1.65, side > 0 ? 0 : Math.PI);
@@ -434,19 +479,23 @@ export function createWorld({ THREE, scene }) {
       sign(10, -23, 3.4, side*16.02, 3.5, 3.5, side > 0 ? 0 : Math.PI);
       // The canal facade has ground doors on both sides of the main crossing.
       for (const [dz, depth] of [[5.25, 4.5], [13.55, 4.1]]) {
-        box(-8.2, 4.25, dz*side, .43, 8.5, depth, clad(ivory), "Hall pier");
-        box(-8.2, 1.15, dz*side, .46, 2.3, depth-.06, clad(blue));
-        box(-8.2, 2.36, dz*side, .48, .12, depth-.06, orange);
+        assembly("Hall pier", [
+          [-8.2, 4.25, dz*side, .43, 8.5, depth, clad(ivory)],
+          [-8.2, 1.15, dz*side, .46, 2.3, depth-.06, clad(blue)],
+          [-8.2, 2.36, dz*side, .48, .12, depth-.06, orange]
+        ]);
         sign(10, -7.967, 5.63, dz*side, 3.03, 3.03, quarter);
       }
       box(-8.2, 6.35, 9.5*side, .4, 4.3, 4, clad(silver), "Side lintel");
-      box(-8.2, 4.34, 9.5*side, .57, .27, 4.5, orange);
+      box(-8.2, 4.34, 9.5*side, .57, .27, 4.5, orange, "Side door trim");
       for (const dz of [7.5, 11.5]) box(-8.2, 2.1, side*dz, .52, 4.2, .16, navy, "Door jamb");
       sign(1, -7.978, 5.22, 9.5*side, 3.8, .89, quarter);
       box(-15, .014, 15.36*side, 10, .012, .37, hazard);
       box(-8.45, .014, 9.5*side, .7, .012, 4, grate);
-      box(-15.7, 2.05, side*4.71, .56, 4.1, .56, navy, "Gallery column");
-      box(-15.7, .68, side*4.71, .6, 1.36, .6, hazard);
+      assembly("Gallery column", [
+        [-15.7, 2.05, side*4.71, .56, 4.1, .56, navy],
+        [-15.7, .68, side*4.71, .6, 1.36, .6, hazard]
+      ]);
       for (const x of [-24, -10]) box(x, 8.3, side*7.8, .52, .63, 15.6, orange, "Crane runway");
       // The roof has a true glazed strip between two opaque sections.
       box(-17+side*5.83, 11.19, 0, 6.56, .38, 32.32, clad(steel), "Hall roof");
@@ -485,14 +534,14 @@ export function createWorld({ THREE, scene }) {
 
   function pumpHouse() {
     box(22, 8.8, 0, 8.4, .4, 20.4, clad(steel), "Intake roof");
-    box(25.91, 4.3, 0, .18, 8.6, 20, clad(teal), "Intake lining");
+    box(25.91, 4.3, 0, .18, 8.6, 19.2, clad(teal), "Intake lining");
     box(22, .004, 0, 7.6, .008, 19.98, floor);
     box(18.2, 6.3, 0, .4, 4.6, 6, clad(ivory), "Intake lintel");
     sign(2, 17.97, 6.84, 0, 5.6, 1.31, -quarter);
     sign(9, 25.8, 3.38, 0, 4.4, 1.15, -quarter);
     for (const side of sides) {
       box(18.2, 4.3, side*6.3, .4, 8.6, 6.6, clad(teal), "Intake wall");
-      box(18.2, 1.24, side*6.3, .46, 2.48, 6.54, concrete);
+      box(18.2, 1.24, side*6.3, .46, 2.48, 6.54, concrete, "Intake wall lining");
       box(18.2, 2.57, side*6.3, .5, .16, 6.54, yellow);
       sign(11, 17.98, 6.37, 7.3*side, 3.55, 3.55, -quarter);
       box(19, 4.3, side*9.8, 2, 8.6, .4, clad(teal), "Intake end");
@@ -501,20 +550,22 @@ export function createWorld({ THREE, scene }) {
       box(22, 4.59, side*9.8, 4.43, .32, .56, hazard);
       sign(2, 22, 6.5, 10.025*side, 6.76, 1.56, side > 0 ? 0 : Math.PI);
       box(22, .013, side*9.33, 4.2, .016, .52, grate);
-      box(8.4, 2.05, side*4.6, .8, 4.1, .8, navy, "Pump column");
-      box(8.4, .61, side*4.6, .84, 1.22, .84, hazard);
+      assembly("Pump column", [
+        [8.4, 2.05, side*4.6, .8, 4.1, .8, navy],
+        [8.4, .61, side*4.6, .84, 1.22, .84, hazard]
+      ]);
       // Horizontal intake trunks, ribs and vertical returns along the rear wall.
       const y = 1.91+side*.67;
       pipe([25.25, y, -9.6], [25.25, y, 9.6], .45, side > 0 ? silver : orange, 12, "Intake pipe");
-      for (let z = -8; z <= 8; z += 4) pipe([25.25, y, z-.08], [25.25, y, z+.08], .53, navy);
+      for (let z = -8; z <= 8; z += 4) pipe([25.25, y, z-.08], [25.25, y, z+.08], .53, navy, 10, "Intake collar");
       const x = 20, z = 4.87*side;
       box(x, .34, z, 2.38, .68, 2.65, concrete, "Pump base");
       pipe([x, .68, z], [x, 3.12, z], 1.02, teal, 16, "Pump");
       pipe([x, 3.12, z], [x, 8.62, z], .51, silver, 12, "Pump riser");
-      for (const h of [1, 2.94]) pipe([x, h-.1, z], [x, h+.1, z], 1.087, yellow, 16);
+      for (const h of [1, 2.94]) pipe([x, h-.1, z], [x, h+.1, z], 1.087, yellow, 16, "Pump collar");
       // Two service cabinets divide the lower room without closing the crossing.
       cabinet(side > 0 ? 14.9 : 11.24, 0, 3.08*side, 2.41, 2.47, 1.7, side > 0 ? blue : orange);
-      box(13, 4.2, 5.02*side, 9.88, .38, .08, navy);
+      box(13, 4.28, 5.02*side, 9.88, .34, .08, navy);
     }
     sign(4, 17.939, 3.59, -7.28, 4.1, 1.05, -quarter);
     for (const [x, z] of WORLD_SETTINGS.rooms[1].lamps) {
@@ -525,11 +576,11 @@ export function createWorld({ THREE, scene }) {
   }
 
   function freight(x, z, color) {
-    box(x, 1.39, z, 6.1, 2.78, 2.7, clad(color), "Freight container");
+    box(x, 1.39, z, 6.1, 2.42, 2.7, clad(color), "Freight container");
+    for (const h of [.09, 2.69]) box(x, h, z, 6.16, .18, 2.78, color, "Container rim");
     for (const side of sides) {
       box(x, 1.39, z+side*1.365, 1.75, .82, .035, ivory, "Container placard");
       sign(0, x, 1.39, z+side*1.39, 1.69, .76, side > 0 ? 0 : Math.PI);
-      for (const h of [.095, 2.69]) box(x, h, z, 6.16, .18, 2.78, color);
       box(x+side*3.076, 1.39, z, .063, 2.37, 2.39, color, "Container doors");
       for (const k of [-1, -.21, .21, 1]) box(x+side*3.111, 1.39, z+k, .06, 2.46, .045, silver);
     }
@@ -537,10 +588,10 @@ export function createWorld({ THREE, scene }) {
 
   function yard() {
     // Offset loading bays and equipment leave a loop around the end doors.
-    freight(-6.4, -19.55, blue);
+    freight(-6.4, -18.55, blue);
     freight(15.3, 16.14, orange);
     freight(5.75, -15.44, orange);
-    freight(-20.7, 19.6, teal);
+    freight(-20.7, 18.55, teal);
     cabinet(-13.3, 0, -18.29, 3.22, 1.48, 2.14, teal);
     cabinet(7.4, 0, 10.92, 3.66, 1.89, 2.12, blue);
     cabinet(22.83, 0, -15.36, 3.58, 2.38, 2.08, teal);
@@ -549,15 +600,19 @@ export function createWorld({ THREE, scene }) {
       const x = side > 0 ? -8 : 14;
       for (const d of [-1, 1]) {
         const px = x + d*3.18;
-        box(px, 2.14, 21.87*side, .32, 4.28, .36, navy, "Loading bay");
-        box(px, .76, 21.64*side, .25, 1.52, .16, hazard);
+        assembly("Loading bay", [
+          [px, 2.14, 21.87*side, .32, 4.28, .36, navy],
+          [px, .76, 21.64*side, .25, 1.52, .16, hazard]
+        ]);
         box(px, 4.77, 21.82*side, .81, .21, .49, ink);
         box(px, 4.75, 21.55*side, .63, .12, .065, light);
       }
       box(x, 2.07, 21.88*side, 6.1, 4.14, .23, steel, "Loading door");
       for (let i = 1; i <= 15; i++) box(x, i*.26, 21.747*side, 6.08, .039, .045, navy);
-      box(x, 4.29, 21.79*side, 6.75, .31, .52, orange);
+      box(x, 4.29, 21.79*side, 6.75, .31, .52, orange, "Loading lintel");
+      box(x, 5.02, 21.91*side, 4.39, 1.08, .17, navy, "Dispatch sign");
       sign(5, x, 5.02, 21.81*side, 4.27, 1, side > 0 ? Math.PI : 0);
+      box(0, 3.28, 21.91*side, 5.55, 1.35, .17, navy, "Canal sign");
       sign(3, 0, 3.28, 21.81*side, 5.47, 1.27, side > 0 ? Math.PI : 0);
       // Yellow pipe rack above the service road. No low pipe crosses a doorway.
       for (const dz of [-.54, .54]) {
@@ -572,11 +627,13 @@ export function createWorld({ THREE, scene }) {
     }
     // Low transformer enclosure in the open service yard.
     box(11.6, .34, 8.34, 4.12, .68, 2.76, concrete, "Transformer plinth");
-    box(11.6, 1.71, 8.34, 3.7, 2.06, 2.35, steel, "Transformer");
+    const transformer = [[11.6, 1.71, 8.34, 3.7, 2.06, 2.35, steel]];
     for (const side of sides) {
-      for (let i = 0; i < 12; i++) box(9.99+i*.29, 1.75, 8.34+side*1.19, .085, 1.62, .13, navy);
+      for (let i = 0; i < 12; i++) transformer.push([9.99+i*.29, 1.75, 8.34+side*1.19, .085, 1.62, .13, navy]);
+      transformer.push([11.6, 1.8, 8.34+side*1.24, 2.18, .6, .05, navy]);
       sign(13, 11.6, 1.8, 8.34+side*1.27, 2.14, .56, side > 0 ? 0 : Math.PI);
     }
+    assembly("Transformer", transformer);
     for (const x of [10.45, 11.6, 12.75]) {
       pipe([x, 2.74, 8.34], [x, 3.56, 8.34], .14, navy, 10, "Insulator");
       for (let j = 0; j < 4; j++) pipe([x, 2.92+j*.15, 8.34], [x, 2.99+j*.15, 8.34], .225, 0xb47449);
@@ -617,7 +674,7 @@ export function createWorld({ THREE, scene }) {
     for (const side of sides) {
       for (const [x, h] of [[-20, 10.7], [-11, 7.44], [9, 8.65], [19, 12.55]]) {
         const z = side*27.24;
-        box(x, h/2, z, 9.6, h, 8.4, clad(x === 9 ? teal : silver));
+        box(x, h/2, z, 9, h, 8.4, clad(x === 9 ? teal : silver));
         box(x, h, z, 9.93, .36, 8.69, navy);
         box(x, h+.74, z, 5.6, 1.48, 3.8, clad(steel));
         for (let i = -2; i <= 2; i++) {
