@@ -1077,6 +1077,60 @@ export function createWorld({ THREE, scene }) {
     tiles.magFilter=THREE.NearestFilter;tiles.minFilter=THREE.NearestMipmapLinearFilter;
     tiles.wrapS=tiles.wrapT=THREE.RepeatWrapping;tiles.generateMipmaps=true;tiles.needsUpdate=true;
     const heights=sunHeight(),contact=contactField();
+    // Static and animated surfaces sample the same sunlight, room boundaries
+    // and lamp falloff. The height texture stays owned by the map material.
+    const lightField=`
+        uniform sampler2D heights;
+        uniform vec3 sun;
+        float sunlit(vec3 p) {
+          vec2 uv=(p.xz-p.y*sun.xz)/88.+.5;
+          if(any(lessThan(uv,vec2(.001)))||any(greaterThan(uv,vec2(.999))))return 1.;
+          vec2 q=uv*vec2(textureSize(heights,0))-.5;
+          ivec2 k=ivec2(floor(q));
+          vec4 d=vec4(texelFetch(heights,k,0).r,texelFetch(heights,k+ivec2(1,0),0).r,
+                      texelFetch(heights,k+ivec2(0,1),0).r,texelFetch(heights,k+ivec2(1,1),0).r);
+          vec4 lit=step(d,vec4((p.y+.079)/17.0));
+          vec2 f=fract(q);
+          return mix(mix(lit.x,lit.y,f.x),mix(lit.z,lit.w,f.x),f.y);
+        }
+        vec2 lampResponse(vec3 p,vec3 n,vec2 lamp) {
+          vec2 d=(vec2(abs(p.x),p.z)-lamp)/3.65;
+          vec3 inward=normalize(vec3(lamp.x*sign(p.x),3.62,lamp.y)-p+vec3(.0001));
+          return vec2(1./(1.+dot(d,d)),dot(n,inward)*.116);
+        }
+        vec2 lampPair(vec3 p,vec3 n,float x,vec2 centers,float divider) {
+          float t=smoothstep(divider-.6,divider+.6,p.z);
+          vec2 response=vec2(0.);
+          if(t<1.)response+=(1.-t)*lampResponse(p,n,vec2(x,centers.x));
+          if(t>0.)response+=t*lampResponse(p,n,vec2(x,centers.y));
+          return response;
+        }
+        vec3 skyFill(vec3 n) {
+          return vec3(.678,.747,.813)+vec3(.067,.068,.071)*n.y;
+        }
+        vec3 mansionAmbient(vec3 p,vec3 n,vec3 ambient,bool moving) {
+          float indoor=(1.-smoothstep(6.76,7.35,abs(p.x)))*(1.-smoothstep(9.92,10.7,abs(p.z+4.)));
+          float wing=smoothstep(6.65,7.25,abs(p.x))*(1.-smoothstep(16.7,17.25,abs(p.x)))*
+                     (1.-smoothstep(11.27,11.9,abs(p.z+.5)));
+          float room=min(1.,indoor+wing)*(1.-smoothstep(4.5+indoor*2.94,5.02+indoor*2.94,p.y));
+          if(room<=0.)return ambient;
+          const vec2 hallLamps=vec2(-11.,-.5),wingLamps=vec2(-7.2,4.6);
+          vec2 light=vec2(0.);
+          if(moving) {
+            // Blend light contributions across doorways without moving the lamps.
+            float side=smoothstep(6.4,7.6,abs(p.x));
+            if(side<1.)light+=(1.-side)*lampPair(p,n,0.,hallLamps,-7.);
+            if(side>0.)light+=side*lampPair(p,n,12.,wingLamps,-2.);
+          } else {
+            vec2 lamp=wing>.55?vec2(12.,p.z<-2.?wingLamps.x:wingLamps.y)
+                               :vec2(0.,p.z<-7.?hallLamps.x:hallLamps.y);
+            light=lampResponse(p,n,lamp);
+          }
+          ambient=mix(ambient,vec3(.64,.592,.537)+vec3(.341,.304,.229)*light.x,room);
+          float edge=1.-smoothstep(.0,.67,min(abs(abs(p.x)-6.8),abs(p.z+6.8)));
+          ambient+=room*(vec3(.92,.83,.66)*light.y-vec3(.058)*edge);
+          return ambient;
+        }`;
     const material=new THREE.ShaderMaterial({
       name:"Aurelia masonry and foliage",side:THREE.DoubleSide,lights:true,
       uniforms:{...THREE.UniformsUtils.clone(THREE.UniformsLib.lights),
@@ -1098,8 +1152,9 @@ export function createWorld({ THREE, scene }) {
         #include <common>
         #include <lights_pars_begin>
         uniform sampler2DArray tiles;
-        uniform sampler2D heights,contact;
-        uniform vec3 sun,haze;
+        uniform sampler2D contact;
+        uniform vec3 haze;
+        ${lightField}
         varying vec3 vTint,vPos,vNormal,vTile;
         varying vec3 vLightPosition,vLightNormal;
 
@@ -1126,21 +1181,6 @@ export function createWorld({ THREE, scene }) {
           #pragma unroll_loop_end
           return sum;
         }
-        float sunlit(vec3 p) {
-          vec2 uv=(p.xz-p.y*sun.xz)/88.+.5;
-          if(any(lessThan(uv,vec2(.001)))||any(greaterThan(uv,vec2(.999))))return 1.;
-          vec2 q=uv*vec2(textureSize(heights,0))-.5;
-          ivec2 k=ivec2(floor(q));
-          vec4 d=vec4(texelFetch(heights,k,0).r,texelFetch(heights,k+ivec2(1,0),0).r,
-                      texelFetch(heights,k+ivec2(0,1),0).r,texelFetch(heights,k+ivec2(1,1),0).r);
-          vec4 lit=step(d,vec4((p.y+.079)/17.0));
-          vec2 f=fract(q);
-          return mix(mix(lit.x,lit.y,f.x),mix(lit.z,lit.w,f.x),f.y);
-        }
-        float poolLight(vec2 pt,vec2 lamp,float radius) {
-          vec2 d=(pt-lamp)/radius;
-          return 1.0/(1.0+dot(d,d));
-        }
         void main() {
           vec3 n=gl_FrontFacing?vNormal:-vNormal;
           vec3 p=vPos;
@@ -1148,20 +1188,9 @@ export function createWorld({ THREE, scene }) {
           vec3 base=vTint*texel;
           float sunAmount=sunlit(p+.062*n)*max(dot(n,normalize(sun)),0.);
           float groundAO=texture2D(contact,p.xz/72.+.5).r;
-          float indoor=(1.-smoothstep(6.76,7.35,abs(p.x)))*(1.-smoothstep(9.92,10.7,abs(p.z+4.)));
-          float wing=smoothstep(6.65,7.25,abs(p.x))*(1.-smoothstep(16.7,17.25,abs(p.x)))*
-                     (1.-smoothstep(11.27,11.9,abs(p.z+.5)));
-          float room=min(1.,indoor+wing)*(1.-smoothstep(4.5+indoor*2.94,5.02+indoor*2.94,p.y));
           float falloff=1.-smoothstep(.0,1.38,max(0.,p.y));
           float ao=1.-groundAO*falloff*(.25+.24*max(0.,n.y));
-          vec3 ambient=vec3(.678,.747,.813)+vec3(.067,.068,.071)*n.y;
-          vec2 lamp=vec2(wing>.55?12.:0.,wing>.55?(p.z<-2.?-7.2:4.6):(p.z<-7.?-11.:-.5));
-          float glow=poolLight(vec2(abs(p.x),p.z),lamp,3.65);
-          ambient=mix(ambient,vec3(.64,.592,.537)+vec3(.341,.304,.229)*glow,room);
-          vec3 inward=normalize(vec3(lamp.x*sign(p.x),3.62,lamp.y)-p+vec3(.0001));
-          float relief=dot(n,inward)*.116;
-          float edge=1.-smoothstep(.0,.67,min(abs(abs(p.x)-6.8),abs(p.z+6.8)));
-          ambient+=room*(vec3(.92,.83,.66)*relief-vec3(.058)*edge);
+          vec3 ambient=mansionAmbient(p,n,skyFill(n),false);
           vec3 lit=ambient+vec3(.461,.388,.279)*sunAmount;
           vec3 rgb=base*lit*ao;
           if(vTile.z<-.5)rgb=base*1.14;
@@ -1189,6 +1218,34 @@ export function createWorld({ THREE, scene }) {
       const mesh=new THREE.Mesh(geometry,material);mesh.name="Villa "+key;map.add(mesh);
     }
     chunks.clear();layers.length=0;
+
+    // vViewPosition already includes skinning. Reconstruct the surface in
+    // world space for either camera, including limbs crossing a doorway.
+    return function modelShader(shader) {
+      shader.uniforms.heights=material.uniforms.heights;
+      shader.uniforms.sun=material.uniforms.sun;
+      shader.fragmentShader=shader.fragmentShader
+        .replace("#include <lights_pars_begin>",`
+          #include <lights_pars_begin>
+          ${lightField}
+          #if NUM_DIR_LIGHTS > 0
+            void mansionSun(DirectionalLight source,out IncidentLight result,float visibility) {
+              getDirectionalLightInfo(source,result);
+              result.color*=visibility;
+            }
+          #endif`)
+        .replace("#include <lights_fragment_begin>",`
+          vec3 worldPoint=cameraPosition-(vec4(vViewPosition,0.)*viewMatrix).xyz;
+          vec3 worldNormal=inverseTransformDirection(normal,viewMatrix);
+          float sunlight=sunlit(worldPoint+.062*worldNormal);
+          #define getDirectionalLightInfo(L,I) mansionSun(L,I,sunlight)
+          #include <lights_fragment_begin>
+          #undef getDirectionalLightInfo
+          // Convert the map's display-space fill ratio to linear irradiance.
+          // Direct point and spot contributions stay in the standard shader.
+          vec3 outside=skyFill(worldNormal);
+          irradiance*=pow(mansionAmbient(worldPoint,worldNormal,outside,true)/outside,vec3(2.2));`);
+    };
   }
   function sky() {
     scene.background=new THREE.Color(0xf7e7c8);scene.fog=new THREE.Fog(0xd9e3db,25,116);
@@ -1257,9 +1314,10 @@ export function createWorld({ THREE, scene }) {
   }
 
   sky();ground();house();interiors();court();westArcade();pergola();rearCourt();boundary();
-  bake();scene.add(map);map.updateMatrixWorld(true);
+  const modelShader=bake();
+  scene.add(map);map.updateMatrixWorld(true);
   const world={
-    map,spawn,colliders,floorObjects,navigation:navigation(),lighting:WORLD_SETTINGS.lighting,isLoaded:true,
+    map,spawn,colliders,floorObjects,navigation:navigation(),lighting:{...WORLD_SETTINGS.lighting,modelShader},isLoaded:true,
     resetPlayer(player){player.reset({position:spawn.clone(),yaw:WORLD_SETTINGS.spawnYaw});}
   };
   world.ready=Promise.resolve(world);

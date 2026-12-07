@@ -33,6 +33,7 @@ export async function createGame(hooks, config) {
   const weapon = createWeaponSystem({ THREE, weaponScene: weaponRoot, worldScene: scene, weaponCamera,
     handsAsset: assets.hands, weaponSlots: assets.weaponSlots, onDeployStart: () => sounds.playDeploy(),
     onReloadStart: () => sounds.playReload(), onShootSecondaryStart: () => sounds.playReload() });
+  weapon.rig.addEventListener("childadded", ({ child }) => applyViewLighting(child));
   const weapons = Object.fromEntries(assets.weaponSlots.map(s => [s.id, { ...s.asset.behavior }]));
   const projectiles = createProjectiles({ THREE, scene, weaponSlots: assets.weaponSlots });
   const muzzleEffects = createWorldMuzzleFlashes({ THREE, scene, capacity: rules.maxPlayers - 1 });
@@ -92,7 +93,25 @@ export async function createGame(hooks, config) {
   weapon.switchSlot(rules.defaultWeaponSlot); ready = true;
   frame = requestAnimationFrame(animate);
 
+  // Hands can survive a map change. The rig also receives fresh material
+  // clones when a new model is equipped, independently of map loading.
+  function applyViewLighting(root, mapChanged = false) {
+    const hook = world.lighting?.modelShader;
+    if (!hook && !mapChanged) return;
+    const shader = hook || THREE.Material.prototype.onBeforeCompile;
+    root.traverse(object => {
+      if (!object.isMesh) return;
+      for (const material of [].concat(object.material)) {
+        if (!material.isMeshStandardMaterial || material.onBeforeCompile === shader) continue;
+        // Release cached programs and their references to the previous map's textures.
+        if (mapChanged) material.dispose();
+        material.onBeforeCompile = shader;
+        material.needsUpdate = true;
+      }
+    });
+  }
   function lights() {
+    applyViewLighting(weapon.rig, true);
     for (const { source, copy } of lightPairs) { source.removeFromParent(); copy.removeFromParent(); copy.target?.removeFromParent(); source.dispose?.(); }
     lightPairs.length = 0;
     const l = world.lighting || {};

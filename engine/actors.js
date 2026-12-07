@@ -51,6 +51,7 @@ export async function createMatchActors({ scene, world, asset, weaponSlots, move
       const own = material => {
         if (!copies.has(material)) {
           const copy = material.clone();
+          if (copy.isMeshStandardMaterial && world.lighting?.modelShader) copy.onBeforeCompile = world.lighting.modelShader;
           copies.set(material, copy);
         }
         return copies.get(material);
