@@ -1,3 +1,5 @@
+import { installEnvironment } from "./environment.js";
+
 // CS_MILITIA — procedural rocky compound, built for the supplied multiplayer world API.
 // Layout (x east / z south, ground y=0, original 96-unit footprint):
 // Zone                 Center x,z     Size w,d    Floor   Role
@@ -14,11 +16,23 @@
 // No environment downloads, renderer changes, or new gameplay/navigation rules.
 export const WORLD_SETTINGS = {
   seed: 19990914, spawn: [4, 1.75, 35], spawnYaw: 0,
-  sky: { top: 0x739dbd, mid: 0xb6cbd5, horizon: 0xe4dfcd, fogColor: 0xc4c7b3, fogNear: 70, fogFar: 185 },
+  sky: {
+    name: "Mountain afternoon", top: 0x4f88b9, mid: 0x98bfd9, horizon: 0xf3e6ca,
+    fogColor: 0xc4c7b3, fogNear: 70, fogFar: 185,
+    cover: 0.53, stretch: 1.12, glow: 0.9, disc: 0.88
+  },
   lighting: {
-    hemisphereSky: 0xd8e7f1, hemisphereGround: 0x777151, hemisphereIntensity: 1.65,
-    sunColor: 0xffe5b1, sunIntensity: 2.35, sunPosition: [-35, 52, 28]
-  }
+    hemisphereSky: 0xd4e7f6, hemisphereGround: 0xb2aa8c, hemisphereIntensity: 2.17,
+    sunColor: 0xffe5b1, sunIntensity: 2.53, sunPosition: [-35, 52, 28]
+  },
+  rooms: [
+    { bounds: [-6, -14, 24, 20, 3.3], color: 0xffedcf, intensity: 1.66 },
+    { bounds: [15, -14, 18, 20, 4.2], color: 0xe9f0e4, intensity: 1.52,
+      lamps: [[11, -11], [20, -11]], radius: 5.5, glow: 0.18 },
+    { bounds: [-39, -1, 9.5, 66.5, 4], color: 0xd5ebdc, intensity: 1.25,
+      lamps: [-30, -20, -10, 0, 10, 20, 30].map(z => [-39, z]), radius: 4.8 },
+    { bounds: [31, -31, 9, 9, 3.25], color: 0xffeed5, intensity: 1.32, feather: 1.2 }
+  ]
 };
 
 export function createWorld({ THREE, scene }) {
@@ -63,13 +77,14 @@ export function createWorld({ THREE, scene }) {
   const world = {
     map: root, colliders, floorObjects,
     isLoaded: false, spawn: new THREE.Vector3(...WORLD_SETTINGS.spawn),
-    lighting: WORLD_SETTINGS.lighting, ready: null, navigation: null,
+    lighting: null, ready: null, navigation: null,
     resetPlayer
   };
-  createSky(); createGround(); createBoundary(); createHouse(); createGarage();
+  createGround(); createBoundary(); createHouse(); createGarage();
   createSewer(); createYardCover();
   createArchitectureDetail(); createInteriorDetail(); createCompoundProps(); createLandscape();
   flushBatches(); root.updateMatrixWorld(true);
+  world.lighting = installEnvironment(THREE, scene, root, WORLD_SETTINGS);
   world.navigation = createNavigation();
   world.isLoaded = true; world.ready = Promise.resolve(world);
   return world;
@@ -554,11 +569,6 @@ export function createWorld({ THREE, scene }) {
         instance(rockGeo,k%2?mat.leaf:mat.leafLight,px,.38,pz,.5+random()*.7,.38+random()*.28,.5+random()*.6,0,random()*5,0,false);
       }
     }
-    // A few broad, distant cloud clusters. Opaque geometry avoids sprite overdraw.
-    const cloudMat=new THREE.MeshBasicMaterial({color:0xe7e9de,fog:true});
-    for(const [x,y,z,s] of [[-71,58,-92,1],[20,64,-118,1.2],[105,59,-50,.8],[-100,68,65,.9],[42,63,111,1]]) {
-      for(let k=0;k<4;k++) instance(rockGeo,cloudMat,x+(k-1.5)*9*s,y+(k%2)*2*s,z,12*s,3.2*s,5*s,0,.2*k,0,false);
-    }
   }
   function deadOak(x,z) {
     collider(x,2.7,z,.8,5.4,.8,0,"Old oak trunk");
@@ -607,25 +617,6 @@ export function createWorld({ THREE, scene }) {
     geometry.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));geometry.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));geometry.computeVertexNormals();
     const material=standard(0xffffff,{map:textures.stone,vertexColors:true,side:THREE.DoubleSide,flatShading:true});
     const mesh=new THREE.Mesh(geometry,material);mesh.name="Stratified canyon wall";mesh.receiveShadow=true;root.add(mesh);
-  }
-  function createSky() {
-    const settings = WORLD_SETTINGS.sky;
-    scene.background = new THREE.Color(settings.fogColor); scene.fog = new THREE.Fog(settings.fogColor, settings.fogNear, settings.fogFar);
-    const geometry = new THREE.SphereGeometry(220, 24, 16), colors = [];
-    const top = new THREE.Color(settings.top), mid = new THREE.Color(settings.mid), horizon = new THREE.Color(settings.horizon), color = new THREE.Color();
-    const pos = geometry.attributes.position;
-    for (let i = 0; i < pos.count; i++) {
-      const t = Math.max(0, pos.getY(i) / 220);
-      color.copy(t < 0.2 ? horizon : mid).lerp(t < 0.2 ? mid : top, t < 0.2 ? t / 0.2 : (t - 0.2) / 0.8);
-      colors.push(color.r, color.g, color.b);
-    }
-    geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
-    const dome = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, depthWrite: false, fog: false }));
-    dome.name = "Militia late-afternoon sky"; dome.renderOrder = -1000; scene.add(dome);
-    const sun = new THREE.Mesh(new THREE.SphereGeometry(2.5, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffedc7, fog: false }));
-    // Host-owned directional light and visible disk share the same direction.
-    sun.position.set(...WORLD_SETTINGS.lighting.sunPosition).normalize().multiplyScalar(180);
-    scene.add(sun);
   }
 
   function blocked(x, z, margin = 0.55) {
