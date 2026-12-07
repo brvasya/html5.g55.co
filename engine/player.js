@@ -371,7 +371,11 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     if (groundY !== null) {
       const nextGroundCameraY = groundY + config.playerHeight;
 
-      if (baseCameraY <= nextGroundCameraY && verticalVelocity <= 0) {
+      // Keep contact on a descent within the same tolerance as the pre-move
+      // ground check. A jump or a real drop must still leave the ground.
+      const stepDown = grounded && !inputState.jumped &&
+        oldBaseCameraY - nextGroundCameraY <= MOVE_TUNING.groundSnapDistance;
+      if ((baseCameraY <= nextGroundCameraY || stepDown) && verticalVelocity <= 0) {
         baseCameraY = nextGroundCameraY;
         verticalVelocity = 0;
         canJump = true;
