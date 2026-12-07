@@ -1078,23 +1078,54 @@ export function createWorld({ THREE, scene }) {
     tiles.wrapS=tiles.wrapT=THREE.RepeatWrapping;tiles.generateMipmaps=true;tiles.needsUpdate=true;
     const heights=sunHeight(),contact=contactField();
     const material=new THREE.ShaderMaterial({
-      name:"Aurelia masonry and foliage",side:THREE.DoubleSide,
-      uniforms:{tiles:{value:tiles},heights:{value:heights},contact:{value:contact},
+      name:"Aurelia masonry and foliage",side:THREE.DoubleSide,lights:true,
+      uniforms:{...THREE.UniformsUtils.clone(THREE.UniformsLib.lights),
+        tiles:{value:tiles},heights:{value:heights},contact:{value:contact},
         sun:{value:new THREE.Vector3(sx,1,sz)}, haze:{value:scene.fog.color}},
       vertexShader:`
         attribute vec3 tint;
         attribute vec3 surface;
         varying vec3 vTint,vPos,vNormal,vTile;
+        varying vec3 vLightPosition,vLightNormal;
         void main() {
           vTint=tint; vTile=surface; vNormal=normal; vPos=position;
+          vLightPosition=(modelViewMatrix*vec4(position,1.)).xyz;
+          vLightNormal=normalMatrix*normal;
           gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
         }`,
       fragmentShader:`
         precision highp sampler2DArray;
+        #include <common>
+        #include <lights_pars_begin>
         uniform sampler2DArray tiles;
         uniform sampler2D heights,contact;
         uniform vec3 sun,haze;
         varying vec3 vTint,vPos,vNormal,vTile;
+        varying vec3 vLightPosition,vLightNormal;
+
+        // Sun and ambient are already baked. Three.js supplies local lights in
+        // view space. Skip inactive lights in the engine's persistent pool.
+        vec3 localIrradiance(vec3 normalVS) {
+          vec3 sum=vec3(0.);
+          IncidentLight light;
+          #pragma unroll_loop_start
+          for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) {
+            if (max3(pointLights[i].color)>0.) {
+              getPointLightInfo(pointLights[i],vLightPosition,light);
+              sum+=light.color*saturate(dot(normalVS,light.direction));
+            }
+          }
+          #pragma unroll_loop_end
+          #pragma unroll_loop_start
+          for ( int i = 0; i < NUM_SPOT_LIGHTS; i ++ ) {
+            if (max3(spotLights[i].color)>0.) {
+              getSpotLightInfo(spotLights[i],vLightPosition,light);
+              sum+=light.color*saturate(dot(normalVS,light.direction));
+            }
+          }
+          #pragma unroll_loop_end
+          return sum;
+        }
         float sunlit(vec3 p) {
           vec2 uv=(p.xz-p.y*sun.xz)/88.+.5;
           if(any(lessThan(uv,vec2(.001)))||any(greaterThan(uv,vec2(.999))))return 1.;
@@ -1137,6 +1168,10 @@ export function createWorld({ THREE, scene }) {
           float dist=length(cameraPosition-p);
           float mist=smoothstep(20.,125.,dist);
           vec3 linearColor=pow(max(rgb,vec3(0.)),vec3(2.2));
+          if(vTile.z>=0.) {
+            vec3 direct=localIrradiance(gl_FrontFacing?vLightNormal:-vLightNormal);
+            if(max3(direct)>0.)linearColor+=BRDF_Lambert(pow(base,vec3(2.2)))*direct;
+          }
           gl_FragColor=vec4(mix(linearColor,haze,mist*.94),1.);
           #include <colorspace_fragment>
         }`
