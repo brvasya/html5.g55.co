@@ -2,6 +2,7 @@ import { importEngine } from "./importEngine.js";
 import { RULES } from "./config.js";
 import { playerEyeHeight } from "./playerStance.js";
 import { createSkinnedBounds } from "./skinnedBounds.js";
+import { createContactShadows } from "./contactShadows.js";
 
 const { createBodygroupSchema, normalizeAppearance, sameAppearance } = await importEngine("bodygroups.js");
 
@@ -40,6 +41,7 @@ export async function createMatchActors({ scene, world, asset, weaponSlots, move
   const defaultSlot = worldWeapons.has(rules.defaultWeaponSlot) ? rules.defaultWeaponSlot : weaponSlots[0].id;
   const appearanceSchema = { ...characterModels[0].schema, models: characterModels.map(entry => entry.schema) };
   const modelsById = new Map(characterModels.map(entry => [entry.schema.model, entry]));
+  const shadows = createContactShadows({ scene });
 
   // Geometry/textures stay shared, while each body and equipped weapon owns
   // its materials and cloned skeletons for independent cleanup.
@@ -174,12 +176,15 @@ export async function createMatchActors({ scene, world, asset, weaponSlots, move
     // Keep falling bodies active during the intermission.
     physics.update(delta);
     for (const a of visuals.values()) if (a.root.visible) a.bounds.update();
+    shadows.update(visuals.keys());
   }
 
   function clear() {
     [...visuals.keys()].forEach(disposeRoot); deadLives.clear();
+    shadows.clear();
   }
-  return { sync, update, clear, dispose() { clear(); physics.dispose(); },
+  return { sync, update, clear, setMap: shadows.setMap,
+    dispose() { clear(); shadows.dispose(); physics.dispose(); },
     ragdolls: { onDeath: pose, trace: physics.trace, hit: physics.hit, explode: physics.explode },
     getMuzzlePosition(shot, target) {
       const a = actors.get(shot.actor);

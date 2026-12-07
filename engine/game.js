@@ -155,6 +155,7 @@ export async function createGame(hooks, config) {
     if (world.mapId !== id) await world.selectMap(id);
     scene.updateMatrixWorld(true);
     bulletHoles.setMap(world.map);
+    actors.setMap(world.map);
     arena = createPlayerSpawns({ THREE, navigation: world.navigation, floorObjects: world.floorObjects,
       colliders: world.colliders, spawn: world.spawn, playerHeight: rules.playerHeight });
     lights(); world.resetPlayer(player);
