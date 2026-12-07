@@ -1,3 +1,5 @@
+import { installEnvironment } from "./environment.js";
+
 // de_train — procedural, ground-route adaptation of classic Counter-Strike Train.
 // Shared FFA spawning uses this map's walkable grid and cover queries.
 // Layout (X east, -Z north; floor Y=0; original 96-unit map / 1.75 eye height):
@@ -12,11 +14,26 @@
 // offices, ladders, water tower and roof structures are architectural scenery.
 export const WORLD_SETTINGS = {
   seed: 19991105, spawn: [38, 1.75, 4], spawnYaw: Math.PI * 0.35,
-  sky: { top: 0x657f93, mid: 0xa8b7be, horizon: 0xd3cbb8, fogColor: 0xb0b8b8, fogNear: 72, fogFar: 195 },
+  sky: {
+    name: "Freight yard cloud bank", top: 0x54728b, mid: 0x9aafbf, horizon: 0xead4b5,
+    fogColor: 0xb0b8b8, fogNear: 72, fogFar: 195,
+    cover: 0.58, stretch: 0.54, glow: 0.82, disc: 0.56
+  },
   lighting: {
-    hemisphereSky: 0xd6e3eb, hemisphereGround: 0xb5b3a6, hemisphereIntensity: 2.05,
-    sunColor: 0xffe4bb, sunIntensity: 1.85, sunPosition: [-34, 52, -25]
-  }
+    hemisphereSky: 0xd2e4f3, hemisphereGround: 0xb2b0a5, hemisphereIntensity: 2.1,
+    sunColor: 0xffe1b3, sunIntensity: 2.18, sunPosition: [-34, 52, -25]
+  },
+  rooms: [
+    // Warm suspended lamps in the depot, cooler fill in the five connecting passages.
+    { bounds: [15.9, 30.4, 59.8, 30.8, 10.2], color: 0xffebcd, intensity: 1.58,
+      lamps: [-6, 10, 27, 41].flatMap(x => [[x, 19], [x, 41]]), radius: 7.5, glow: 0.26 },
+    ...[[-17, 8, 5.2], [2.5, 7, 4.6], [24, 8, 5.2]].map(([z, depth, ceiling]) => ({
+      bounds: [-23, z, 18, depth, ceiling], color: 0xf2f1e3, intensity: 1.34,
+      lamps: [[-23, z]], radius: 5.5
+    })),
+    { bounds: [8, 11.5, 16, 7, 5], color: 0xeee5d9, intensity: 1.4 },
+    { bounds: [40, 11.5, 12, 7, 5.6], color: 0xe2eff8, intensity: 1.32 }
+  ]
 };
 
 export function createWorld({ THREE, scene }) {
@@ -66,13 +83,14 @@ export function createWorld({ THREE, scene }) {
   const world = {
     map: root, colliders, floorObjects,
     isLoaded: false, spawn: new THREE.Vector3(...WORLD_SETTINGS.spawn),
-    lighting: WORLD_SETTINGS.lighting, ready: null, navigation: null,
+    lighting: null, ready: null, navigation: null,
     resetPlayer
   };
 
-  createSky(); createGround(); createArchitecture(); createDepot();
+  createGround(); createArchitecture(); createDepot();
   createRailYards(); createLandmarks(); createCover(); createDetails(); createBackdrop();
   flushBatches(); root.updateMatrixWorld(true);
+  world.lighting = installEnvironment(THREE, scene, root, WORLD_SETTINGS);
   world.navigation = createNavigation();
   world.isLoaded = true; world.ready = Promise.resolve(world);
   return world;
@@ -566,23 +584,6 @@ export function createWorld({ THREE, scene }) {
       box(x, 36, 59, 12, 0.3, 0.3, mat.metal, false, '', false);
       for (const dx of [-4.8,-2.4,0,2.4,4.8]) box(x + dx, 35.8, 59, 1.15, 0.9, 0.55, mat.trim, false, '', false);
     }
-  }
-  function createSky() {
-    const s = WORLD_SETTINGS.sky; scene.background = new THREE.Color(s.fogColor); scene.fog = new THREE.Fog(s.fogColor, s.fogNear, s.fogFar);
-    const geometry = new THREE.SphereGeometry(450, 24, 16), colors = [], color = new THREE.Color();
-    const top = new THREE.Color(s.top), mid = new THREE.Color(s.mid), horizon = new THREE.Color(s.horizon);
-    const position = geometry.attributes.position;
-    for (let i = 0; i < position.count; i++) {
-      const t = Math.max(0, position.getY(i) / 450);
-      color.copy(t < 0.25 ? horizon : mid).lerp(t < 0.25 ? mid : top, t < 0.25 ? t / 0.25 : (t - 0.25) / 0.75); colors.push(color.r, color.g, color.b);
-    }
-    geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-    const dome = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, depthWrite: false, fog: false }));
-    dome.name = 'Train industrial sky'; dome.renderOrder = -1000; scene.add(dome);
-    // One definition controls both the visible sun and the engine-owned sunlight.
-    const sun = new THREE.Mesh(new THREE.SphereGeometry(4, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffedc9, fog: false }));
-    sun.position.set(...WORLD_SETTINGS.lighting.sunPosition).normalize().multiplyScalar(360);
-    scene.add(sun);
   }
   function blocked(x, z, margin = 0.55) {
     if (Math.abs(x) > 46.2 - margin || Math.abs(z) > 46.2 - margin) return true;
