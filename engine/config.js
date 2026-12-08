@@ -10,6 +10,7 @@ export const RULES = Object.freeze({
 export const validWeaponSlot = (slot, rules = RULES) => Number.isInteger(slot) && rules.weaponSlots.includes(slot);
 
 export const PLAYER_DEFAULTS = Object.freeze({ gravity: 25, jumpPower: 10,
+  playerSpeed: 8, walkMultiplier: 0.5,
   groundAcceleration: 55, airAcceleration: 12, friction: 14, airFriction: .4, stopSpeed: 1.2,
   crouchMultiplier: .34, crouchTransitionSeconds: .16,
   mouseSensitivity: .0022, touchSensitivity: .006 });
