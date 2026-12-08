@@ -280,20 +280,20 @@ export function createWorld({ THREE, scene }) {
       box(26.01*s,.16,6,.15,.32,34,navy);
       // Upper clerestory follows the full length of the high hall.
       box(s*18,5.47,6,16.4,.34,34.6,porcelain,"Wing roof");
-      box(s*10,6.94,6,.23,2.82,34,steel,"Clerestory");
+      box(s*10,7.02,6,.23,3,34,steel,"Clerestory");
       box(s*7.7,8.65,6,4.8,.3,34.6,porcelain,"Hall roof");
       for (let i=0; i<9; i++) {
         const bay = 34/9, z = -11+(i+.5)*bay;
         box(s*9.85,6.97,z,.12,2.23,bay-.22,0x79a4ba);
       }
-      box(s*9.77,5.85,6,.26,.12,34,white);
+      box(s*9.77,5.85,6,.26,.12,33.94,white);
       for (const [start,end] of [[-11,-9],[-5,4],[8,16],[20,23]]) {
         const x = s*10, z = (start+end)/2, d = end-start;
         box(x,2.65,z,.48,5.3,d,stone,"Concourse partition");
         box(x,.18,z,.54,.36,d-.02,navy);
         box(x,3.97,z,.53,.19,d-.02,s<0 ? teal : gold);
         if (d >= 8) {
-          poster(x-s*.32,z,s*z<0 ? "peak" : "coast",-s);
+          poster(x-s*.31,z>0 ? 10.05 : z,s*z<0 ? "peak" : "coast",-s);
           box(x+s*.26,2.02,z,.07,3.22,d-.4,s<0 ? oak : blue);
         }
       }
@@ -308,8 +308,8 @@ export function createWorld({ THREE, scene }) {
       for (const z of [-7,6,18]) box(s*11.85,.007,z,9.6,.014,.105,s<0 ? teal : gold);
     }
     glazing(0,8.61,6,10.6,34,true);
-    for (const x of [-5.32,-2.66,0,2.66,5.32]) box(x,8.57,6,.11,.2,34.6,steel);
-    for (let z=-11; z<=23; z+=2) box(0,8.57,z,10.64,.12,.074,steel);
+    for (const x of [-5.32,-2.66,0,2.66,5.32]) box(x,8.57,6,.11,.2,34.46,steel);
+    for (let z=-11; z<=23; z+=2) box(0,8.57,z,10.64,.18,.074,steel);
     // Exposed V braces, open webs and warm timber soffits.
     for (const z of [-10.8,-3,6,15,22.8]) {
       box(0,8.27,z,20,.38,.34,white);
@@ -347,20 +347,20 @@ export function createWorld({ THREE, scene }) {
     glazing(0,6.89,-11,20,3.22);
     for (let x=-10; x<=10; x+=2.5) box(x,6.9,-11,.12,3.25,.2,silver);
     box(0,5.27,-11,52.4,.34,.46,navy,"Gate fascia");
-    box(0,5.52,-11.97,52.4,.24,2.4,porcelain,"Apron canopy");
+    box(0,5.52,-12,52.4,.24,2.34,porcelain,"Apron canopy");
     box(0,5.5,-13.2,52.4,.32,.16,gold);
     for (const x of [-19,-5.5,5.5,19]) {
       box(x,4.46,-11,4,1.46,.35,navy,"Gate lintel");
       sign(Math.abs(x)===19 ? "apron" : "gate",x,4.44,-10.81,3.6,.9);
       sign("airport",x,4.44,-11.19,3.6,.9,turn);
-      for (const s of sides) box(x+s*1.98,1.86,-11,.16,3.72,.44,gold,"Door post");
+      for (const s of sides) box(x+s*1.98,1.87,-11,.16,3.74,.44,gold,"Door post");
       box(x,.012,-11,3.8,.024,.42,steel);
     }
     for (const x of [-18,-5.5,5.5,18]) {
       box(x,1.74,22.92,5.45,3.48,.18,navy,"Entrance doors");
       for (const s of sides) {
         box(x+s*1.31,1.76,22.8,2.51,3.22,.09,0x53879e);
-        box(x+s*1.31,1.28,22.73,2.51,.14,.06,silver);
+        box(x+s*1.31,1.28,22.73,2.47,.14,.06,silver);
         box(x+s*.21,1.37,22.65,.065,.83,.12,ink);
       }
       sign("airport",x,4.2,22.985,4,1,turn);
@@ -398,9 +398,11 @@ export function createWorld({ THREE, scene }) {
     }
   }
   function planter(x,z) {
-    box(x,.36,z,1.36,.72,1.36,porcelain,"Planter");
+    box(x,.36,z,1.36,.72,1.36,porcelain);
     box(x,.73,z,1.41,.11,1.41,steel);
-    box(x,.79,z,1.26,.035,1.26,0x523729);
+    box(x,.79,z,1.26,.036,1.26,0x523729);
+    solid(x,.404,z,1.41,.808,1.41,"Planter");
+    solid(x,1.43,z,.18,1.28,.18,"Palm trunk");
     tube([x,.78,z],[x,2.07,z],.093,0x8c653d);
     // Creased, tapering palm fronds share the plain scenery batch.
     for (let i=0; i<16; i++) {
@@ -421,7 +423,7 @@ export function createWorld({ THREE, scene }) {
     }
   }
   function monitor(x,y,z) {
-    box(x,y+.16,z,.09,.32,.12,ink);
+    box(x,y+.16,z,.09,.32,.09,ink);
     box(x,y+.43,z,.67,.42,.12,black,"Desk display");
     box(x,y+.43,z-.065,.58,.33,.02,blue);
     for (let i=0; i<3; i++) box(x-.03,y+.52-i*.078,z-.08,.4,.024,.01,silver);
@@ -430,21 +432,21 @@ export function createWorld({ THREE, scene }) {
     // Double-sided timetable on a spine, visible from both ends of the hall.
     box(0,.92,5.7,2.02,1.84,1.15,oak,"Information pillar");
     box(0,3.06,5.7,5.85,2.66,.55,ink,"Departure board");
-    box(0,4.45,5.7,5.9,.12,.6,gold);
+    box(0,4.45,5.7,5.9,.12,.6,gold,"Departure board trim");
     for (const s of sides) {
       sign("flights",0,3.06,5.7+s*.284,5.68,2.48,s===1 ? 0 : turn);
       box(0,.55,5.7+s*1.04,4.35,1.1,1.04,teal,"Information desk");
-      box(0,1.12,5.7+s*1.04,4.51,.12,1.13,porcelain);
+      box(0,1.12,5.7+s*1.04,4.51,.12,1.13,porcelain,"Information counter");
       sign("info",0,.61,5.7+s*1.57,2.5,.62,s===1 ? 0 : turn);
       const x = s*5.5;
       box(x,.57,12.7,4.75,1.14,1.12,oak,"Check-in island");
-      box(x,1.17,12.7,4.9,.12,1.24,navy);
-      box(x,.58,13.30,4.53,.53,.06,s<0 ? teal : blue);
+      box(x,1.17,12.7,4.9,.12,1.24,navy,"Check-in counter");
+      box(x,.58,13.28,4.53,.53,.06,s<0 ? teal : blue);
       for (const dx of [-1.4,1.4]) monitor(x+dx,1.23,12.6);
       box(x,.69,13.58,1.03,1.38,1.36,steel,"Baggage scale");
-      box(x,1.39,13.69,.94,.06,1.16,black);
+      box(x,1.39,13.69,.94,.06,1.16,black,"Scale platform");
       suitcase(x,1.42,13.77,s<0 ? coral : teal,.62);
-      hanging(s<0 ? "A" : "B","check",x,3.47,12.6,3.8,8.43);
+      hanging(s<0 ? "A" : "B","check",x,4.4,13,3.8,8.58);
       suitcase(x+s*2.8,0,13.17,s<0 ? blue : gold);
       suitcase(x+s*2.8,0,12.54,s<0 ? gold : coral,.97);
       seats(x,-3.1,5,1,blue);
@@ -457,9 +459,9 @@ export function createWorld({ THREE, scene }) {
         box(s*8.39,1.42,1.34+side*.815,.83,.59,.03,0x79c6d6);
         box(s*8.39,.92,1.34+side*.82,.51,.095,.04,black);
       }
-      box(s*8.39,2.25,1.34,1.1,.1,1.68,gold);
+      box(s*8.39,2.25,1.34,1.1,.1,1.68,gold,"Kiosk top");
     }
-    hanging("boarding","check",0,4.24,-7,5.2,8.5);
+    hanging("boarding","check",0,4.24,-7,5.2,8.58);
     // One clock with a face on either side, above the flight board.
     tube([0,5.46,5.51],[0,5.46,5.89],.89,ink,36);
     tube([0,5.46,5.5],[0,5.46,5.9],.79,porcelain,36);
@@ -485,28 +487,29 @@ export function createWorld({ THREE, scene }) {
         box(-24.05,y,6+s*4,.52,.09,2.9,ink);
         for (let i=-3; i<=3; i++) {
           const z = 6+s*4+i*.36;
-          tube([-24.04,y+.05,z],[-24.04,y+.32,z],.11,i%2 ? teal : porcelain);
+          tube([-24.04,y+.043,z],[-24.04,y+.32,z],.11,i%2 ? teal : porcelain);
         }
       }
     }
     box(-21.06,.57,6,1.47,1.14,9.12,oak,"Coffee bar");
-    box(-21.06,1.16,6,1.62,.12,9.27,ink);
+    box(-21.06,1.16,6,1.62,.12,9.27,ink,"Bar top");
     box(-21.06,1.52,4.3,.85,.62,1.41,silver,"Espresso machine");
     for (const z of [4,4.6]) {
       box(-20.62,1.54,z,.04,.4,.41,ink);
       tube([-20.48,1.22,z],[-20.48,1.38,z],.09,porcelain);
     }
-    box(-21.06,3.65,6,.19,1.3,5.24,0x54372b,"Coffee sign");
-    sign("coffee",-20.95,3.65,6,5.12,1.22,half);
-    for (const z of [2.36,4.5,7.5,9.64]) {
-      tube([-21.06,3.74,z],[-21.06,5.3,z],.03,black);
-      tube([-21.06,2.73,z],[-21.06,3.05,z],.24,0x993f25,12);
-      tube([-21.06,2.71,z],[-21.06,2.74,z],.21,light,12);
-      if (z<3 || z>9) tube([-21.06,3.04,z],[-21.06,3.76,z],.03,black);
+    box(-21.06,4.48,6,.19,1.3,5.24,0x54372b,"Coffee sign");
+    sign("coffee",-20.95,4.48,6,5.12,1.22,half);
+    for (const z of [4.5,7.5]) tube([-21.06,5.12,z],[-21.06,5.3,z],.03,black);
+    for (const z of [2.36,9.64]) {
+      tube([-21.06,3.65,z],[-21.06,5.3,z],.03,black);
+      tube([-21.06,3.34,z],[-21.06,3.66,z],.24,0x993f25,12);
+      tube([-21.06,3.32,z],[-21.06,3.35,z],.21,light,12);
+      solid(-21.06,3.49,z,.44,.34,.44,"Pendant light");
     }
     for (const z of [1,11.4]) {
       box(-15.12,.39,z,2.5,.78,1.11,oak,"Café table");
-      box(-15.12,.8,z,2.6,.1,1.21,porcelain);
+      box(-15.12,.8,z,2.6,.1,1.21,porcelain,"Tabletop");
       for (const s of sides) seats(-15.12,z+s*1.08,3,-s,teal);
     }
     for (const z of [-4.7,-3.8]) seats(-19,z,6,z<-4 ? -1 : 1,teal);
@@ -520,7 +523,7 @@ export function createWorld({ THREE, scene }) {
       box(-25.13,3.25,z,1.34,.14,6.56,oak,"Shop canopy");
     }
     box(-16.36,1.13,17.43,4.24,2.26,2.02,teal,"Market kiosk");
-    box(-16.36,2.33,17.43,4.58,.19,2.32,oak);
+    box(-16.36,2.33,17.43,4.58,.19,2.32,oak,"Market kiosk roof");
     for (const s of sides) {
       sign("shop",-16.36,1.89,17.43+s*1.02,2.88,.72,s<0 ? turn : 0);
       box(-16.36,.95,17.43+s*1.035,3.98,.91,.06,ink);
@@ -536,18 +539,20 @@ export function createWorld({ THREE, scene }) {
     // The belts face across the through route to the service shutters.
     for (const [z,side] of [[-1.6,1],[12.16,-1]]) {
       const x = 15.86;
-      box(x,.36,z,6.6,.72,2.79,steel,"Baggage carousel");
+      // One collider for the whole stack, up to the top of the slats.
+      solid(x,.425,z,6.76,.85,2.9,"Baggage carousel");
+      box(x,.36,z,6.6,.72,2.79,steel);
       box(x,.73,z,6.76,.13,2.9,silver);
       box(x,.809,z,6.57,.05,2.73,black);
-      for (let i=-13; i<=13; i++) box(x+i*.24,.84,z,.22,.017,2.65,0x343e49);
+      for (let i=-13; i<=13; i++) box(x+i*.24,.84,z,.22,.02,2.65,0x343e49);
       box(x,1,z,4.63,.32,.81,steel,"Belt divider");
-      box(x,1.19,z,4.7,.09,.93,gold);
+      box(x,1.19,z,4.7,.09,.93,gold,"Belt divider cap");
       for (const s of sides) {
         box(x,.45,z+s*1.402,6.36,.115,.03,gold);
-        suitcase(x+s*2.78,.855,z+s*side*.41,s>0 ? coral : blue);
-        suitcase(x+s*.66,.855,z-s*side*.91,s<0 ? teal : gold,.58);
+        suitcase(x+s*2.78,.85,z+s*side*.41,s>0 ? coral : blue);
+        suitcase(x+s*.66,.85,z-s*side*.91,s<0 ? teal : gold,.58);
       }
-      hanging(side>0 ? "belt1" : "belt2","claim",x,3.51,z,3.96,5.3);
+      hanging(side>0 ? "belt1" : "belt2","claim",x,3.86,z,3.96,5.3);
     }
     for (const z of [-4.4,6.3,16.5]) {
       box(25.74,2.36,z,.54,4.72,6.68,blue,"Service bay");
@@ -559,17 +564,17 @@ export function createWorld({ THREE, scene }) {
       box(21.03,2.65,z,.4,5.3,7.66,stone,"Service corridor");
       box(21.03,1.44,z,.46,.36,7.67,gold);
       box(21.03,.16,z,.46,.32,7.65,navy);
-      poster(20.74,z,z<0 ? "coast" : "peak",-1);
+      poster(20.76,z,z<0 ? "coast" : "peak",-1);
     }
     for (const z of [-7.65,4.7,18.5]) {
-      box(23.5,.006,z,4.96,.012,.18,gold);
+      box(23.5,.006,z,4.96,.012,.16,gold);
       hanging("service","service",23.45,3.24,z,3.2,5.3);
     }
     box(16.16,1.25,5.62,2.8,2.5,2.1,navy,"Baggage office");
-    box(16.16,2.55,5.62,3.18,.18,2.4,gold);
+    box(16.16,2.55,5.62,3.18,.18,2.4,gold,"Baggage office roof");
     for (const s of sides) {
       box(16.16,1.53,5.62+s*1.056,2.48,.97,.03,0x5687a2);
-      box(16.16,1.53,5.62+s*1.08,.096,.97,.04,silver);
+      box(16.16,1.53,5.62+s*1.08,.096,1.01,.04,silver);
       sign("bags",16.16,.64,5.62+s*1.066,2.13,.54,s<0 ? turn : 0);
       sign("info",16.16+s*1.41,1.7,5.62,1.84,.46,s*half);
     }
@@ -585,7 +590,7 @@ export function createWorld({ THREE, scene }) {
     glazing(0,2.94,-23,52,4.2);
     for (let x=-26; x<=26; x+=4) box(x,2.94,-23,.11,4.28,.14,steel);
     box(0,5.06,-23,52,.11,.14,steel);
-    box(0,.8,-22.98,52,.14,.1,gold);
+    box(0,.8,-22.97,52,.14,.1,gold);
     box(0,.01,-21.81,52,.02,.14,white);
     box(0,.008,-13.8,52,.016,.2,gold);
     for (let i=-8; i<=8; i++) box(i*3,.007,-18,1.64,.014,.13,porcelain);
@@ -608,11 +613,11 @@ export function createWorld({ THREE, scene }) {
           tube([x+dx,.35,z+face*.8],[x+dx,.35,z+face*1.09],.35,black,12);
           tube([x+dx,.35,z+face*1.09],[x+dx,.35,z+face*1.11],.19,silver,12);
         }
-        for (const dx of [-2.2,2.2]) box(x+dx,1.46,z+face*1.06,.13,1.79,.07,steel);
+        for (const dx of [-2.2,2.2]) box(x+dx,1.4,z+face*1.05,.13,1.71,.07,steel);
       }
       // Narrow power cabinets also break up the long glass façade.
       box(s*22.93,.91,-15.86,2.36,1.82,2.16,metal,"Ground power unit");
-      box(s*22.93,1.86,-15.86,2.46,.12,2.28,navy);
+      box(s*22.93,1.86,-15.86,2.46,.12,2.28,navy,"Power unit lid");
       box(s*22.93,1.31,-15.86,2.39,.26,2.21,gold);
     }
     // Open cart with colour-coded cases and a small electric tractor.
@@ -629,7 +634,7 @@ export function createWorld({ THREE, scene }) {
     box(2.56,.65,-17.43,3.29,.8,1.87,gold,"Apron tractor");
     box(2.25,1.55,-17.43,1.8,1.04,1.69,navy,"Tractor cab");
     box(2.25,1.59,-17.43,1.82,.81,1.72,0x6198b6);
-    box(2.25,2.12,-17.43,1.98,.16,1.87,gold);
+    box(2.25,2.12,-17.43,1.98,.16,1.87,gold,"Tractor roof");
     box(4.2,.56,-17.43,.17,.27,1.96,black);
     for (const s of sides) {
       box(4.22,.85,-17.43+s*.66,.07,.18,.31,porcelain);
@@ -676,11 +681,11 @@ export function createWorld({ THREE, scene }) {
       box(-1.89,3.13,ez,2.35,1.1,.49,steel);
       tube([-4.36,1.95,ez],[-.39,1.95,ez],1.24,livery,24);
       tube([-4.62,1.95,ez],[-4.34,1.95,ez],1.26,silver,24);
-      tube([-4.64,1.95,ez],[-4.63,1.95,ez],1.06,ink,24);
+      tube([-4.64,1.95,ez],[-4.61,1.95,ez],1.06,ink,24);
       tube([-4.8,1.95,ez],[-4.64,1.95,ez],.28,steel,12);
       tube([-.39,1.95,ez],[.38,1.95,ez],.81,steel,16);
       for (const [dx,dz,r] of [[-14,.26,.44],[2,3.4,.61],[3.3,3.4,.61]]) {
-        tube([dx,r,dz*s],[dx,3.06,dz*s],.12,steel);
+        tube([dx,r,dz*s],[dx,3.42,dz*s],.12,steel);
         tube([dx,r,dz*s-.22],[dx,r,dz*s+.22],r,black,12);
         tube([dx,r,dz*s-.24],[dx,r,dz*s+.24],r*.45,silver,12);
       }
@@ -688,7 +693,7 @@ export function createWorld({ THREE, scene }) {
     placement = null;
   }
   function airfield() {
-    box(0,-.37,-69,206,.7,92,pavement);
+    box(0,-.35,-69,206,.7,92,pavement);
     for (let i=-9; i<=9; i++) box(i*9,0,-56,5,.024,.38,white);
     for (const x of [-21,-2,18]) box(x,0,-38,.22,.024,29,gold);
     jet(1,-42,.26,1,teal);

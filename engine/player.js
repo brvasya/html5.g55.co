@@ -359,14 +359,14 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
 
     const oldBaseCameraY = baseCameraY;
 
+    // Probe at the new X/Z before a long frame can drop the ray below a ledge.
+    groundY = getGroundY();
     verticalVelocity -= config.gravity * delta;
     baseCameraY += verticalVelocity * delta;
 
     if (verticalVelocity > 0 && hitsCeiling(oldBaseCameraY, baseCameraY)) {
       verticalVelocity = 0;
     }
-
-    groundY = getGroundY();
 
     if (groundY !== null) {
       const nextGroundCameraY = groundY + config.playerHeight;
@@ -482,7 +482,8 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     // A thin slab can fall between the horizontal wall rays. Its underside
     // must also clear the player's whole head before moving beneath it.
     if (ceilingY(feet + .05, feet + height + headClearance - .005) !== null) return true;
-    const rayHeights = [feet + .35, feet + height * .5, feet + height + headClearance - .02];
+    // A rising jump cannot step up. Keep the feet clear until they pass the edge.
+    const rayHeights = [feet + (verticalVelocity > 0 ? .01 : .35), feet + height * .5, feet + height + headClearance - .02];
 
     for (const y of rayHeights) {
       wallRayOrigin.set(oldPosition.x, y, oldPosition.z);
