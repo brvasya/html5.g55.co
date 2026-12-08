@@ -29,7 +29,7 @@ export const GAME_CONFIG = {
   player: { playerSpeed: 8, walkMultiplier: 0.5 },
   sounds: { footsteps: "./assets/sounds/footsteps.ogg", jump: "./assets/sounds/jump.ogg", death: "./assets/sounds/death.ogg", hit: "./assets/sounds/damage.ogg", deploy: "./assets/sounds/deploy.ogg", reload: "./assets/sounds/reload.ogg", explosion: "./assets/sounds/explosion.ogg" },
   maps: {
-    defaultId: "map_office",
+    defaultId: "map_sunwell",
     items: [
       { id: "map_office", name: "Office", load: () => import("./assets/maps/map_office.js") },
       { id: "map_assault", name: "Assault", load: () => import("./assets/maps/map_assault.js") },
