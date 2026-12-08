@@ -37,7 +37,7 @@ export async function createGame(hooks, config) {
   const weapons = Object.fromEntries(assets.weaponSlots.map(s => [s.id, { ...s.asset.behavior }]));
   const projectiles = createProjectiles({ THREE, scene, weaponSlots: assets.weaponSlots });
   const muzzleEffects = createWorldMuzzleFlashes({ THREE, scene, capacity: rules.maxPlayers - 1 });
-  const impacts = createImpactParticles({ THREE, scene });
+  const impacts = createImpactParticles({ THREE, scene, camera });
   const bulletHoles = createBulletHoles({ THREE, scene });
   const seenExplosions = new Set();
   let projectileRound = null;
@@ -335,8 +335,8 @@ export async function createGame(hooks, config) {
     }
   }
   function showImpact(impact) {
+    if (impact.type === "surface") impact = bulletHoles.spawn(impact) ?? impact;
     impacts.showImpact(impact);
-    if (impact.type === "surface") bulletHoles.spawn(impact);
   }
   function clearShotEffects() {
     impacts.clear();

@@ -59,6 +59,7 @@ export function createBulletHoles({ THREE, scene }) {
   const probe = new THREE.Mesh(geometry, material), raycaster = new THREE.Raycaster();
   const contact = new THREE.Vector3(), normal = new THREE.Vector3(), forward = new THREE.Vector3(0, 0, 1);
   const normalMatrix = new THREE.Matrix3(), transform = new THREE.Object3D();
+  const sample = new THREE.Color(), faceTint = new THREE.Color();
 
   function setMap(root) {
     if (root === map) return;
@@ -80,9 +81,24 @@ export function createBulletHoles({ THREE, scene }) {
           matrix.premultiply(mesh.matrixWorld);
         }
         const bounds = mesh.geometry.boundingBox.clone().applyMatrix4(matrix).expandByScalar(PROJECTION_DEPTH);
-        surfaces.push({ mesh, matrix, bounds });
+        surfaces.push({ mesh, matrix, bounds, index: i });
       }
     });
+  }
+
+  // Read the visible face's tint without accessing texture pixels or casting another ray.
+  function surfaceColor({ mesh, index }, face) {
+    const material = Array.isArray(mesh.material) ? mesh.material[face.materialIndex] : mesh.material;
+    const color = material.color?.clone() ?? new THREE.Color();
+    const vertices = mesh.geometry.attributes.color;
+    if (material.vertexColors && vertices) {
+      faceTint.fromBufferAttribute(vertices, face.a);
+      faceTint.add(sample.fromBufferAttribute(vertices, face.b));
+      faceTint.add(sample.fromBufferAttribute(vertices, face.c));
+      color.multiply(faceTint.multiplyScalar(1 / 3));
+    }
+    if (mesh.instanceColor) color.multiply(sample.fromBufferAttribute(mesh.instanceColor, index));
+    return color;
   }
 
   function spawn(impact) {
@@ -91,8 +107,9 @@ export function createBulletHoles({ THREE, scene }) {
     raycaster.ray.origin.copy(contact).addScaledVector(normal, PROJECTION_DEPTH);
     raycaster.ray.direction.copy(normal).negate();
     raycaster.far = PROJECTION_DEPTH * 2;
-    let closest = null, hitMatrix;
-    for (const { mesh, matrix, bounds } of surfaces) {
+    let closest = null, hitSurface;
+    for (const surface of surfaces) {
+      const { mesh, matrix, bounds } = surface;
       if (!bounds.containsPoint(contact)) continue;
       probe.geometry = mesh.geometry;
       probe.material = mesh.material;
@@ -103,13 +120,13 @@ export function createBulletHoles({ THREE, scene }) {
         if (closest && hit.distance >= closest.distance) continue;
         if (Array.isArray(mesh.material) && !mesh.material[hit.face.materialIndex].visible) continue;
         closest = hit;
-        hitMatrix = matrix;
+        hitSurface = surface;
         raycaster.far = hit.distance;
       }
     }
     if (!closest) return;
 
-    normal.copy(closest.face.normal).applyNormalMatrix(normalMatrix.getNormalMatrix(hitMatrix));
+    normal.copy(closest.face.normal).applyNormalMatrix(normalMatrix.getNormalMatrix(hitSurface.matrix));
     if (normal.dot(raycaster.ray.direction) > 0) normal.negate();
     transform.position.copy(closest.point).addScaledVector(normal, 0.006);
     transform.quaternion.setFromUnitVectors(forward, normal);
@@ -124,6 +141,9 @@ export function createBulletHoles({ THREE, scene }) {
     colors.needsUpdate = true;
     life[next] = LIFETIME;
     next = (next + 1) % MAX_HOLES;
+
+    // Particles use the same contact, without the decal's anti-flicker offset.
+    return { type: "surface", point: closest.point.toArray(), normal: normal.toArray(), color: surfaceColor(hitSurface, closest.face) };
   }
 
   function update(delta) {
