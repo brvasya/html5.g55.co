@@ -39,7 +39,8 @@ export const GAME_CONFIG = {
       { id: "map_train", name: "Train", load: () => import("./assets/maps/map_train.js") },
       { id: "map_mansion", name: "Mansion", load: () => import("./assets/maps/map_mansion.js") },
       { id: "map_sunwell", name: "Sunwell", load: () => import("./assets/maps/map_sunwell.js") },
-      { id: "map_isotope", name: "Isotope", load: () => import("./assets/maps/map_isotope.js") }
+      { id: "map_isotope", name: "Isotope", load: () => import("./assets/maps/map_isotope.js") },
+      { id: "map_terminal", name: "Terminal", load: () => import("./assets/maps/map_terminal.js") }
     ]
   },
   assets: GAME_ASSETS
