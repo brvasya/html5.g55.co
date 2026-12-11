@@ -19090,6 +19090,669 @@
           "publication_reported": false
         }
       }
+    },
+    "doodoo-love": {
+      "name": "DooDoo.Love",
+      "website_url": "https://doodoo.love/",
+      "known_domains": [
+        "doodoo.love"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "2026-12-11-hourly21-doodoo-love",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "2026-12-11-hourly21-doodoo-love",
+              "source_section": "hourly-2026-12-11T21:00Z",
+              "original_publisher_label": "DooDoo.Love",
+              "status_label": "Asset and distribution attestations",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Intake accepts an HTML5 URL but requires documented commercial embedding and permission evidence for game assets and promotional screenshots. No proposal sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://doodoo.love/submit-game",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://doodoo.love/submit-game"
+      ]
+    },
+    "wordle-espanol": {
+      "name": "Wordle Español",
+      "website_url": "https://wordleespanol.es/",
+      "known_domains": [
+        "wordleespanol.es"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "2026-12-11-hourly21-wordle-espanol",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "2026-12-11-hourly21-wordle-espanol",
+              "source_section": "hourly-2026-12-11T21:00Z",
+              "original_publisher_label": "Wordle Español",
+              "status_label": "Embed route; editorial fit unverified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Publisher documents self-hosted HTTPS embeds, a Spanish description, and specified cover and screenshot sizes. Terms and genre fit are not established; no contact.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://wordleespanol.es/desarrolladores/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://wordleespanol.es/desarrolladores/"
+      ]
+    },
+    "poki67": {
+      "name": "Poki67",
+      "website_url": "https://poki67.com/",
+      "known_domains": [
+        "poki67.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "2026-12-11-hourly21-poki67",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "2026-12-11-hourly21-poki67",
+              "source_section": "hourly-2026-12-11T21:00Z",
+              "original_publisher_label": "Poki67",
+              "status_label": "Hosting rights out of scope",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Public submission terms include permission to host the game, beyond the official self-hosted URL mandate. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://poki67.com/es/pages/submit-a-game",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://poki67.com/es/pages/submit-a-game"
+      ]
+    },
+    "geometry-dash-co": {
+      "name": "Geometry Dash (dashgeometry.com.co)",
+      "website_url": "https://dashgeometry.com.co/",
+      "known_domains": [
+        "dashgeometry.com.co"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "2026-12-11-hourly21-geometry-dash-co",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "2026-12-11-hourly21-geometry-dash-co",
+              "source_section": "hourly-2026-12-11T21:00Z",
+              "original_publisher_label": "Geometry Dash (dashgeometry.com.co)",
+              "status_label": "Email intake; no outreach",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Browser game portal with a shooting category. The developer page requests an access link by email and says revenue details are discussed later. Exact self-hosted terms are not established.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://dashgeometry.com.co/game-developers/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://dashgeometry.com.co/game-developers/"
+      ]
+    },
+    "plinkplay": {
+      "name": "PlinkPlay",
+      "website_url": "https://www.plinkplay.co/",
+      "known_domains": [
+        "plinkplay.co"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "2026-12-11-hourly21-plinkplay",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "2026-12-11-hourly21-plinkplay",
+              "source_section": "hourly-2026-12-11T21:00Z",
+              "original_publisher_label": "PlinkPlay",
+              "status_label": "Build or store listing review",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Developer intake requests a supported build or store listing plus cover and short gameplay clip. No eligible self-hosted-only intake established.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.plinkplay.co/portal",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://www.plinkplay.co/portal"
+      ]
+    },
+    "atmosphere-games": {
+      "name": "ATmosphere Games",
+      "website_url": "https://atmosphere.games/",
+      "known_domains": [
+        "atmosphere.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "2026-12-11-hourly21-atmosphere-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "2026-12-11-hourly21-atmosphere-games",
+              "source_section": "hourly-2026-12-11T21:00Z",
+              "original_publisher_label": "ATmosphere Games",
+              "status_label": "AT Protocol account required",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Directory publishing writes an AT Protocol game record to the submitter’s data server and requires an AT identity, not ordinary Google sign-up. No account or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://atmosphere.games/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://atmosphere.games/submit"
+      ]
+    },
+    "daily-ai-games": {
+      "name": "Daily AI Games",
+      "website_url": "https://www.dailyaigames.com/",
+      "known_domains": [
+        "dailyaigames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "2026-12-11-hourly21-daily-ai-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "2026-12-11-hourly21-daily-ai-games",
+              "source_section": "hourly-2026-12-11T21:00Z",
+              "original_publisher_label": "Daily AI Games",
+              "status_label": "General-audience and asset rules",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Free playable URL intake requires suitability for a general audience, authorized materials, and a self-contained browser page. Fit was not confirmed for this game. Nothing sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.dailyaigames.com/submit/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://www.dailyaigames.com/submit/"
+      ]
+    },
+    "tiny-ai-games": {
+      "name": "Tiny AI Games",
+      "website_url": "https://tinyaigames.com/",
+      "known_domains": [
+        "tinyaigames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "2026-12-11-hourly21-tiny-ai-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "2026-12-11-hourly21-tiny-ai-games",
+              "source_section": "hourly-2026-12-11T21:00Z",
+              "original_publisher_label": "Tiny AI Games",
+              "status_label": "AI authorship criterion",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Accepts creator-hosted links, but the editor requires AI to have written most of the game and applies a general-audience standard. AI assistance alone does not establish eligibility. Nothing sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://tinyaigames.com/submit/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://tinyaigames.com/submit/"
+      ]
+    },
+    "qs-play": {
+      "name": "QS Play",
+      "website_url": "https://docs.quartsoft.com/",
+      "known_domains": [
+        "docs.quartsoft.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "2026-12-11-hourly21-qs-play",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "2026-12-11-hourly21-qs-play",
+              "source_section": "hourly-2026-12-11T21:00Z",
+              "original_publisher_label": "QS Play",
+              "status_label": "Mandatory SDK integration",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Developer requirements make the QS Play SDK mandatory, including for account-free games. No game changes or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://docs.quartsoft.com/requirements/technical",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://docs.quartsoft.com/requirements/technical"
+      ]
+    },
+    "indie-games-show": {
+      "name": "Indie Games Show",
+      "website_url": "https://indiegamesshow.com/",
+      "known_domains": [
+        "indiegamesshow.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "2026-12-11-hourly21-indie-games-show",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "2026-12-11-hourly21-indie-games-show",
+              "source_section": "hourly-2026-12-11T21:00Z",
+              "original_publisher_label": "Indie Games Show",
+              "status_label": "Password registration required",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Free link-out listings with cover URLs, browser platform support to verify, and developer age-rating declaration. Registration form requires a developer account with email and password; no Google option verified. Nothing sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://indiegamesshow.com/tr/developer/guide",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://indiegamesshow.com/tr/developer/guide"
+      ]
+    },
+    "gamefools": {
+      "name": "GameFools",
+      "website_url": "https://www.gamefools.com/",
+      "known_domains": [
+        "gamefools.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "2026-12-11-hourly21-gamefools",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "2026-12-11-hourly21-gamefools",
+              "source_section": "hourly-2026-12-11T21:00Z",
+              "original_publisher_label": "GameFools",
+              "status_label": "Ad-free casual catalog; verification required",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Online games intake requests ad-free casual browser games and requires a typed image verification code. No unverified claim or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.gamefools.com/publish.php",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://www.gamefools.com/publish.php"
+      ]
+    },
+    "loopedin-games": {
+      "name": "LoopedInGames",
+      "website_url": "https://www.loopedin.games/",
+      "known_domains": [
+        "loopedin.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "2026-12-11-hourly21-loopedin-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "2026-12-11-hourly21-loopedin-games",
+              "source_section": "hourly-2026-12-11T21:00Z",
+              "original_publisher_label": "LoopedInGames",
+              "status_label": "Child-friendly catalog; no intake verified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "The browser-game site describes its catalog as safe for children. No verified third-party publisher form or fit for this title.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.loopedin.games/privacy/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://www.loopedin.games/privacy/"
+      ]
+    },
+    "gk-game-universe": {
+      "name": "Game Universe",
+      "website_url": "https://gkgameuniverse.com/",
+      "known_domains": [
+        "gkgameuniverse.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "2026-12-11-hourly21-gk-game-universe",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "2026-12-11-hourly21-gk-game-universe",
+              "source_section": "hourly-2026-12-11T21:00Z",
+              "original_publisher_label": "Game Universe",
+              "status_label": "General partnership contact only",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Public contact lists general business partnerships, but no developer intake or self-hosted terms were verified. No outreach.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gkgameuniverse.com/legal/contact-us",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://gkgameuniverse.com/legal/contact-us"
+      ]
+    },
+    "atmeplay": {
+      "name": "Atmeplay",
+      "website_url": "https://www.atmeplay.com/",
+      "known_domains": [
+        "atmeplay.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "2026-12-11-hourly21-atmeplay",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "2026-12-11-hourly21-atmeplay",
+              "source_section": "hourly-2026-12-11T21:00Z",
+              "original_publisher_label": "Atmeplay",
+              "status_label": "Mandatory game upload",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Developer form requires a game file upload as well as the game URL. No file upload or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.atmeplay.com/submit-game",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://www.atmeplay.com/submit-game"
+      ]
+    },
+    "gamegroves": {
+      "name": "GameGroves",
+      "website_url": "https://www.gamegroves.com/",
+      "known_domains": [
+        "gamegroves.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "2026-12-11-hourly21-gamegroves",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "2026-12-11-hourly21-gamegroves",
+              "source_section": "hourly-2026-12-11T21:00Z",
+              "original_publisher_label": "GameGroves",
+              "status_label": "Email route; not submitted",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Developer page invites HTML5 playable links by email; shooting catalog includes external third-party games. No submission; exact iframe conditions to confirm through the approved pitch route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.gamegroves.com/contact/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://www.gamegroves.com/contact/"
+      ]
+    },
+    "wealthy-poket": {
+      "name": "Wealthy Poket",
+      "website_url": "https://wealthypoket.com/",
+      "known_domains": [
+        "wealthypoket.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "2026-12-11-hourly21-wealthy-poket",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "2026-12-11-hourly21-wealthy-poket",
+              "source_section": "hourly-2026-12-11T21:00Z",
+              "original_publisher_label": "Wealthy Poket",
+              "status_label": "Family-friendly and hosting rights",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Iframe intake is reviewed for family-friendly fit and requires commercial web-portal hosting permission. Not eligible as submitted under the current scope.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://wealthypoket.com/developer",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://wealthypoket.com/developer"
+      ]
+    },
+    "playsora": {
+      "name": "PlaySora",
+      "website_url": "https://playsora.com/",
+      "known_domains": [
+        "playsora.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "2026-12-11-hourly21-playsora",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "2026-12-11-hourly21-playsora",
+              "source_section": "hourly-2026-12-11T21:00Z",
+              "original_publisher_label": "PlaySora",
+              "status_label": "Mandatory badge on game site",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "The live review form accepted the official URL for preview but disables submission until a badge is published and verified on the game site. No site changes, submission, or listing.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://playsora.com/submit/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://playsora.com/submit/"
+      ]
     }
   },
   "games": {
