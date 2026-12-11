@@ -18472,8 +18472,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "hourly-2026-12-11T20-00Z-wildarea",
-          "latest_status": "held",
+          "latest_observation_id": "google-retry-2026-12-11-wildarea",
+          "latest_status": "pending_review",
           "publication_records": [],
           "history": [
             {
@@ -18491,9 +18491,30 @@
                   "type": "publisher_reference"
                 }
               ]
+            },
+            {
+              "event_id": "google-retry-2026-12-11-wildarea",
+              "source_section": "google-retry-2026-12-11",
+              "status_label": "Submitted; pending review",
+              "state": "pending_review",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "The free listing form confirmed submission and showed the exact official URL in its pending review list. ChatGPT and Codex assistance selected. Public listing and publisher credit are not yet verified.",
+              "public_links": [
+                {
+                  "label": "Publisher intake",
+                  "url": "https://wildarea.com/studio",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Official submitted game",
+                  "url": "https://html5.g55.co/special-strike-js/",
+                  "type": "game_url"
+                }
+              ]
             }
           ],
-          "prior_outreach_recorded": false,
+          "prior_outreach_recorded": true,
           "publication_reported": false
         }
       },
@@ -18510,8 +18531,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "hourly-2026-12-11T20-00Z-listyourgame",
-          "latest_status": "held",
+          "latest_observation_id": "google-retry-2026-12-11-listyourgame",
+          "latest_status": "research_or_eligibility",
           "publication_records": [],
           "history": [
             {
@@ -18525,6 +18546,22 @@
               "public_links": [
                 {
                   "label": "Publisher reference",
+                  "url": "https://listyourgame.com/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            },
+            {
+              "event_id": "google-retry-2026-12-11-listyourgame",
+              "source_section": "google-retry-2026-12-11",
+              "status_label": "Official game URL not accepted",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "The live form rejects the exact official game URL because it is on a subpath. The directory requires a site homepage or a store page and does not list inner pages. Nothing submitted; do not substitute a different link.",
+              "public_links": [
+                {
+                  "label": "Publisher intake",
                   "url": "https://listyourgame.com/submit",
                   "type": "publisher_reference"
                 }
