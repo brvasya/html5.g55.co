@@ -20500,6 +20500,534 @@
           ]
         }
       }
+    },
+    "arena54": {
+      "name": "Arena54",
+      "website_url": "https://arena54.com/",
+      "known_domains": [
+        "arena54.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T00-00Z-arena54",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T00-00Z-arena54",
+              "source_section": "hourly-distribution-2026-12-12-0000-utc",
+              "status_label": "Hosted deployment required",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "The Arcade requires uploading the complete static build to Arena54 hosting. Google sign-in does not remove the hosting requirement.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://developers.arena54.com/docs/arcade",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "goandgame": {
+      "name": "GoAndGame",
+      "website_url": "https://goandgame.com/",
+      "known_domains": [
+        "goandgame.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T00-00Z-goandgame",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T00-00Z-goandgame",
+              "source_section": "hourly-distribution-2026-12-12-0000-utc",
+              "status_label": "Originals arcade; email contact",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Studio presents its original arcade games. The contact page only opens the visitor's email app; no eligible third-party self-hosted intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://goandgame.com/contact",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "minigemu": {
+      "name": "MiniGemu",
+      "website_url": "https://minigemu.com/",
+      "known_domains": [
+        "minigemu.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T00-00Z-minigemu",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T00-00Z-minigemu",
+              "source_section": "hourly-distribution-2026-12-12-0000-utc",
+              "status_label": "Developer intake not open",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Japanese publisher describes a future HTML5/WebGL developer program and playable URL intake, but explicitly says the submission form is still being prepared.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://minigemu.com/developer",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "game11-jp": {
+      "name": "GAME11",
+      "website_url": "https://game11.jp/",
+      "known_domains": [
+        "game11.jp"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T00-00Z-game11-jp",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T00-00Z-game11-jp",
+              "source_section": "hourly-distribution-2026-12-12-0000-utc",
+              "status_label": "Editorial catalog; no verified submission",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Japanese browser-game discovery site checks official sites and maintains editorial lists. No verified developer submission path or terms for this release.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://game11.jp/policy",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "mobs-gg": {
+      "name": "MOBS.GG",
+      "website_url": "https://mobs.gg/",
+      "known_domains": [
+        "mobs.gg"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T00-00Z-mobs-gg",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T00-00Z-mobs-gg",
+              "source_section": "hourly-distribution-2026-12-12-0000-utc",
+              "status_label": "No direct publisher intake verified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "The catalog covers browser shooters, but no first-party arcade developer intake or terms for a direct external build were verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://mobs.gg/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "floating-arcade-tikgame": {
+      "name": "Floating Arcade (TikGame)",
+      "website_url": "https://tikgame.org/",
+      "known_domains": [
+        "tikgame.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T00-00Z-floating-arcade-tikgame",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T00-00Z-floating-arcade-tikgame",
+              "source_section": "hourly-distribution-2026-12-12-0000-utc",
+              "status_label": "Personal model-specific collection",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Public About page describes a personal collection centered on particular AI models. No general developer publishing route or title fit verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://tikgame.org/about/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "gamehobs": {
+      "name": "GameHobs",
+      "website_url": "https://gamehobs.com/",
+      "known_domains": [
+        "gamehobs.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T00-00Z-gamehobs",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T00-00Z-gamehobs",
+              "source_section": "hourly-distribution-2026-12-12-0000-utc",
+              "status_label": "Catalog sources through licensed providers",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Portal describes games as third-party licensed-provider embeds and lists earlier shooters. No verified direct self-hosted developer form.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gamehobs.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "klikarnia": {
+      "name": "Klikarnia",
+      "website_url": "https://klikarnia.pl/",
+      "known_domains": [
+        "klikarnia.pl"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://klikarnia.pl/dodaj-gre/"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T00-00Z-klikarnia",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T00-00Z-klikarnia",
+              "source_section": "hourly-distribution-2026-12-12-0000-utc",
+              "status_label": "Game link form requires a verification image",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Polish add-game form accepts a playable URL and category; the form also requires copying a code from an image. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://klikarnia.pl/dodaj-gre/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "carlogames": {
+      "name": "Carlogames",
+      "website_url": "https://www.carlogames.org/",
+      "known_domains": [
+        "carlogames.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T00-00Z-carlogames",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T00-00Z-carlogames",
+              "source_section": "hourly-distribution-2026-12-12-0000-utc",
+              "status_label": "Suggestions by email; self-hosted terms unknown",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Contact materials invite game suggestions, including shooting games, but no verified web submission or unchanged self-hosted listing terms. No contact.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.carlogames.org/en/contact",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "reludi": {
+      "name": "Reludi",
+      "website_url": "https://www.reludi.com/",
+      "known_domains": [
+        "reludi.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T00-00Z-reludi",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T00-00Z-reludi",
+              "source_section": "hourly-distribution-2026-12-12-0000-utc",
+              "status_label": "General contact only",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "AppGeneration operates this multilingual browser catalog. Its public form is for general contact; independent developer intake and self-hosted behavior were not verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.reludi.com/pt/contato/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "play5s": {
+      "name": "Play5s",
+      "website_url": "https://play5s.com/",
+      "known_domains": [
+        "play5s.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T00-00Z-play5s",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T00-00Z-play5s",
+              "source_section": "hourly-distribution-2026-12-12-0000-utc",
+              "status_label": "Classic game suggestions only",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Editorial contact asks for classic games and variants; the current release is not a verified fit.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://play5s.com/contact/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "jogos-online": {
+      "name": "Jogos Online",
+      "website_url": "https://www.jogos-online.com/",
+      "known_domains": [
+        "jogos-online.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T00-00Z-jogos-online",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T00-00Z-jogos-online",
+              "source_section": "hourly-distribution-2026-12-12-0000-utc",
+              "status_label": "Tabletop and bar-games focus",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Portuguese-language site centers on tabletop and bar games. No matching shooter intake was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.jogos-online.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "buildroyale-org": {
+      "name": "BuildRoyale.org",
+      "website_url": "https://buildroyale.org/",
+      "known_domains": [
+        "buildroyale.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T00-00Z-buildroyale-org",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T00-00Z-buildroyale-org",
+              "source_section": "hourly-distribution-2026-12-12-0000-utc",
+              "status_label": "Official embeds; no intake verified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Relevant shooter catalog uses third-party embeds, but the contact page documents technical reports, editorial corrections and rights-holder removals. No dedicated publishing intake or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://buildroyale.org/contact/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "t-accelerator-games": {
+      "name": "T Accelerator GAMES",
+      "website_url": "https://t-accelerator.com/",
+      "known_domains": [
+        "t-accelerator.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T00-00Z-t-accelerator-games",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T00-00Z-t-accelerator-games",
+              "source_section": "hourly-distribution-2026-12-12-0000-utc",
+              "status_label": "No publisher form verified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Japanese free browser-game portal; no verified third-party developer intake or unchanged self-hosted submission route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://t-accelerator.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "manabis-games": {
+      "name": "manabis GAMES",
+      "website_url": "https://manabis.jp/web/games/",
+      "known_domains": [
+        "manabis.jp"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T00-00Z-manabis-games",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T00-00Z-manabis-games",
+              "source_section": "hourly-distribution-2026-12-12-0000-utc",
+              "status_label": "No third-party publishing intake verified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Japanese service offers its own browser games and room-code play. Public catalog does not establish a developer submission route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://manabis.jp/web/games/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
     }
   },
   "games": {
