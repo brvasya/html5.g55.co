@@ -15335,7 +15335,7 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0005",
+          "latest_observation_id": "2026-12-11-valeri-promotion-rights",
           "latest_status": "research_or_eligibility",
           "publication_records": [],
           "history": [
@@ -15353,6 +15353,23 @@
                 {
                   "label": "Official page",
                   "url": "https://valeri.tech/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            },
+            {
+              "event_id": "2026-12-11-valeri-promotion-rights",
+              "source_section": "publisher-retry",
+              "original_publisher_label": "Valeri",
+              "status_label": "Promotional license outside campaign scope",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "The free listing supports an external website URL. Submission terms grant use of listing materials and artwork to promote Valeri or the listing, beyond display on a directory page. No account was created and no listing was sent.",
+              "public_links": [
+                {
+                  "label": "Submission terms",
+                  "url": "https://valeri.tech/terms#submissions",
                   "type": "publisher_reference"
                 }
               ]
