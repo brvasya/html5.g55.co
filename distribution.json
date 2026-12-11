@@ -58,43 +58,46 @@
       ]
     },
     "1001-games": {
-      "name": "1001 Games",
+      "name": "1001 Games (Admeen B.V.)",
       "website_url": "https://www.1001games.com/",
       "known_domains": [
         "1001games.com",
-        "1001games.de",
         "1001spiele.de"
       ],
       "aliases": [
-        "1001Games"
+        "1001Games",
+        "1001Spiele",
+        "Admeen B.V."
       ],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0376",
-          "latest_status": "pitch_sent",
+          "latest_observation_id": "2026-12-11-operator-match-admeen",
+          "latest_status": "research_or_eligibility",
           "publication_records": [],
           "history": [
             {
-              "event_id": "html-0376",
-              "source_section": "emails",
-              "source_order": 376,
-              "original_publisher_label": "1001 Games",
-              "status_label": "Email sent",
-              "state": "pitch_sent",
-              "batch_date": null,
+              "event_id": "2026-12-11-operator-match-admeen",
+              "source_section": "publisher-identity-verification",
+              "status_label": "Separate Admeen operator verified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
               "dates_mentioned": [],
-              "detail": "Requested direct play in a new tab. Included the Sunwell screenshot. One submission covered the regional sites.",
+              "detail": "The .com and 1001Spiele.de sites identify Admeen B.V. The earlier German/French/Polish outreach is attributed to a separate operator. No outreach to Admeen is established by that event.",
               "public_links": [
                 {
-                  "label": "1001 Games",
-                  "url": "https://1001games.de/kontakt",
+                  "label": "Operator legal notice",
+                  "url": "https://www.1001games.com/terms-of-use",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Operator legal notice",
+                  "url": "https://www.1001spiele.de/nutzungsbedingungen",
                   "type": "publisher_reference"
                 }
-              ],
-              "private_evidence_archived": true
+              ]
             }
           ],
-          "prior_outreach_recorded": true,
+          "prior_outreach_recorded": false,
           "publication_reported": false
         }
       }
@@ -17996,18 +17999,49 @@
       ]
     },
     "1001jeuxenligne": {
-      "name": "1001 Jeux En Ligne",
+      "name": "1001 Jeux En Ligne and regional outlets (247 ERP B.V.)",
       "website_url": "https://1001jeuxenligne.fr/",
       "known_domains": [
-        "1001jeuxenligne.fr"
+        "1001jeuxenligne.fr",
+        "1001games.de",
+        "1001gier.pl",
+        "1001games.no",
+        "1001jeux.ca",
+        "1001games.es",
+        "1001games.it",
+        "1001games.in"
       ],
-      "aliases": [],
+      "aliases": [
+        "1001 Jeux En Ligne",
+        "1001Games.de",
+        "1001Gier.pl",
+        "247 ERP B.V."
+      ],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "hourly-2026-12-11T19-00Z-1001jeuxenligne",
-          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "2026-12-11-operator-match-247-erp",
+          "latest_status": "pitch_sent",
           "publication_records": [],
           "history": [
+            {
+              "event_id": "html-0376",
+              "source_section": "emails",
+              "source_order": 376,
+              "original_publisher_label": "1001 Games",
+              "status_label": "Email sent",
+              "state": "pitch_sent",
+              "batch_date": null,
+              "dates_mentioned": [],
+              "detail": "Requested direct play in a new tab. Included the Sunwell screenshot. One submission covered the regional sites.",
+              "public_links": [
+                {
+                  "label": "1001 Games",
+                  "url": "https://1001games.de/kontakt",
+                  "type": "publisher_reference"
+                }
+              ],
+              "private_evidence_archived": true
+            },
             {
               "event_id": "hourly-2026-12-11T19-00Z-1001jeuxenligne",
               "source_section": "hourly-distribution-2026-12-11-1900-utc",
@@ -18023,14 +18057,43 @@
                   "type": "publisher_reference"
                 }
               ]
+            },
+            {
+              "event_id": "2026-12-11-operator-match-247-erp",
+              "source_section": "publisher-identity-verification",
+              "status_label": "Historical outreach attribution corrected",
+              "state": "pitch_sent",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [
+                "2026-12-09"
+              ],
+              "detail": "The December 9 pitch covered the German, French and Polish outlets of 247 ERP B.V. It linked an older hosted build, not the current official G55.CO URL. Receipt and publication are not verified. The verified regional domains share one operator; do not submit to each domain separately.",
+              "public_links": [
+                {
+                  "label": "Operator legal notice",
+                  "url": "https://1001games.de/impressum",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Operator legal notice",
+                  "url": "https://1001jeuxenligne.fr/mentions-legales",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Operator legal notice",
+                  "url": "https://1001gier.pl/informacje-prawne",
+                  "type": "publisher_reference"
+                }
+              ]
             }
           ],
-          "prior_outreach_recorded": false,
+          "prior_outreach_recorded": true,
           "publication_reported": false
         }
       },
       "publisher_intake_urls": [
-        "https://1001jeuxenligne.fr/contact"
+        "https://1001jeuxenligne.fr/contact",
+        "https://1001games.de/kontakt"
       ]
     },
     "pikabu-games": {
@@ -20385,6 +20448,51 @@
                 {
                   "label": "Official publisher reference",
                   "url": "https://developers.google.com/youtube/gaming/playables/developer_portal",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "7graus": {
+      "name": "7Graus (Jogos 360 / Blipzi)",
+      "website_url": "https://www.7graus.com/",
+      "known_domains": [
+        "7graus.com",
+        "jogos360.com.br",
+        "blipzi.com"
+      ],
+      "aliases": [
+        "Jogos 360",
+        "Blipzi"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "2026-12-11-operator-match-7graus",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "2026-12-11-operator-match-7graus",
+              "source_section": "publisher-identity-verification",
+              "status_label": "Common operator verified; intake terms unconfirmed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Jogos 360 and Blipzi identify 7Graus as their operator. Jogos 360 publishes browser shooters. Free unchanged self-hosted intake and embed compatibility are not confirmed for this title.",
+              "public_links": [
+                {
+                  "label": "Jogos 360 operator",
+                  "url": "https://www.jogos360.com.br/sobre-nos/",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Blipzi operator",
+                  "url": "https://www.blipzi.com/about-us/",
                   "type": "publisher_reference"
                 }
               ]
