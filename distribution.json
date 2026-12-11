@@ -15648,7 +15648,7 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0039",
+          "latest_observation_id": "2026-12-11-vgl-standard-cover-required",
           "latest_status": "research_or_eligibility",
           "publication_records": [],
           "history": [
@@ -15666,6 +15666,28 @@
                 {
                   "label": "Official page",
                   "url": "https://vibegamelist.com/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            },
+            {
+              "event_id": "2026-12-11-vgl-standard-cover-required",
+              "source_section": "publisher-retry",
+              "original_publisher_label": "Vibe Game List",
+              "status_label": "Required cover upload pending",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "The free Standard application accepts an official playable link and requires a cover upload. The application was opened but not submitted; no receipt or listing was verified.",
+              "public_links": [
+                {
+                  "label": "Submission page",
+                  "url": "https://vibegamelist.com/submit",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Submission guidelines",
+                  "url": "https://vibegamelist.com/submission-guidelines",
                   "type": "publisher_reference"
                 }
               ]
