@@ -20120,6 +20120,278 @@
           ]
         }
       }
+    },
+    "nutwg-games": {
+      "name": "Nutwg Games",
+      "website_url": "https://nutwg.com/en/",
+      "known_domains": [
+        "nutwg.com"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://nutwg.com/en/contact"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "receipt_confirmed",
+          "latest_observation_id": "hourly-2026-12-11T23-00Z-nutwg-games",
+          "prior_outreach_recorded": true,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T23-00Z-nutwg-games",
+              "source_section": "hourly-distribution-2026-12-11-2300-utc",
+              "status_label": "Contact form receipt verified",
+              "state": "receipt_confirmed",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "The official Business cooperation form acknowledged the pitch with the exact G55.CO play URL. Asked for free self-hosted listing and preserved iframe controls and optional links. Receipt is not acceptance or publication.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://nutwg.com/en/contact",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Official G55.CO game submitted",
+                  "url": "https://html5.g55.co/special-strike-js/",
+                  "type": "game_url"
+                }
+              ],
+              "submitted_game_url": "https://html5.g55.co/special-strike-js/"
+            }
+          ]
+        }
+      }
+    },
+    "browsergamers-gg": {
+      "name": "BrowserGamers.gg",
+      "website_url": "https://browsergamers.gg/",
+      "known_domains": [
+        "browsergamers.gg"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://browsergamers.gg/terms-of-service"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-11T23-00Z-browsergamers-gg",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T23-00Z-browsergamers-gg",
+              "source_section": "hourly-distribution-2026-12-11-2300-utc",
+              "status_label": "Automated access prohibited",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Current terms prohibit use of automated systems to access the service. No submission or sign-up.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://browsergamers.gg/terms-of-service",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "byttb-games": {
+      "name": "BYTTB Games",
+      "website_url": "https://games.byttb.com/games.html",
+      "known_domains": [
+        "games.byttb.com"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://games.byttb.com/games.html"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-11T23-00Z-byttb-games",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T23-00Z-byttb-games",
+              "source_section": "hourly-distribution-2026-12-11-2300-utc",
+              "status_label": "Self-contained file and no outbound links",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Submission rules require one self-contained HTML file and prohibit links embedded in games; catalog is school-friendly. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://games.byttb.com/games.html",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "griogames": {
+      "name": "GrioGames",
+      "website_url": "https://griogames.com/",
+      "known_domains": [
+        "griogames.com"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://griogames.com/for-developers/"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-11T23-00Z-griogames",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T23-00Z-griogames",
+              "source_section": "hourly-distribution-2026-12-11-2300-utc",
+              "status_label": "Family-friendly review",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Free developer intake supports a hosted link by email, but the family-friendly requirement is not established for this title. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://griogames.com/for-developers/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "fangamedb": {
+      "name": "FangameDB",
+      "website_url": "https://fangamedb.com/",
+      "known_domains": [
+        "fangamedb.com"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://fangamedb.com/about/"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-11T23-00Z-fangamedb",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T23-00Z-fangamedb",
+              "source_section": "hourly-distribution-2026-12-11-2300-utc",
+              "status_label": "Pokémon fan games only",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Direct link directory limited to Pokémon fan games. No eligible submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://fangamedb.com/about/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "falling-up-studio": {
+      "name": "Falling Up Studio",
+      "website_url": "https://www.fallingup.in/",
+      "known_domains": [
+        "fallingup.in"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://www.fallingup.in/developers"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-11T23-00Z-falling-up-studio",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T23-00Z-falling-up-studio",
+              "source_section": "hourly-distribution-2026-12-11-2300-utc",
+              "status_label": "GameMonetize SDK and revenue-share required",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Developer form expects GameMonetize hosting and an SDK and revenue-share attestation. No submission of the official self-hosted build.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.fallingup.in/developers",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "youtube-playables": {
+      "name": "YouTube Playables",
+      "website_url": "https://www.youtube.com/playables",
+      "known_domains": [
+        "youtube.com"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://developers.google.com/youtube/gaming/playables/developer_portal"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-11T23-00Z-youtube-playables",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T23-00Z-youtube-playables",
+              "source_section": "hourly-distribution-2026-12-11-2300-utc",
+              "status_label": "Platform integration and age rating required",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Direct portal publication needs an eligible channel, platform integration and release testing, plus an IARC age rating. Not a simple official URL listing.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://developers.google.com/youtube/gaming/playables/developer_portal",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
     }
   },
   "games": {
