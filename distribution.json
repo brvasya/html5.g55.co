@@ -214,6 +214,37 @@
     }
    }
   },
+  "9453-games": {
+   "name": "9453 Games",
+   "website_url": "https://9453games.com/",
+   "known_domains": [
+    "9453games.com"
+   ],
+   "aliases": [],
+   "games": {
+    "special-strike-js": {
+     "latest_observation_id": "2026-12-11T18Z-9453-games",
+     "latest_status": "skipped",
+     "publication_records": [],
+     "history": [
+      {
+       "event_id": "2026-12-11T18Z-9453-games",
+       "source_section": "hourly-2026-12-11T18Z",
+       "status_label": "skipped",
+       "state": "skipped",
+       "batch_date": "2026-12-11",
+       "dates_mentioned": [],
+       "detail": "Optional official embed route, but the intake excludes violent content. No submission.",
+       "public_links": [
+        {"label":"Official publisher evidence","url":"https://9453games.com/submit","type":"publisher_reference"}
+       ]
+      }
+     ],
+     "prior_outreach_recorded": false,
+     "publication_reported": false
+    }
+   }
+  },
   "abylight-studios": {
    "name": "Abylight Studios",
    "website_url": "https://abylightstudios.es/",
@@ -749,6 +780,37 @@
        "public_links": [
         {"label":"Submission terms","url":"https://antgames.ai/submit.md#terms","type":"publisher_reference"},
         {"label":"Deployed map rotation","url":"https://html5.g55.co/special-strike-js/gameConfig.js","type":"publisher_reference"}
+       ]
+      }
+     ],
+     "prior_outreach_recorded": false,
+     "publication_reported": false
+    }
+   }
+  },
+  "appvillage": {
+   "name": "AppVillage",
+   "website_url": "https://www.app-village.jp/",
+   "known_domains": [
+    "app-village.jp"
+   ],
+   "aliases": [],
+   "games": {
+    "special-strike-js": {
+     "latest_observation_id": "2026-12-11T18Z-appvillage",
+     "latest_status": "skipped",
+     "publication_records": [],
+     "history": [
+      {
+       "event_id": "2026-12-11T18Z-appvillage",
+       "source_section": "hourly-2026-12-11T18Z",
+       "status_label": "skipped",
+       "state": "skipped",
+       "batch_date": "2026-12-11",
+       "dates_mentioned": [],
+       "detail": "Terms prohibit violent posts and grant promotional usage. No application, account or rights granted.",
+       "public_links": [
+        {"label":"Official publisher evidence","url":"https://www.app-village.jp/terms","type":"publisher_reference"}
        ]
       }
      ],
@@ -2479,6 +2541,37 @@
     }
    }
   },
+  "conake-studios": {
+   "name": "Conake Studios",
+   "website_url": "https://conake.com/",
+   "known_domains": [
+    "conake.com"
+   ],
+   "aliases": [],
+   "games": {
+    "special-strike-js": {
+     "latest_observation_id": "2026-12-11T18Z-conake-studios",
+     "latest_status": "no_route",
+     "publication_records": [],
+     "history": [
+      {
+       "event_id": "2026-12-11T18Z-conake-studios",
+       "source_section": "hourly-2026-12-11T18Z",
+       "status_label": "no_route",
+       "state": "no_route",
+       "batch_date": "2026-12-11",
+       "dates_mentioned": [],
+       "detail": "First-party game and studio products; no verified third-party publisher intake on its products page.",
+       "public_links": [
+        {"label":"Official publisher evidence","url":"https://conake.com/products","type":"publisher_reference"}
+       ]
+      }
+     ],
+     "prior_outreach_recorded": false,
+     "publication_reported": false
+    }
+   }
+  },
   "cool-site-of-the-day": {
    "name": "Cool Site of the Day",
    "website_url": "https://coolsiteoftheday.com/",
@@ -2977,6 +3070,37 @@
     }
    }
   },
+  "diario-games": {
+   "name": "Diario Games",
+   "website_url": "https://diariogames.com/",
+   "known_domains": [
+    "diariogames.com"
+   ],
+   "aliases": [],
+   "games": {
+    "special-strike-js": {
+     "latest_observation_id": "2026-12-11T18Z-diario-games",
+     "latest_status": "skipped",
+     "publication_records": [],
+     "history": [
+      {
+       "event_id": "2026-12-11T18Z-diario-games",
+       "source_section": "hourly-2026-12-11T18Z",
+       "status_label": "skipped",
+       "state": "skipped",
+       "batch_date": "2026-12-11",
+       "dates_mentioned": [],
+       "detail": "The indexed submission route is explicitly for art and culture daily games, not short FPS bot matches. The public reader did not open the form.",
+       "public_links": [
+        {"label":"Official publisher evidence","url":"https://diariogames.com/submit","type":"publisher_reference"}
+       ]
+      }
+     ],
+     "prior_outreach_recorded": false,
+     "publication_reported": false
+    }
+   }
+  },
   "discovergg": {
    "name": "Discovergg",
    "website_url": "https://discovergg.com/",
@@ -3003,6 +3127,37 @@
        "public_links": [
         {"label":"Current submission page","url":"https://discovergg.com/submit.php","type":"publisher_reference"},
         {"label":"Submission guide","url":"https://discovergg.com/where-to-post-your-game.php","type":"publisher_reference"}
+       ]
+      }
+     ],
+     "prior_outreach_recorded": false,
+     "publication_reported": false
+    }
+   }
+  },
+  "dledir": {
+   "name": "Dledir",
+   "website_url": "https://dledir.com/",
+   "known_domains": [
+    "dledir.com"
+   ],
+   "aliases": [],
+   "games": {
+    "special-strike-js": {
+     "latest_observation_id": "2026-12-11T18Z-dledir",
+     "latest_status": "skipped",
+     "publication_records": [],
+     "history": [
+      {
+       "event_id": "2026-12-11T18Z-dledir",
+       "source_section": "hourly-2026-12-11T18Z",
+       "status_label": "skipped",
+       "state": "skipped",
+       "batch_date": "2026-12-11",
+       "dates_mentioned": [],
+       "detail": "Free URL review is for daily games with a fresh daily challenge. Not a fit for this title.",
+       "public_links": [
+        {"label":"Official publisher evidence","url":"https://dledir.com/submit","type":"publisher_reference"}
        ]
       }
      ],
@@ -4004,6 +4159,37 @@
     }
    }
   },
+  "game-hub-fr": {
+   "name": "Game Hub France",
+   "website_url": "https://game-hub.fr/",
+   "known_domains": [
+    "game-hub.fr"
+   ],
+   "aliases": [],
+   "games": {
+    "special-strike-js": {
+     "latest_observation_id": "2026-12-11T18Z-game-hub-fr",
+     "latest_status": "held",
+     "publication_records": [],
+     "history": [
+      {
+       "event_id": "2026-12-11T18Z-game-hub-fr",
+       "source_section": "hourly-2026-12-11T18Z",
+       "status_label": "held",
+       "state": "held",
+       "batch_date": "2026-12-11",
+       "dates_mentioned": [],
+       "detail": "The creator intake requires a standalone HTML file or ZIP of up to 50 MB. No official-link submission route was verified.",
+       "public_links": [
+        {"label":"Official publisher evidence","url":"https://game-hub.fr/","type":"publisher_reference"}
+       ]
+      }
+     ],
+     "prior_outreach_recorded": false,
+     "publication_reported": false
+    }
+   }
+  },
   "game-kjuso-kr": {
    "name": "Game.kjuso.kr",
    "website_url": "https://game.kjuso.kr/",
@@ -4285,6 +4471,37 @@
     }
    }
   },
+  "gamedevhq": {
+   "name": "GameDev:HQ",
+   "website_url": "https://gamedevhq.com/",
+   "known_domains": [
+    "gamedevhq.com"
+   ],
+   "aliases": [],
+   "games": {
+    "special-strike-js": {
+     "latest_observation_id": "2026-12-11T18Z-gamedevhq",
+     "latest_status": "held",
+     "publication_records": [],
+     "history": [
+      {
+       "event_id": "2026-12-11T18Z-gamedevhq",
+       "source_section": "hourly-2026-12-11T18Z",
+       "status_label": "held",
+       "state": "held",
+       "batch_date": "2026-12-11",
+       "dates_mentioned": [],
+       "detail": "The review form accepts an official website but requires a gameplay trailer and a separate animated preview, which were not supplied. No submission.",
+       "public_links": [
+        {"label":"Official publisher evidence","url":"https://gamedevhq.com/game-submission/","type":"publisher_reference"}
+       ]
+      }
+     ],
+     "prior_outreach_recorded": false,
+     "publication_reported": false
+    }
+   }
+  },
   "gameflare": {
    "name": "Gameflare",
    "website_url": "https://distribution.gameflare.com/",
@@ -4343,6 +4560,37 @@
        "detail": "Its embed generator is for GameLake’s own games. Third-party submissions require full public source, no violence and no external tracking; not a fit for this build.",
        "public_links": [
         {"label":"Official requirements","url":"https://gamelake.com/fr/developpeurs/","type":"publisher_reference"}
+       ]
+      }
+     ],
+     "prior_outreach_recorded": false,
+     "publication_reported": false
+    }
+   }
+  },
+  "gamemint": {
+   "name": "GameMint",
+   "website_url": "https://gamemint.tw/",
+   "known_domains": [
+    "gamemint.tw"
+   ],
+   "aliases": [],
+   "games": {
+    "special-strike-js": {
+     "latest_observation_id": "2026-12-11T18Z-gamemint",
+     "latest_status": "skipped",
+     "publication_records": [],
+     "history": [
+      {
+       "event_id": "2026-12-11T18Z-gamemint",
+       "source_section": "hourly-2026-12-11T18Z",
+       "status_label": "skipped",
+       "state": "skipped",
+       "batch_date": "2026-12-11",
+       "dates_mentioned": [],
+       "detail": "The direct-link intake requires attesting the game contains no violent or bloody content. No submission.",
+       "public_links": [
+        {"label":"Official publisher evidence","url":"https://gamemint.tw/submit","type":"publisher_reference"}
        ]
       }
      ],
@@ -5570,6 +5818,37 @@
     }
    }
   },
+  "hexdrift": {
+   "name": "HexDrift",
+   "website_url": "https://www.hexdrift.top/about.html",
+   "known_domains": [
+    "hexdrift.top"
+   ],
+   "aliases": [],
+   "games": {
+    "special-strike-js": {
+     "latest_observation_id": "2026-12-11T18Z-hexdrift",
+     "latest_status": "research_or_eligibility",
+     "publication_records": [],
+     "history": [
+      {
+       "event_id": "2026-12-11T18Z-hexdrift",
+       "source_section": "hourly-2026-12-11T18Z",
+       "status_label": "research_or_eligibility",
+       "state": "research_or_eligibility",
+       "batch_date": "2026-12-11",
+       "dates_mentioned": [],
+       "detail": "The official page invites developer submissions by email. Acceptance of the official self-hosted iframe and permissions were not established. No outreach.",
+       "public_links": [
+        {"label":"Official publisher evidence","url":"https://www.hexdrift.top/about.html","type":"publisher_reference"}
+       ]
+      }
+     ],
+     "prior_outreach_recorded": false,
+     "publication_reported": false
+    }
+   }
+  },
   "hey-arcade": {
    "name": "Hey Arcade",
    "website_url": "https://heyarcade.games/",
@@ -5899,6 +6178,37 @@
       }
      ],
      "prior_outreach_recorded": true,
+     "publication_reported": false
+    }
+   }
+  },
+  "indiecabin": {
+   "name": "IndieCabin",
+   "website_url": "https://indiecabin.net/",
+   "known_domains": [
+    "indiecabin.net"
+   ],
+   "aliases": [],
+   "games": {
+    "special-strike-js": {
+     "latest_observation_id": "2026-12-11T18Z-indiecabin",
+     "latest_status": "held",
+     "publication_records": [],
+     "history": [
+      {
+       "event_id": "2026-12-11T18Z-indiecabin",
+       "source_section": "hourly-2026-12-11T18Z",
+       "status_label": "held",
+       "state": "held",
+       "batch_date": "2026-12-11",
+       "dates_mentioned": [],
+       "detail": "External links and Google signup are supported, but listings normally require a credit earned via progression or purchased. No free immediate route verified.",
+       "public_links": [
+        {"label":"Official publisher evidence","url":"https://indiecabin.net/faq","type":"publisher_reference"}
+       ]
+      }
+     ],
+     "prior_outreach_recorded": false,
      "publication_reported": false
     }
    }
@@ -6644,6 +6954,37 @@
     }
    }
   },
+  "kchkd": {
+   "name": "KCHKD",
+   "website_url": "https://www.kchkd.com/",
+   "known_domains": [
+    "kchkd.com"
+   ],
+   "aliases": [],
+   "games": {
+    "special-strike-js": {
+     "latest_observation_id": "2026-12-11T18Z-kchkd",
+     "latest_status": "research_or_eligibility",
+     "publication_records": [],
+     "history": [
+      {
+       "event_id": "2026-12-11T18Z-kchkd",
+       "source_section": "hourly-2026-12-11T18Z",
+       "status_label": "research_or_eligibility",
+       "state": "research_or_eligibility",
+       "batch_date": "2026-12-11",
+       "dates_mentioned": [],
+       "detail": "Editorial email route, not a playable portal. The guide accepts official links and a real gameplay cover, with accurate disclosures. Confirm public studio origin and asset information before any approved editorial pitch.",
+       "public_links": [
+        {"label":"Official publisher evidence","url":"https://www.kchkd.com/news/submit-news","type":"publisher_reference"}
+       ]
+      }
+     ],
+     "prior_outreach_recorded": false,
+     "publication_reported": false
+    }
+   }
+  },
   "kekplay": {
    "name": "kekplay",
    "website_url": "https://kekplay.com/",
@@ -7048,6 +7389,37 @@
     }
    }
   },
+  "les-darons-du-game": {
+   "name": "Les Darons du Game",
+   "website_url": "https://lesdaronsdugame.fr/",
+   "known_domains": [
+    "lesdaronsdugame.fr"
+   ],
+   "aliases": [],
+   "games": {
+    "special-strike-js": {
+     "latest_observation_id": "2026-12-11T18Z-les-darons-du-game",
+     "latest_status": "skipped",
+     "publication_records": [],
+     "history": [
+      {
+       "event_id": "2026-12-11T18Z-les-darons-du-game",
+       "source_section": "hourly-2026-12-11T18Z",
+       "status_label": "skipped",
+       "state": "skipped",
+       "batch_date": "2026-12-11",
+       "dates_mentioned": [],
+       "detail": "The editorial intake excludes browser-only games. No submission.",
+       "public_links": [
+        {"label":"Official publisher evidence","url":"https://lesdaronsdugame.fr/inde-club/proposer","type":"publisher_reference"}
+       ]
+      }
+     ],
+     "prior_outreach_recorded": false,
+     "publication_reported": false
+    }
+   }
+  },
   "live-game-picks": {
    "name": "Live Game Picks",
    "website_url": "https://livegamepicks.com/",
@@ -7277,6 +7649,37 @@
      ],
      "prior_outreach_recorded": true,
      "publication_reported": true
+    }
+   }
+  },
+  "lukagame": {
+   "name": "LukaGame",
+   "website_url": "https://lukagame.com/",
+   "known_domains": [
+    "lukagame.com"
+   ],
+   "aliases": [],
+   "games": {
+    "special-strike-js": {
+     "latest_observation_id": "2026-12-11T18Z-lukagame",
+     "latest_status": "held",
+     "publication_records": [],
+     "history": [
+      {
+       "event_id": "2026-12-11T18Z-lukagame",
+       "source_section": "hourly-2026-12-11T18Z",
+       "status_label": "held",
+       "state": "held",
+       "batch_date": "2026-12-11",
+       "dates_mentioned": [],
+       "detail": "The external-site route requires placing a verification file on the game host. No site change or submission.",
+       "public_links": [
+        {"label":"Official publisher evidence","url":"https://lukagame.com/submit-game","type":"publisher_reference"}
+       ]
+      }
+     ],
+     "prior_outreach_recorded": false,
+     "publication_reported": false
     }
    }
   },
@@ -8514,6 +8917,47 @@
      ]
     }
    }
+  },
+  "oyu-kuzusu": {
+   "name": "OyunKuzusu",
+   "website_url": "https://www.oyunkuzusu.com/",
+   "known_domains": [
+    "oyunkuzusu.com",
+    "oyunkuzusu.org"
+   ],
+   "aliases": [],
+   "games": {
+    "special-strike-js": {
+     "latest_observation_id": "2026-12-11T18Z-oyu-kuzusu",
+     "latest_status": "receipt_confirmed",
+     "publication_records": [],
+     "history": [
+      {
+       "event_id": "2026-12-11T18Z-oyu-kuzusu",
+       "source_section": "hourly-2026-12-11T18Z",
+       "status_label": "Publisher form receipt",
+       "state": "receipt_confirmed",
+       "batch_date": "2026-12-11",
+       "dates_mentioned": [],
+       "detail": "The publisher contact form acknowledged the Turkish pitch for a free official link-out or iframe. G55.CO credit, content advisory, AI assistance, no rehosting and all three player-initiated More Games links were included. Publisher review and publication are separate; publication not verified.",
+       "public_links": [
+        {"label":"Official publisher evidence","url":"https://www.oyunkuzusu.com/iletisim.asp","type":"publisher_reference"},
+        {"label":"Game submission information","url":"https://www.oyunkuzusu.com/oyun-gonder-ekle.asp","type":"publisher_reference"},
+        {"label":"Linked catalog’s legacy upload form","url":"https://oyuncenneti.com/oyun-gonder.asp","type":"publisher_reference"}
+       ]
+      }
+     ],
+     "prior_outreach_recorded": true,
+     "publication_reported": false
+    }
+   },
+   "related_outlets": [
+    {
+     "name": "Oyun Cenneti",
+     "website_url": "https://oyuncenneti.com/",
+     "relationship": "Cross-linked catalog with a parallel Flash upload form; common legal ownership not verified. No duplicate outreach."
+    }
+   ]
   },
   "ozogames": {
    "name": "OzoGames",
@@ -10975,6 +11419,37 @@
     }
    }
   },
+  "roadster-games": {
+   "name": "Roadster Games",
+   "website_url": "https://roadster.games/",
+   "known_domains": [
+    "roadster.games"
+   ],
+   "aliases": [],
+   "games": {
+    "special-strike-js": {
+     "latest_observation_id": "2026-12-11T18Z-roadster-games",
+     "latest_status": "skipped",
+     "publication_records": [],
+     "history": [
+      {
+       "event_id": "2026-12-11T18Z-roadster-games",
+       "source_section": "hourly-2026-12-11T18Z",
+       "status_label": "skipped",
+       "state": "skipped",
+       "batch_date": "2026-12-11",
+       "dates_mentioned": [],
+       "detail": "The link-submission directory explicitly focuses on Roadster driving browser games, not general FPS titles.",
+       "public_links": [
+        {"label":"Official publisher evidence","url":"https://roadster.games/faq","type":"publisher_reference"}
+       ]
+      }
+     ],
+     "prior_outreach_recorded": false,
+     "publication_reported": false
+    }
+   }
+  },
   "runxr": {
    "name": "RunXR",
    "website_url": "https://runxr.app/",
@@ -11000,6 +11475,37 @@
        "detail": "External HTTPS iframe submission is supported and the SDK is recommended. The launch checklist requires full gamepad play and specific pause and input handling. The current keyboard, mouse and touch build would need compatibility work.",
        "public_links": [
         {"label":"Developer docs","url":"https://runxr.app/docs","type":"publisher_reference"}
+       ]
+      }
+     ],
+     "prior_outreach_recorded": false,
+     "publication_reported": false
+    }
+   }
+  },
+  "sano-games": {
+   "name": "SANO GAMES",
+   "website_url": "https://sano.shop/",
+   "known_domains": [
+    "sano.shop"
+   ],
+   "aliases": [],
+   "games": {
+    "special-strike-js": {
+     "latest_observation_id": "2026-12-11T18Z-sano-games",
+     "latest_status": "no_route",
+     "publication_records": [],
+     "history": [
+      {
+       "event_id": "2026-12-11T18Z-sano-games",
+       "source_section": "hourly-2026-12-11T18Z",
+       "status_label": "no_route",
+       "state": "no_route",
+       "batch_date": "2026-12-11",
+       "dates_mentioned": [],
+       "detail": "First-party Japanese browser games; no open submission intake verified.",
+       "public_links": [
+        {"label":"Official publisher evidence","url":"https://sano.shop/","type":"publisher_reference"}
        ]
       }
      ],
@@ -12017,6 +12523,37 @@
       }
      ],
      "prior_outreach_recorded": true,
+     "publication_reported": false
+    }
+   }
+  },
+  "unboringstudio": {
+   "name": "UNboringStudio",
+   "website_url": "https://unboring-studio.com/",
+   "known_domains": [
+    "unboring-studio.com"
+   ],
+   "aliases": [],
+   "games": {
+    "special-strike-js": {
+     "latest_observation_id": "2026-12-11T18Z-unboringstudio",
+     "latest_status": "no_route",
+     "publication_records": [],
+     "history": [
+      {
+       "event_id": "2026-12-11T18Z-unboringstudio",
+       "source_section": "hourly-2026-12-11T18Z",
+       "status_label": "no_route",
+       "state": "no_route",
+       "batch_date": "2026-12-11",
+       "dates_mentioned": [],
+       "detail": "Independent studio publishes its own browser games. No third-party intake verified.",
+       "public_links": [
+        {"label":"Official publisher evidence","url":"https://unboring-studio.com/","type":"publisher_reference"}
+       ]
+      }
+     ],
+     "prior_outreach_recorded": false,
      "publication_reported": false
     }
    }
