@@ -2179,7 +2179,8 @@
       "name": "BrainBreak",
       "website_url": "https://brainbreak.io/",
       "known_domains": [
-        "brainbreak.io"
+        "brainbreak.io",
+        "unblockedio.games"
       ],
       "aliases": [],
       "games": {
@@ -19753,6 +19754,354 @@
       "publisher_intake_urls": [
         "https://playsora.com/submit/"
       ]
+    },
+    "quokka-games": {
+      "name": "Quokka Games",
+      "website_url": "https://www.quokkaplay.com/",
+      "known_domains": [
+        "quokkaplay.com"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://www.quokkaplay.com/developers/"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-11T22-00Z-quokka-games",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T22-00Z-quokka-games",
+              "source_section": "hourly-distribution-2026-12-11-2200-utc",
+              "status_label": "Intake not open",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Developer page describes an in-house and open-source pilot, with no game upload form or publisher program currently available.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.quokkaplay.com/developers/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "tiny-cup-studios": {
+      "name": "Tiny Cup Studios",
+      "website_url": "https://tinycupstudios.com/",
+      "known_domains": [
+        "tinycupstudios.com"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://tinycupstudios.com/submit-a-demo/"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-11T22-00Z-tiny-cup-studios",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T22-00Z-tiny-cup-studios",
+              "source_section": "hourly-distribution-2026-12-11-2200-utc",
+              "status_label": "Publishing deals only",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Demo intake is for PC or mobile publishing partnerships, not an independently hosted browser catalog listing.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://tinycupstudios.com/submit-a-demo/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "retro-in-a-tab": {
+      "name": "RetroInATab",
+      "website_url": "https://retroinatab.com/",
+      "known_domains": [
+        "retroinatab.com"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://retroinatab.com/suggest/"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-11T22-00Z-retro-in-a-tab",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T22-00Z-retro-in-a-tab",
+              "source_section": "hourly-distribution-2026-12-11-2200-utc",
+              "status_label": "Classic game focus",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Takes exact launch URLs for classic and retro browser ports. No fit established for this new release and no suggestion sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://retroinatab.com/suggest/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "goblin-arcade": {
+      "name": "Goblin Arcade",
+      "website_url": "https://goblinarcade.com/",
+      "known_domains": [
+        "goblinarcade.com"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://goblinarcade.com/about"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-11T22-00Z-goblin-arcade",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T22-00Z-goblin-arcade",
+              "source_section": "hourly-distribution-2026-12-11-2200-utc",
+              "status_label": "Live intake unverified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Publisher describes a curated arcade for short games and lists a submission route, but the live catalog could not be opened to verify the form or terms. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://goblinarcade.com/about",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "freegames-gg": {
+      "name": "FreeGames.gg",
+      "website_url": "https://freegames.gg/",
+      "known_domains": [
+        "freegames.gg"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://freegames.gg/developers"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-11T22-00Z-freegames-gg",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T22-00Z-freegames-gg",
+              "source_section": "hourly-distribution-2026-12-11-2200-utc",
+              "status_label": "SDK and package workflow",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Developer workflow describes SDK integration and build package checks, outside the scope of an unchanged self-hosted URL.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://freegames.gg/developers",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "gamedaily-org": {
+      "name": "GameDaily",
+      "website_url": "https://gamedaily.org/",
+      "known_domains": [
+        "gamedaily.org"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://gamedaily.org/about"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-11T22-00Z-gamedaily-org",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T22-00Z-gamedaily-org",
+              "source_section": "hourly-distribution-2026-12-11-2200-utc",
+              "status_label": "Official iframe; email intake",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Accepts submissions by email and documents official creator-hosted embeds. Exact fit for this title and iframe controls not established. Nothing sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gamedaily.org/about",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "neonarcade-run": {
+      "name": "NeonArcade",
+      "website_url": "https://www.neonarcade.run/",
+      "known_domains": [
+        "neonarcade.run"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://www.neonarcade.run/contact"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "receipt_confirmed",
+          "latest_observation_id": "hourly-2026-12-11T22-00Z-neonarcade-run",
+          "prior_outreach_recorded": true,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T22-00Z-neonarcade-run",
+              "source_section": "hourly-distribution-2026-12-11-2200-utc",
+              "status_label": "Game suggestion receipt verified",
+              "state": "receipt_confirmed",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "The official Game Suggestion form acknowledged the pitch with the exact self-hosted G55.CO play URL. This confirms receipt, not editorial acceptance, partner onboarding, or publication.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.neonarcade.run/contact",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Official G55.CO game submitted",
+                  "url": "https://html5.g55.co/special-strike-js/",
+                  "type": "game_url"
+                }
+              ],
+              "submitted_game_url": "https://html5.g55.co/special-strike-js/"
+            }
+          ]
+        }
+      }
+    },
+    "monkeydevs": {
+      "name": "Monkey Devs",
+      "website_url": "https://monkeydevs.com/",
+      "known_domains": [
+        "monkeydevs.com"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://monkeydevs.com/developers"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-11T22-00Z-monkeydevs",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T22-00Z-monkeydevs",
+              "source_section": "hourly-distribution-2026-12-11-2200-utc",
+              "status_label": "Family-friendly review",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Publisher accepts HTTPS iframes without a mandatory SDK but reviews for family-friendly suitability. No submission for this title.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://monkeydevs.com/developers",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "towersdefense-org": {
+      "name": "TowersDefense.org",
+      "website_url": "https://towersdefense.org/",
+      "known_domains": [
+        "towersdefense.org"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://towersdefense.org/submit-game"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-11T22-00Z-towersdefense-org",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T22-00Z-towersdefense-org",
+              "source_section": "hourly-distribution-2026-12-11-2200-utc",
+              "status_label": "Tower-defense-only intake",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Free self-hosted iframe submissions are limited to tower-defense games; not a genre match for this title.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://towersdefense.org/submit-game",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
     }
   },
   "games": {
