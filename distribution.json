@@ -6780,7 +6780,8 @@
       "name": "GrandGames",
       "website_url": "https://grandgames.net/",
       "known_domains": [
-        "grandgames.net"
+        "grandgames.net",
+        "grandgames.ru"
       ],
       "aliases": [],
       "games": {
@@ -6806,6 +6807,27 @@
                   "type": "publisher_reference"
                 }
               ]
+            },
+            {
+              "event_id": "hourly-2026-12-11T19-00Z-grandgames-ru-alias",
+              "source_section": "hourly-distribution-2026-12-11-1900-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Official terms confirm the .ru and .net sites are one operator. Shooter catalog and optional SDK are confirmed, but support intake is not an approved email or verified direct URL path. No repeat submission.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://www.grandgames.ru/games/add",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Publisher reference",
+                  "url": "https://grandgames.net/termsofuse",
+                  "type": "publisher_reference"
+                }
+              ]
             }
           ],
           "prior_outreach_recorded": false,
@@ -6813,7 +6835,8 @@
         }
       },
       "publisher_intake_urls": [
-        "https://grandgames.net/games/add"
+        "https://grandgames.net/games/add",
+        "https://www.grandgames.ru/games/add"
       ]
     },
     "grygry-pl": {
@@ -10724,7 +10747,8 @@
       "website_url": "https://www.oyunkuzusu.com/",
       "known_domains": [
         "oyunkuzusu.com",
-        "oyunkuzusu.org"
+        "oyunkuzusu.org",
+        "oyuncenneti.com"
       ],
       "aliases": [],
       "games": {
@@ -10755,6 +10779,22 @@
                 {
                   "label": "Linked catalog’s legacy upload form",
                   "url": "https://oyuncenneti.com/oyun-gonder.asp",
+                  "type": "publisher_reference"
+                }
+              ]
+            },
+            {
+              "event_id": "hourly-2026-12-11T19-00Z-oyuncenneti-sister-site",
+              "source_section": "hourly-distribution-2026-12-11-1900-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Oyun Cenneti's official form identifies OyunKuzusu as a sister site and says it automatically adds its games. Treat as a shared intake for this campaign; no additional outreach, and publication is not confirmed.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://www.oyuncenneti.com/oyun-ekle.asp",
                   "type": "publisher_reference"
                 }
               ]
@@ -17646,6 +17686,766 @@
           "publication_reported": false
         }
       }
+    },
+    "poki-game": {
+      "name": "Poki.game",
+      "website_url": "https://poki.game/",
+      "known_domains": [
+        "poki.game"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T19-00Z-poki-game",
+          "latest_status": "receipt_confirmed",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T19-00Z-poki-game",
+              "source_section": "hourly-distribution-2026-12-11-1900-utc",
+              "status_label": "Contact form receipt verified",
+              "state": "receipt_confirmed",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Contact form acknowledged a partnership pitch containing the official self-hosted game URL. This confirms the pitch went through, not developer acceptance or a public listing. The site describes its normal catalog intake as third-party distribution partners.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://poki.game/contact",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Official G55.CO game submitted",
+                  "url": "https://html5.g55.co/special-strike-js/",
+                  "type": "game_url"
+                }
+              ],
+              "submitted_game_url": "https://html5.g55.co/special-strike-js/"
+            }
+          ],
+          "prior_outreach_recorded": true,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://poki.game/contact"
+      ]
+    },
+    "nuntius-games": {
+      "name": "Nuntius Games",
+      "website_url": "https://nuntiusgames.com/",
+      "known_domains": [
+        "nuntiusgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T19-00Z-nuntius-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T19-00Z-nuntius-games",
+              "source_section": "hourly-distribution-2026-12-11-1900-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Publisher pitch process is oriented to PC/Steam and console production and publishing, not a verified self-hosted browser listing.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://nuntiusgames.com/es/desenvolvedores/enviar-seu-jogo/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://nuntiusgames.com/es/desenvolvedores/enviar-seu-jogo/"
+      ]
+    },
+    "classic-game-online": {
+      "name": "Classic Game Online",
+      "website_url": "https://classicgame.online/",
+      "known_domains": [
+        "classicgame.online"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T19-00Z-classic-game-online",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T19-00Z-classic-game-online",
+              "source_section": "hourly-distribution-2026-12-11-1900-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Suggestable catalog titles are retro console releases for browser emulation, not a fit for an original HTML5 shooter.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://classicgame.online/fr/contact",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://classicgame.online/fr/contact"
+      ]
+    },
+    "foodeatup": {
+      "name": "FoodEatUp Game",
+      "website_url": "https://foodeatup.com/",
+      "known_domains": [
+        "foodeatup.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T19-00Z-foodeatup",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T19-00Z-foodeatup",
+              "source_section": "hourly-distribution-2026-12-11-1900-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Supports self-hosted HTTPS games but requires restaurant-themed portrait mobile games without ads, purchases or data collection.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://foodeatup.com/jeux/proposer",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://foodeatup.com/jeux/proposer"
+      ]
+    },
+    "n0-pub": {
+      "name": "n0.pub",
+      "website_url": "https://www.n0.pub/",
+      "known_domains": [
+        "n0.pub"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T19-00Z-n0-pub",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T19-00Z-n0-pub",
+              "source_section": "hourly-distribution-2026-12-11-1900-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Curated browser gallery invites AI-assisted game suggestions via X. No first-party submission form or approved method to post on X; no contact made.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://www.n0.pub/games",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://www.n0.pub/games"
+      ]
+    },
+    "catch-up-games": {
+      "name": "Catch Up Games",
+      "website_url": "https://catchupgames.com/",
+      "known_domains": [
+        "catchupgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T19-00Z-catch-up-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T19-00Z-catch-up-games",
+              "source_section": "hourly-distribution-2026-12-11-1900-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Tabletop publisher seeks rules and a prototype video, not browser arcade listings.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://catchupgames.com/soumettre-un-jeu/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://catchupgames.com/soumettre-un-jeu/"
+      ]
+    },
+    "1001jeuxenligne": {
+      "name": "1001 Jeux En Ligne",
+      "website_url": "https://1001jeuxenligne.fr/",
+      "known_domains": [
+        "1001jeuxenligne.fr"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T19-00Z-1001jeuxenligne",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T19-00Z-1001jeuxenligne",
+              "source_section": "hourly-distribution-2026-12-11-1900-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Form explicitly requests a game link and short description. Also advertises a family catalog and prohibits bots or automated scripts in its site terms; no automated submission. Legal operator is identified on its legal notice; no verified alias to a previously contacted publisher.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://1001jeuxenligne.fr/contact",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://1001jeuxenligne.fr/contact"
+      ]
+    },
+    "pikabu-games": {
+      "name": "Pikabu Games",
+      "website_url": "https://games.pikabu.ru/",
+      "known_domains": [
+        "games.pikabu.ru"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T19-00Z-pikabu-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T19-00Z-pikabu-games",
+              "source_section": "hourly-distribution-2026-12-11-1900-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Allows and requires a self-hosted build, but requires Russian as the default game language and cloud saves; no game changes authorized.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://games.pikabu.ru/add-own-game",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://games.pikabu.ru/add-own-game"
+      ]
+    },
+    "alya-games": {
+      "name": "AlyaGames",
+      "website_url": "https://alyagames.com/",
+      "known_domains": [
+        "alyagames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T19-00Z-alya-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T19-00Z-alya-games",
+              "source_section": "hourly-distribution-2026-12-11-1900-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Public catalog identifies GamePix as its source; did not verify a direct official-URL submission route.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://alyagames.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "breakpoint-games": {
+      "name": "Breakpoint",
+      "website_url": "https://breakpoint.games/",
+      "known_domains": [
+        "breakpoint.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T19-00Z-breakpoint-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T19-00Z-breakpoint-games",
+              "source_section": "hourly-distribution-2026-12-11-1900-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "URL submission and email confirmation available, but directory specializes in games where programming is core to play.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://breakpoint.games/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://breakpoint.games/submit"
+      ]
+    },
+    "splax": {
+      "name": "Splax.net",
+      "website_url": "https://splax.net/",
+      "known_domains": [
+        "splax.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T19-00Z-splax",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T19-00Z-splax",
+              "source_section": "hourly-distribution-2026-12-11-1900-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Public arcade describes an in-house development catalog. No third-party intake found.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://splax.net/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "freem": {
+      "name": "Freem!",
+      "website_url": "https://www.freem.ne.jp/",
+      "known_domains": [
+        "freem.ne.jp"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T19-00Z-freem",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T19-00Z-freem",
+              "source_section": "hourly-distribution-2026-12-11-1900-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Browser release instructions require uploaded builds from supported tools. The official page excludes fully custom browser code.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://www.freem.ne.jp/special/project/24",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://www.freem.ne.jp/special/project/24"
+      ]
+    },
+    "sdin": {
+      "name": "SDIN Free Games",
+      "website_url": "https://sdin.jp/",
+      "known_domains": [
+        "sdin.jp"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T19-00Z-sdin",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T19-00Z-sdin",
+              "source_section": "hourly-distribution-2026-12-11-1900-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Operator develops its own board and card titles and curates a separate set of authorized links. Did not verify an open game submission route or fit for this release.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://sdin.jp/other/about/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://sdin.jp/other/about/"
+      ]
+    },
+    "op-game": {
+      "name": "OP Game",
+      "website_url": "https://op.game/",
+      "known_domains": [
+        "op.game"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T19-00Z-op-game",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T19-00Z-op-game",
+              "source_section": "hourly-distribution-2026-12-11-1900-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Official guide requires a ZIP for platform hosting and also distributes to mobile apps; incompatible with this official-link-only campaign.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://op.game/partners/op-game-integration-guide.pdf",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://op.game/partners/op-game-integration-guide.pdf"
+      ]
+    },
+    "octomocto": {
+      "name": "Octomocto",
+      "website_url": "https://octomocto.com/",
+      "known_domains": [
+        "octomocto.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T19-00Z-octomocto",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T19-00Z-octomocto",
+              "source_section": "hourly-distribution-2026-12-11-1900-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Game suggestions exist, but the portal focuses on browser board and social games for friends rather than stand-alone shooters.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://octomocto.com/faq",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://octomocto.com/faq"
+      ]
+    },
+    "aimade-games": {
+      "name": "aimade.games",
+      "website_url": "https://aimade.games/",
+      "known_domains": [
+        "aimade.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T19-00Z-aimade-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T19-00Z-aimade-games",
+              "source_section": "hourly-distribution-2026-12-11-1900-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Accepts embedded games but not new link-outs. Current terms include hosting and promotional rights in screenshots and feeds, extending for a reasonable period after removal. No license accepted and no account created.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://aimade.games/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://aimade.games/submit"
+      ]
+    },
+    "indie-games-vn": {
+      "name": "Indie Games VN",
+      "website_url": "https://indiegamesvn.com/",
+      "known_domains": [
+        "indiegamesvn.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T19-00Z-indie-games-vn",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T19-00Z-indie-games-vn",
+              "source_section": "hourly-distribution-2026-12-11-1900-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Accepts an official website link and requires a cover; the catalog is specifically for games made by Vietnamese developers. No established qualification for this release.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://indiegamesvn.com/en/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://indiegamesvn.com/en/submit"
+      ]
+    },
+    "gamemoor": {
+      "name": "Gamemoor",
+      "website_url": "https://gamemoor.com/",
+      "known_domains": [
+        "gamemoor.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T19-00Z-gamemoor",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T19-00Z-gamemoor",
+              "source_section": "hourly-distribution-2026-12-11-1900-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Requires a ZIP submission and score integration, rather than a self-hosted-only listing.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://gamemoor.com/developers",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://gamemoor.com/developers"
+      ]
+    },
+    "browser-arcade": {
+      "name": "Browser Arcade",
+      "website_url": "https://www.browserarcade.com/",
+      "known_domains": [
+        "browserarcade.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T19-00Z-browser-arcade",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T19-00Z-browser-arcade",
+              "source_section": "hourly-distribution-2026-12-11-1900-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Accepts games as URLs by email only after a prominent reciprocal link is added to the developer’s site. Repository changes outside the tracker are not authorized.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://www.browserarcade.com/contact.htm",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://www.browserarcade.com/contact.htm"
+      ]
+    },
+    "fastfun": {
+      "name": "FastFun",
+      "website_url": "https://fastfun.io/",
+      "known_domains": [
+        "fastfun.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T19-00Z-fastfun",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T19-00Z-fastfun",
+              "source_section": "hourly-distribution-2026-12-11-1900-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Accepts game URLs but offers paid listing plans and specializes in multiplayer .io games. Skipped.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://fastfun.io/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://fastfun.io/submit"
+      ]
     }
   },
   "games": {
