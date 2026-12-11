@@ -5294,6 +5294,22 @@
                   "type": "publisher_reference"
                 }
               ]
+            },
+            {
+              "event_id": "hourly-2026-12-11T20-00Z-gamecis-recheck",
+              "source_section": "hourly-distribution-2026-12-11-2000-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Current publisher contact page confirms iframe-link pitches by email. Relevant title precedent exists, but visible studio credit on the older title differs from the original developer credit. Require visible G55.CO credit and exact official target for this release. No pitch sent.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://www.gamecis.com/en/contact",
+                  "type": "publisher_reference"
+                }
+              ]
             }
           ],
           "prior_outreach_recorded": false,
@@ -18446,6 +18462,558 @@
       "publisher_intake_urls": [
         "https://fastfun.io/submit"
       ]
+    },
+    "wildarea": {
+      "name": "Wildarea",
+      "website_url": "https://wildarea.com/",
+      "known_domains": [
+        "wildarea.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T20-00Z-wildarea",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T20-00Z-wildarea",
+              "source_section": "hourly-distribution-2026-12-11-2000-utc",
+              "status_label": "Awaiting authorized sign-in",
+              "state": "held",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Free directory with relevant shooters and direct developer-site links. Submitted form data did not advance past sign-in: the button triggered Google sign-in and no publisher receipt or listing was returned. No account created. Do not repeat without an authorized authenticated session and fresh deduplication.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://wildarea.com/studio",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://wildarea.com/studio"
+      ]
+    },
+    "listyourgame": {
+      "name": "ListYourGame",
+      "website_url": "https://listyourgame.com/",
+      "known_domains": [
+        "listyourgame.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T20-00Z-listyourgame",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T20-00Z-listyourgame",
+              "source_section": "hourly-distribution-2026-12-11-2000-utc",
+              "status_label": "Awaiting authorized sign-in",
+              "state": "held",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Free directory has a game-site link option with referral attribution. Submit is behind Google or email sign-in. No authenticated account available in this run; no submission.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://listyourgame.com/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://listyourgame.com/submit"
+      ]
+    },
+    "indie-game": {
+      "name": "indie.game",
+      "website_url": "https://indie.game/",
+      "known_domains": [
+        "indie.game"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T20-00Z-indie-game",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T20-00Z-indie-game",
+              "source_section": "hourly-distribution-2026-12-11-2000-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Form advertises free link-outs tied to an announcement on X, but the terms still describe a paid minimum and permission to promote the board with artwork. No X post, payment, rights grant, or submission.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://indie.game/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://indie.game/submit"
+      ]
+    },
+    "the-daily-geo": {
+      "name": "The Daily Geo",
+      "website_url": "https://thedailygeo.com/",
+      "known_domains": [
+        "thedailygeo.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T20-00Z-the-daily-geo",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T20-00Z-the-daily-geo",
+              "source_section": "hourly-distribution-2026-12-11-2000-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Accepts official game links but is limited to daily geography games.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://thedailygeo.com/submit/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://thedailygeo.com/submit/"
+      ]
+    },
+    "mixfreegames": {
+      "name": "MixFreeGames",
+      "website_url": "https://www.mixfreegames.com/",
+      "known_domains": [
+        "mixfreegames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T20-00Z-mixfreegames",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T20-00Z-mixfreegames",
+              "source_section": "hourly-distribution-2026-12-11-2000-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Catalog's Submit Game link leads to GameMonetize. No independent official-host submission route verified.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://www.mixfreegames.com/sweet-puzzle-adventure-quest-game",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://www.mixfreegames.com/sweet-puzzle-adventure-quest-game"
+      ]
+    },
+    "stimpack-game-lab": {
+      "name": "STIMPACK GAME LAB",
+      "website_url": "https://stimpack.pe.kr/",
+      "known_domains": [
+        "stimpack.pe.kr"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T20-00Z-stimpack-game-lab",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T20-00Z-stimpack-game-lab",
+              "source_section": "hourly-distribution-2026-12-11-2000-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "First-party Korean game lab catalog without verified third-party intake.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://stimpack.pe.kr/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "malaguo": {
+      "name": "Malaguo",
+      "website_url": "https://malaguo.com/",
+      "known_domains": [
+        "malaguo.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T20-00Z-malaguo",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T20-00Z-malaguo",
+              "source_section": "hourly-distribution-2026-12-11-2000-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Creator agreement describes submitted builds under review and platform-controlled ads and payouts. Google option exists but compatible official-link-only intake was not verified.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://malaguo.com/pt/legal/creator-agreement",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "jouer-fr": {
+      "name": "Jouer.fr",
+      "website_url": "https://jouer.fr/",
+      "known_domains": [
+        "jouer.fr"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T20-00Z-jouer-fr",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T20-00Z-jouer-fr",
+              "source_section": "hourly-distribution-2026-12-11-2000-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Public FAQ welcomes suggestions but says all games in the catalog are currently supplied by Famobi. No direct official-URL placement route verified.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://jouer.fr/faq/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "dsh-game-store": {
+      "name": "DSH Game Store",
+      "website_url": "https://dsh-game-store.com/",
+      "known_domains": [
+        "dsh-game-store.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T20-00Z-dsh-game-store",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T20-00Z-dsh-game-store",
+              "source_section": "hourly-distribution-2026-12-11-2000-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Requires an npm package of all game files, a license and a catalog pull request. Does not fit official self-hosted link distribution.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://dsh-game-store.com/pt/publish/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://dsh-game-store.com/pt/publish/"
+      ]
+    },
+    "jeux-alternatifs": {
+      "name": "Jeux-Alternatifs",
+      "website_url": "https://www.jeux-alternatifs.com/",
+      "known_domains": [
+        "jeux-alternatifs.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T20-00Z-jeux-alternatifs",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T20-00Z-jeux-alternatifs",
+              "source_section": "hourly-distribution-2026-12-11-2000-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "French browser-game directory with developer additions and a catalog oriented to persistent games. No verified eligible stand-alone FPS intake route.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://www.jeux-alternatifs.com/index.php?formEnv=ok&listeTagsChoisis_1=177&p=jeuListe",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "power-pplay": {
+      "name": "Power PPlay",
+      "website_url": "https://www2.ic.uff.br/pplay/",
+      "known_domains": [
+        "www2.ic.uff.br"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T20-00Z-power-pplay",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T20-00Z-power-pplay",
+              "source_section": "hourly-distribution-2026-12-11-2000-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Offers direct link-out review and no login, but this university gallery is only for games made with its PPlay library.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://www2.ic.uff.br/pplay/submeter-jogo/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://www2.ic.uff.br/pplay/submeter-jogo/"
+      ]
+    },
+    "sixjeux": {
+      "name": "6jeux.fr",
+      "website_url": "https://6jeux.fr/",
+      "known_domains": [
+        "6jeux.fr"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T20-00Z-sixjeux",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T20-00Z-sixjeux",
+              "source_section": "hourly-distribution-2026-12-11-2000-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Documentation lists game submission within the signed-in member area. No verified Google account option or official-host conditions.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://6jeux.fr/apropos.html",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://6jeux.fr/apropos.html"
+      ]
+    },
+    "jeuxgratuits-net": {
+      "name": "JeuxGratuits.net",
+      "website_url": "https://www.jeuxgratuits.net/",
+      "known_domains": [
+        "jeuxgratuits.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T20-00Z-jeuxgratuits-net",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T20-00Z-jeuxgratuits-net",
+              "source_section": "hourly-distribution-2026-12-11-2000-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "General contact is email only. No explicit third-party game intake requirements or route that verifies official self-hosting.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://www.jeuxgratuits.net/contact/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://www.jeuxgratuits.net/contact/"
+      ]
+    },
+    "radiant-optimizer-games": {
+      "name": "Radiant Optimizer Games",
+      "website_url": "https://radiantoptgames.site/",
+      "known_domains": [
+        "radiantoptgames.site"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T20-00Z-radiant-optimizer-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T20-00Z-radiant-optimizer-games",
+              "source_section": "hourly-distribution-2026-12-11-2000-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Curated collection of its own original browser games. No external developer intake verified.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://radiantoptgames.site/vi/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "ported-2-browser": {
+      "name": "Ported 2 Browser",
+      "website_url": "https://ported2browser.org/",
+      "known_domains": [
+        "ported2browser.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-11T20-00Z-ported-2-browser",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-11T20-00Z-ported-2-browser",
+              "source_section": "hourly-distribution-2026-12-11-2000-utc",
+              "status_label": "Screened",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Directory focuses on browser ports of existing games. No verified general submission route for this browser-native release.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://ported2browser.org/pt-br/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
