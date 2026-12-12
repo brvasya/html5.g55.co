@@ -3645,7 +3645,7 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0318",
+          "latest_observation_id": "debutplay-2026-12-12-free-queue-update",
           "latest_status": "pending_review",
           "publication_records": [],
           "history": [
@@ -3669,6 +3669,24 @@
                   "label": "Submission terms",
                   "url": "https://debutplay.com/terms/",
                   "type": "publisher_reference"
+                }
+              ]
+            },
+            {
+              "event_id": "debutplay-2026-12-12-free-queue-update",
+              "source_section": "dec12-delivery-and-eligibility-reconciliation",
+              "status_label": "Queued; embed fit not verified",
+              "state": "pending_review",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The submission remains queued and has not been reviewed. The current free-queue FAQ requires a hosted or directly embedded build and reserves external link-only listings for the paid tier. The exact official iframe and all three optional More Games links remain unverified. No new materials submitted.",
+              "public_links": [
+                {
+                  "label": "Public submission requirements",
+                  "type": "publisher_reference",
+                  "url": "https://debutplay.com/submit/"
                 }
               ]
             }
@@ -8095,8 +8113,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0076",
-          "latest_status": "pitch_sent",
+          "latest_observation_id": "jeux-gratis-2026-12-12-delivery_delayed",
+          "latest_status": "delivery_delayed",
           "publication_records": [],
           "history": [
             {
@@ -8119,6 +8137,18 @@
                 }
               ],
               "private_evidence_archived": true
+            },
+            {
+              "event_id": "jeux-gratis-2026-12-12-delivery_delayed",
+              "source_section": "dec12-delivery-and-eligibility-reconciliation",
+              "status_label": "Delivery delayed",
+              "state": "delivery_delayed",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The December 11 submission email remains in temporary delivery retry (SMTP 4.4.1). No verified receipt or permanent bounce as of December 12.",
+              "public_links": []
             }
           ],
           "prior_outreach_recorded": true,
@@ -11870,8 +11900,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0084",
-          "latest_status": "inquiry_sent",
+          "latest_observation_id": "playgoma-2026-12-12-delivery_delayed",
+          "latest_status": "delivery_delayed",
           "publication_records": [],
           "history": [
             {
@@ -11894,6 +11924,18 @@
                 }
               ],
               "private_evidence_archived": true
+            },
+            {
+              "event_id": "playgoma-2026-12-12-delivery_delayed",
+              "source_section": "dec12-delivery-and-eligibility-reconciliation",
+              "status_label": "Inquiry delivery delayed",
+              "state": "delivery_delayed",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The December 11 inquiry remains in temporary delivery retry (SMTP 4.4.1). No verified receipt or permanent bounce as of December 12. This was an inquiry, not a submitted listing.",
+              "public_links": []
             }
           ],
           "prior_outreach_recorded": true,
@@ -17073,8 +17115,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0008",
-          "latest_status": "pitch_sent",
+          "latest_observation_id": "wompzy-2026-12-11-bounced",
+          "latest_status": "bounced",
           "publication_records": [],
           "history": [
             {
@@ -17096,6 +17138,18 @@
                   "type": "publisher_reference"
                 }
               ]
+            },
+            {
+              "event_id": "wompzy-2026-12-11-bounced",
+              "source_section": "dec12-delivery-and-eligibility-reconciliation",
+              "status_label": "Permanent delivery failure",
+              "state": "bounced",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [
+                "2026-12-11"
+              ],
+              "detail": "The December 11 pitch did not reach the publisher. The mailbox returned a permanent delivery failure (SMTP 550 5.1.1). No verified replacement submission route.",
+              "public_links": []
             }
           ],
           "prior_outreach_recorded": true,
