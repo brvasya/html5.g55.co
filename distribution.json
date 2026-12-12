@@ -18106,13 +18106,15 @@
         "1001jeux.ca",
         "1001games.es",
         "1001games.it",
-        "1001games.in"
+        "1001games.in",
+        "1001juegos.com.mx"
       ],
       "aliases": [
         "1001 Jeux En Ligne",
         "1001Games.de",
         "1001Gier.pl",
-        "247 ERP B.V."
+        "247 ERP B.V.",
+        "1001 Juegos México"
       ],
       "games": {
         "special-strike-js": {
@@ -18179,6 +18181,24 @@
                 {
                   "label": "Operator legal notice",
                   "url": "https://1001gier.pl/informacje-prawne",
+                  "type": "publisher_reference"
+                }
+              ]
+            },
+            {
+              "event_id": "hourly-2026-12-12T08-00Z-1001juegos-mx-alias",
+              "source_section": "hourly-distribution-2026-12-12-0800-utc",
+              "status_label": "Regional alias verified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The Mexico portal identifies the same operator as existing 247 ERP regional aliases. The regional game-suggestion form was not used again.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://1001juegos.com.mx/contacto",
                   "type": "publisher_reference"
                 }
               ]
@@ -23412,6 +23432,267 @@
               ]
             }
           ]
+        }
+      }
+    },
+    "masked-games": {
+      "name": "Masked Games",
+      "website_url": "https://www.maskedgames.com/",
+      "known_domains": [
+        "maskedgames.com"
+      ],
+      "aliases": [
+        "HB Game Studio"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T08-00Z-masked-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T08-00Z-masked-games",
+              "source_section": "hourly-distribution-2026-12-12-0800-utc",
+              "status_label": "Editorial email route; content fit unconfirmed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The publisher invites HTML5 developers to share a playable link by email and runs a shooter category. It describes its catalog as family-friendly; acceptance of simulated blood effects and terms for official-link-only play remain unverified. No email or form submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.maskedgames.com/es/contacto/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "juegos-dificiles": {
+      "name": "Juegos Difíciles",
+      "website_url": "https://www.juegosdificiles.com/",
+      "known_domains": [
+        "juegosdificiles.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T08-00Z-juegos-dificiles",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T08-00Z-juegos-dificiles",
+              "source_section": "hourly-distribution-2026-12-12-0800-utc",
+              "status_label": "Catalog theme does not fit",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The site invites email suggestions for challenge, rage, hardcore platform, or reflex games; no active form or clear fit for this build. Nothing sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.juegosdificiles.com/contacto",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "kick-off-games": {
+      "name": "Kick Off Games",
+      "website_url": "https://www.kickoff-games.com/",
+      "known_domains": [
+        "kickoff-games.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T08-00Z-kick-off-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T08-00Z-kick-off-games",
+              "source_section": "hourly-distribution-2026-12-12-0800-utc",
+              "status_label": "General idea suggestions only",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "This portal accepts ideas for new games, not finished third-party browser-game submissions via its game suggestion route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.kickoff-games.com/contacto",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "juegos-poki-mx": {
+      "name": "Juegos Poki MX",
+      "website_url": "https://juegospoki.mx/",
+      "known_domains": [
+        "juegospoki.mx"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T08-00Z-juegos-poki-mx",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T08-00Z-juegos-poki-mx",
+              "source_section": "hourly-distribution-2026-12-12-0800-utc",
+              "status_label": "Editorial suggestion only",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The site identifies itself as independent of similarly named businesses. Its only channel is email, with general game suggestions and rights queries, not a verified developer intake for the official link. Nothing sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://juegospoki.mx/contact/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "drive-stunt-games": {
+      "name": "Drive Stunt Games",
+      "website_url": "https://drivestuntgames.com/",
+      "known_domains": [
+        "drivestuntgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T08-00Z-drive-stunt-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T08-00Z-drive-stunt-games",
+              "source_section": "hourly-distribution-2026-12-12-0800-utc",
+              "status_label": "Catalog theme does not fit",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The catalog is centered on driving, stunts, drift and pursuits. The game suggestion route is not a fit for this shooter.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://drivestuntgames.com/ru",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "papo-games": {
+      "name": "PapoGames",
+      "website_url": "https://papogames.com/",
+      "known_domains": [
+        "papogames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T08-00Z-papo-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T08-00Z-papo-games",
+              "source_section": "hourly-distribution-2026-12-12-0800-utc",
+              "status_label": "In-house games only",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The publisher says it develops games in-house, does not embed third-party games, and does not accept user uploads.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://papogames.com/en/dmca",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "guncel-oyun-oyna": {
+      "name": "Güncel Oyun Oyna",
+      "website_url": "https://gunceloyunoyna.com/",
+      "known_domains": [
+        "gunceloyunoyna.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T08-00Z-guncel-oyun-oyna",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T08-00Z-guncel-oyun-oyna",
+              "source_section": "hourly-distribution-2026-12-12-0800-utc",
+              "status_label": "No developer intake verified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The independent Turkish site develops its own browser catalog. It offers Google login for site membership, but no third-party publisher intake was verified. No account created or game submitted.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gunceloyunoyna.com/hakkimizda.php",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
         }
       }
     }
