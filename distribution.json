@@ -24102,6 +24102,352 @@
           "publication_reported": false
         }
       }
+    },
+    "goplayfreegames": {
+      "name": "GoPlayFreeGames",
+      "website_url": "https://www.goplayfreegames.com/",
+      "known_domains": [
+        "goplayfreegames.com",
+        "snilld.is"
+      ],
+      "aliases": [
+        "Snilld (Icelandic edition)"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T11-00Z-goplayfreegames",
+          "latest_status": "receipt_confirmed",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T11-00Z-goplayfreegames",
+              "source_section": "hourly-distribution-2026-12-12-1100-utc",
+              "status_label": "Editorial suggestion receipt confirmed",
+              "state": "receipt_confirmed",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The official game-suggestion contact form confirmed receipt of the exact self-hosted G55.CO link. The existing Special Strike Multiplayer listing is a different build. No acceptance or Special Strike JS publication verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.goplayfreegames.com/contact/",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Official G55.CO game submitted",
+                  "url": "https://html5.g55.co/special-strike-js/",
+                  "type": "game_url"
+                }
+              ],
+              "submitted_game_url": "https://html5.g55.co/special-strike-js/",
+              "private_evidence_archived": true
+            }
+          ],
+          "prior_outreach_recorded": true,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://www.goplayfreegames.com/contact/"
+      ]
+    },
+    "big-bowl-games": {
+      "name": "Big Bowl Games",
+      "website_url": "https://convfile.cc/en/",
+      "known_domains": [
+        "convfile.cc"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T11-00Z-big-bowl-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T11-00Z-big-bowl-games",
+              "source_section": "hourly-distribution-2026-12-12-1100-utc",
+              "status_label": "Editorial email route only",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The localized link directory keeps games with their third-party hosts and invites listing suggestions by email. No first-party developer form or compatible publishing terms verified; no email sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://convfile.cc/ja/contact/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "sz-games": {
+      "name": "SZ Games",
+      "website_url": "https://szxgames.com/",
+      "known_domains": [
+        "szxgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T11-00Z-sz-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T11-00Z-sz-games",
+              "source_section": "hourly-distribution-2026-12-12-1100-utc",
+              "status_label": "Open source and rehosting required",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The arcade requests a source code link, hosts the files itself, and selects games available under an open license. Not an official URL-only submission route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://szxgames.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "jworld-games": {
+      "name": "JWorld Games",
+      "website_url": "https://games.jworld.dev/",
+      "known_domains": [
+        "games.jworld.dev"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T11-00Z-jworld-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T11-00Z-jworld-games",
+              "source_section": "hourly-distribution-2026-12-12-1100-utc",
+              "status_label": "In-house catalog; developer intake unverified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The site describes a catalog created and operated by JWorld. General suggestions and partnership inquiries are by email; no third-party listing intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://games.jworld.dev/ja/about/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamemoa": {
+      "name": "Gamemoa",
+      "website_url": "https://gamemoa.store/",
+      "known_domains": [
+        "gamemoa.store"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T11-00Z-gamemoa",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T11-00Z-gamemoa",
+              "source_section": "hourly-distribution-2026-12-12-1100-utc",
+              "status_label": "In-house titles only",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The site's catalog policy limits listings to its own games despite having a feedback and suggestions channel.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gamemoa.store/ja/about/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "afs-games": {
+      "name": "Game no Tsubo (AFS Games)",
+      "website_url": "https://www.afsgames.com/",
+      "known_domains": [
+        "afsgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T11-00Z-afs-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T11-00Z-afs-games",
+              "source_section": "hourly-distribution-2026-12-12-1100-utc",
+              "status_label": "Own studio catalog and external feed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The owner describes an in-house browser catalog with a separate Yiv feed corner. Requests for games or feedback do not establish an independent developer submission route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.afsgames.com/about.htm",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "enjoy4fun": {
+      "name": "Enjoy4fun",
+      "website_url": "https://www.enjoy4fun.com/",
+      "known_domains": [
+        "enjoy4fun.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T11-00Z-enjoy4fun",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T11-00Z-enjoy4fun",
+              "source_section": "hourly-distribution-2026-12-12-1100-utc",
+              "status_label": "Publisher partnerships; exact route unverified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The publisher invites developer collaboration and has partnered with outside HTML5 studios. Free self-hosted link-only placement terms were not verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.enjoy4fun.com/en/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "woohop": {
+      "name": "Woohop",
+      "website_url": "https://www.vibeweb100.com/",
+      "known_domains": [
+        "vibeweb100.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T11-00Z-woohop",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T11-00Z-woohop",
+              "source_section": "hourly-distribution-2026-12-12-1100-utc",
+              "status_label": "Catalog theme does not fit",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Its game suggestions are for group icebreakers, board-game tools and activities. A single-player FPS does not fit this catalog.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.vibeweb100.com/fr/about/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "koti-games": {
+      "name": "KotiGames",
+      "website_url": "https://kotigames.com/",
+      "known_domains": [
+        "kotigames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T11-00Z-koti-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T11-00Z-koti-games",
+              "source_section": "hourly-distribution-2026-12-12-1100-utc",
+              "status_label": "Child-oriented content requirement",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The developer route invites playable links for child-oriented games and requests age suitability information. Existing cartoon shooters are not evidence this build's simulated combat and blood effects meet its requirements.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://kotigames.com/developers/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
