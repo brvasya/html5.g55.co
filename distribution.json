@@ -20511,16 +20511,18 @@
       "known_domains": [
         "7graus.com",
         "jogos360.com.br",
-        "blipzi.com"
+        "blipzi.com",
+        "joguix.com"
       ],
       "aliases": [
         "Jogos 360",
-        "Blipzi"
+        "Blipzi",
+        "Joguix"
       ],
       "games": {
         "special-strike-js": {
           "latest_status": "research_or_eligibility",
-          "latest_observation_id": "2026-12-11-operator-match-7graus",
+          "latest_observation_id": "2026-12-12-operator-alias-7graus-joguix",
           "prior_outreach_recorded": false,
           "publication_reported": false,
           "publication_records": [],
@@ -20542,6 +20544,22 @@
                 {
                   "label": "Blipzi operator",
                   "url": "https://www.blipzi.com/about-us/",
+                  "type": "publisher_reference"
+                }
+              ]
+            },
+            {
+              "event_id": "2026-12-12-operator-alias-7graus-joguix",
+              "source_section": "publisher-identity-verification",
+              "status_label": "Joguix verified as a 7Graus brand",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Joguix identifies 7Graus as its operator and lists browser shooters. This is shared publisher identity, not a new submission, an approval or verified self-hosted intake.",
+              "public_links": [
+                {
+                  "label": "Joguix operator",
+                  "url": "https://www.joguix.com/sobre-nos/",
                   "type": "publisher_reference"
                 }
               ]
