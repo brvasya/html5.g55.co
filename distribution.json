@@ -23695,6 +23695,265 @@
           "publication_reported": false
         }
       }
+    },
+    "browsergames-fm": {
+      "name": "Browsergames.fm",
+      "website_url": "https://browsergames.fm/",
+      "known_domains": [
+        "browsergames.fm"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T09-00Z-browsergames-fm",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T09-00Z-browsergames-fm",
+              "source_section": "hourly-distribution-2026-12-12-0900-utc",
+              "status_label": "Editorial route with broad rights",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The site invites developers to submit playable links and press materials for editorial review. Its general terms grant broad use, adaptation and promotional rights over submissions; no compatible limited-rights route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://browsergames.fm/kontakt/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "xbrowsergames": {
+      "name": "XBrowserGames",
+      "website_url": "https://www.xbrowsergames.de/",
+      "known_domains": [
+        "xbrowsergames.de"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T09-00Z-xbrowsergames",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T09-00Z-xbrowsergames",
+              "source_section": "hourly-distribution-2026-12-12-0900-utc",
+              "status_label": "Game suggestion route errors",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The public game suggestion link redirected to a server error before presenting a working form. Nothing attempted or submitted.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.xbrowsergames.de/suggest/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamessphere": {
+      "name": "GamesSphere",
+      "website_url": "https://gamessphere.de/",
+      "known_domains": [
+        "gamessphere.de"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T09-00Z-gamessphere",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T09-00Z-gamessphere",
+              "source_section": "hourly-distribution-2026-12-12-0900-utc",
+              "status_label": "Account required; Google option unverified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The developer page advertises free game listings, but the game entry page requires an account. A compatible Google publisher signup and the precise live listing requirements were not verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gamessphere.de/index_op-register_game",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "fliqgame": {
+      "name": "FliqGame",
+      "website_url": "https://fliqgame.com/",
+      "known_domains": [
+        "fliqgame.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T09-00Z-fliqgame",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T09-00Z-fliqgame",
+              "source_section": "hourly-distribution-2026-12-12-0900-utc",
+              "status_label": "Developer email only; direct intake unverified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The browser arcade documents licensed distributor feeds as its normal source and accepts developer proposals by email; a free listing with the original G55.CO link is not verified. No email sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://fliqgame.com/en/contact/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "7jogos": {
+      "name": "7JOGOS",
+      "website_url": "https://www.7jogos.com.br/",
+      "known_domains": [
+        "7jogos.com.br"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T09-00Z-7jogos",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T09-00Z-7jogos",
+              "source_section": "hourly-distribution-2026-12-12-0900-utc",
+              "status_label": "Casual catalog; developer fit unverified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Catalog suggestions go to editorial curation; the site's own demos and light entertainment focus do not establish a suitable third-party FPS intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.7jogos.com.br/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "browsergame-toplist": {
+      "name": "Browsergame Toplist",
+      "website_url": "https://browsergame-toplist.com/",
+      "known_domains": [
+        "browsergame-toplist.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T09-00Z-browsergame-toplist",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T09-00Z-browsergame-toplist",
+              "source_section": "hourly-distribution-2026-12-12-0900-utc",
+              "status_label": "Password-based registration",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The website listing form requires its own username and password plus a verification challenge. Google account creation was not offered on the public form.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://browsergame-toplist.com/index.php?a=join",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "nur-games": {
+      "name": "Nur-Games",
+      "website_url": "https://www.nur-games.de/",
+      "known_domains": [
+        "nur-games.de"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T09-00Z-nur-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T09-00Z-nur-games",
+              "source_section": "hourly-distribution-2026-12-12-0900-utc",
+              "status_label": "No developer intake verified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The arcade has a shooter category, but its public links page refers to other site directories. No active developer submission route was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.nur-games.de/links/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
