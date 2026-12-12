@@ -22941,6 +22941,299 @@
           ]
         }
       }
+    },
+    "gamebrowser": {
+      "name": "GameBrowser",
+      "website_url": "https://gamebrowser.net/",
+      "known_domains": [
+        "gamebrowser.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "receipt_confirmed",
+          "latest_observation_id": "hourly-2026-12-12T06-00Z-gamebrowser",
+          "prior_outreach_recorded": true,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T06-00Z-gamebrowser",
+              "source_section": "hourly-distribution-2026-12-12-0600-utc",
+              "status_label": "Developer form confirmed receipt",
+              "state": "receipt_confirmed",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The Game Submission form acknowledged receipt of the exact G55.CO link for review. The request was limited to a free listing or official embed, no rehosting, and retention of all three More Games links. No acceptance or public listing verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gamebrowser.net/contact",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Official game URL",
+                  "url": "https://html5.g55.co/special-strike-js/",
+                  "type": "official_game_url"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "kiwi-games": {
+      "name": "Kiwi Games",
+      "website_url": "https://www.kiwigames.io/",
+      "known_domains": [
+        "kiwigames.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T06-00Z-kiwi-games",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T06-00Z-kiwi-games",
+              "source_section": "hourly-distribution-2026-12-12-0600-utc",
+              "status_label": "Exact release date required",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Free direct HTTPS embed intake, no account required. Form validation requires the actual first release date before transmission. Another G55.CO title is listed, not Special Strike JS. No receipt or publication.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.kiwigames.io/contact?type=submission",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "nelfe-play": {
+      "name": "Nelfe Play",
+      "website_url": "https://nelfeplay.com/",
+      "known_domains": [
+        "nelfeplay.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T06-00Z-nelfe-play",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T06-00Z-nelfe-play",
+              "source_section": "hourly-distribution-2026-12-12-0600-utc",
+              "status_label": "Retro distribution agreement route",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "A link suffices for initial review, but eventual publication requires separate distribution terms covering files, rights, and commercial terms. No evidence of a routine self-hosted listing route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://nelfeplay.com/fr/creators",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "browser-games-top": {
+      "name": "BrowserGamesTop",
+      "website_url": "https://browsergamestop.com/",
+      "known_domains": [
+        "browsergamestop.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T06-00Z-browser-games-top",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T06-00Z-browser-games-top",
+              "source_section": "hourly-distribution-2026-12-12-0600-utc",
+              "status_label": "Google sign-in and specified banner",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Free browser listings link directly to a working game URL. The publisher offers Google sign-in and calls for a 728×90 banner; no approved asset in that specification was verified. Traffic exchange and promotion are optional and outside this campaign.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://browsergamestop.com/listing-policy",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "avandagame": {
+      "name": "AvandaGame",
+      "website_url": "https://avandagame.com/",
+      "known_domains": [
+        "avandagame.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T06-00Z-avandagame",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T06-00Z-avandagame",
+              "source_section": "hourly-distribution-2026-12-12-0600-utc",
+              "status_label": "Limited sourcing routes",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "The catalog identifies in-house games, js13kGames, GamePix, and GameMonetize as its sources and allowlists provider domains. The public contact is for support and rights, not a direct submission route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://avandagame.com/fr/how-we-check/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "jeux-du-jour": {
+      "name": "Jeux-du-Jour.fr",
+      "website_url": "https://jeux-du-jour.fr/",
+      "known_domains": [
+        "jeux-du-jour.fr"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T06-00Z-jeux-du-jour",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T06-00Z-jeux-du-jour",
+              "source_section": "hourly-distribution-2026-12-12-0600-utc",
+              "status_label": "Daily challenge catalog",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Editorial suggestions are open to daily games; this standalone FPS lacks the recurring daily challenge format.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://jeux-du-jour.fr/methode/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "gamearter-pacogames": {
+      "name": "GameArter / PacoGames / Games44",
+      "website_url": "https://www.pacogames.com/",
+      "known_domains": [
+        "pacogames.com",
+        "gamearter.com",
+        "games44.com"
+      ],
+      "aliases": [
+        "GameArter",
+        "PacoGames",
+        "Games44"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T06-00Z-gamearter-pacogames",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T06-00Z-gamearter-pacogames",
+              "source_section": "hourly-distribution-2026-12-12-0600-utc",
+              "status_label": "Self-hosted intake with unresolved external-link rule",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "PacoGames documents an own-hosted GameArter submission route and names itself and Games44 as operated sites. Existing G55.CO catalog titles are different games. Criteria restrict outbound gaming-site links; compatibility with the three optional More Games links is not verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.pacogames.com/blog/publishing-games-on-pacogames",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "ergameonline": {
+      "name": "ErGameOnline",
+      "website_url": "https://ergameonline.com/",
+      "known_domains": [
+        "ergameonline.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T06-00Z-ergameonline",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T06-00Z-ergameonline",
+              "source_section": "hourly-distribution-2026-12-12-0600-utc",
+              "status_label": "Distributor-style index; intake unverified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Catalog includes previous G55.CO titles. Contact form is for general questions and advice; no dedicated direct developer submission route or exact-link terms verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://ergameonline.com/contact-us",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
     }
   },
   "games": {
