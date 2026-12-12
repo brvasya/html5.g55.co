@@ -21077,6 +21077,503 @@
           ]
         }
       }
+    },
+    "zujoki": {
+      "name": "Zujoki",
+      "website_url": "https://zujoki.com/",
+      "known_domains": [
+        "zujoki.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "pitch_received",
+          "latest_observation_id": "hourly-2026-12-12T01-00Z-zujoki",
+          "prior_outreach_recorded": true,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T01-00Z-zujoki",
+              "source_section": "hourly-distribution-2026-12-12-0100-utc",
+              "status_label": "Developer submission received",
+              "state": "pitch_received",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Zujoki confirmed receipt of the developer partnership/game listing request. It used the exact official G55.CO link and requested a free listing without rehosting, preserving all optional More Games links. No acceptance or live listing verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://zujoki.com/contact",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Official G55.CO game URL",
+                  "url": "https://html5.g55.co/special-strike-js/",
+                  "type": "official_game_url"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "megaclip": {
+      "name": "MegaClip",
+      "website_url": "https://megaclip.games/",
+      "known_domains": [
+        "megaclip.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T01-00Z-megaclip",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T01-00Z-megaclip",
+              "source_section": "hourly-distribution-2026-12-12-0100-utc",
+              "status_label": "Editorial link-out lead",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "The site's suggestion panel offers email; its catalog has a shooter category. No pitch sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://megaclip.games/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "jessie-games": {
+      "name": "Jessie Games",
+      "website_url": "https://www.jessie-games.com/",
+      "known_domains": [
+        "jessie-games.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T01-00Z-jessie-games",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T01-00Z-jessie-games",
+              "source_section": "hourly-distribution-2026-12-12-0100-utc",
+              "status_label": "Catalog not a demonstrated fit",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "The catalog focuses on card, tabletop, puzzle and casual arcade games. No third-party shooter intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.jessie-games.com/games",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "pokii-co": {
+      "name": "Pokii.co",
+      "website_url": "https://pokii.co/",
+      "known_domains": [
+        "pokii.co"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T01-00Z-pokii-co",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T01-00Z-pokii-co",
+              "source_section": "hourly-distribution-2026-12-12-0100-utc",
+              "status_label": "ZIP required",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "The site's Spanish submission page directs developers to package all game files as a ZIP; no exact-URL-only route verified. Not treated as Poki.com.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://pokii.co/es/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "indie84": {
+      "name": "indie84",
+      "website_url": "https://www.indie84.com/",
+      "known_domains": [
+        "indie84.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T01-00Z-indie84",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T01-00Z-indie84",
+              "source_section": "hourly-distribution-2026-12-12-0100-utc",
+              "status_label": "PC editorial nominations",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Free editorial nominations focus on PC storefront releases. Browser-only catalog fit and actual placement not verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.indie84.com/spotlight/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "playio-games": {
+      "name": "PLAYIO",
+      "website_url": "https://www.playio.games/",
+      "known_domains": [
+        "playio.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T01-00Z-playio-games",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T01-00Z-playio-games",
+              "source_section": "hourly-distribution-2026-12-12-0100-utc",
+              "status_label": "Browser FPS editorial lead",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "First-party contact page invites browser-game editorial review by email and has an FPS section. No pitch sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.playio.games/es/contact/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "spawnd": {
+      "name": "spawnd",
+      "website_url": "https://www.spawnd.gg/",
+      "known_domains": [
+        "spawnd.gg"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T01-00Z-spawnd",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T01-00Z-spawnd",
+              "source_section": "hourly-distribution-2026-12-12-0100-utc",
+              "status_label": "Premium game demos",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Curated premium demo catalog. The public overview does not verify an unchanged external build listing for a free standalone browser game.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.spawnd.gg/es/about",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "idle-clicker-game": {
+      "name": "Idle Clicker Game",
+      "website_url": "https://idleclickergame.click/",
+      "known_domains": [
+        "idleclickergame.click"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T01-00Z-idle-clicker-game",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T01-00Z-idle-clicker-game",
+              "source_section": "hourly-distribution-2026-12-12-0100-utc",
+              "status_label": "Idle and incremental only",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "First-party intake is for idle, clicker and incremental games, not the current shooter.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://idleclickergame.click/contact",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "apex-arcade-globalwebconnect": {
+      "name": "Apex Arcade",
+      "website_url": "https://www.globalwebconnect.com/app/",
+      "known_domains": [
+        "globalwebconnect.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T01-00Z-apex-arcade-globalwebconnect",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T01-00Z-apex-arcade-globalwebconnect",
+              "source_section": "hourly-distribution-2026-12-12-0100-utc",
+              "status_label": "Live review workflow unverified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Page shows a placeholder featured title and add-card controls. A real public catalog and official review workflow were not verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.globalwebconnect.com/app/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "play-ragdoll-archers": {
+      "name": "Play Ragdoll Archers",
+      "website_url": "https://playragdollarchers.com/",
+      "known_domains": [
+        "playragdollarchers.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T01-00Z-play-ragdoll-archers",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T01-00Z-play-ragdoll-archers",
+              "source_section": "hourly-distribution-2026-12-12-0100-utc",
+              "status_label": "Niche mismatch",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "First-party intake targets archery, stickman or ragdoll physics games and can consider official embeds for suitable titles.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://playragdollarchers.com/for-developers/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "qloud-games": {
+      "name": "qloud.games",
+      "website_url": "https://qloud.games/",
+      "known_domains": [
+        "qloud.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T01-00Z-qloud-games",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T01-00Z-qloud-games",
+              "source_section": "hourly-distribution-2026-12-12-0100-utc",
+              "status_label": "General suggestions only",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "General email accepts game suggestions. No fit verified for this content under the stated all-audiences policy or for unchanged developer embeds.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://qloud.games/games/contact.html",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "freewebgamesonline": {
+      "name": "FreeWebGamesOnline",
+      "website_url": "https://freewebgamesonline.com/",
+      "known_domains": [
+        "freewebgamesonline.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T01-00Z-freewebgamesonline",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T01-00Z-freewebgamesonline",
+              "source_section": "hourly-distribution-2026-12-12-0100-utc",
+              "status_label": "Original in-house catalog",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "The site describes its catalog as in-house, family-friendly and without external hosting. Terms prohibit automated access; no browser action or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://freewebgamesonline.com/about",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "btw-game": {
+      "name": "BTW game",
+      "website_url": "https://btwgame.com/",
+      "known_domains": [
+        "btwgame.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T01-00Z-btw-game",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T01-00Z-btw-game",
+              "source_section": "hourly-distribution-2026-12-12-0100-utc",
+              "status_label": "Existing listing support only",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Relevant shooter catalog, but public contact guidance covers existing listing, ownership and embed concerns. No new-game submission route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://btwgame.com/contact",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "8cc": {
+      "name": "8CC",
+      "website_url": "https://8ccc.com.br/",
+      "known_domains": [
+        "8ccc.com.br"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T01-00Z-8cc",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T01-00Z-8cc",
+              "source_section": "hourly-distribution-2026-12-12-0100-utc",
+              "status_label": "Casual demos; fit unverified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Public page focuses on casual demos and relaxed play. No credible fit or unchanged game intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://8ccc.com.br/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
     }
   },
   "games": {
