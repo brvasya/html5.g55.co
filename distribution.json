@@ -27510,6 +27510,228 @@
           "publication_reported": false
         }
       }
+    },
+    "saaskr-games": {
+      "name": "saaskr Games",
+      "website_url": "https://game.saaskr.com/",
+      "known_domains": [
+        "game.saaskr.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T22-00Z-saaskr-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T22-00Z-saaskr-games",
+              "source_section": "hourly-distribution-2026-12-12-2200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Accepts self-hosted browser links but rules and submission attestation exclude violent content. In-window public games also enter its awards. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://game.saaskr.com/rules"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "reklamsiz-oyun": {
+      "name": "Reklamsız Oyun",
+      "website_url": "https://reklamsizoyun.com/",
+      "known_domains": [
+        "reklamsizoyun.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T22-00Z-reklamsiz-oyun",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T22-00Z-reklamsiz-oyun",
+              "source_section": "hourly-distribution-2026-12-12-2200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Turkish browser catalog with built-in ad-free games; no verified public intake for an unchanged outside title.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://reklamsizoyun.com/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "hancer-gaming": {
+      "name": "Hançer Gaming",
+      "website_url": "https://hancergaming.com/",
+      "known_domains": [
+        "hancergaming.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T22-00Z-hancer-gaming",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T22-00Z-hancer-gaming",
+              "source_section": "hourly-distribution-2026-12-12-2200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Creator-channel suggestions are for videos; the form asks for a YouTube username. No publisher listing or original-host play route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://hancergaming.com/index.php"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "turkish-games-connect": {
+      "name": "TurkishGamesConnect",
+      "website_url": "https://turkishgamesconnect.com/",
+      "known_domains": [
+        "turkishgamesconnect.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T22-00Z-turkish-games-connect",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T22-00Z-turkish-games-connect",
+              "source_section": "hourly-distribution-2026-12-12-2200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Directory is for Turkish-developed Steam titles, not a Turkish-language browser build from another studio.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://turkishgamesconnect.com/tr/how-we-decide"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "devign-live-games": {
+      "name": "Devign LIVE Games",
+      "website_url": "https://gaming.devignlb.com/",
+      "known_domains": [
+        "gaming.devignlb.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T22-00Z-devign-live-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T22-00Z-devign-live-games",
+              "source_section": "hourly-distribution-2026-12-12-2200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Collects game ideas for its TikTok LIVE launcher, not unchanged self-hosted games.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gaming.devignlb.com/tr/ideas"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "bigboard-games": {
+      "name": "BIGBOARD.GAMES",
+      "website_url": "https://bigboard.games/",
+      "known_domains": [
+        "bigboard.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T22-00Z-bigboard-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T22-00Z-bigboard-games",
+              "source_section": "hourly-distribution-2026-12-12-2200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Accepts suggestions for games it builds; no third-party original-link submission flow was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://bigboard.games/whats-new"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
