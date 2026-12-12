@@ -12060,9 +12060,13 @@
       "name": "PLAYINIT",
       "website_url": "https://playinit.net/",
       "known_domains": [
-        "playinit.net"
+        "playinit.net",
+        "game-ping.kr"
       ],
-      "aliases": [],
+      "aliases": [
+        "GamePing",
+        "게임핑"
+      ],
       "games": {
         "special-strike-js": {
           "latest_observation_id": "html-0169",
@@ -26310,6 +26314,265 @@
                   "label": "Official publisher reference",
                   "type": "publisher_reference",
                   "url": "https://amazinggames.io/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "jiomeda": {
+      "name": "Jiomeda",
+      "website_url": "https://jiomeda.com/",
+      "known_domains": [
+        "jiomeda.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T18-00Z-jiomeda",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T18-00Z-jiomeda",
+              "source_section": "hourly-distribution-2026-12-12-1800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Japanese iframe portal selects geometry, rhythm and jumping games; the current FPS is outside its stated editorial focus.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://jiomeda.com/about-us"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "browser-games-jp": {
+      "name": "Browser Games Japan",
+      "website_url": "https://browser-games.jp/",
+      "known_domains": [
+        "browser-games.jp"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T18-00Z-browser-games-jp",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T18-00Z-browser-games-jp",
+              "source_section": "hourly-distribution-2026-12-12-1800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "General contact covers listing corrections and complaints; no dedicated original-game submission route or compatible play path was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://browser-games.jp/contact/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gameyard-jp": {
+      "name": "GAMEYARD",
+      "website_url": "https://play-game-yard.com/",
+      "known_domains": [
+        "play-game-yard.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T18-00Z-gameyard-jp",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T18-00Z-gameyard-jp",
+              "source_section": "hourly-distribution-2026-12-12-1800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Browser-playable entries require a ZIP upload. External listing instructions describe links to external storefronts, not a verified official-host play URL route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://play-game-yard.com/en/upload-guide/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "solomaker-jp": {
+      "name": "Solomaker",
+      "website_url": "https://www.solomaker.dev/",
+      "known_domains": [
+        "solomaker.dev"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T18-00Z-solomaker-jp",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T18-00Z-solomaker-jp",
+              "source_section": "hourly-distribution-2026-12-12-1800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Japanese indie product directory with Google sign-in. Terms restrict excessive violence and request non-exercise of moral rights for submitted content; no signup or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.solomaker.dev/terms"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "novel-game-collection": {
+      "name": "Novel Game Collection",
+      "website_url": "https://novelgame.jp/",
+      "known_domains": [
+        "novelgame.jp"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T18-00Z-novel-game-collection",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T18-00Z-novel-game-collection",
+              "source_section": "hourly-distribution-2026-12-12-1800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Requires the TyranoScript or TyranoBuilder toolchain and has external communication restrictions; this build does not qualify.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://novelgame.jp/help/page/term"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "playbridge-jp": {
+      "name": "PlayBridge",
+      "website_url": "https://playbridge.jp/",
+      "known_domains": [
+        "playbridge.jp"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T18-00Z-playbridge-jp",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T18-00Z-playbridge-jp",
+              "source_section": "hourly-distribution-2026-12-12-1800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Japanese marketplace for recruiting streamers and other promotional collaborators, not verified as a free direct-play publisher.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://playbridge.jp/listings"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "newplay-store": {
+      "name": "NewPlay",
+      "website_url": "https://newplay.store/",
+      "known_domains": [
+        "newplay.store"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T18-00Z-newplay-store",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T18-00Z-newplay-store",
+              "source_section": "hourly-distribution-2026-12-12-1800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Developer documentation concerns store downloads and WebView integrations; an unchanged self-hosted browser listing route was not verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://developers.newplay.store/"
                 }
               ]
             }
