@@ -6810,9 +6810,15 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0238",
-          "latest_status": "registered",
-          "publication_records": [],
+          "latest_observation_id": "2026-12-12-gogashare-public-card",
+          "latest_status": "published",
+          "publication_records": [
+            {
+              "url": "https://gogashare.u-zu.co.jp/en/games/g34392e3a/",
+              "evidence_event_id": "2026-12-12-gogashare-public-card",
+              "verification": "publication_reported_play_path_unverified"
+            }
+          ],
           "history": [
             {
               "event_id": "html-0238",
@@ -6826,10 +6832,33 @@
               "detail": "The site confirmed the URL check and registration. G55.CO is the public nickname. The entry asks for feedback on desktop pointer lock and landscape touch controls. Browser-only access is saved in the cloud browser. The optional AI playtest stayed off.",
               "public_links": [],
               "private_evidence_archived": true
+            },
+            {
+              "event_id": "2026-12-12-gogashare-public-card",
+              "source_section": "publication-qa-2026-12-12",
+              "status_label": "Public card verified; play destination unverified",
+              "state": "published",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Public Special Strike JS card credits G55.CO and routes Play through a game-specific Gogashare feed. The feed guide describes new-tab play; the final URL is unverified. The portal's login badge contradicts the correct no-account game description.",
+              "public_links": [
+                {
+                  "label": "Public listing",
+                  "type": "listing",
+                  "url": "https://gogashare.u-zu.co.jp/en/games/g34392e3a/"
+                },
+                {
+                  "label": "Game-specific play feed",
+                  "type": "publisher_reference",
+                  "url": "https://gogashare.u-zu.co.jp/?game=g34392e3a"
+                }
+              ]
             }
           ],
           "prior_outreach_recorded": true,
-          "publication_reported": false
+          "publication_reported": true
         }
       }
     },
