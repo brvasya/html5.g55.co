@@ -22694,6 +22694,253 @@
           ]
         }
       }
+    },
+    "iplayarena": {
+      "name": "IPlayArena",
+      "website_url": "https://iplayarena.com/",
+      "known_domains": [
+        "iplayarena.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T05-00Z-iplayarena",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T05-00Z-iplayarena",
+              "source_section": "hourly-distribution-2026-12-12-0500-utc",
+              "status_label": "ZIP upload and rehosting required",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Its free developer intake requires a self-contained ZIP with index.html for hosting. No official-link-only route identified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://iplayarena.com/submit-game",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "arcadegnt": {
+      "name": "arcadegnt",
+      "website_url": "https://arcadegnt.com/",
+      "known_domains": [
+        "arcadegnt.com",
+        "arcade.arcadegnt.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T05-00Z-arcadegnt",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T05-00Z-arcadegnt",
+              "source_section": "hourly-distribution-2026-12-12-0500-utc",
+              "status_label": "Platform build required",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "The arcade's Submit your game link opens the platform's build/connect flow. The guide describes a hosted Godot project without external links, not a self-hosted JavaScript listing.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://arcadegnt.com/docs/guide",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "bullet-force-arcade": {
+      "name": "Bullet Force (independent web arcade)",
+      "website_url": "https://bulletforce.co/",
+      "known_domains": [
+        "bulletforce.co"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T05-00Z-bullet-force-arcade",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T05-00Z-bullet-force-arcade",
+              "source_section": "hourly-distribution-2026-12-12-0500-utc",
+              "status_label": "Shooter catalog; partnerships by email",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Independent niche shooter arcade embeds selected third-party builds. Its contact page lists an email route for partnerships, but no dedicated free game intake or self-hosted participation terms.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://bulletforce.co/contact",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "mava-games": {
+      "name": "Mava Games",
+      "website_url": "https://mavagames.com/",
+      "known_domains": [
+        "mavagames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T05-00Z-mava-games",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T05-00Z-mava-games",
+              "source_section": "hourly-distribution-2026-12-12-0500-utc",
+              "status_label": "Developer pitches by email",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "The publisher invites developer suggestions through its contact page and already lists other G55.CO titles. Contact is by email; fee-free use of the exact self-hosted link for this title has not been confirmed.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://mavagames.com/contact",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "trplx": {
+      "name": "TRPLX",
+      "website_url": "https://www.trplx.com/",
+      "known_domains": [
+        "www.trplx.com",
+        "trplx.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T05-00Z-trplx",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T05-00Z-trplx",
+              "source_section": "hourly-distribution-2026-12-12-0500-utc",
+              "status_label": "Developer submissions by email",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "The About page advertises a dedicated game-submission email and a shooter catalog. No verified self-hosted submission form; review, link and hosting conditions are unconfirmed.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.trplx.com/about",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "io-oyun": {
+      "name": "IO Oyun",
+      "website_url": "https://iooyun.io/",
+      "known_domains": [
+        "iooyun.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T05-00Z-io-oyun",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T05-00Z-io-oyun",
+              "source_section": "hourly-distribution-2026-12-12-0500-utc",
+              "status_label": "Intake asks for .io games",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Its contact form expressly invites .io game submissions. Special Strike JS is a standalone single-player browser game; eligibility under that specific route is not established.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://iooyun.io/iletisim",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "bitrunlog": {
+      "name": "BitRunLog",
+      "website_url": "https://bitrunlog.com/",
+      "known_domains": [
+        "bitrunlog.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T05-00Z-bitrunlog",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T05-00Z-bitrunlog",
+              "source_section": "hourly-distribution-2026-12-12-0500-utc",
+              "status_label": "Community index with no official title intake",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Catalog points to community-maintained sources rather than official developer intake. Play may also trigger an external advertising redirect; no submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://bitrunlog.com/privacy-policy",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
     }
   },
   "games": {
