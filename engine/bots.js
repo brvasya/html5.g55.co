@@ -48,7 +48,7 @@ function sight(bot, target, wallDistance) {
 function updatePlayerContact(contact, bot, player, aim, dt) {
   if (bot.protected || player.protected) return null;
   if (!contact || contact.life !== player.life) {
-    return aim ? { life: player.life, fireIn: .6 + Math.random() * .3, hiddenFor: 0 } : null;
+    return aim ? { life: player.life, fireIn: .8 + Math.random() * .4, hiddenFor: 0 } : null;
   }
   contact.fireIn -= dt;
   contact.hiddenFor = aim ? 0 : contact.hiddenFor + dt;
@@ -122,9 +122,9 @@ export function stepBot(bot, brain, contenders, dt, hooks, gun) {
   // Keep the normal cooldown separate so switching to another bot drops the player-only delay.
   const cooldown = gun.fireCooldownMs / 1000, delay = Math.random() * .28;
   brain.fireIn = Math.max(.18, cooldown) + delay;
-  if (brain.playerContact) brain.playerContact.fireIn = Math.max(.22, cooldown) + delay;
+  if (brain.playerContact) brain.playerContact.fireIn = Math.max(.28, cooldown) + delay;
   if (--bot.botAmmo <= 0) { brain.reloadLeft = reloadSeconds; motion.reload = 0; }
-  const aimError = target.bot ? .045 : .06;
+  const aimError = target.bot ? .045 : .075;
   const shot = aim.map(n => n + (Math.random() - .5) * aimError);
   const length = Math.hypot(...shot);
   return shot.map(n => n / length);
