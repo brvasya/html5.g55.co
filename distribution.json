@@ -25909,6 +25909,415 @@
           "latest_observation_id": "hourly-2026-12-12T16-00Z-entity-games"
         }
       }
+    },
+    "pochi-games": {
+      "name": "Pochi Games Portal",
+      "website_url": "https://pochi-games.com/",
+      "known_domains": [
+        "pochi-games.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T17-00Z-pochi-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T17-00Z-pochi-games",
+              "source_section": "hourly-distribution-2026-12-12-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Japanese portal requires shared multiplayer, player Google authentication and concurrent-player reporting.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://pochi-games.com/pochi-game/portal/developers"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamebuddy": {
+      "name": "GameBuddy",
+      "website_url": "https://gamebuddy.tech/ru/",
+      "known_domains": [
+        "gamebuddy.tech"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T17-00Z-gamebuddy",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T17-00Z-gamebuddy",
+              "source_section": "hourly-distribution-2026-12-12-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Windows launcher and web catalog. The documented developer workflow uploads game files; no verified external-play intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gamebuddy.tech/ru/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "sefer-studio": {
+      "name": "Sefer Studio",
+      "website_url": "https://sefer-studio.ru/",
+      "known_domains": [
+        "sefer-studio.ru",
+        "help.sefer-studio.ru"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T17-00Z-sefer-studio",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T17-00Z-sefer-studio",
+              "source_section": "hourly-distribution-2026-12-12-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The Russian publishing guide requires upload of HTML or ZIP for browser builds.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://help.sefer-studio.ru/forum"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "daily-game-hub": {
+      "name": "Daily Game Hub",
+      "website_url": "https://dailygamehub.com/",
+      "known_domains": [
+        "dailygamehub.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T17-00Z-daily-game-hub",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T17-00Z-daily-game-hub",
+              "source_section": "hourly-distribution-2026-12-12-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Curates daily-reset puzzle games; round duration alone does not qualify this title.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://dailygamehub.com/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "unblocked-classroom-games": {
+      "name": "Unblocked Classroom Games",
+      "website_url": "https://unblockedclassroomgames.gitlab.io/",
+      "known_domains": [
+        "unblockedclassroomgames.gitlab.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T17-00Z-unblocked-classroom-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T17-00Z-unblocked-classroom-games",
+              "source_section": "hourly-distribution-2026-12-12-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "School-oriented suggestions form, unsuitable audience for this game's content. Escape redirects to the classroom site.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://unblockedclassroomgames.gitlab.io/contact"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "odnoklassniki": {
+      "name": "Odnoklassniki Games",
+      "website_url": "https://ok.ru/",
+      "known_domains": [
+        "ok.ru",
+        "apiok.ru"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T17-00Z-odnoklassniki",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T17-00Z-odnoklassniki",
+              "source_section": "hourly-distribution-2026-12-12-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Developer onboarding for external URLs requires player profile integration and its ad SDK.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://apiok.ru/apps/game_setup/hypercasual_app_launch"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gigabit-game-lab": {
+      "name": "Gigabit Game Lab",
+      "website_url": "https://gigabitgamelab.com/",
+      "known_domains": [
+        "gigabitgamelab.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T17-00Z-gigabit-game-lab",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T17-00Z-gigabit-game-lab",
+              "source_section": "hourly-distribution-2026-12-12-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Japanese creator's own game and tool catalog; no third-party intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gigabitgamelab.com/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "joyantenna": {
+      "name": "Joyantenna",
+      "website_url": "https://joyantenna.com/",
+      "known_domains": [
+        "joyantenna.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T17-00Z-joyantenna",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T17-00Z-joyantenna",
+              "source_section": "hourly-distribution-2026-12-12-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Email-only developer and player suggestions; licence reference preferred. No submission sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://joyantenna.com/submit/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "launchcade": {
+      "name": "Launchcade",
+      "website_url": "https://www.launchcade.com/",
+      "known_domains": [
+        "launchcade.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T17-00Z-launchcade",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T17-00Z-launchcade",
+              "source_section": "hourly-distribution-2026-12-12-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Supports official external links but public submission redirects to email magic-link sign-in, not Google. Terms also require review before submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.launchcade.com/submit"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "hqbg": {
+      "name": "HQBG",
+      "website_url": "https://hqbg.ai/",
+      "known_domains": [
+        "hqbg.ai"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T17-00Z-hqbg",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T17-00Z-hqbg",
+              "source_section": "hourly-distribution-2026-12-12-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "In-house console-style browser games. Request form is for new game ideas, not external games.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://hqbg.ai/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "amazinggames": {
+      "name": "AmazingGames",
+      "website_url": "https://amazinggames.io/",
+      "known_domains": [
+        "amazinggames.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T17-00Z-amazinggames",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T17-00Z-amazinggames",
+              "source_section": "hourly-distribution-2026-12-12-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Accepts editorial suggestions by email. Unchanged original-host play or direct link-only handling not verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://amazinggames.io/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
