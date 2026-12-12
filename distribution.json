@@ -4280,7 +4280,21 @@
       "known_domains": [
         "fandejuegos.com",
         "fanfreegames.com",
-        "viasite.com"
+        "viasite.com",
+        "juegos.net",
+        "fanjocs.cat",
+        "bitspiele.de",
+        "fandesjeux.com",
+        "fangiochi.com",
+        "jogosfas.com",
+        "fanhry.cz",
+        "fanigry.com",
+        "fanoyunlar.com",
+        "yaleab.com",
+        "fandejuegos.cn",
+        "gamesyet.com",
+        "bitjuegos.com",
+        "lowkids.com"
       ],
       "aliases": [
         "Fandejuegos",
@@ -4313,6 +4327,24 @@
                 {
                   "label": "Submission form",
                   "url": "https://www.fanfreegames.com/h/send-games",
+                  "type": "publisher_reference"
+                }
+              ]
+            },
+            {
+              "event_id": "hourly-2026-12-12T12-00Z-fanfreegames",
+              "source_section": "hourly-distribution-2026-12-12-1200-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Operator identifies these sites as properties of Viasite. The existing operator-wide skip continues. No outreach.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://juegos.net/h/contactar",
                   "type": "publisher_reference"
                 }
               ]
@@ -5427,7 +5459,9 @@
       "name": "Gameflare",
       "website_url": "https://distribution.gameflare.com/",
       "known_domains": [
-        "distribution.gameflare.com"
+        "distribution.gameflare.com",
+        "gameflare.com",
+        "cooljuegos.com"
       ],
       "aliases": [],
       "games": {
@@ -5450,6 +5484,24 @@
                 {
                   "label": "Official page",
                   "url": "https://distribution.gameflare.com/developers/",
+                  "type": "publisher_reference"
+                }
+              ]
+            },
+            {
+              "event_id": "hourly-2026-12-12T12-00Z-gameflare",
+              "source_section": "hourly-distribution-2026-12-12-1200-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "CoolJuegos terms identify it as part of Gametoria's localized GameFlare network. No separate submission or revised eligibility.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.cooljuegos.com/terminos-de-servicio/",
                   "type": "publisher_reference"
                 }
               ]
@@ -9785,7 +9837,15 @@
       "known_domains": [
         "minijuegos.com",
         "miniplay.com",
-        "ssl.miniplay.com"
+        "ssl.miniplay.com",
+        "minijogos.com.br",
+        "minijuegos.es",
+        "minijuegosgratis.com",
+        "minigiochi.com",
+        "minijuegos.mx",
+        "minijuegos.com.mx",
+        "minispelletjes.com",
+        "grymini.pl"
       ],
       "aliases": [
         "Minijuegos",
@@ -9816,6 +9876,24 @@
                 {
                   "label": "Developer sign-in",
                   "url": "https://ssl.miniplay.com/dev/user/login",
+                  "type": "publisher_reference"
+                }
+              ]
+            },
+            {
+              "event_id": "hourly-2026-12-12T12-00Z-miniplay-minijuegos",
+              "source_section": "hourly-distribution-2026-12-12-1200-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Miniplay's official developer documentation identifies these domains as sites in its international network. No separate submission or revised eligibility.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://ssl.miniplay.com/dev/docs/overview/appendix",
                   "type": "publisher_reference"
                 }
               ]
@@ -24587,6 +24665,265 @@
                 {
                   "label": "Official intake guidance",
                   "url": "https://gamedirect.fr/propose-ton-jeu",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "click-jogos": {
+      "name": "Click Jogos",
+      "website_url": "https://www.clickjogos.com.br/",
+      "known_domains": [
+        "clickjogos.com.br"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T12-00Z-click-jogos",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T12-00Z-click-jogos",
+              "source_section": "hourly-distribution-2026-12-12-1200-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Brazilian portal with a comparable legacy shooter and GameDistribution feed. Describes its audience as children; no compatible direct developer intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.clickjogos.com.br/perguntas-frequentes",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "rumbino": {
+      "name": "Rumbino",
+      "website_url": "https://rumbino.com/",
+      "known_domains": [
+        "rumbino.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T12-00Z-rumbino",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T12-00Z-rumbino",
+              "source_section": "hourly-distribution-2026-12-12-1200-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Has localized shooter entries and documents GameMonetize-linked games. Public contact covers general support and rights reports, not verified direct publishing.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://rumbino.com/en/contact",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "bumka": {
+      "name": "Bumka",
+      "website_url": "https://bumka.cc/",
+      "known_domains": [
+        "bumka.cc"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T12-00Z-bumka",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T12-00Z-bumka",
+              "source_section": "hourly-distribution-2026-12-12-1200-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Russian-language developer pilot accepts a playable link for review through a Telegram bot, but documents an SDK or game bridge and separate payment terms. No unchanged no-SDK listing route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://bumka.cc/en/docs/start/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "jumpcade": {
+      "name": "Jumpcade",
+      "website_url": "https://jumpcade.com/",
+      "known_domains": [
+        "jumpcade.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T12-00Z-jumpcade",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T12-00Z-jumpcade",
+              "source_section": "hourly-distribution-2026-12-12-1200-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Its Spanish developer page states it imports games from distributors rather than accepting direct submissions.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://jumpcade.com/es/developers",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "oyuncubey": {
+      "name": "OyuncuBey",
+      "website_url": "https://www.oyuncubey.com/",
+      "known_domains": [
+        "oyuncubey.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T12-00Z-oyuncubey",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T12-00Z-oyuncubey",
+              "source_section": "hourly-distribution-2026-12-12-1200-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Turkish browser catalog with comparable older shooters; no official game intake or compatible self-hosted terms verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.oyuncubey.com/oyun/MetrodaCatisma3D.aspx",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "najox": {
+      "name": "NAJOX",
+      "website_url": "https://www.najox.com/",
+      "known_domains": [
+        "najox.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T12-00Z-najox",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T12-00Z-najox",
+              "source_section": "hourly-distribution-2026-12-12-1200-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Localized shooter catalog and player-facing terms; no verified developer submission route for the unchanged self-hosted build.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://play.najox.com/terms",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "friv-tr": {
+      "name": "Friv.com.tr",
+      "website_url": "https://www.friv.com.tr/",
+      "known_domains": [
+        "friv.com.tr"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T12-00Z-friv-tr",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T12-00Z-friv-tr",
+              "source_section": "hourly-distribution-2026-12-12-1200-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Turkish arcade lists older browser shooters but offers general support rather than a verified developer submission route. Terms describe an audience including children.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.friv.com.tr/kullanimkosullari",
                   "type": "publisher_reference"
                 }
               ]
