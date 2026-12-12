@@ -1,3 +1,4 @@
+import { onLanguageChange, t, translateElements, weaponName } from "./i18n.js";
 const ICONS = {
   fire: '<circle cx="12" cy="12" r="6"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/>',
   reload: '<path d="M20 10a8 8 0 1 0-2 8M20 3v7h-7"/>',
@@ -8,7 +9,7 @@ const ICONS = {
 };
 
 const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
-const button = (id, name, label) => `<button id="${id}" class="touch-button touch-button-${name}" type="button" aria-label="${label}">${icon(name)}<span class="touch-button-label">${label}</span></button>`;
+const button = (id, name, label) => `<button id="${id}" class="touch-button touch-button-${name}" type="button" data-i18n-label="${label}">${icon(name)}<span class="touch-button-label" data-i18n="${label}"></span></button>`;
 
 export function isTouchDevice() {
   return Boolean(window.matchMedia?.("(pointer: coarse)")?.matches || navigator.maxTouchPoints > 0);
@@ -22,28 +23,28 @@ export function createTouchControls(api) {
   const root = document.createElement("div");
   root.id = "touchControls";
   root.innerHTML = `
-    <div id="touchLookArea" class="touch-look-area" aria-label="Swipe to aim"><span class="touch-look-hint touch-hint">Swipe to aim</span></div>
-    <div id="touchMovePad" class="touch-stick" aria-label="Movement joystick">
+    <div id="touchLookArea" class="touch-look-area" data-i18n-label="swipe"><span class="touch-look-hint touch-hint" data-i18n="swipe"></span></div>
+    <div id="touchMovePad" class="touch-stick" data-i18n-label="stick">
       <div class="touch-stick-ring"></div><div id="touchMoveKnob" class="touch-stick-knob"></div>
-      <span class="touch-stick-label touch-hint">Move</span>
+      <span class="touch-stick-label touch-hint" data-i18n="move"></span>
     </div>
-    <div class="touch-button-row">${button("touchPauseButton", "pause", "Menu")}</div>
+    <div class="touch-button-row">${button("touchPauseButton", "pause", "menu")}</div>
     <div class="touch-actions">
-      ${button("touchJumpButton", "jump", "Jump")}
-      ${button("touchCrouchButton", "crouch", "Crouch")}
-      ${button("touchReloadButton", "reload", "Reload")}
-      ${button("touchScopeButton", "scope", "Scope")}
-      ${button("touchFireButton", "fire", "Fire")}
-      <span class="touch-fire-hint touch-hint">Hold + drag to aim</span>
+      ${button("touchJumpButton", "jump", "jump")}
+      ${button("touchCrouchButton", "crouch", "crouch")}
+      ${button("touchReloadButton", "reload", "reload")}
+      ${button("touchScopeButton", "scope", "scope")}
+      ${button("touchFireButton", "fire", "fire")}
+      <span class="touch-fire-hint touch-hint" data-i18n="holdDrag"></span>
     </div>
     <div id="touchWeaponPicker" class="touch-weapon-picker" hidden>
-      <button class="touch-picker-backdrop" type="button" aria-label="Close weapon selector"></button>
+      <button class="touch-picker-backdrop" type="button" data-i18n-label="closePicker"></button>
       <section class="touch-picker-panel" role="dialog" aria-modal="true" aria-labelledby="touchPickerTitle">
-        <div class="touch-picker-heading"><span id="touchPickerTitle">Switch weapon</span><button class="touch-picker-close" type="button" aria-label="Close weapon selector">×</button></div>
+        <div class="touch-picker-heading"><span id="touchPickerTitle" data-i18n="switchWeapon"></span><button class="touch-picker-close" type="button" data-i18n-label="closePicker">×</button></div>
         <div class="touch-weapon-list"></div>
       </section>
     </div>
-    <div class="rotate-device"><span class="rotate-device-icon">↻</span><strong>Rotate device</strong><span>Turn your phone sideways to play</span></div>`;
+    <div class="rotate-device"><span class="rotate-device-icon">↻</span><strong data-i18n="rotate"></strong><span data-i18n="landscape"></span></div>`;
   document.body.appendChild(root);
 
   const find = selector => root.querySelector(selector);
@@ -60,7 +61,11 @@ export function createTouchControls(api) {
   weaponTrigger.type = "button";
   weaponTrigger.className = "touch-weapon-trigger";
   weaponTrigger.id = "touchWeaponButton";
-  weaponTrigger.setAttribute("aria-label", "Switch weapon");
+  const refreshLabels = () => {
+    translateElements(root);
+    weaponTrigger.setAttribute("aria-label", t("switchWeapon"));
+    lastWeaponLabel = "";
+  };
   weaponTrigger.setAttribute("aria-haspopup", "dialog");
   weaponTrigger.setAttribute("aria-controls", "touchWeaponPicker");
   weaponTrigger.setAttribute("aria-expanded", "false");
@@ -76,6 +81,8 @@ export function createTouchControls(api) {
   let usedMove = false;
   let usedLook = false;
   let lastWeaponLabel = "";
+  onLanguageChange(refreshLabels);
+  refreshLabels();
 
   const isPortrait = () => window.innerHeight > window.innerWidth;
   const available = () => visible && !isPortrait() && !document.hidden && api.isActive();
@@ -261,7 +268,7 @@ export function createTouchControls(api) {
       item.dataset.slot = weapon.id;
       item.setAttribute("aria-pressed", String(weapon.active));
       const name = document.createElement("span");
-      name.textContent = weapon.name;
+      name.textContent = weaponName(weapon.name, weapon.id);
       const ammo = document.createElement("small");
       ammo.textContent = `${weapon.ammo} / ${weapon.reserveAmmo}`;
       item.append(name, ammo);
@@ -292,18 +299,18 @@ export function createTouchControls(api) {
     crouchButton.classList.toggle("selected", Boolean(status.crouched));
     crouchButton.setAttribute("aria-pressed", String(Boolean(status.crouched)));
     scopeButton.hidden = !status.canScope;
-    const secondaryLabel = status.secondaryLabel || "Scope";
+    const secondaryLabel = t(status.secondaryLabel === "Light" ? "light" : "scope");
     scopeButton.querySelector(".touch-button-label").textContent = secondaryLabel;
     scopeButton.setAttribute("aria-label", secondaryLabel);
     scopeButton.classList.toggle("selected", status.scoped);
     scopeButton.setAttribute("aria-pressed", String(status.scoped));
     reloadButton.disabled = status.isReloading || status.ammo >= status.magazineSize || status.reserveAmmo <= 0;
     reloadButton.classList.toggle("reloading", status.isReloading);
-    reloadLabel.textContent = status.isReloading ? "Loading" : "Reload";
+    reloadLabel.textContent = status.isReloading ? "…" : t("reload");
     reloadButton.style.setProperty("--reload-progress", `${Math.round(status.reloadProgress * 100)}%`);
-    reloadButton.setAttribute("aria-label", status.isReloading ? "Reloading" : "Reload");
+    reloadButton.setAttribute("aria-label", t(status.isReloading ? "reloading" : "reload"));
     weaponTrigger.disabled = status.isReloading;
-    const weaponLabel = `${status.weaponName}, ${status.ammo} rounds. Tap to switch weapon`;
+    const weaponLabel = t("ammoLabel", { name: weaponName(status.weaponName, status.weaponSlot), n: status.ammo });
     if (weaponLabel !== lastWeaponLabel) {
       weaponTrigger.setAttribute("aria-label", weaponLabel);
       lastWeaponLabel = weaponLabel;

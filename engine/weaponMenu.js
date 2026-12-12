@@ -1,3 +1,4 @@
+import { onLanguageChange, weaponName } from "./i18n.js";
 import { clone } from "./vendor/SkeletonUtils.js";
 import { createPreviewScene, visibleModelBounds } from "./previewScene.js";
 
@@ -19,8 +20,7 @@ export function createWeaponMenu({ THREE, grid, slots, worldWeapons, onSelect })
     const button = document.createElement("button"), view = document.createElement("span");
     button.type = "button"; button.value = id; button.className = "mp-weapon-choice";
     const caption = document.createElement("span"); caption.className = "mp-weapon-caption";
-    caption.textContent = asset.name || `Weapon ${id}`;
-    const card = { id, button, view };
+    const card = { id, button, view, caption, asset };
     if (renderer) {
       view.className = "mp-weapon-view"; view.setAttribute("aria-hidden", "true");
       button.append(view);
@@ -64,6 +64,12 @@ export function createWeaponMenu({ THREE, grid, slots, worldWeapons, onSelect })
   function mark(slot) {
     for (const card of cards.values()) card.button.setAttribute("aria-pressed", String(card.id === slot));
   }
+  function refreshLabels() {
+    for (const card of cards.values()) card.caption.textContent = weaponName(card.asset.name, card.id);
+    requestDraw();
+  }
+  const unsubscribe = onLanguageChange(refreshLabels);
+  refreshLabels();
   const events = { signal: listeners.signal };
   grid.addEventListener("click", e => {
     const card = cards.get(Number(e.target.closest("button")?.value));
@@ -81,7 +87,7 @@ export function createWeaponMenu({ THREE, grid, slots, worldWeapons, onSelect })
       else { cancelAnimationFrame(frame); frame = 0; }
     },
     dispose() {
-      cancelAnimationFrame(frame); listeners.abort(); observer?.disconnect();
+      unsubscribe(); cancelAnimationFrame(frame); listeners.abort(); observer?.disconnect();
       const skeletons = new Set();
       for (const card of cards.values()) card.model?.traverse(o => { if (o.isSkinnedMesh) skeletons.add(o.skeleton); });
       skeletons.forEach(skeleton => skeleton.dispose());

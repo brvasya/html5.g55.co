@@ -1,12 +1,13 @@
+import { onLanguageChange, t } from "./i18n.js";
 import { resolveGameConfig, validWeaponSlot } from "./config.js";
 import { LocalMatch, LOCAL_PLAYER_ID } from "./session.js";
 import { cleanName } from "./rules.js";
-import { createGame } from "./game.js";
-import { createPlayerCustomization } from "./customization.js";
-import { formatRoundTime, mountGameUI } from "./ui.js";
-import { createKillFeed } from "./killFeed.js";
-import { createScoreboard } from "./scoreboard.js";
-import { createPreloader } from "./preloader.js";
+import { createGame } from "./game.js?v=lang1";
+import { createPlayerCustomization } from "./customization.js?v=lang1";
+import { formatRoundTime, mountGameUI } from "./ui.js?v=lang1";
+import { createKillFeed } from "./killFeed.js?v=lang1";
+import { createScoreboard } from "./scoreboard.js?v=lang1";
+import { createPreloader } from "./preloader.js?v=lang1";
 
 export async function startGame(definition, preloader = createPreloader()) {
   const config = resolveGameConfig(definition), { rules } = config;
@@ -14,7 +15,7 @@ export async function startGame(definition, preloader = createPreloader()) {
   mountGameUI(config);
   const ui = Object.fromEntries(["Menu", "Setup", "Name", "Map", "Play", "Quit", "Sound", "Fullscreen", "Notice", "Feed",
     "Scores", "ScoreHint", "ScoreActions", "NextMap"].map(key => [key, document.getElementById("mp" + key)]));
-  const feed = createKillFeed(ui.Feed);
+  const feed = createKillFeed(ui.Feed, () => match?.me.name);
   const updateScoreboard = createScoreboard(config.mode, LOCAL_PLAYER_ID);
   let settings = {}, lastStored = null;
   function readSettings() {
@@ -43,14 +44,20 @@ export async function startGame(definition, preloader = createPreloader()) {
   let startingSlot = validWeaponSlot(savedSlot, rules) ? savedSlot : rules.defaultWeaponSlot;
   let game, customization, weaponMenu, match, loadingRound = 0, capturing = false, captureAttempt = 0, scoreHeld = false;
   ui.Menu.setAttribute("inert", "");
-  ui.Name.value = typeof saved.name === "string" && saved.name ? saved.name : config.defaultName;
+  let useDefaultName = !(typeof saved.name === "string" && saved.name);
+  ui.Name.value = useDefaultName ? ui.Name.placeholder : saved.name;
+  ui.Name.addEventListener("input", () => { useDefaultName = !ui.Name.value.trim(); });
 
-  function showNotice(text) {
-    ui.Notice.textContent = text; ui.Notice.hidden = !text;
+  let noticeMessage;
+  function showNotice(message) {
+    noticeMessage = message;
+    const text = typeof message === "function" ? message() : message;
+    if (ui.Notice.textContent !== text) ui.Notice.textContent = text;
+    ui.Notice.hidden = !text;
   }
   function updateMenu() {
     ui.Setup.hidden = !!match; ui.Quit.hidden = !match;
-    ui.Play.textContent = match ? "Resume" : "Play";
+    ui.Play.textContent = t(match ? "resume" : "play");
     ui.Play.disabled = !game || capturing;
     ui.Name.disabled = ui.Map.disabled = !game || capturing;
   }
@@ -80,6 +87,7 @@ export async function startGame(definition, preloader = createPreloader()) {
   function endMatch(message) {
     captureAttempt++; capturing = false; match = null; loadingRound = 0;
     game.leaveMatch(); feed.reset();
+    if (useDefaultName) ui.Name.value = ui.Name.placeholder;
     updateMenu(); menu(true, message);
   }
   async function loadRound(current) {
@@ -95,21 +103,25 @@ export async function startGame(definition, preloader = createPreloader()) {
       else if (!captured) pause();
       loadingRound = 0; current.startRound();
     } catch (error) {
-      if (match === current) endMatch(`Could not load ${mapName(map)}. ${error.message}`);
+      console.error(error);
+      if (match === current) endMatch(() => t("mapError", { map: mapName(map) }));
     }
   }
-  function updateState(state) {
+  function updateScoreText(state) {
     updateScoreboard(state);
     ui.ScoreActions.hidden = state.phase !== "ended";
-    ui.ScoreHint.textContent = state.phase === "ended" ? `Up next · ${mapName(state.nextMap)}`
-      : state.phase === "loading" ? `Loading ${mapName(state.map)}…` : `Round ${state.round}`;
+    ui.ScoreHint.textContent = state.phase === "ended" ? t("next", { map: mapName(state.nextMap) })
+      : state.phase === "loading" ? t("loadingMap", { map: mapName(state.map) }) : t("round", { n: state.round });
+  }
+  function updateState(state) {
+    updateScoreText(state);
     if (state.phase === "loading") { void loadRound(match); scores(scoreHeld); return; }
     game.setState(state);
     scores(scoreHeld); feed.kills(state.feed, state.round, match.now);
   }
   function timerText() {
-    if (match?.state.phase === "ended") return "ROUND OVER";
-    if (match?.state.phase === "loading") return "LOADING";
+    if (match?.state.phase === "ended") return t("roundOver");
+    if (match?.state.phase === "loading") return t("loading");
     return formatRoundTime(match?.timeRemaining ?? rules.roundMs);
   }
   function frame(deltaMs) {
@@ -119,12 +131,13 @@ export async function startGame(definition, preloader = createPreloader()) {
     feed.update(match.now);
     const { state, me, now } = match;
     let notice = "";
-    if (state.phase === "loading") notice = `Loading ${mapName(state.map)}…`;
-    else if (state.phase === "playing" && me.hp <= 0) notice = `Respawning in ${Math.max(1, Math.ceil((rules.respawnMs - (now - me.died)) / 1000))}…`;
-    else if (state.phase === "playing" && me.protected) notice = "Spawn protection · Firing ends protection";
+    if (state.phase === "loading") notice = t("loadingMap", { map: mapName(state.map) });
+    else if (state.phase === "playing" && me.hp <= 0) notice = t("respawn", { n: Math.max(1, Math.ceil((rules.respawnMs - (now - me.died)) / 1000)) });
+    else if (state.phase === "playing" && me.protected) notice = t("protection");
     showNotice(notice);
     if (state.phase === "ended") {
-      const label = `Next Map (${Math.ceil(match.intermissionRemaining / 1000)}s)`;
+      const seconds = t("seconds", { n: Math.ceil(match.intermissionRemaining / 1000) });
+      const label = `${t("nextMap")} (${seconds})`;
       if (ui.NextMap.textContent !== label) ui.NextMap.textContent = label;
     }
   }
@@ -137,11 +150,11 @@ export async function startGame(definition, preloader = createPreloader()) {
       // Pointer lock needs the original click, including when the chosen map still needs building.
       const captured = await game.capture();
       if (attempt !== captureAttempt) { if (!ui.Menu.hidden) game.setPaused(true); return; }
-      if (!captured) { game.setPaused(true); showNotice(`Click ${match ? "Resume" : "Play"} to capture the mouse. If embedded, open the game in a new tab.`); return; }
+      if (!captured) { game.setPaused(true); showNotice(() => t("capture", { action: ui.Play.textContent })); return; }
       if (!match) {
-        const name = cleanName(ui.Name.value);
+        const name = cleanName(ui.Name.value.trim() || ui.Name.placeholder);
         ui.Name.value = name;
-        updateSettings(settings => { settings.name = name; });
+        updateSettings(settings => { if (useDefaultName) delete settings.name; else settings.name = name; });
         match = new LocalMatch(config, { appearanceSchema: game.appearanceSchema, hitboxes: game.hitboxes, ragdolls: game.ragdolls,
           weapons: game.weapons, spawn: game.spawn, wallDistance: game.wallDistance, botRoute: game.botRoute,
           onState: updateState, onShot: game.showShot, onImpact: game.showImpact },
@@ -149,21 +162,34 @@ export async function startGame(definition, preloader = createPreloader()) {
         game.enterMatch(); void loadRound(match);
       }
       menu(false);
-    } catch (error) { endMatch(`Could not start the match. ${error.message}`); }
+    } catch (error) { console.error(error); endMatch(() => t("matchError")); }
     finally { if (attempt === captureAttempt) { capturing = false; updateMenu(); } }
   };
   ui.Quit.onclick = () => endMatch();
   ui.Sound.onclick = () => game?.toggleSound();
   function fullscreen() {
     const request = document.fullscreenElement ? document.exitFullscreen?.() : document.documentElement.requestFullscreen?.();
-    request?.catch?.(() => showNotice("Fullscreen is unavailable here. Try opening the game in a new tab."));
+    request?.catch?.(() => showNotice(() => t("noFullscreen")));
   }
   function updateFullscreen() {
-    ui.Fullscreen.textContent = document.fullscreenElement ? "Exit Fullscreen" : "Fullscreen";
+    ui.Fullscreen.textContent = t(document.fullscreenElement ? "exitFullscreen" : "fullscreen");
     ui.Fullscreen.setAttribute("aria-pressed", String(!!document.fullscreenElement));
   }
+  function soundChanged(muted) {
+    ui.Sound.textContent = t(muted ? "soundOff" : "soundOn");
+    ui.Sound.setAttribute("aria-pressed", String(!muted));
+  }
+  function refreshMenuText() {
+    if (useDefaultName && !match) ui.Name.value = ui.Name.placeholder;
+    soundChanged(ui.Sound.getAttribute("aria-pressed") === "false");
+    updateFullscreen();
+    updateMenu();
+    if (match) updateScoreText(match.state);
+    if (typeof noticeMessage === "function") showNotice(noticeMessage);
+  }
+  onLanguageChange(refreshMenuText);
   ui.Fullscreen.hidden = typeof document.documentElement.requestFullscreen !== "function";
-  ui.Fullscreen.onclick = fullscreen; document.addEventListener("fullscreenchange", updateFullscreen); updateFullscreen();
+  ui.Fullscreen.onclick = fullscreen; document.addEventListener("fullscreenchange", updateFullscreen);
   ui.Menu.addEventListener("keydown", e => {
     if (e.key !== "Tab" || ui.Menu.hasAttribute("inert")) return;
     const nodes = [...ui.Menu.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), [tabindex="0"]')].filter(n => !n.closest("[hidden]") && !n.matches(":disabled"));
@@ -172,11 +198,11 @@ export async function startGame(definition, preloader = createPreloader()) {
   });
   window.addEventListener("pagehide", () => { pause(); customization?.setVisible(false); weaponMenu?.setVisible(false); });
   window.addEventListener("pageshow", e => { if (e.persisted) pause(); });
-  updateMenu();
+  refreshMenuText();
   // Preload the configured maps alongside the models.
   [game] = await Promise.all([createGame({ progress: preloader.progress, localId: LOCAL_PLAYER_ID,
     isEnded: () => match?.state.phase !== "playing", isIntermission, timerText, frame, fullscreen, pause, scores,
-    soundChanged: muted => { ui.Sound.textContent = muted ? "Sound: Off" : "Sound: On"; ui.Sound.setAttribute("aria-pressed", String(!muted)); },
+    soundChanged,
     fire: data => { if (match?.playing) { match.pose(game.getPose()); match.fire(data); } }
   }, config), Promise.all(config.maps.items.map(map => map.load()))]);
   customization = createPlayerCustomization({ game, mode: config.mode, readSettings, updateSettings, getWeaponSlot: menuWeaponSlot,
@@ -190,6 +216,5 @@ export async function startGame(definition, preloader = createPreloader()) {
     customization.updatePreview();
   });
   weaponMenu.setVisible(true, startingSlot);
-  if (game.touch) document.querySelector(".mp-controls").textContent = "Left stick move · Swipe right to aim · Hold Fire · Tap weapon to switch · Use landscape for play";
   ui.Sound.disabled = false; updateMenu(); preloader.finish(); ui.Menu.removeAttribute("inert");
 }

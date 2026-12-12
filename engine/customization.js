@@ -1,6 +1,23 @@
+import { onLanguageChange, t, teamName } from "./i18n.js";
 import { importEngine } from "./importEngine.js";
 import { MODEL_TEAMS } from "./rules.js";
 const { normalizeAppearance, randomAppearance, appearanceSchemaFor } = await importEngine("bodygroups.js");
+
+// These labels come from model metadata. Keep unknown model and variant names intact.
+const groupLabels = new Map([
+  ["Torso Patches", "patches"], ["Goggles", "goggles"], ["Helmet", "helmet"],
+  ["Handcuffs", "cuffs"], ["Key Pouches", "pouches"], ["Taser", "taser"],
+  ["Holster", "holster"], ["Body Gears", "gear"], ["Vest", "vest"], ["Knife", "knife"],
+  ["Chest Rig", "rig"], ["Radio", "radio"], ["Bag Pouch", "pouch"], ["Balaclava", "balaclava"]
+]);
+function appearanceLabel(label) {
+  const key = groupLabels.get(label);
+  if (key) return t(key);
+  const part = /^(Waist|Helmet|Vest) (.+)$/.exec(label);
+  if (!part || !groupLabels.has(part[2])) return label;
+  const location = part[1] === "Waist" ? t("belt") : t(groupLabels.get(part[1]));
+  return location + " · " + t(groupLabels.get(part[2]));
+}
 
 // Appearance controls live in the menu. Every choice saves immediately and the
 // preview runs only while the menu and document are visible.
@@ -17,12 +34,33 @@ export function createPlayerCustomization({ game, mode, readSettings, updateSett
   let schema, preview, visible = false, resetView = true;
   const selects = new Map();
   modelSelect.replaceChildren(); $("PlayerModelField").hidden = schemas.length < 2;
-  for (const [index, entry] of schemas.entries()) {
-    const option = document.createElement("option");
-    const label = entry.label || `Player ${index + 1}`;
-    option.value = entry.model; option.textContent = mode === "tdm" ? `${MODEL_TEAMS[index]} team · ${label}` : label;
-    modelSelect.appendChild(option);
+  for (const entry of schemas) modelSelect.add(new Option("", entry.model));
+  const compact = window.matchMedia("(min-width: 560px) and (max-width: 840px) and (orientation: landscape)");
+  function refreshLabels() {
+    const teamOnly = mode === "tdm" && compact.matches;
+    modelSelect.previousElementSibling.textContent = t("model");
+    for (const [index, entry] of schemas.entries()) {
+      const label = entry.label || `${t("player")} ${index + 1}`;
+      const team = mode === "tdm" ? teamName(MODEL_TEAMS[index]) : "";
+      modelSelect.options[index].textContent = teamOnly ? team : team ? `${team} · ${label}` : label;
+      if (teamOnly && entry.model === current.model) modelSelect.previousElementSibling.textContent = t("model") + " · " + label;
+    }
+    for (const [index, select] of selects) {
+      const group = schema.groups[index];
+      // For accessories with two states put the full name above the narrow select.
+      const item = group.options.length === 2 && group.options.some(option => option.blank)
+        && groupLabels.has(group.label) && group.options.find(option => !option.blank);
+      const title = appearanceLabel(item ? item.label : group.label);
+      select.previousElementSibling.textContent = title;
+      select.setAttribute("aria-label", title);
+      for (const option of group.options) {
+        select.options[option.index].textContent = item ? t(option.blank ? "disabled" : "enabled")
+          : option.blank ? t("none") : appearanceLabel(option.label);
+      }
+    }
   }
+  compact.addEventListener("change", refreshLabels);
+  onLanguageChange(refreshLabels);
   function sync() {
     for (const [index, select] of selects) select.value = current.bodygroups[index];
     game.setAppearance(current);
@@ -33,16 +71,15 @@ export function createPlayerCustomization({ game, mode, readSettings, updateSett
     fields.replaceChildren(); selects.clear();
     for (const group of schema.groups.filter(group => group.options.length > 1)) {
       const label = document.createElement("label"), title = document.createElement("span"), select = document.createElement("select");
-      title.textContent = group.label; select.setAttribute("aria-label", group.label); select.dataset.bodygroup = group.index;
-      for (const option of group.options) {
-        const node = document.createElement("option"); node.value = option.index; node.textContent = option.label; select.appendChild(node);
-      }
+      select.dataset.bodygroup = group.index;
+      for (const option of group.options) select.add(new Option("", option.index));
       select.onchange = () => {
         if (controls.disabled) return;
         current.bodygroups[group.index] = Number(select.value); commit();
       };
       label.append(title, select); fields.appendChild(label); selects.set(group.index, select);
     }
+    refreshLabels();
     controls.hidden = selects.size === 0;
     controls.scrollTop = 0;
   }

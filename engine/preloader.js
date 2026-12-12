@@ -1,3 +1,4 @@
+import { t } from "./i18n.js";
 // Shared branded loading screen. Game-specific artwork stays in game assets.
 export function createPreloader() {
   // Adopt the initial HTML instead of replacing it after JavaScript arrives.
@@ -7,13 +8,12 @@ export function createPreloader() {
     overlay = document.createElement("div");
     overlay.id = "preloader";
     overlay.setAttribute("role", "progressbar");
-    overlay.setAttribute("aria-label", "G55.CO — Loading game");
     overlay.setAttribute("aria-valuemin", "0");
     overlay.setAttribute("aria-valuemax", "100");
     overlay.setAttribute("aria-valuenow", "0");
     overlay.setAttribute("aria-busy", "true");
     overlay.innerHTML = `<div class="preloader-panel">
-      <span class="preloader-title" role="status">Loading</span><span id="preloaderText">0%</span>
+      <span class="preloader-title" role="status"></span><span id="preloaderText">0%</span>
       <div class="preloader-bar"><div id="preloaderFill"></div></div>
     </div>`;
     document.body.appendChild(overlay);
@@ -23,10 +23,12 @@ export function createPreloader() {
   if (!retry) {
     retry = document.createElement("button");
     retry.id = "preloaderRetry"; retry.type = "button"; retry.hidden = true;
-    retry.textContent = "Reload Game";
     overlay.appendChild(retry);
   }
   const title = overlay.querySelector(".preloader-title");
+  title.textContent = t("loading");
+  retry.textContent = t("retry");
+  overlay.setAttribute("aria-label", "G55.CO — " + t("loading"));
   retry.onclick = () => document.defaultView.location.reload();
   const text = overlay.querySelector("#preloaderText"), fill = overlay.querySelector("#preloaderFill");
   let loading = true, percent = 0;
@@ -51,12 +53,12 @@ export function createPreloader() {
       if (!loading) return;
       loading = false;
       overlay.setAttribute("role", "region");
-      overlay.setAttribute("aria-label", "G55.CO — Loading failed");
+      overlay.setAttribute("aria-label", "G55.CO — " + t("loadFailed"));
       overlay.setAttribute("aria-busy", "false");
       for (const name of ["aria-valuemin", "aria-valuemax", "aria-valuenow"]) overlay.removeAttribute(name);
       overlay.classList.add("failed");
       title.setAttribute("role", "alert");
-      title.textContent = "Loading failed";
+      title.textContent = t("loadFailed");
       retry.hidden = false;
       retry.focus();
     },

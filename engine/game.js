@@ -1,8 +1,9 @@
+import { botName, onLanguageChange } from "./i18n.js";
 import { importEngine } from "./importEngine.js";
 import { createMatchActors } from "./actors.js";
 import { createPlayerHitboxes } from "./hitboxes.js";
 import { HITSCAN_RANGE } from "./rules.js";
-import { createWeaponMenu } from "./weaponMenu.js";
+import { createWeaponMenu } from "./weaponMenu.js?v=lang1";
 
 const MAX_RENDER_PIXELS = 960 * 540;
 
@@ -12,7 +13,7 @@ export async function createGame(hooks, config) {
     { createSounds }, { createTouchControls }, { createPlayerSpawns }, { createProjectiles },
     { createCharacterPreview }, { createWorldMuzzleFlashes }, { createImpactParticles }, { createBulletHoles }] = await Promise.all([
     importEngine("vendor/three.module.js"), importEngine("player.js"), importEngine("weapon.js"),
-    importEngine("mapManager.js"), importEngine("hud.js"), importEngine("sounds.js"), importEngine("touchControls.js"),
+    importEngine("mapManager.js"), importEngine("hud.js?v=lang1"), importEngine("sounds.js"), importEngine("touchControls.js?v=lang1"),
     importEngine("spawnPoints.js"), importEngine("projectiles.js"),
     importEngine("characterPreview.js"),
     importEngine("muzzleFlash.js"), importEngine("impactParticles.js"), importEngine("bulletHoles.js")
@@ -193,10 +194,17 @@ export async function createGame(hooks, config) {
     ctx.fillStyle = team === "Blue" ? "#75bbff" : team === "Red" ? "#ff8984" : "#fff0bd";
     ctx.font = "600 23px system-ui"; ctx.textAlign = "center";
     ctx.strokeStyle = "#000"; ctx.lineWidth = 4; ctx.lineJoin = "round";
-    const text = name.slice(0, 20);
-    ctx.strokeText(text, 128, 32, 244);
-    ctx.fillText(text, 128, 32, 244);
-    const material = new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(canvas), transparent: true, depthTest: true, depthWrite: false });
+    const texture = new THREE.CanvasTexture(canvas);
+    function drawName() {
+      const text = botName(name.slice(0, 20));
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeText(text, 128, 32, 244);
+      ctx.fillText(text, 128, 32, 244);
+      texture.needsUpdate = true;
+    }
+    drawName();
+    texture.addEventListener("dispose", onLanguageChange(drawName));
+    const material = new THREE.SpriteMaterial({ map: texture, transparent: true, depthTest: true, depthWrite: false });
     const sprite = new THREE.Sprite(material); sprite.position.y = 2.2; sprite.scale.set(2, .375, 1);
     return sprite;
   }

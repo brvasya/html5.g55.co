@@ -1,4 +1,5 @@
-import { isTouchDevice } from "./touchControls.js";
+import { t, weaponName } from "./i18n.js";
+import { isTouchDevice } from "./touchControls.js?v=lang1";
 
 export function createHud() {
   const hud = document.getElementById("hud"), crosshair = document.getElementById("crosshair");
@@ -33,12 +34,12 @@ export function createHud() {
     refs.reserve.textContent = state.reserveAmmo;
     refs.mpTimer.textContent = state.timer;
     refs.weaponSlot.textContent = state.weaponSlot;
-    refs.weaponName.textContent = state.weaponName;
+    refs.weaponName.textContent = weaponName(state.weaponName, state.weaponSlot);
     reloadStatus.textContent = state.health <= 0 ? ""
-      : state.isReloading ? "Reloading…"
+      : state.isReloading ? t("reloading")
       : state.ammo > 0 ? ""
-      : state.reserveAmmo <= 0 ? "Out of ammo"
-      : touch ? "Tap Reload" : "Press R to reload";
+      : state.reserveAmmo <= 0 ? t("empty")
+      : t(touch ? "tapReload" : "pressReload");
     reloadStatus.classList.toggle("visible", Boolean(reloadStatus.textContent));
     refs.health.closest(".cs-bottom-left").classList.toggle("danger", state.health <= 30);
     refs.ammo.closest(".cs-bottom-right").classList.toggle("danger", state.ammo <= 5);

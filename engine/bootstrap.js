@@ -1,13 +1,13 @@
 // Importing this entry does not start a game. The portable launcher selects one
 // engine first; failures during startup never trigger a second engine instance.
-import { createPreloader } from "./preloader.js";
+import { createPreloader } from "./preloader.js?v=lang1";
 
 export async function bootstrapGame(configUrl) {
   const preloader = createPreloader();
   try {
     const url = new URL(configUrl, document.baseURI);
     const [{ startGame }, module] = await Promise.all([
-      import("./main.js"), import(url.href)
+      import("./main.js?v=lang1"), import(url.href)
     ]);
     await startGame(module.GAME_CONFIG || module.default, preloader);
   } catch (error) { preloader.fail(); throw error; }

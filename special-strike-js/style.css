@@ -600,6 +600,21 @@ body button:focus,
 body a:focus,
 [role="dialog"]:focus { outline: none; }
 
+/* Localized captions must fit small action targets. Keep the HUD, joystick,
+   team colors and score numbers in their usual positions in RTL languages. */
+html:not(:lang(en)) .touch-button { text-transform: none; letter-spacing: normal; font-size: 8px; }
+html:not(:lang(en)) .touch-button-fire { font-size: 10px; }
+html:not(:lang(en)) .touch-device .cs-label { text-transform: none; letter-spacing: normal; }
+.touch-weapon-option { overflow-wrap: anywhere; }
+.touch-fire-hint { max-width: 100%; text-align: right; }
+#hud, #mpFeed, .cs-ammo, .touch-weapon-option small { direction: ltr; }
+[dir="rtl"] .cs-label, [dir="rtl"] .touch-hint, [dir="rtl"] .touch-button { letter-spacing: normal; }
+[dir="rtl"] .mp-score-panel :is(th, td) { text-align: left; }
+[dir="rtl"] .mp-score-panel :is(th, td):first-child, [dir="rtl"] .mp-page .mp-weapon-choice { text-align: right; }
+[dir="rtl"] #mpTitle { text-align: right; }
+.mp-score-panel :is(h2, th) { text-transform: uppercase; }
+.mp-play-actions > *, .mp-customization-actions > * { overflow-wrap: anywhere; }
+
 /* Match menu, scoreboard and gameplay notices. */
 .mp-page { margin: 0; background: var(--ui-bg); color: #e8edf1; font-family: var(--ui-font, system-ui), sans-serif; }
 .mp-page :where(.mp-menu, #mpScoreActions) :is(button, .mp-button),
@@ -634,8 +649,33 @@ body a:focus,
 .mp-header > div { min-width: 0; }
 .mp-header-controls { display: flex; align-items: center; gap: 18px; }
 .mp-name-field { display: grid; gap: 7px; font-size: 11px; font-weight: 800; color: #bdc9d2; }
-.mp-utilities { display: grid; grid-template-columns: auto auto; gap: 8px; align-items: center; }
-.mp-page .mp-utilities button { padding: 10px 12px; min-height: 44px; font-size: 12px; white-space: nowrap; }
+.mp-utilities { display: flex; align-items: center; gap: 8px; }
+.mp-language {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #293641;
+  border: 1px solid var(--ui-line);
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.mp-language svg { color: var(--ui-accent-bright); }
+.mp-language::after { content: ""; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+.mp-language-code { display: none; }
+.mp-language:hover { background: #3b4c5a; }
+.mp-language:focus-within { outline: 2px solid var(--ui-accent-bright); outline-offset: -2px; }
+/* Use the native picker and keyboard behavior over the compact language label. */
+.mp-page #mpLanguage { position: absolute; inset: 0; height: 100%; opacity: 0; cursor: pointer; font: 16px system-ui, sans-serif; }
+.mp-language option { background: var(--ui-surface); color: var(--ui-text); }
+.mp-page .mp-utilities button, .mp-language { flex-shrink: 0; }
+.mp-page .mp-utilities button { text-align: center; padding: 10px 12px; min-height: 44px; font-size: 12px; white-space: nowrap; }
 .mp-match-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-template-areas: "player match"; gap: clamp(12px, 2.5vw, 28px); min-width: 0; min-height: 0; overflow: hidden; }
 .mp-match-column { grid-area: match; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: auto; padding: 2px; }
 .mp-match-column > * { flex-shrink: 0; }
@@ -728,10 +768,24 @@ body a:focus,
 /* Portrait has one scrolling menu body and a separate, always-reachable action bar. */
 .mp-portrait .mp-panel { max-width: 640px; max-height: none; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; }
 .mp-portrait .mp-menu-content { display: block; min-width: 0; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; touch-action: pan-y; padding-right: 2px; }
-.mp-portrait .mp-header { flex-wrap: nowrap; max-height: none; gap: 8px; margin-bottom: 14px; overflow: visible; }
+.mp-portrait .mp-header { flex-direction: column; align-items: flex-start; max-height: none; gap: 8px; margin-bottom: 14px; overflow: visible; }
 .mp-portrait .mp-panel h1 { font-size: clamp(20px, 5vw, 28px); }
 .mp-portrait .mp-header-controls, .mp-portrait .mp-utilities { flex-shrink: 0; gap: 6px; }
-.mp-portrait .mp-utilities button { padding: 8px; font-size: 11px; }
+.mp-portrait .mp-header-controls, .mp-portrait .mp-utilities { width: 100%; }
+.mp-portrait .mp-utilities button, .mp-portrait .mp-language { flex: 1 1 auto; padding: 6px; font-size: 11px; white-space: normal; min-width: 0; }
+.mp-portrait .mp-language { flex-shrink: 0; }
+@media (max-width: 720px) {
+  .mp-language { padding-inline: 8px; gap: 6px; }
+  .mp-language-name { display: none; }
+  .mp-language-code { display: inline; }
+  .mp-page .mp-utilities button { padding-inline: 6px; font-size: 11px; }
+  .mp-utilities { gap: 5px; }
+}
+@media (max-width: 900px) {
+  .mp-page .mp-utilities button { white-space: normal; }
+  .mp-menu:not(.mp-portrait) .mp-utilities button { max-width: 120px; padding-block: 5px; }
+  .mp-menu:not(.mp-portrait) .mp-play { font-size: 17px; }
+}
 .mp-portrait .mp-match-grid { display: flex; flex-direction: column; gap: 14px; overflow: visible; }
 .mp-portrait .mp-match-column, .mp-portrait .mp-customization-options { overflow: visible; }
 .mp-portrait .mp-name-field { grid-template-columns: minmax(0, 1fr); }
@@ -751,13 +805,16 @@ body a:focus,
 @media (max-height: 500px) {
   .mp-panel { gap: 8px; }
   .mp-header { padding-bottom: 6px; }
-  .mp-controls { max-height: 2.6em; padding-top: 4px; }
+  .mp-controls { max-height: calc(3.2em + 5px); padding-top: 4px; }
   .mp-name-field { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
 }
 @media (pointer: coarse) {
   .mp-page input, .mp-page select { font-size: 16px; }
 }
 
+@media (min-width: 560px) and (max-width: 1000px) and (orientation: landscape) {
+  .mp-page .mp-menu #mpPlayerModel { padding-inline: 5px; font-size: 12px; }
+}
 @media (prefers-reduced-motion: reduce) {
   body.main-menu-active > canvas { animation: none; }
   .touch-hint { transition: none; }
