@@ -22274,6 +22274,426 @@
           ]
         }
       }
+    },
+    "meplayable": {
+      "name": "MePlayable",
+      "website_url": "https://meplayable.com/",
+      "known_domains": [
+        "meplayable.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T04-00Z-meplayable",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T04-00Z-meplayable",
+              "source_section": "hourly-distribution-2026-12-12-0400-utc",
+              "status_label": "Mandatory dofollow backlink",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Choosing the game suggestion category reveals a mandatory page on the game site with a dofollow link to the publisher. No site change or form transmission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://meplayable.com/contact/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "best-web-games": {
+      "name": "BestWebGames",
+      "website_url": "https://bestwebgames.gg/",
+      "known_domains": [
+        "bestwebgames.gg"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T04-00Z-best-web-games",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T04-00Z-best-web-games",
+              "source_section": "hourly-distribution-2026-12-12-0400-utc",
+              "status_label": "Paid promotional rights in listing terms",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Free official-link intake offers Google sign-in, but submission grants promotional use of title, artwork and video including paid ads. No account or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://bestwebgames.gg/terms",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "hn-arcade": {
+      "name": "The HN Arcade",
+      "website_url": "https://hnarcade.com/",
+      "known_domains": [
+        "hnarcade.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T04-00Z-hn-arcade",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T04-00Z-hn-arcade",
+              "source_section": "hourly-distribution-2026-12-12-0400-utc",
+              "status_label": "Prior Show HN post required",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Directory submission requires an existing Show HN discussion. None verified for this title.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://hnarcade.com/games/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "dreams-hub": {
+      "name": "Dreams Hub",
+      "website_url": "https://dreams.godreams.io/",
+      "known_domains": [
+        "dreams.godreams.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T04-00Z-dreams-hub",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T04-00Z-dreams-hub",
+              "source_section": "hourly-distribution-2026-12-12-0400-utc",
+              "status_label": "Commercial multi-platform publishing",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Offers publishing and ad management on its accounts. No ordinary free unchanged external browser listing verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://dreams.godreams.io/?locale=en",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "jeuweb": {
+      "name": "JeuWeb",
+      "website_url": "https://jeuweb.org/",
+      "known_domains": [
+        "jeuweb.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T04-00Z-jeuweb",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T04-00Z-jeuweb",
+              "source_section": "hourly-distribution-2026-12-12-0400-utc",
+              "status_label": "Discussion and development forum",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "French-language game development forum, not a verified browser-game publisher intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://jeuweb.org/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "nerd-arcade": {
+      "name": "Nerd Arcade",
+      "website_url": "https://nerdarcade.games/",
+      "known_domains": [
+        "nerdarcade.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T04-00Z-nerd-arcade",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T04-00Z-nerd-arcade",
+              "source_section": "hourly-distribution-2026-12-12-0400-utc",
+              "status_label": "No external developer intake verified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Curated arcade of its own games; no verified external official-link submission workflow.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://nerdarcade.games/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "shawgames": {
+      "name": "ShawGames",
+      "website_url": "https://shawgames.com/",
+      "known_domains": [
+        "shawgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T04-00Z-shawgames",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T04-00Z-shawgames",
+              "source_section": "hourly-distribution-2026-12-12-0400-utc",
+              "status_label": "Mandatory listing fee",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Accepts external embed links but states that listings cost $75. No submission or fee.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://shawgames.com/submit-game",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "arcadebean": {
+      "name": "ArcadeBean",
+      "website_url": "https://arcadebean.com/",
+      "known_domains": [
+        "arcadebean.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T04-00Z-arcadebean",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T04-00Z-arcadebean",
+              "source_section": "hourly-distribution-2026-12-12-0400-utc",
+              "status_label": "Editorial suggestions by email",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Publishes original games and link-out guides; suggestions are email-only. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://arcadebean.com/contact/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "vibe-arcade": {
+      "name": "Vibe Arcade",
+      "website_url": "https://vibearcade.com/",
+      "known_domains": [
+        "vibearcade.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T04-00Z-vibe-arcade",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T04-00Z-vibe-arcade",
+              "source_section": "hourly-distribution-2026-12-12-0400-utc",
+              "status_label": "Game concept suggestions only",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Solicits ideas for its own games and says submitted suggestions cannot contain links. Not an established route for finished external builds.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.vibearcade.com/suggest",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "prompt-forge-kits": {
+      "name": "Prompt Forge Kits Arcade",
+      "website_url": "https://promptforgekits.com/",
+      "known_domains": [
+        "promptforgekits.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T04-00Z-prompt-forge-kits",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T04-00Z-prompt-forge-kits",
+              "source_section": "hourly-distribution-2026-12-12-0400-utc",
+              "status_label": "Editorial link-out by email",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "No rehosting. The form opens the sender's email client, not an online submission. No pitch sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://promptforgekits.com/arcade/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "game-loop": {
+      "name": "GameLoop (game-loop.com)",
+      "website_url": "https://game-loop.com/",
+      "known_domains": [
+        "game-loop.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T04-00Z-game-loop",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T04-00Z-game-loop",
+              "source_section": "hourly-distribution-2026-12-12-0400-utc",
+              "status_label": "Self-hosted embed intake; email only in practice",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Developer page offers a free exact HTTPS iframe review. In the live browser the linked contact page displays a shortcode rather than an interactive form. Email route and title rights conditions remain to review; no submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://game-loop.com/submit-your-game/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "zhuk-games": {
+      "name": "Zhuk Games Studio",
+      "website_url": "https://zhukgames.com/",
+      "known_domains": [
+        "zhukgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T04-00Z-zhuk-games",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T04-00Z-zhuk-games",
+              "source_section": "hourly-distribution-2026-12-12-0400-utc",
+              "status_label": "No third-party intake verified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Studio catalog and general contact do not establish external shooter submission requirements.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://zhukgames.com/terms/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
     }
   },
   "games": {
