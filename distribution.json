@@ -27732,6 +27732,359 @@
           "publication_reported": false
         }
       }
+    },
+    "simple-play-game": {
+      "name": "Simple Play Game (シンプレイム)",
+      "website_url": "https://kikkanten.sakura.ne.jp/gameplay/",
+      "known_domains": [
+        "kikkanten.sakura.ne.jp"
+      ],
+      "aliases": [
+        "Kikkanten",
+        "シンプレイム"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T23-00Z-simple-play-game",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T23-00Z-simple-play-game",
+              "source_section": "hourly-distribution-2026-12-12-2300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Small Japanese no-in-game-ads browser showcase invites HTML5 listing inquiries by email. External hosting and support for this game are not confirmed; no pitch sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://kikkanten.sakura.ne.jp/gameplay/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "playden": {
+      "name": "PlayDen",
+      "website_url": "https://playden.io/",
+      "known_domains": [
+        "playden.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T23-00Z-playden",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T23-00Z-playden",
+              "source_section": "hourly-distribution-2026-12-12-2300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Public guidance supports uploading, creating or remixing games in its isolated sandbox. No unchanged external game URL intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://playden.io/ja"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "bilibili-toy": {
+      "name": "Bilibili Toy",
+      "website_url": "https://www.bilibilitoy.com/",
+      "known_domains": [
+        "bilibilitoy.com"
+      ],
+      "aliases": [
+        "哔哩哔哩Toy"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T23-00Z-bilibili-toy",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T23-00Z-bilibili-toy",
+              "source_section": "hourly-distribution-2026-12-12-2300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Bilibili interactive-content platform offers hosted uploads and permission-gated publishing. No link-out or unchanged external embed intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.bilibilitoy.com/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "amix-games": {
+      "name": "AMIX GAMES",
+      "website_url": "https://amix-g.reirei-6db.workers.dev/tl/web-g-games/lang_zh-hans/",
+      "known_domains": [
+        "amix-g.reirei-6db.workers.dev"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T23-00Z-amix-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T23-00Z-amix-games",
+              "source_section": "hourly-distribution-2026-12-12-2300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Ad-free browser collection with Simplified Chinese navigation says its catalog is developed in-house. No third-party publisher intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://amix-g.reirei-6db.workers.dev/tl/web-g-games/lang_zh-hans/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "shengtian-17yoo": {
+      "name": "17yoo (Shengtian Network)",
+      "website_url": "https://www.17yoo.cn/",
+      "known_domains": [
+        "17yoo.cn",
+        "developer.17yoo.cn",
+        "yiqiyoo.com",
+        "easegame.com"
+      ],
+      "aliases": [
+        "易起游",
+        "EaseGame"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T23-00Z-shengtian-17yoo",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T23-00Z-shengtian-17yoo",
+              "source_section": "hourly-distribution-2026-12-12-2300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Chinese browser portal has a developer onboarding program geared to monetization with an ad SDK per game type. Its footer links EaseGame as the international edition. No compatible ad-free original-link intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://developer.17yoo.cn/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "levo-minigame": {
+      "name": "LevoMinigame",
+      "website_url": "https://www.levo.games/zh/",
+      "known_domains": [
+        "levo.games",
+        "levogame.cn"
+      ],
+      "aliases": [
+        "乐活小游戏"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T23-00Z-levo-minigame",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T23-00Z-levo-minigame",
+              "source_section": "hourly-distribution-2026-12-12-2300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Publishes its own hypercasual HTML5 games. No unchanged external title submission route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://levo.games/en/about.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "h5-joy-bet": {
+      "name": "H5 Joy Bet",
+      "website_url": "https://h5joybet.com/ja/",
+      "known_domains": [
+        "h5joybet.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T23-00Z-h5-joy-bet",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T23-00Z-h5-joy-bet",
+              "source_section": "hourly-distribution-2026-12-12-2300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Multilingual HTML5 game review portal invites developer listing inquiries by email. Free placement with the unchanged official host was not verified; no pitch sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://h5joybet.com/ja/about-us/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "browser-game-box": {
+      "name": "Browser Game BOX",
+      "website_url": "https://browsergamebox.com/",
+      "known_domains": [
+        "browsergamebox.com"
+      ],
+      "aliases": [
+        "ブラウザゲームBOX"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T23-00Z-browser-game-box",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T23-00Z-browser-game-box",
+              "source_section": "hourly-distribution-2026-12-12-2300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Japanese editorial review site posts external play links. Its public form is general contact only; no publisher intake or guaranteed placement verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://browsergamebox.com/about-us/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "collepic": {
+      "name": "Collepic.NET (Human Balance)",
+      "website_url": "https://collepic.net/",
+      "known_domains": [
+        "collepic.net",
+        "xn--pckh3h3d.net",
+        "humanbalance.net"
+      ],
+      "aliases": [
+        "コレピク.NET"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T23-00Z-collepic",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T23-00Z-collepic",
+              "source_section": "hourly-distribution-2026-12-12-2300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Japanese arcade carries third-party games, but the live form is for general feedback and terms restrict unapproved promotions. No verified developer submission path or unchanged original hosting; no outreach.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://collepic.net/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
