@@ -23954,6 +23954,154 @@
           "publication_reported": false
         }
       }
+    },
+    "poki": {
+      "name": "Poki",
+      "website_url": "https://poki.com/",
+      "known_domains": [
+        "poki.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T10-00Z-poki",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T10-00Z-poki",
+              "source_section": "hourly-distribution-2026-12-12-1000-utc",
+              "status_label": "SDK and build upload required",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Poki's inquiry form accepts an official playable link for evaluation, but its publication process requires uploading a build and testing Poki SDK integration. This is distinct from Poki.game and Juegos Poki MX. No pitch or application.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://developers.poki.com/guide/share",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "cinevva": {
+      "name": "Cinevva",
+      "website_url": "https://app.cinevva.com/",
+      "known_domains": [
+        "app.cinevva.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T10-00Z-cinevva",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T10-00Z-cinevva",
+              "source_section": "hourly-distribution-2026-12-12-1000-utc",
+              "status_label": "Original URL preview only",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The hosted-game URL is a private playtest preview, not a publication route. Arcade import requires a ZIP or web build folder and hosting on Cinevva. Nothing imported or submitted.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://app.cinevva.com/developers",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "shortcutgames": {
+      "name": "ShortcutGames",
+      "website_url": "https://shortcutgames.com/",
+      "known_domains": [
+        "shortcutgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T10-00Z-shortcutgames",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T10-00Z-shortcutgames",
+              "source_section": "hourly-distribution-2026-12-12-1000-utc",
+              "status_label": "Hosted file upload required",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Community publishing requires a single HTML file or a ZIP containing the build and assets. No verified developer route to publish an unchanged external game URL. No upload.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://shortcutgames.com/community/rules.php",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamebig-playfrenzy": {
+      "name": "GameBig (PlayFrenzy)",
+      "website_url": "https://www.playfrenzy.net/",
+      "known_domains": [
+        "playfrenzy.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T10-00Z-gamebig-playfrenzy",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T10-00Z-gamebig-playfrenzy",
+              "source_section": "hourly-distribution-2026-12-12-1000-utc",
+              "status_label": "Partnership route only; intake unverified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The arcade lists comparable browser shooters, largely drawing on distributor catalog entries. Its public form offers business inquiries, but no verified game submission route or original-URL terms. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.playfrenzy.net/contact.html",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
