@@ -8854,12 +8854,13 @@
       "name": "Lagged",
       "website_url": "https://lagged.dev/",
       "known_domains": [
-        "lagged.dev"
+        "lagged.dev",
+        "lagged.com"
       ],
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0067",
+          "latest_observation_id": "hourly-2026-12-12T03-00Z-lagged-terms",
           "latest_status": "research_or_eligibility",
           "publication_records": [],
           "history": [
@@ -8877,6 +8878,22 @@
                 {
                   "label": "Official page",
                   "url": "https://lagged.dev/",
+                  "type": "publisher_reference"
+                }
+              ]
+            },
+            {
+              "event_id": "hourly-2026-12-12T03-00Z-lagged-terms",
+              "source_section": "hourly-distribution-2026-12-12-0300-utc",
+              "status_label": "Broad hosting and promotion rights",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Developer terms include hosting and promotion rights for uploaded content. The program advertises an SDK and revenue; no unchanged self-hosted link-only route verified.",
+              "public_links": [
+                {
+                  "label": "Official developer terms",
+                  "url": "https://lagged.dev/terms",
                   "type": "publisher_reference"
                 }
               ]
@@ -21900,6 +21917,356 @@
                 {
                   "label": "Official publisher reference",
                   "url": "https://gamedropgames.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "baddy-games": {
+      "name": "Baddy Games",
+      "website_url": "https://baddygames.com/",
+      "known_domains": [
+        "baddygames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T03-00Z-baddy-games",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T03-00Z-baddy-games",
+              "source_section": "hourly-distribution-2026-12-12-0300-utc",
+              "status_label": "Developer email; rights verification needed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Official intake accepts a playable JavaScript or WebGL link by email and asks for confirmation of ownership or licensing. No submission or provenance attestation made.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://baddygames.com/contact/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "shabot-games": {
+      "name": "Shabot Games",
+      "website_url": "https://shabotgames.com/en/",
+      "known_domains": [
+        "shabotgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T03-00Z-shabot-games",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T03-00Z-shabot-games",
+              "source_section": "hourly-distribution-2026-12-12-0300-utc",
+              "status_label": "No verified developer intake",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "General messaging exists, but the terms restrict automated use and advertising. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://shabotgames.com/en/terms/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "zin-games": {
+      "name": "ZinGames",
+      "website_url": "https://zingames.com/",
+      "known_domains": [
+        "zingames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T03-00Z-zin-games",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T03-00Z-zin-games",
+              "source_section": "hourly-distribution-2026-12-12-0300-utc",
+              "status_label": "Developer email; exact hosting and rights unconfirmed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "FPS catalog and official developer inquiries email. The general contact page does not establish a listing intake or unchanged self-hosted rights; no submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://zingames.com/contact-us",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "splashy-games": {
+      "name": "Splashy Games",
+      "website_url": "https://splashygames.com/",
+      "known_domains": [
+        "splashygames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T03-00Z-splashy-games",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T03-00Z-splashy-games",
+              "source_section": "hourly-distribution-2026-12-12-0300-utc",
+              "status_label": "Distributor-fed catalog",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Terms describe GameMonetize-supplied games. Contact covers reporting and removal; no direct unchanged submission verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://splashygames.com/terms",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "okkgame": {
+      "name": "okkgame",
+      "website_url": "https://okkgame.com/",
+      "known_domains": [
+        "okkgame.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T03-00Z-okkgame",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T03-00Z-okkgame",
+              "source_section": "hourly-distribution-2026-12-12-0300-utc",
+              "status_label": "Support and advertising contact only",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Official contact lists site issues and advertising. No third-party developer intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.okkgame.com/contact",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "can-games-box": {
+      "name": "CanGamesBox",
+      "website_url": "https://cangamesbox.com/",
+      "known_domains": [
+        "cangamesbox.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T03-00Z-can-games-box",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T03-00Z-can-games-box",
+              "source_section": "hourly-distribution-2026-12-12-0300-utc",
+              "status_label": "Relevant catalog; no intake verified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Features browser shooters, but the catalog does not establish an official new-game route or support for the unchanged self-hosted build.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://cangamesbox.com/en/categories/shooter/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "gameh5": {
+      "name": "GameH5",
+      "website_url": "https://topgameh5.com/",
+      "known_domains": [
+        "topgameh5.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T03-00Z-gameh5",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T03-00Z-gameh5",
+              "source_section": "hourly-distribution-2026-12-12-0300-utc",
+              "status_label": "Public catalog and editorial articles only",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Public game catalog and news were found; no official intake for an independent self-hosted shooter was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://topgameh5.com/sitemap",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "raketka": {
+      "name": "RAKETKA.cz",
+      "website_url": "https://www.raketka.cz/",
+      "known_domains": [
+        "raketka.cz"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T03-00Z-raketka",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T03-00Z-raketka",
+              "source_section": "hourly-distribution-2026-12-12-0300-utc",
+              "status_label": "General contact; current developer route unverified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "The live catalog includes an older Special Strike title that requires a Unity plugin. Not this release. No current Special Strike JS submission route confirmed.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.raketka.cz/pomoc",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "devonyx-mundo-dos-joguinhos": {
+      "name": "Devonyx (Mundo dos Joguinhos)",
+      "website_url": "https://devonyx.com.br/",
+      "known_domains": [
+        "devonyx.com.br"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T03-00Z-devonyx-mundo-dos-joguinhos",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T03-00Z-devonyx-mundo-dos-joguinhos",
+              "source_section": "hourly-distribution-2026-12-12-0300-utc",
+              "status_label": "Product page; no independent intake",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "First-party page describes its browser-game product. No verified third-party publishing route for this title.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://devonyx.com.br/es/produto-mundo-dos-joguinhos",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "jogos360-org": {
+      "name": "Jogos360.org",
+      "website_url": "https://jogos360.org/",
+      "known_domains": [
+        "jogos360.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T03-00Z-jogos360-org",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T03-00Z-jogos360-org",
+              "source_section": "hourly-distribution-2026-12-12-0300-utc",
+              "status_label": "Operator and intake unverified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Lookalike domain; no reliable evidence it is a 7Graus brand or an independent publisher with a verified intake. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://jogos360.org/",
                   "type": "publisher_reference"
                 }
               ]
