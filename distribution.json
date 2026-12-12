@@ -1644,8 +1644,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0308",
-          "latest_status": "pitch_sent",
+          "latest_observation_id": "2026-12-11-attract-mode-editorial-review",
+          "latest_status": "pending_review",
           "publication_records": [],
           "history": [
             {
@@ -1666,10 +1666,32 @@
                 }
               ],
               "private_evidence_archived": true
+            },
+            {
+              "event_id": "2026-12-11-attract-mode-editorial-review",
+              "source_section": "publisher-review-outcome",
+              "status_label": "Editorial review confirmed",
+              "state": "pending_review",
+              "batch_date": "2026-12-11",
+              "dates_mentioned": [],
+              "detail": "Publisher confirmed editorial review of the exact self-hosted build without rehosting or changing it. Browser compatibility details were requested; no acceptance or publication established.",
+              "public_links": [
+                {
+                  "label": "Publisher reference",
+                  "url": "https://attractmode.io/docs/publishing",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Official game being reviewed",
+                  "url": "https://html5.g55.co/special-strike-js/",
+                  "type": "game_url"
+                }
+              ]
             }
           ],
           "prior_outreach_recorded": true,
-          "publication_reported": false
+          "publication_reported": false,
+          "pending_action": "browser_qa_details_requested"
         }
       }
     },
@@ -15884,13 +15906,19 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0397",
+          "latest_observation_id": "2026-12-12-vibegamebox-new-tab-official",
           "latest_status": "published",
           "publication_records": [
             {
               "url": "https://vibegamebox.com/games/special-strike-js/",
               "evidence_event_id": "html-0397",
               "verification": "other_hosted_build"
+            },
+            {
+              "url": "https://vibegamebox.com/games/special-strike-js/",
+              "evidence_event_id": "2026-12-12-vibegamebox-new-tab-official",
+              "verification": "official_direct_link",
+              "play_url": "https://html5.g55.co/special-strike-js/"
             }
           ],
           "history": [
@@ -15929,11 +15957,32 @@
               "dates_mentioned": [],
               "detail": "Earlier public listing opened the VibeGameBox-hosted copy, not the original G55.CO build. See the separate subsequent correction request.",
               "public_links": []
+            },
+            {
+              "event_id": "2026-12-12-vibegamebox-new-tab-official",
+              "source_section": "official-destination-verification",
+              "status_label": "Official New Tab link verified; inline unverified",
+              "state": "published",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Both New Tab controls on the existing public listing point to the exact official G55.CO URL. The inline target and behavior of its in-game More Games links were not verified. This is a correction to an existing listing, not a new publication.",
+              "public_links": [
+                {
+                  "label": "Public listing",
+                  "url": "https://vibegamebox.com/games/special-strike-js/",
+                  "type": "listing"
+                },
+                {
+                  "label": "Verified official New Tab target",
+                  "url": "https://html5.g55.co/special-strike-js/",
+                  "type": "game_url"
+                }
+              ]
             }
           ],
           "prior_outreach_recorded": true,
           "publication_reported": true,
-          "pending_action": "official_play_url_correction_queued"
+          "pending_action": "inline_official_play_url_not_verified"
         }
       },
       "publisher_intake_urls": [
