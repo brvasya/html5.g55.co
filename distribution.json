@@ -5136,7 +5136,7 @@
       ],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0399",
+          "latest_observation_id": "2026-12-12-game16-official-embed-scheduled",
           "latest_status": "scheduled",
           "publication_records": [
             {
@@ -5182,6 +5182,24 @@
               "dates_mentioned": [],
               "detail": "Scheduled for December 18, 2026. This was not verified publication.",
               "public_links": []
+            },
+            {
+              "event_id": "2026-12-12-game16-official-embed-scheduled",
+              "source_section": "distribution-follow-up-2026-12-12",
+              "status_label": "Official embed confirmed for scheduled feature",
+              "state": "scheduled",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "The December 18 feature is scheduled to use the official G55.CO embed. Publication and actual play destination have not yet been verified.",
+              "public_links": [
+                {
+                  "label": "Official play URL",
+                  "type": "official_play",
+                  "url": "https://html5.g55.co/special-strike-js/"
+                }
+              ]
             }
           ],
           "prior_outreach_recorded": true,
