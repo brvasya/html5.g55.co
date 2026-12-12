@@ -47,14 +47,16 @@ export function createPlayerCustomization({ game, mode, readSettings, updateSett
     }
     for (const [index, select] of selects) {
       const group = schema.groups[index];
-      // For accessories with two states put the full name above the narrow select.
-      const item = group.options.length === 2 && group.options.some(option => option.blank)
-        && groupLabels.has(group.label) && group.options.find(option => !option.blank);
-      const title = appearanceLabel(item ? item.label : group.label);
+      // One visible variant and one blank make a toggle, in either order.
+      const [first, second] = group.options;
+      const toggle = group.options.length === 2 && Boolean(first.blank) !== Boolean(second.blank);
+      // Keep custom group names and the more specific labels for known accessories.
+      const visible = first.blank ? second : first;
+      const title = appearanceLabel(toggle && groupLabels.has(group.label) ? visible.label : group.label);
       select.previousElementSibling.textContent = title;
       select.setAttribute("aria-label", title);
       for (const option of group.options) {
-        select.options[option.index].textContent = item ? t(option.blank ? "disabled" : "enabled")
+        select.options[option.index].textContent = toggle ? t(option.blank ? "disabled" : "enabled")
           : option.blank ? t("none") : appearanceLabel(option.label);
       }
     }
