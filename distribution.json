@@ -25324,6 +25324,302 @@
           "publication_reported": false
         }
       }
+    },
+    "jogos-de-pc": {
+      "name": "Jogos de PC",
+      "website_url": "https://jogosdepc.com.br/",
+      "known_domains": [
+        "jogosdepc.com.br"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T15-00Z-jogos-de-pc",
+              "source_section": "hourly-distribution-2026-12-12-1500-utc",
+              "status_label": "Editorial suggestion receipt confirmed",
+              "state": "receipt_confirmed",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Site displayed a visible receipt after submission of the exact official G55.CO play URL with Brazilian Portuguese copy and content and AI disclosures. No publication verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://jogosdepc.com.br/enviar/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": true,
+          "publication_reported": false,
+          "latest_status": "receipt_confirmed",
+          "latest_observation_id": "hourly-2026-12-12T15-00Z-jogos-de-pc"
+        }
+      }
+    },
+    "sparkade": {
+      "name": "Sparkade",
+      "website_url": "https://sparkade.org/",
+      "known_domains": [
+        "sparkade.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T15-00Z-sparkade",
+              "source_section": "hourly-distribution-2026-12-12-1500-utc",
+              "status_label": "Attempted · No receipt",
+              "state": "attempted_unconfirmed",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Submitted once through the URL-only form with disclosure and requested original-link or unchanged embed placement. The form stayed populated and no receipt appeared. Do not repeat unless non-delivery is verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://sparkade.org/submit"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": true,
+          "publication_reported": false,
+          "latest_status": "attempted_unconfirmed",
+          "latest_observation_id": "hourly-2026-12-12T15-00Z-sparkade"
+        }
+      }
+    },
+    "noobsnoplay": {
+      "name": "Noobsnoplay",
+      "website_url": "https://dethyan.com.br/",
+      "known_domains": [
+        "dethyan.com.br"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T15-00Z-noobsnoplay",
+              "source_section": "hourly-distribution-2026-12-12-1500-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Steam-focused editorial reviews. Pitches by email; ongoing browser hosting or placement terms not established.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://dethyan.com.br/desenvolvedores"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T15-00Z-noobsnoplay"
+        }
+      }
+    },
+    "euteamopg": {
+      "name": "EUTEAMOPG",
+      "website_url": "https://euteamopg.com.br/",
+      "known_domains": [
+        "euteamopg.com.br"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T15-00Z-euteamopg",
+              "source_section": "hourly-distribution-2026-12-12-1500-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Casual curation form and terms contradict each other about accounts and gambling-related functionality. No trustworthy browser FPS placement verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://euteamopg.com.br/termos.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T15-00Z-euteamopg"
+        }
+      }
+    },
+    "fakay": {
+      "name": "Fakay",
+      "website_url": "https://fakay.com.br/",
+      "known_domains": [
+        "fakay.com.br"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T15-00Z-fakay",
+              "source_section": "hourly-distribution-2026-12-12-1500-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Game request flow looks up Steam titles, not a stand-alone browser-game intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://fakay.com.br/solicitacoes"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T15-00Z-fakay"
+        }
+      }
+    },
+    "polar-games": {
+      "name": "Polar Games",
+      "website_url": "https://polargames.com.br/",
+      "known_domains": [
+        "polargames.com.br"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T15-00Z-polar-games",
+              "source_section": "hourly-distribution-2026-12-12-1500-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "In-house studio licenses its own game catalog with SDK integrations. No verified compatible third-party distribution intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://polargames.com.br/pt/studio/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T15-00Z-polar-games"
+        }
+      }
+    },
+    "game-reporter-br": {
+      "name": "GameReporter",
+      "website_url": "https://www.gamereporter.com.br/",
+      "known_domains": [
+        "gamereporter.com.br"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T15-00Z-game-reporter-br",
+              "source_section": "hourly-distribution-2026-12-12-1500-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Brazilian editorial coverage request by email. No verified browser play listing or embed intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.gamereporter.com.br/forum2/divulgue-seu-game/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T15-00Z-game-reporter-br"
+        }
+      }
+    },
+    "vinigamer": {
+      "name": "ViniGamer",
+      "website_url": "https://www.vinigamer.com/",
+      "known_domains": [
+        "vinigamer.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T15-00Z-vinigamer",
+              "source_section": "hourly-distribution-2026-12-12-1500-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Marketplace for the creator's own catalog; no verified compatible third-party intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.vinigamer.com/profile"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T15-00Z-vinigamer"
+        }
+      }
     }
   },
   "games": {
