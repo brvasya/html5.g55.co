@@ -25158,6 +25158,154 @@
           "publication_reported": false
         }
       }
+    },
+    "godotplayer": {
+      "name": "godotplayer",
+      "website_url": "https://godotplayer.com/",
+      "known_domains": [
+        "godotplayer.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T14-00Z-godotplayer",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T14-00Z-godotplayer",
+              "source_section": "hourly-distribution-2026-12-12-1400-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Japanese publishing portal for Godot Engine browser exports only. No compatible intake for this self-hosted JavaScript game.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://godotplayer.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "dreamcore": {
+      "name": "DreamCore",
+      "website_url": "https://www.dreamcore.gg/",
+      "known_domains": [
+        "dreamcore.gg"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T14-00Z-dreamcore",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T14-00Z-dreamcore",
+              "source_section": "hourly-distribution-2026-12-12-1400-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The documented listing workflow publishes projects created in DreamCore. No verified stand-alone intake for an externally hosted game.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.dreamcore.gg/help/publish-settings",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "aigamehub-mg": {
+      "name": "AIGameHub (mg)",
+      "website_url": "https://aigamehub.mydns.jp/",
+      "known_domains": [
+        "aigamehub.mydns.jp"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T14-00Z-aigamehub-mg",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T14-00Z-aigamehub-mg",
+              "source_section": "hourly-distribution-2026-12-12-1400-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Separate Japanese single-file host, not the similarly named existing link-out directory. Requires an HTML upload and disallows iframes and external navigation.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://aigamehub.mydns.jp/en/guide",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "igromayak": {
+      "name": "Игромаяк",
+      "website_url": "https://igromayak.ru/",
+      "known_domains": [
+        "igromayak.ru"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T14-00Z-igromayak",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T14-00Z-igromayak",
+              "source_section": "hourly-distribution-2026-12-12-1400-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Russian-language editorial catalog. Developer form requires a Steam URL. No verified browser-only submission route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://igromayak.ru/for-developers",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
