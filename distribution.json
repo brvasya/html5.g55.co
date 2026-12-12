@@ -25649,6 +25649,266 @@
           "latest_observation_id": "hourly-2026-12-12T15-00Z-vinigamer"
         }
       }
+    },
+    "majoindies": {
+      "name": "MajoIndies",
+      "website_url": "https://majoindies.netlify.app/",
+      "known_domains": [
+        "majoindies.netlify.app"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T16-00Z-majoindies",
+              "source_section": "hourly-distribution-2026-12-12-1600-utc",
+              "status_label": "Editorial suggestion receipt confirmed",
+              "state": "receipt_confirmed",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The Spanish indie directory displayed an on-screen confirmation after a written catalog suggestion with the official G55.CO URL, Spanish description and content and AI disclosures. No publication verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://majoindies.netlify.app/propon.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": true,
+          "publication_reported": false,
+          "latest_status": "receipt_confirmed",
+          "latest_observation_id": "hourly-2026-12-12T16-00Z-majoindies"
+        }
+      }
+    },
+    "murciatech": {
+      "name": "MurciaTech Videojuegos",
+      "website_url": "https://videojuegos.murciatech.org/",
+      "known_domains": [
+        "videojuegos.murciatech.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T16-00Z-murciatech",
+              "source_section": "hourly-distribution-2026-12-12-1600-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Submission is scoped to games developed in the Region of Murcia and requires a release date.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://videojuegos.murciatech.org/submit-game"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T16-00Z-murciatech"
+        }
+      }
+    },
+    "red-fools-studio": {
+      "name": "Red Fools Studio",
+      "website_url": "https://www.redfoolsstudio.com/",
+      "known_domains": [
+        "redfoolsstudio.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T16-00Z-red-fools-studio",
+              "source_section": "hourly-distribution-2026-12-12-1600-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Development education studio; general contact but no verified standing third-party distribution intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.redfoolsstudio.com/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T16-00Z-red-fools-studio"
+        }
+      }
+    },
+    "dadish-io": {
+      "name": "Dadish.io",
+      "website_url": "https://dadish.io/",
+      "known_domains": [
+        "dadish.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T16-00Z-dadish-io",
+              "source_section": "hourly-distribution-2026-12-12-1600-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "General suggestions accepted, but no verified original-host distribution route or content fit for this game.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://dadish.io/de/kontakt"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T16-00Z-dadish-io"
+        }
+      }
+    },
+    "cozumi-games": {
+      "name": "Cozumi Games",
+      "website_url": "https://cozumigames.de/",
+      "known_domains": [
+        "cozumigames.de"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T16-00Z-cozumi-games",
+              "source_section": "hourly-distribution-2026-12-12-1600-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Cozy tabletop publishing, not a browser FPS outlet.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://cozumigames.de/spiel-einreichen/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T16-00Z-cozumi-games"
+        }
+      }
+    },
+    "jogospre": {
+      "name": "Jogos.com publishing platform",
+      "website_url": "https://www.jogospre.com/en/",
+      "known_domains": [
+        "jogospre.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T16-00Z-jogospre",
+              "source_section": "hourly-distribution-2026-12-12-1600-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The publishing requirements mandate its SDK. No verified route for an unchanged external link.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://docs.jogospre.com/guide/requirements/recommend.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T16-00Z-jogospre"
+        }
+      }
+    },
+    "entity-games": {
+      "name": "Entity Games",
+      "website_url": "https://entity.gg/",
+      "known_domains": [
+        "entity.gg",
+        "entitygames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T16-00Z-entity-games",
+              "source_section": "hourly-distribution-2026-12-12-1600-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Commercial publishing intake requires budget, launch-ready date and concept document; no verified free unchanged link-out route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://entitygames.com/game-developers/submit-your-game/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T16-00Z-entity-games"
+        }
+      }
     }
   },
   "games": {
