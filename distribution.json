@@ -6411,9 +6411,17 @@
       ],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0142",
-          "latest_status": "pitch_sent",
-          "publication_records": [],
+          "latest_observation_id": "hourly-2026-12-12T07-00Z-gengame",
+          "latest_status": "published",
+          "publication_records": [
+            {
+              "url": "https://gengame.cloud/games/special-strike-js/",
+              "evidence_event_id": "hourly-2026-12-12T07-00Z-gengame",
+              "verification": "official_link_out",
+              "observed_play_url": "https://html5.g55.co/special-strike-js/",
+              "verified_on": "2026-12-12"
+            }
+          ],
           "history": [
             {
               "event_id": "html-0142",
@@ -6445,10 +6453,33 @@
                 }
               ],
               "private_evidence_archived": true
+            },
+            {
+              "event_id": "hourly-2026-12-12T07-00Z-gengame",
+              "source_section": "hourly-distribution-2026-12-12-0700-utc",
+              "status_label": "Official play link confirmed live",
+              "state": "published",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Public detail page credits G55.CO and links directly to the exact original, self-hosted game URL. Publication first verified December 12; no publication timestamp or gameplay test inferred.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gengame.cloud/games/special-strike-js/",
+                  "type": "listing"
+                },
+                {
+                  "label": "Official game URL",
+                  "url": "https://html5.g55.co/special-strike-js/",
+                  "type": "official_game_url"
+                }
+              ]
             }
           ],
           "prior_outreach_recorded": true,
-          "publication_reported": false
+          "publication_reported": true
         }
       },
       "publisher_intake_urls": [
@@ -23227,6 +23258,155 @@
                 {
                   "label": "Official publisher reference",
                   "url": "https://ergameonline.com/contact-us",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "viberhub": {
+      "name": "Viberhub",
+      "website_url": "https://viberhub.in/",
+      "known_domains": [
+        "viberhub.in"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T07-00Z-viberhub",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T07-00Z-viberhub",
+              "source_section": "hourly-distribution-2026-12-12-0700-utc",
+              "status_label": "ZIP or HTML upload mandatory",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Signed-in publisher form requires uploading a ZIP or HTML game file for hosting. No URL-only input and no game submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://viberhub.in/publish",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "mismar-games": {
+      "name": "Mismar Games",
+      "website_url": "https://www.mismargames.com/",
+      "known_domains": [
+        "mismargames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T07-00Z-mismar-games",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T07-00Z-mismar-games",
+              "source_section": "hourly-distribution-2026-12-12-0700-utc",
+              "status_label": "Developer intake not verified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Arabic game portal includes shooters. Public contact page provides general support, but no verified direct intake or official self-hosted listing terms.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.mismargames.com/contact",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "vitalitygames": {
+      "name": "VitalityGames (Brain Software)",
+      "website_url": "https://www.vitalitygames.com/",
+      "known_domains": [
+        "vitalitygames.com",
+        "1001-oyun.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T07-00Z-vitalitygames",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T07-00Z-vitalitygames",
+              "source_section": "hourly-distribution-2026-12-12-0700-utc",
+              "status_label": "Direct publisher intake not verified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Browser gaming catalog includes shooters and identifies Brain Software as operator. Public pages describe existing partners but do not establish free developer intake for a self-hosted game.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.vitalitygames.com/partners.html",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "doodle-jump-io": {
+      "name": "Doodle Jump (independent arcade)",
+      "website_url": "https://doodlejump.io/",
+      "known_domains": [
+        "doodlejump.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T07-00Z-doodle-jump-io",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T07-00Z-doodle-jump-io",
+              "source_section": "hourly-distribution-2026-12-12-0700-utc",
+              "status_label": "Request form redirects to general contact",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Independent arcade embeds games from separate hosts. The Request Game URL redirects to contact information, which offers partnership email rather than an official developer form.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://doodlejump.io/contact",
                   "type": "publisher_reference"
                 }
               ]
