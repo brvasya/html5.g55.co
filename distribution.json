@@ -19405,15 +19405,16 @@
     },
     "radiant-optimizer-games": {
       "name": "Radiant Optimizer Games",
-      "website_url": "https://radiantoptgames.site/",
+      "website_url": "https://radiantoptimizer.net/",
       "known_domains": [
-        "radiantoptgames.site"
+        "radiantoptgames.site",
+        "radiantoptimizer.net"
       ],
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "hourly-2026-12-11T20-00Z-radiant-optimizer-games",
-          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T21-00Z-radiant-optimizer-games",
+          "latest_status": "receipt_confirmed",
           "publication_records": [],
           "history": [
             {
@@ -19431,9 +19432,32 @@
                   "type": "publisher_reference"
                 }
               ]
+            },
+            {
+              "event_id": "hourly-2026-12-12T21-00Z-radiant-optimizer-games",
+              "source_section": "hourly-distribution-2026-12-12-2100-utc",
+              "status_label": "Form receipt confirmed",
+              "state": "receipt_confirmed",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The German direct-link directory confirmed entry into its review queue for the exact official G55.CO URL. Publication not verified. The older similarly branded archive was screened only; no previous submission was recorded.",
+              "public_links": [
+                {
+                  "label": "Directory submission form",
+                  "type": "publisher_reference",
+                  "url": "https://radiantoptimizer.net/de/submit/"
+                },
+                {
+                  "label": "Official submitted game",
+                  "type": "game_url",
+                  "url": "https://html5.g55.co/special-strike-js/"
+                }
+              ]
             }
           ],
-          "prior_outreach_recorded": false,
+          "prior_outreach_recorded": true,
           "publication_reported": false
         }
       }
@@ -27330,6 +27354,154 @@
                   "label": "Official publisher reference",
                   "type": "publisher_reference",
                   "url": "https://glorpmath-mirror4.vercel.app/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "finnaplay": {
+      "name": "finnaPLAY",
+      "website_url": "https://finnaplay.com/",
+      "known_domains": [
+        "finnaplay.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T21-00Z-finnaplay",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T21-00Z-finnaplay",
+              "source_section": "hourly-distribution-2026-12-12-2100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Developer pilot involves negotiated terms and shared-screen controller integration; compatible open URL intake is not available.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://finnaplay.com/de/developers/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "try-it": {
+      "name": "TRY.it",
+      "website_url": "https://www.try.it/",
+      "known_domains": [
+        "try.it"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T21-00Z-try-it",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T21-00Z-try-it",
+              "source_section": "hourly-distribution-2026-12-12-2100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Publishes its own versions of classic and casual challenges; no verified independent game submission route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.try.it/en/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "fable-list": {
+      "name": "Fable List",
+      "website_url": "https://fablelist.000ooo.ooo/",
+      "known_domains": [
+        "fablelist.000ooo.ooo"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T21-00Z-fable-list",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T21-00Z-fable-list",
+              "source_section": "hourly-distribution-2026-12-12-2100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Showcase requires works made with Claude Fable 5.2, which is not part of the verified development record.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://fablelist.000ooo.ooo/de/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "topgiochiperragazze": {
+      "name": "Top Giochi per Ragazze",
+      "website_url": "https://topgiochiperragazze.it/",
+      "known_domains": [
+        "topgiochiperragazze.it"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T21-00Z-topgiochiperragazze",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T21-00Z-topgiochiperragazze",
+              "source_section": "hourly-distribution-2026-12-12-2100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Intake asks for file uploads and preview images; no compatible self-hosted link route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://topgiochiperragazze.it/sviluppatore/"
                 }
               ]
             }
