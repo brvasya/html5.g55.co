@@ -21574,6 +21574,321 @@
           ]
         }
       }
+    },
+    "gamesbold": {
+      "name": "GamesBold",
+      "website_url": "https://gamesbold.com/",
+      "known_domains": [
+        "gamesbold.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T02-00Z-gamesbold",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T02-00Z-gamesbold",
+              "source_section": "hourly-distribution-2026-12-12-0200-utc",
+              "status_label": "Email intake; hosting conditions unverified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "The live developer page requests a playable HTML5/WebGL link and assets by email. Free unchanged external embedding or official link-out has not been confirmed; no pitch sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gamesbold.com/page/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "average-games-studio": {
+      "name": "AverageGamesStudio",
+      "website_url": "https://averagegamesstudio.com/",
+      "known_domains": [
+        "averagegamesstudio.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T02-00Z-average-games-studio",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T02-00Z-average-games-studio",
+              "source_section": "hourly-distribution-2026-12-12-0200-utc",
+              "status_label": "Commercial publishing services",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "First-party materials describe funding, PC/console publishing and production support, not free browser portal listing of the unchanged hosted game.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://averagegamesstudio.com/publisher-services",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "raccoon-street": {
+      "name": "Raccoon Street",
+      "website_url": "https://www.raccoonstreet.com/",
+      "known_domains": [
+        "raccoonstreet.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T02-00Z-raccoon-street",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T02-00Z-raccoon-street",
+              "source_section": "hourly-distribution-2026-12-12-0200-utc",
+              "status_label": "Stew projects only",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Developer page asks for a Stew Factory project and its Stew link; no intake for the official G55.CO build.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.raccoonstreet.com/share",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "rosebud-ai": {
+      "name": "Rosebud",
+      "website_url": "https://rosebud.ai/",
+      "known_domains": [
+        "rosebud.ai"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T02-00Z-rosebud-ai",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T02-00Z-rosebud-ai",
+              "source_section": "hourly-distribution-2026-12-12-0200-utc",
+              "status_label": "Rehosting or platform port",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "HTML5 publishing accepts game files, ZIP or repo for Rosebud hosting, or a port. It does not verify an unchanged off-site listing.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://lab.rosebud.ai/blog/publish-your-html5-game-on-rosebud",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "greenhouse-games": {
+      "name": "Greenhouse Games",
+      "website_url": "https://www.greenhousegames.io/",
+      "known_domains": [
+        "greenhousegames.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T02-00Z-greenhouse-games",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T02-00Z-greenhouse-games",
+              "source_section": "hourly-distribution-2026-12-12-0200-utc",
+              "status_label": "Educational subscription catalog",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Intake is for educational, family-friendly builds played by subscribers. Final artwork rules also restrict substantial generated art.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.greenhousegames.io/devs",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "playlink-playze": {
+      "name": "Playlink",
+      "website_url": "https://playze.live/",
+      "known_domains": [
+        "playze.live"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T02-00Z-playlink-playze",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T02-00Z-playlink-playze",
+              "source_section": "hourly-distribution-2026-12-12-0200-utc",
+              "status_label": "Short clips; not full-game intake",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Guide is for short playable clips in a sandbox that blocks browser storage; no verified unchanged full-game intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://playze.live/creator/guide",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "horus-entertainment": {
+      "name": "Horus Entertainment",
+      "website_url": "https://horusvn.com/",
+      "known_domains": [
+        "horusvn.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T02-00Z-horus-entertainment",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T02-00Z-horus-entertainment",
+              "source_section": "hourly-distribution-2026-12-12-0200-utc",
+              "status_label": "Commercial publishing contract",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "First-party publisher page focuses on mobile and app-store distribution, marketing, monetization and a partnership contract. No direct browser listing route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://horusvn.com/publishing",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "gamealia": {
+      "name": "Gamealia",
+      "website_url": "https://gamealia.app/",
+      "known_domains": [
+        "gamealia.app"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T02-00Z-gamealia",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T02-00Z-gamealia",
+              "source_section": "hourly-distribution-2026-12-12-0200-utc",
+              "status_label": "Rehosting and SDK required",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Docs require a hosted build upload and SDK integration; explicitly no self-hosted iframe build.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gamealia.app/docs/requirements",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "gamedrop-games": {
+      "name": "GameDrop",
+      "website_url": "https://gamedropgames.com/",
+      "known_domains": [
+        "gamedropgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-12T02-00Z-gamedrop-games",
+          "prior_outreach_recorded": false,
+          "publication_reported": false,
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T02-00Z-gamedrop-games",
+              "source_section": "hourly-distribution-2026-12-12-0200-utc",
+              "status_label": "Subscription catalog",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [],
+              "detail": "Marketed as a paid subscription indie-game catalog. No free exact-link developer route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gamedropgames.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ]
+        }
+      }
     }
   },
   "games": {
