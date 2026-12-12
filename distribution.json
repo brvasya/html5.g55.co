@@ -24933,6 +24933,231 @@
           "publication_reported": false
         }
       }
+    },
+    "jogosplay": {
+      "name": "JogosPlay",
+      "website_url": "https://jogosplay.com/",
+      "known_domains": [
+        "jogosplay.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T13-00Z-jogosplay",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T13-00Z-jogosplay",
+              "source_section": "hourly-distribution-2026-12-12-1300-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Portuguese arcade features comparable shooters through a distributor-hosted iframe. No direct developer intake or original-URL terms verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://jogosplay.com/jogo/ninja-clash-heroes/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gombis": {
+      "name": "Gombis / Jogos101",
+      "website_url": "https://gombis.com/",
+      "known_domains": [
+        "gombis.com",
+        "jogos101.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T13-00Z-gombis",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T13-00Z-gombis",
+              "source_section": "hourly-distribution-2026-12-12-1300-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Jogos101 is the Portuguese catalog brand of Gombis. It lists comparable browser shooters, but no direct self-hosted developer intake was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gombis.com/br/html5",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "todojuegosgratis": {
+      "name": "Todojuegosgratis / GGJogos",
+      "website_url": "https://www.todojuegosgratis.es/",
+      "known_domains": [
+        "todojuegosgratis.es",
+        "ggjogos.com",
+        "yombie.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T13-00Z-todojuegosgratis",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T13-00Z-todojuegosgratis",
+              "source_section": "hourly-distribution-2026-12-12-1300-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "GGJogos and the Spanish portal share publisher legal and contact details, with Yombie linked as another language edition. General contact only; no suitable self-hosted developer intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://ggjogos.com/home/legal",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "play123": {
+      "name": "Play123 / Jogos123",
+      "website_url": "https://www.jogos123.net/",
+      "known_domains": [
+        "jogos123.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T13-00Z-play123",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T13-00Z-play123",
+              "source_section": "hourly-distribution-2026-12-12-1300-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Portuguese Play123 portal names Popcom as operator and provides a general support form. No verified game submission workflow for the official URL.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.jogos123.net/contacto",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "jogos-360-fansite": {
+      "name": "Jogos-360.com (fan site)",
+      "website_url": "https://jogos-360.com/",
+      "known_domains": [
+        "jogos-360.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T13-00Z-jogos-360-fansite",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T13-00Z-jogos-360-fansite",
+              "source_section": "hourly-distribution-2026-12-12-1300-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Self-identifies as a fan site, not the verified Jogos360.com.br / 7Graus operator. General contact only; no verified developer intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://jogos-360.com/sobre-nos",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "juego-hispano": {
+      "name": "Juego Hispano",
+      "website_url": "https://juegohispano.com/",
+      "known_domains": [
+        "juegohispano.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T13-00Z-juego-hispano",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T13-00Z-juego-hispano",
+              "source_section": "hourly-distribution-2026-12-12-1300-utc",
+              "status_label": "Regional publisher check",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Spanish-language games editorial outlet and database with browser-game coverage. General collaboration contact is not a verified playable portal submission route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://juegohispano.com/sobre-nosotros",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
