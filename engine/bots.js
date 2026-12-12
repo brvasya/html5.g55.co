@@ -31,7 +31,7 @@ export function chooseBotWeapon(slots, activePlayers, previousSlot) {
 export function createBotBrain(bot, gun, { playerSpeed, walkSpeed }) {
   bot.botAmmo ??= gun.magazineSize;
   const reloadLeft = bot.botAmmo === 0 ? (1 - (bot.motion?.reload ?? 0)) * 2 / (gun.reloadSpeed || 1) : 0;
-  return { target: null, thinkIn: 0, routeIn: 0, path: [], waypoint: 0,
+  return { target: null, playerContact: null, thinkIn: 0, routeIn: 0, path: [], waypoint: 0,
     fireIn: .5, reloadLeft, stopRange: 7 + Math.random() * 6, walkSpeed, runSpeed: playerSpeed };
 }
 
@@ -42,6 +42,17 @@ function sight(bot, target, wallDistance) {
   if (distance < .01 || distance > 42) return null;
   const direction = [dx / distance, dy / distance, dz / distance];
   return wallDistance(bot.p, direction, distance) >= distance ? direction : null;
+}
+
+// Start reacting only once the player is visible and vulnerable. Ignore brief gaps at cover edges.
+function updatePlayerContact(contact, bot, player, aim, dt) {
+  if (bot.protected || player.protected) return null;
+  if (!contact || contact.life !== player.life) {
+    return aim ? { life: player.life, fireIn: .6 + Math.random() * .3, hiddenFor: 0 } : null;
+  }
+  contact.fireIn -= dt;
+  contact.hiddenFor = aim ? 0 : contact.hiddenFor + dt;
+  return contact.hiddenFor < .3 ? contact : null;
 }
 
 function walkPath(bot, brain, distance) {
@@ -77,8 +88,8 @@ export function stepBot(bot, brain, contenders, dt, hooks, gun) {
     target = others.find(p => sight(bot, p, hooks.wallDistance)) || others[0];
     brain.thinkIn = .55 + Math.random() * .35;
     if (target?.id !== brain.target) {
-      brain.target = target?.id; brain.routeIn = 0;
-      brain.fireIn = Math.max(brain.fireIn, .35 + Math.random() * .35);
+      brain.target = target?.id; brain.routeIn = 0; brain.playerContact = null;
+      if (!target || target.bot) brain.fireIn = Math.max(brain.fireIn, .35 + Math.random() * .35);
     }
   }
   if (!target) return null;
@@ -97,6 +108,7 @@ export function stepBot(bot, brain, contenders, dt, hooks, gun) {
     motion.velocity = bot.p.map((n, i) => (n - before[i]) / dt);
     aim = sight(bot, target, hooks.wallDistance);
   }
+  if (!target.bot) brain.playerContact = updatePlayerContact(brain.playerContact, bot, target, aim, dt);
   const heading = aim || motion.velocity;
   if (Math.hypot(heading[0], heading[2]) < .001) return null;
   const yaw = Math.atan2(-heading[0], -heading[2]);
@@ -104,11 +116,16 @@ export function stepBot(bot, brain, contenders, dt, hooks, gun) {
   const step = Math.max(-3.8 * dt, Math.min(3.8 * dt, turn));
   bot.yaw += step;
   bot.pitch = aim ? Math.asin(aim[1]) : 0;
-  if (!aim || Math.abs(turn - step) > .1 || bot.protected || target.protected || brain.fireIn > 0 || brain.reloadLeft > 0) return null;
+  if (!aim || Math.abs(turn - step) > .1 || bot.protected || target.protected
+      || brain.fireIn > 0 || brain.playerContact?.fireIn > 0 || brain.reloadLeft > 0) return null;
 
-  brain.fireIn = Math.max(.18, gun.fireCooldownMs / 1000) + Math.random() * .28;
+  // Keep the normal cooldown separate so switching to another bot drops the player-only delay.
+  const cooldown = gun.fireCooldownMs / 1000, delay = Math.random() * .28;
+  brain.fireIn = Math.max(.18, cooldown) + delay;
+  if (brain.playerContact) brain.playerContact.fireIn = Math.max(.22, cooldown) + delay;
   if (--bot.botAmmo <= 0) { brain.reloadLeft = reloadSeconds; motion.reload = 0; }
-  const shot = aim.map(n => n + (Math.random() - .5) * .045);
+  const aimError = target.bot ? .045 : .06;
+  const shot = aim.map(n => n + (Math.random() - .5) * aimError);
   const length = Math.hypot(...shot);
   return shot.map(n => n / length);
 }
