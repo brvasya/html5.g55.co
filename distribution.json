@@ -24448,6 +24448,154 @@
           "publication_reported": false
         }
       }
+    },
+    "ravel-id": {
+      "name": "Ravel",
+      "website_url": "https://ravel.id/",
+      "known_domains": [
+        "ravel.id"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "regional-2026-12-12-ravel-id",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "regional-2026-12-12-ravel-id",
+              "source_section": "regional-distribution-research-2026-12-12",
+              "status_label": "Current regional publishing requirements checked",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Indonesian and English listing fields; requires uploading a ZIP. Not eligible for an unchanged self-hosted URL.",
+              "public_links": [
+                {
+                  "label": "Official intake guidance",
+                  "url": "https://ravel.id/help/send-a-game",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "game-hihi": {
+      "name": "Game HiHi",
+      "website_url": "https://gamehihi.com/",
+      "known_domains": [
+        "gamehihi.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "regional-2026-12-12-game-hihi",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "regional-2026-12-12-game-hihi",
+              "source_section": "regional-distribution-research-2026-12-12",
+              "status_label": "Current regional publishing requirements checked",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Vietnamese HTML5 publisher asks for a build and works through a distribution agreement. No free official-link-only route verified.",
+              "public_links": [
+                {
+                  "label": "Official intake guidance",
+                  "url": "https://gamehihi.com/vi/danh-cho-nha-phat-trien/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "mundo-gamer-games": {
+      "name": "Mundo Gamer Games",
+      "website_url": "https://www.mundogamer.games/",
+      "known_domains": [
+        "mundogamer.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "regional-2026-12-12-mundo-gamer-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "regional-2026-12-12-mundo-gamer-games",
+              "source_section": "regional-distribution-research-2026-12-12",
+              "status_label": "Current regional publishing requirements checked",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Developer docs describe ZIP upload, integration and restrictions on external addresses and new windows. Not eligible for the unchanged official URL.",
+              "public_links": [
+                {
+                  "label": "Official intake guidance",
+                  "url": "https://www.mundogamer.games/developers",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamedirect": {
+      "name": "GameDirect",
+      "website_url": "https://gamedirect.fr/",
+      "known_domains": [
+        "gamedirect.fr"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "regional-2026-12-12-gamedirect",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "regional-2026-12-12-gamedirect",
+              "source_section": "regional-distribution-research-2026-12-12",
+              "status_label": "Current regional publishing requirements checked",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "French games media outlet rather than a playable portal. Its public proposal guidance excludes releases with only a personal site and no store page.",
+              "public_links": [
+                {
+                  "label": "Official intake guidance",
+                  "url": "https://gamedirect.fr/propose-ton-jeu",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
