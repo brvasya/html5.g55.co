@@ -26635,6 +26635,376 @@
           "publication_reported": false
         }
       }
+    },
+    "swipla": {
+      "name": "swipla",
+      "website_url": "https://swipla.co/",
+      "known_domains": [
+        "swipla.co"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T19-00Z-swipla",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T19-00Z-swipla",
+              "source_section": "hourly-distribution-2026-12-12-1900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Operator documentation specifies a hosted HTML or ZIP upload rather than an unchanged external URL; creator signup uses X.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://note.com/swipla/n/nec93de180e90"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "worols": {
+      "name": "Worols",
+      "website_url": "https://worols.com/",
+      "known_domains": [
+        "worols.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T19-00Z-worols",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T19-00Z-worols",
+              "source_section": "hourly-distribution-2026-12-12-1900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Russian platform for text role-playing games and recruitment; no route for a standalone browser FPS.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://worols.com/adverts"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "enterjam": {
+      "name": "EnterJam",
+      "website_url": "https://enterjam.com/",
+      "known_domains": [
+        "enterjam.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T19-00Z-enterjam",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T19-00Z-enterjam",
+              "source_section": "hourly-distribution-2026-12-12-1900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Japanese editorial outlet links to some developer-hosted browser games in articles. Press intake only; no verified game-listing form.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://enterjam.com/archives/371262"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamer-jp": {
+      "name": "Gamer",
+      "website_url": "https://www.gamer.ne.jp/",
+      "known_domains": [
+        "gamer.ne.jp"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T19-00Z-gamer-jp",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T19-00Z-gamer-jp",
+              "source_section": "hourly-distribution-2026-12-12-1900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Japanese editorial site has covered directly linked browser releases, but the documented route is a press or editorial inquiry, not a playable listing form.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.gamer.ne.jp/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "pemo-jp": {
+      "name": "Pemo News",
+      "website_url": "https://pemo.jp/",
+      "known_domains": [
+        "pemo.jp"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T19-00Z-pemo-jp",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T19-00Z-pemo-jp",
+              "source_section": "hourly-distribution-2026-12-12-1900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Japanese indie news regularly covers developer-submitted browser games. Editorial intake is by email or a public social reply; no compatible direct listing form or outreach in this batch.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://pemo.jp/dev-now-mochikomi-mail-8/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "jugueo": {
+      "name": "Jugueo",
+      "website_url": "https://jugueo.com/",
+      "known_domains": [
+        "jugueo.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T19-00Z-jugueo",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T19-00Z-jugueo",
+              "source_section": "hourly-distribution-2026-12-12-1900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Suggests party games and group activities for its shared-phone catalog. No compatible single-player FPS listing route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://jugueo.com/fr/contribuer"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "puzzlehub-cn": {
+      "name": "Puzzle Hub (门之谜)",
+      "website_url": "https://puzzlehub.online/",
+      "known_domains": [
+        "puzzlehub.online"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T19-00Z-puzzlehub-cn",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T19-00Z-puzzlehub-cn",
+              "source_section": "hourly-distribution-2026-12-12-1900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Chinese free official-link submissions are limited to browser puzzles, escape rooms and related interactive narratives.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://puzzlehub.online/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gudao-games": {
+      "name": "Gudao Games (鼓捣星球)",
+      "website_url": "https://gudao.games/",
+      "known_domains": [
+        "gudao.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T19-00Z-gudao-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T19-00Z-gudao-games",
+              "source_section": "hourly-distribution-2026-12-12-1900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Requires packaged submission for its own hosting, not an unchanged developer-hosted game link.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gudao.games/submit.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "indie-cn-summhub": {
+      "name": "Indie CN",
+      "website_url": "https://dev.summhub.com/",
+      "known_domains": [
+        "dev.summhub.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T19-00Z-indie-cn-summhub",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T19-00Z-indie-cn-summhub",
+              "source_section": "hourly-distribution-2026-12-12-1900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Free product links are curated for Chinese independent developers; adding Simplified Chinese support does not establish eligibility.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://dev.summhub.com/en/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "2001jeux-fr": {
+      "name": "2001jeux",
+      "website_url": "https://www.2001jeux.fr/",
+      "known_domains": [
+        "2001jeux.fr"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T19-00Z-2001jeux-fr",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T19-00Z-2001jeux-fr",
+              "source_section": "hourly-distribution-2026-12-12-1900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Intake requires a game site with its own domain and a lowercase title of no more than 16 characters. The exact game uses the studio subpath and the full title is longer; no compatible submission verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.2001jeux.fr/proposer-un-site.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
