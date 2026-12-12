@@ -27005,6 +27005,339 @@
           "publication_reported": false
         }
       }
+    },
+    "lamgame-vn": {
+      "name": "LamGame",
+      "website_url": "https://lamgame.vn/",
+      "known_domains": [
+        "lamgame.vn"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T20-00Z-lamgame-vn",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T20-00Z-lamgame-vn",
+              "source_section": "hourly-distribution-2026-12-12-2000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Vietnamese source-code marketplace and development forum. Showcase demos accompany source packages, not a verified standalone self-hosted game listing.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://lamgame.vn/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamivu": {
+      "name": "Gamivu",
+      "website_url": "https://gamivu.com/",
+      "known_domains": [
+        "gamivu.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T20-00Z-gamivu",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T20-00Z-gamivu",
+              "source_section": "hourly-distribution-2026-12-12-2000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Publishes its own original games; offers its own embeds but no verified third-party title intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gamivu.com/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "cloudmoon": {
+      "name": "CloudMoon",
+      "website_url": "https://web.cloudmoonapp.com/",
+      "known_domains": [
+        "web.cloudmoonapp.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T20-00Z-cloudmoon",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T20-00Z-cloudmoon",
+              "source_section": "hourly-distribution-2026-12-12-2000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Developer intake is for streaming Android titles by Google Play package name rather than linking an existing HTML5 game.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://web.cloudmoonapp.com/id/developers/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "fanann": {
+      "name": "Fanann",
+      "website_url": "https://www.fanann.com/",
+      "known_domains": [
+        "fanann.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T20-00Z-fanann",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T20-00Z-fanann",
+              "source_section": "hourly-distribution-2026-12-12-2000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Arabic browser game builder publishes projects made on its own platform; independent unchanged URL listing intake not verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.fanann.com/ar/blog/browser-games-share-by-link/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "wasm-arcade": {
+      "name": "Wasm Arcade",
+      "website_url": "https://wasmarcadegame.com/",
+      "known_domains": [
+        "wasmarcadegame.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T20-00Z-wasm-arcade",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T20-00Z-wasm-arcade",
+              "source_section": "hourly-distribution-2026-12-12-2000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Curates partner-hosted frames; contact is scoped to corrections, accessibility and rights. No verified developer submission channel.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://wasmarcadegame.com/ru/contact"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "games-for-all": {
+      "name": "Games for All",
+      "website_url": "https://gamesforall.fun/",
+      "known_domains": [
+        "gamesforall.fun"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T20-00Z-games-for-all",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T20-00Z-games-for-all",
+              "source_section": "hourly-distribution-2026-12-12-2000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Publishes family and print-and-play games. Public invitation is to pitch concepts; no compatible original-host browser FPS intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gamesforall.fun/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "orbstride": {
+      "name": "Orbstride",
+      "website_url": "https://orbstride.web.id/",
+      "known_domains": [
+        "orbstride.web.id"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T20-00Z-orbstride",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T20-00Z-orbstride",
+              "source_section": "hourly-distribution-2026-12-12-2000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Indonesian-domain arcade accepts suggestions by email. Unchanged developer-hosted game play and terms were not verified; no email sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://orbstride.web.id/contact/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "games-on-tv": {
+      "name": "GamesOnTV",
+      "website_url": "https://gamesontv.online/",
+      "known_domains": [
+        "gamesontv.online"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T20-00Z-games-on-tv",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T20-00Z-games-on-tv",
+              "source_section": "hourly-distribution-2026-12-12-2000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "Partner catalog links directly to developers, including desktop titles. The live feedback form allowed choosing Game suggestion but its message field stayed read-only. No submission was attempted.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gamesontv.online/feedback"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "glorpmath": {
+      "name": "GlorpMath",
+      "website_url": "https://glorpmath-mirror4.vercel.app/",
+      "known_domains": [
+        "glorpmath-mirror4.vercel.app"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-12T20-00Z-glorpmath",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-12T20-00Z-glorpmath",
+              "source_section": "hourly-distribution-2026-12-12-2000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "The public operator page targets students and school devices; current content is not a suitable fit for that audience.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://glorpmath-mirror4.vercel.app/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
