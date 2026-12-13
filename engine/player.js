@@ -68,9 +68,9 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
   const ceilingRayOrigin = new THREE.Vector3();
   const ceilingRayDirection = new THREE.Vector3(0, 1, 0);
 
-  const wallRaycaster = new THREE.Raycaster();
-  const wallRayOrigin = new THREE.Vector3();
-  const wallMove = new THREE.Vector3();
+  const wallDirection = new THREE.Vector3();
+  const wallNormal = new THREE.Vector3();
+  const initialVelocity = new THREE.Vector3();
 
   let yaw = 0;
   let pitch = 0;
@@ -92,7 +92,8 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
   const r = MOVE_TUNING.playerRadius, diagonal = r / Math.sqrt(2);
   const headSamples = [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r],
     [diagonal, diagonal], [-diagonal, diagonal], [diagonal, -diagonal], [-diagonal, -diagonal]];
-  const ceilingBounds = new WeakMap();
+  const colliderCache = new WeakMap();
+  const sweepWalls = createWallSweep(THREE, colliders, colliderData, r);
 
   applyCameraRotation();
 
@@ -344,21 +345,7 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
       }
     }
 
-    oldPosition.copy(camera.position);
-
-    camera.position.x += velocity.x * delta;
-    if (hitsWall(camera.position)) {
-      camera.position.x = oldPosition.x;
-      velocity.x = 0;
-    }
-
-    oldPosition.copy(camera.position);
-
-    camera.position.z += velocity.z * delta;
-    if (hitsWall(camera.position)) {
-      camera.position.z = oldPosition.z;
-      velocity.z = 0;
-    }
+    moveHorizontal(delta);
 
     const oldBaseCameraY = baseCameraY;
 
@@ -414,6 +401,15 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     return true;
   }
 
+  function colliderData(collider) {
+    let data = colliderCache.get(collider);
+    if (!data) {
+      data = { bounds: new THREE.Box3().setFromObject(collider) };
+      colliderCache.set(collider, data);
+    }
+    return data;
+  }
+
   function ceilingY(bottom, top) {
     let nearest = null;
     const candidates = [];
@@ -422,8 +418,7 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     // nearest part of each overlapping static collider's footprint; the mesh
     // intersection still decides clearance, not its bounding box alone.
     for (const collider of colliders) {
-      let bounds = ceilingBounds.get(collider);
-      if (!bounds) { bounds = new THREE.Box3().setFromObject(collider); ceilingBounds.set(collider, bounds); }
+      const { bounds } = colliderData(collider);
       if (bounds.max.y <= bottom || bounds.min.y > top) continue;
       const x = THREE.MathUtils.clamp(camera.position.x, bounds.min.x + .0001, bounds.max.x - .0001);
       const z = THREE.MathUtils.clamp(camera.position.z, bounds.min.z + .0001, bounds.max.z - .0001);
@@ -472,42 +467,33 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     return null;
   }
 
-  function hitsWall(position) {
-    wallMove.copy(position).sub(oldPosition);
-    wallMove.y = 0;
-
-    const distance = wallMove.length();
-    if (distance <= 0.0001) return false;
-
-    const direction = wallMove.normalize();
-
-    const feet = baseCameraY - config.playerHeight, height = eyeHeight();
-    // A thin slab can fall between the horizontal wall rays. Its underside
-    // must also clear the player's whole head before moving beneath it.
-    if (ceilingY(feet + .05, feet + height + headClearance - .005) !== null) return true;
-    // A rising jump cannot step up. Keep the feet clear until they pass the edge.
-    const rayHeights = [feet + (verticalVelocity > 0 ? .01 : .35), feet + height * .5, feet + height + headClearance - .02];
-
-    for (const y of rayHeights) {
-      wallRayOrigin.set(oldPosition.x, y, oldPosition.z);
-
-      wallRaycaster.set(wallRayOrigin, direction);
-      wallRaycaster.far = distance + MOVE_TUNING.playerRadius;
-
-      const hits = wallRaycaster.intersectObjects(colliders, true);
-
-      for (const hit of hits) {
-        if (!hit.face) continue;
-
-        const normal = hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
-
-        if (normal.y > 0.45) continue;
-
-        return true;
+  function moveHorizontal(delta) {
+    initialVelocity.copy(velocity);
+    const feet = baseCameraY - config.playerHeight;
+    // Keep the existing step clearance, except while rising through a jump.
+    const bottom = feet + (verticalVelocity > 0 ? .01 : .35);
+    const top = feet + eyeHeight() + headClearance - .005;
+    // Move to first contact, then slide for the remaining frame time. Bound
+    // repeated contacts in tight corners where two walls oppose each other.
+    for (let pass = 0; pass < 3; pass++) {
+      const speed = velocity.length(), distance = speed * delta;
+      if (distance < 1e-8) return;
+      wallDirection.copy(velocity).divideScalar(speed);
+      const travel = sweepWalls(camera.position, wallDirection, distance, bottom, top, wallNormal);
+      oldPosition.copy(camera.position);
+      camera.position.addScaledVector(wallDirection, travel);
+      if (travel > 0 && ceilingY(feet + .05, top) !== null) {
+        camera.position.copy(oldPosition);
+        velocity.set(0, 0, 0);
+        return;
       }
+      if (travel === distance) return;
+      velocity.addScaledVector(wallNormal, -velocity.dot(wallNormal));
+      // Don't bounce between two corners when pressing into a narrow gap.
+      if (velocity.dot(initialVelocity) <= 1e-8) break;
+      delta -= travel / speed;
     }
-
-    return false;
+    velocity.set(0, 0, 0);
   }
 
   function updateFootstepsAndBob(delta, movingOnGround) {
@@ -581,5 +567,97 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     clearMovement,
     reset,
     update
+  };
+}
+
+// Static map meshes can include arches, slopes and several disconnected
+// objects. Use their bounds only to reject distant meshes, never as walls.
+function createWallSweep(THREE, colliders, colliderData, radius) {
+  const path = new THREE.Box3();
+  const lower = [], upper = [];
+  const cuts = Array.from({ length: 4 }, () => new THREE.Vector3());
+  const epsilon = 1e-8;
+
+  function wallFaces(root) {
+    const faces = [], normal = new THREE.Vector3();
+    root.traverse(mesh => {
+      if (!mesh.isMesh) return;
+      const { index, attributes: { position } } = mesh.geometry;
+      const vertices = Array.from({ length: position.count }, (_, i) =>
+        new THREE.Vector3().fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld));
+      const vertex = i => vertices[index ? index.getX(i) : i];
+      for (let i = 0; i + 2 < (index ?? position).count; i += 3) {
+        const a = vertex(i), b = vertex(i + 1), c = vertex(i + 2);
+        if (THREE.Triangle.getNormal(a, b, c, normal).y > .45) continue;
+        faces.push([a, b, c]);
+      }
+    });
+    return faces;
+  }
+
+  // Each horizontal plane cuts a convex face at most twice.
+  function clipY(input, output, y, sign, cut) {
+    output.length = 0;
+    let a = input[input.length - 1];
+    for (const b of input) {
+      const inside = sign * (b.y - y) >= 0;
+      if (inside !== (sign * (a.y - y) >= 0)) {
+        output.push(cuts[cut++].lerpVectors(a, b, (y - a.y) / (b.y - a.y)));
+      }
+      if (inside) output.push(b);
+      a = b;
+    }
+  }
+
+  return function sweep(origin, direction, distance, bottom, top, normal) {
+    let travel = distance;
+    const dx = direction.x, dz = direction.z;
+    path.min.set(origin.x + Math.min(0, dx * distance) - radius, bottom, origin.z + Math.min(0, dz * distance) - radius);
+    path.max.set(origin.x + Math.max(0, dx * distance) + radius, top, origin.z + Math.max(0, dz * distance) + radius);
+
+    for (const collider of colliders) {
+      const data = colliderData(collider);
+      if (!path.intersectsBox(data.bounds)) continue;
+      data.faces ??= wallFaces(collider);
+      for (const face of data.faces) {
+        clipY(face, lower, bottom, 1, 0);
+        clipY(lower, upper, top, -1, 2);
+        let a = upper[upper.length - 1];
+        for (const b of upper) {
+          sweepEdge(a, b);
+          a = b;
+        }
+      }
+    }
+    return travel;
+
+    // Sweeping a circle against a segment is equivalent to moving its
+    // center against the offset edge and the round cap at each vertex.
+    function sweepEdge(a, b) {
+      const px = origin.x - a.x, pz = origin.z - a.z;
+      const along = -(px * dx + pz * dz), across = px * dz - pz * dx;
+      const chord = radius * radius - across * across;
+      if (along > epsilon && chord > epsilon) {
+        const t = Math.max(0, along - Math.sqrt(chord));
+        if (t < travel) {
+          travel = t;
+          normal.set(px + dx * t, 0, pz + dz * t).normalize();
+        }
+      }
+
+      const ex = b.x - a.x, ez = b.z - a.z;
+      const length = Math.sqrt(ex * ex + ez * ez);
+      if (length < epsilon) return;
+      const side = px * ez - pz * ex < 0 ? -1 : 1;
+      const nx = side * ez / length, nz = -side * ex / length;
+      const approach = -(dx * nx + dz * nz);
+      if (approach <= epsilon) return;
+      const t = Math.max(0, (px * nx + pz * nz - radius) / approach);
+      if (t >= travel) return;
+      const projection = (px + dx * t) * ex + (pz + dz * t) * ez;
+      if (projection < 0 || projection > length * length) return;
+      travel = t;
+      normal.set(nx, 0, nz);
+    }
   };
 }
