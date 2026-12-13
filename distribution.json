@@ -29833,6 +29833,418 @@
           "publication_reported": false
         }
       }
+    },
+    "ai8games": {
+      "name": "AI8Games",
+      "website_url": "https://ai8games.com/",
+      "known_domains": [
+        "ai8games.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T05-00Z-ai8games",
+          "latest_status": "pending_review",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T05-00Z-ai8games",
+              "source_section": "hourly-distribution-2026-12-13-0500-utc",
+              "status_label": "Publisher receipt verified; editorial review",
+              "state": "pending_review",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "AI8Games confirmed the game entered its review queue. Submitted once with the exact official G55.CO play URL and requested its Creator site link-out format, without embedding or rehosting. No published listing verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://ai8games.com/submit/"
+                },
+                {
+                  "label": "Official game URL submitted",
+                  "type": "official_game_url",
+                  "url": "https://html5.g55.co/special-strike-js/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": true,
+          "publication_reported": false
+        }
+      }
+    },
+    "playdeck": {
+      "name": "PlayDeck",
+      "website_url": "https://playdeck.me/",
+      "known_domains": [
+        "playdeck.me"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T05-00Z-playdeck",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T05-00Z-playdeck",
+              "source_section": "hourly-distribution-2026-12-13-0500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Free external listings exist, but terms prohibit deploying bots and require a license covering official social-channel promotion.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://playdeck.me/en/terms"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "plixmo": {
+      "name": "PLIXMO",
+      "website_url": "https://plixmo.pages.dev/",
+      "known_domains": [
+        "plixmo.pages.dev"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T05-00Z-plixmo",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T05-00Z-plixmo",
+              "source_section": "hourly-distribution-2026-12-13-0500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Japanese live catalog lists shooters, but its free original-link form only offers life sims, cooking, horror, party and versus, geography and quiz, or single-idea games. No suitable action or shooter category verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://plixmo.pages.dev/privacy/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "aigamethai": {
+      "name": "AIGameThai",
+      "website_url": "https://www.aigamethai.com/",
+      "known_domains": [
+        "aigamethai.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T05-00Z-aigamethai",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T05-00Z-aigamethai",
+              "source_section": "hourly-distribution-2026-12-13-0500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Free Thai and English catalog accepts direct browser links, but the live form requires a separate Line, phone, or Discord contact in addition to studio email.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.aigamethai.com/?lang=en#dev-submit"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "lifesimgame": {
+      "name": "LifeSimGame",
+      "website_url": "https://lifesimgame.com/",
+      "known_domains": [
+        "lifesimgame.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T05-00Z-lifesimgame",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T05-00Z-lifesimgame",
+              "source_section": "hourly-distribution-2026-12-13-0500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Chinese and English editorial catalog focuses on life simulation, interactive fiction and cozy games. The current shooter does not fit the scope.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://lifesimgame.com/zh/editorial-policy"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "codernav": {
+      "name": "CoderNav",
+      "website_url": "https://codernav.com/",
+      "known_domains": [
+        "codernav.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T05-00Z-codernav",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T05-00Z-codernav",
+              "source_section": "hourly-distribution-2026-12-13-0500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Chinese web directory lists game services and portals; no first-party individual browser game submission route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://codernav.com/favorites/games"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "play2review": {
+      "name": "Play2Review",
+      "website_url": "https://www.play2review.com/",
+      "known_domains": [
+        "play2review.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T05-00Z-play2review",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T05-00Z-play2review",
+              "source_section": "hourly-distribution-2026-12-13-0500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Public directory supports hosted and external playtest links, but developer submission is a playtest campaign, not standalone editorial distribution. No campaign started.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.play2review.com/guides/submit-your-game"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "amusehall": {
+      "name": "Amusehall",
+      "website_url": "https://amusehall.com/",
+      "known_domains": [
+        "amusehall.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T05-00Z-amusehall",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T05-00Z-amusehall",
+              "source_section": "hourly-distribution-2026-12-13-0500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "AI-assisted game directory links to the original site; submission is through public GitHub and eligibility requires confirming the game does not use another company's game files. Not attested.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://amusehall.com/submit/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "top-indie-finder": {
+      "name": "TOP Indie Finder",
+      "website_url": "https://topindiegamesfinder.com/",
+      "known_domains": [
+        "topindiegamesfinder.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T05-00Z-top-indie-finder",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T05-00Z-top-indie-finder",
+              "source_section": "hourly-distribution-2026-12-13-0500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Editorial intake explicitly requires an official Steam store URL. No substitute URL allowed.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://topindiegamesfinder.com/contact"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "indie-games-developer": {
+      "name": "Indie Games Developer / Developer Central",
+      "website_url": "https://devcentral.indiegamesdeveloper.com/",
+      "known_domains": [
+        "devcentral.indiegamesdeveloper.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T05-00Z-indie-games-developer",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T05-00Z-indie-games-developer",
+              "source_section": "hourly-distribution-2026-12-13-0500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Editorial form asks for a press kit and original release date. No verified first release date available, and external playable-link fit was not established.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://devcentral.indiegamesdeveloper.com/submit-your-game-free-form/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "indieforgames": {
+      "name": "IndieForGames",
+      "website_url": "https://indieforgames.com/",
+      "known_domains": [
+        "indieforgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T05-00Z-indieforgames",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T05-00Z-indieforgames",
+              "source_section": "hourly-distribution-2026-12-13-0500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Editorial form accepts a website in its guidance but asks for submitter first and last names plus press material. No submission made.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://indieforgames.com/submit-your-game/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
