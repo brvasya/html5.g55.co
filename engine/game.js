@@ -1,5 +1,6 @@
 import { botName, onLanguageChange } from "./i18n.js?v=controls1";
 import { importEngine } from "./importEngine.js";
+import * as sourceMaterials from "./SourceMaterials.js";
 import { createMatchActors } from "./actors.js?v=view3";
 import { createThirdPersonCamera } from "./thirdPerson.js";
 import { createPlayerHitboxes } from "./hitboxes.js";
@@ -70,6 +71,8 @@ export async function createGame(hooks, config) {
   });
 
   const manager = THREE.DefaultLoadingManager, previousProgress = manager.onProgress;
+  // Older cached material loaders own their textures individually.
+  const releaseTextures = sourceMaterials.retainSourceTextures?.();
   manager.onProgress = (url, loaded, total) => {
     previousProgress?.call(manager, url, loaded, total);
     if (total > 0) hooks.progress?.(5 + loaded / total * 90);
@@ -90,6 +93,7 @@ export async function createGame(hooks, config) {
     bulletHoles.dispose();
     impacts.dispose();
     sounds.dispose();
+    releaseTextures?.();
     throw error;
   } finally {
     manager.onProgress = previousProgress;
@@ -465,6 +469,11 @@ export async function createGame(hooks, config) {
     getPose,
     enterMatch() { inMatch = true; localLife = -1; },
     leaveMatch() { inMatch = false; local = null; localLife = -1; setPaused(true); sounds.stopAll(); actors.clear(); hitboxes.clear(); projectiles.clear(); clearShotEffects(); seenExplosions.clear(); projectileRound = null; world.resetPlayer(player); },
-    dispose() { cancelAnimationFrame(frame); sounds.dispose(); previews.forEach(preview => preview.dispose()); clearShotEffects(); actors.dispose(); hitboxes.clear(); muzzleEffects.dispose(); projectiles.dispose(); impacts.dispose(); bulletHoles.dispose(); renderer.dispose(); renderer.domElement.remove(); }
+    dispose() {
+      cancelAnimationFrame(frame); sounds.dispose(); previews.forEach(preview => preview.dispose());
+      clearShotEffects(); actors.dispose(); hitboxes.clear(); muzzleEffects.dispose();
+      projectiles.dispose(); impacts.dispose(); bulletHoles.dispose(); releaseTextures?.();
+      renderer.dispose(); renderer.domElement.remove();
+    }
   };
 }

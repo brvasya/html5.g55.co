@@ -18,8 +18,8 @@ export function getProjectileSettings(behavior = {}) {
 async function loadProjectileModel(THREE, url) {
   const { loadWeaponAsset } = await import("./weaponLoader.js");
   const { scene, materials } = await loadWeaponAsset({ model: url });
+  // Textures belong to the shared Source cache and can still be in use by other models.
   const template = new THREE.Group(), resources = new Set(materials);
-  for (const material of materials) if (material.map) resources.add(material.map);
 
   // Projectiles tumble as rigid objects. Share the MDL's bind-pose meshes across shots.
   scene.traverseVisible(part => {

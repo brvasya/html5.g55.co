@@ -23,28 +23,64 @@ function detectAlphaMode(image) {
   }
 }
 
+// All Source models share one texture per resolved URL, including loads in
+// progress. Materials and their lighting settings stay model-specific.
+const textures = new Map();
+
+async function loadTexture(url, manager) {
+  const response = await fetch(url);
+  if (response.status === 404 || response.status === 410) return null;
+  if (!response.ok) throw new Error(`HTTP ${response.status} loading ${url}`);
+  const blobURL = URL.createObjectURL(new Blob([await response.arrayBuffer()], { type: "image/webp" }));
+  let map;
+  try { map = await new THREE.TextureLoader(manager).loadAsync(blobURL); }
+  finally { URL.revokeObjectURL(blobURL); }
+  try { map.userData.sourceAlphaMode = detectAlphaMode(map.image); }
+  catch (error) { map.dispose(); throw error; }
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  map.flipY = false; map.colorSpace = THREE.SRGBColorSpace; map.name = url;
+  return map;
+}
+
+function sharedTexture(path, manager) {
+  const url = new URL(manager.resolveURL(path), document.baseURI).href;
+  const cached = textures.get(url);
+  if (cached) return cached.promise;
+
+  const entry = { promise: loadTexture(url, manager), map: null };
+  textures.set(url, entry);
+  // A failed lookup must not block a fallback path or a later retry.
+  const forget = () => {
+    if (textures.get(url) === entry) textures.delete(url);
+  };
+  entry.promise.then(map => {
+    if (!map) return forget();
+    // The game may have shut down during the download.
+    if (textures.get(url) !== entry) return map.dispose();
+    entry.map = map;
+    map.addEventListener("dispose", forget);
+  }, forget);
+  return entry.promise;
+}
+
+// Model switches and map changes keep the pool. Only the last game using
+// this engine instance releases the textures.
+let activeGames = 0;
+export function retainSourceTextures() {
+  activeGames++;
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    if (--activeGames > 0) return;
+    for (const { map } of textures.values()) map?.dispose();
+    textures.clear();
+  };
+}
+
 // This game supplies loose WebP textures beside each MDL.
-// Cache material probes and decoded textures shared by bodygroup variants.
 export async function loadSourceMaterials(metadata, options = {}, manager = THREE.DefaultLoadingManager, usedMaterials = null) {
   const root = (options.textureRoot || "./").replace(/\/?$/, "/");
-  const textures = new Map();
-  const texture = url => {
-    if (!textures.has(url)) textures.set(url, (async () => {
-      const response = await fetch(manager.resolveURL(url));
-      if (response.status === 404 || response.status === 410) return null;
-      if (!response.ok) throw new Error(`HTTP ${response.status} loading ${url}`);
-      const blobURL = URL.createObjectURL(new Blob([await response.arrayBuffer()], { type: "image/webp" }));
-      let map;
-      try { map = await new THREE.TextureLoader(manager).loadAsync(blobURL); }
-      finally { URL.revokeObjectURL(blobURL); }
-      try { map.userData.sourceAlphaMode = detectAlphaMode(map.image); }
-      catch (error) { map.dispose(); throw error; }
-      map.wrapS = map.wrapT = THREE.RepeatWrapping;
-      map.flipY = false; map.colorSpace = THREE.SRGBColorSpace; map.name = url;
-      return map;
-    })());
-    return textures.get(url);
-  };
 
   return Promise.all(metadata.materialNames.map(async (name, index) => {
     const material = new THREE.MeshPhysicalMaterial({ name, color: 0x858585, roughness: 0.65, metalness: 0 });
@@ -55,7 +91,7 @@ export async function loadSourceMaterials(metadata, options = {}, manager = THRE
         throw new Error(`Invalid Source material path: ${name}`);
       }
       for (const stem of new Set([path.split("/").pop(), path])) {
-        const map = await texture(`${root}${stem}.webp`);
+        const map = await sharedTexture(`${root}${stem}.webp`, manager);
         if (!map) continue;
         material.color.set(0xffffff); material.side = THREE.DoubleSide;
         material.specularIntensity = 0.1; material.map = map;
