@@ -100,6 +100,7 @@ export async function createMatchActors({ scene, world, asset, weaponSlots, move
     const { mixer } = animator;
     const materials = ownMaterials(model);
     root.add(model); const nameplate = makeLabel(p.name, p.team); root.add(nameplate);
+    root.visible = nameplate.visible = p.id !== localId;
     root.position.set(p.p[0], p.p[1] - playerEyeHeight(p.motion, rules), p.p[2]); root.rotation.y = p.yaw + Math.PI;
     Object.assign(root.userData, { model, mixer, appearance, ragdollDefinition: entry.physics, isDead: false });
     const actor = { root, model, animator, nameplate, appearance, materials, slot: null, weaponMaterials: [],
@@ -150,9 +151,6 @@ export async function createMatchActors({ scene, world, asset, weaponSlots, move
     if (p.hp <= 0) {
       die(a, p); return;
     }
-    // Keep a hidden local replica so the local death has a complete, animated
-    // skeleton and the same selected physical weapon as every remote death.
-    a.root.visible = p.id !== localId;
     const height = playerEyeHeight(p.motion, rules);
     a.target.set(p.p[0], p.p[1] - height, p.p[2]);
     a.nameplate.position.y = height + .7;
@@ -165,11 +163,22 @@ export async function createMatchActors({ scene, world, asset, weaponSlots, move
     Object.values(players).forEach(pose);
   }
 
-  function update(delta) {
+  function update(delta, localPose = null) {
     for (const a of actors.values()) {
-      a.root.position.lerp(a.target, 1 - Math.exp(-15 * delta));
-      const turn = Math.atan2(Math.sin(a.yaw - a.root.rotation.y), Math.cos(a.yaw - a.root.rotation.y));
-      a.root.rotation.y += turn * (1 - Math.exp(-15 * delta));
+      if (a.id === localId) a.root.visible = !!localPose;
+      if (a.id === localId && localPose) {
+        // The match updates at 10 Hz. Follow the controller every frame
+        // so the visible body stays aligned with the shoulder camera.
+        const { p, yaw, motion, slot } = localPose;
+        setWeapon(a, slot);
+        a.root.position.set(p[0], p[1] - playerEyeHeight(motion, rules), p[2]);
+        a.root.rotation.y = yaw + Math.PI;
+        a.pose = localPose;
+      } else {
+        a.root.position.lerp(a.target, 1 - Math.exp(-15 * delta));
+        const turn = Math.atan2(Math.sin(a.yaw - a.root.rotation.y), Math.cos(a.yaw - a.root.rotation.y));
+        a.root.rotation.y += turn * (1 - Math.exp(-15 * delta));
+      }
       a.animator.update(delta, { ...a.pose, bodyYaw: a.root.rotation.y - Math.PI }); updateSourceProceduralBones(a.model);
       physics.trackPose(a.root, a.root.userData.ragdollDefinition, delta);
     }
@@ -186,6 +195,7 @@ export async function createMatchActors({ scene, world, asset, weaponSlots, move
   return { sync, update, clear, setMap: shadows.setMap,
     dispose() { clear(); shadows.dispose(); physics.dispose(); },
     ragdolls: { onDeath: pose, trace: physics.trace, hit: physics.hit, explode: physics.explode },
+    get localMuzzle() { return actors.get(localId)?.muzzle; },
     getMuzzlePosition(shot, target) {
       const a = actors.get(shot.actor);
       if (!a?.root.visible || !a.muzzle || (shot.life != null && shot.life !== a.life) || shot.slot !== a.slot) return null;

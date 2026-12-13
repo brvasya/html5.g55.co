@@ -1,10 +1,10 @@
 import { onLanguageChange, t } from "./i18n.js";
 import { resolveGameConfig, validWeaponSlot } from "./config.js";
-import { LocalMatch, LOCAL_PLAYER_ID } from "./session.js";
+import { LocalMatch, LOCAL_PLAYER_ID } from "./session.js?v=view1";
 import { cleanName } from "./rules.js";
-import { createGame } from "./game.js?v=lang1";
+import { createGame } from "./game.js?v=view1";
 import { createPlayerCustomization } from "./customization.js?v=lang1";
-import { formatRoundTime, mountGameUI } from "./ui.js?v=lang1";
+import { formatRoundTime, mountGameUI } from "./ui.js?v=view1";
 import { createKillFeed } from "./killFeed.js?v=lang1";
 import { createScoreboard } from "./scoreboard.js?v=lang1";
 import { createPreloader } from "./preloader.js?v=lang1";
@@ -202,7 +202,8 @@ export async function startGame(definition, preloader = createPreloader()) {
   // Preload the configured maps alongside the models.
   [game] = await Promise.all([createGame({ progress: preloader.progress, localId: LOCAL_PLAYER_ID,
     isEnded: () => match?.state.phase !== "playing", isIntermission, timerText, frame, fullscreen, pause, scores,
-    soundChanged,
+    soundChanged, startThirdPerson: saved.thirdPerson === true,
+    viewChanged: enabled => updateSettings(settings => { settings.thirdPerson = enabled; }),
     fire: data => { if (match?.playing) { match.pose(game.getPose()); match.fire(data); } }
   }, config), Promise.all(config.maps.items.map(map => map.load()))]);
   customization = createPlayerCustomization({ game, mode: config.mode, readSettings, updateSettings, getWeaponSlot: menuWeaponSlot,

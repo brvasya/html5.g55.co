@@ -111,6 +111,8 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
   muzzleFlashSprite.visible = true;
   muzzleFlashSprite.material.opacity = 0;
   muzzleFlashSprite.scale.set(5.2, 5.2, 1);
+  // Both views can share the same flash timer, material and world light.
+  let worldFlash = null;
 
   rig.name = "FirstPersonWeaponRig";
   resetRigTransform();
@@ -1225,7 +1227,8 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
     flashlightTarget.updateMatrixWorld(true);
   }
 
-  function syncWorldEffects() {
+  function syncWorldEffects(worldMuzzle = null) {
+    if (worldFlash) worldFlash.visible = false;
     if (!model) {
       flashlight.intensity = 0;
       muzzleLight.intensity = 0;
@@ -1241,7 +1244,17 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
       flashlight.intensity = 0;
     }
 
-    if (muzzleFlashBone) {
+    if (worldMuzzle && worldScene) {
+      if (!worldFlash) {
+        worldFlash = new THREE.Sprite(muzzleFlashMaterial);
+        worldFlash.name = "LocalWorldMuzzleFlash";
+        worldFlash.scale.set(.28, .28, 1);
+        worldScene.add(worldFlash);
+      }
+      worldFlash.visible = muzzleFlashTime > 0;
+      worldMuzzle.getWorldPosition(muzzleLight.position);
+      worldFlash.position.copy(muzzleLight.position);
+    } else if (muzzleFlashBone) {
       // Keep the zero-intensity point light registered with the renderer so
       // first fire never changes the scene's light-count shader variant.
       muzzleFlashBone.getWorldPosition(muzzleLight.position);

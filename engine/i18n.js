@@ -1,4 +1,4 @@
-import { messages } from "./translations.js";
+import { messages } from "./translations.js?v=view1";
 
 const storageKey = "g55.game.language";
 const languages = Object.keys(messages);

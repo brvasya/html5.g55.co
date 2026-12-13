@@ -1,6 +1,7 @@
 import { botName, onLanguageChange } from "./i18n.js";
 import { importEngine } from "./importEngine.js";
-import { createMatchActors } from "./actors.js";
+import { createMatchActors } from "./actors.js?v=view1";
+import { createThirdPersonCamera } from "./thirdPerson.js";
 import { createPlayerHitboxes } from "./hitboxes.js";
 import { HITSCAN_RANGE } from "./rules.js";
 import { createWeaponMenu } from "./weaponMenu.js?v=lang1";
@@ -12,7 +13,7 @@ export async function createGame(hooks, config) {
   const [THREE, { createPlayer }, { createWeaponSystem }, { createMapWorld }, { createHud },
     { createSounds }, { createTouchControls }, { createPlayerSpawns }, { createProjectiles },
     { createCharacterPreview }, { createWorldMuzzleFlashes }, { createImpactParticles }, { createBulletHoles }] = await Promise.all([
-    importEngine("vendor/three.module.js"), importEngine("player.js"), importEngine("weapon.js"),
+    importEngine("vendor/three.module.js"), importEngine("player.js"), importEngine("weapon.js?v=view1"),
     importEngine("mapManager.js"), importEngine("hud.js?v=lang1"), importEngine("sounds.js"), importEngine("touchControls.js?v=lang1"),
     importEngine("spawnPoints.js"), importEngine("projectiles.js"),
     importEngine("characterPreview.js"),
@@ -29,6 +30,9 @@ export async function createGame(hooks, config) {
   document.body.appendChild(renderer.domElement);
   const world = createMapWorld({ THREE, scene, maps: config.maps });
   const player = createPlayer({ THREE, camera, colliders: world.colliders, lockTarget: renderer.domElement, config: movement });
+  const shoulder = config.thirdPerson ? createThirdPersonCamera({ THREE, eye: camera,
+    colliders: world.colliders, playerHeight: rules.playerHeight }) : null;
+  let useThirdPerson = !!shoulder && hooks.startThirdPerson === true;
   const sounds = createSounds(config.sounds);
   const hud = createHud();
   const weapon = createWeaponSystem({ THREE, weaponScene: weaponRoot, worldScene: scene, weaponCamera,
@@ -226,6 +230,7 @@ export async function createGame(hooks, config) {
       if (me.life !== localLife && me.hp > 0) {
         // Same-tick explosions must use the new camera position.
         viewPunch = 0;
+        shoulder?.reset();
         localLife = me.life; player.reset({ position: new THREE.Vector3(...me.p), yaw: me.yaw });
         weapon.resetSlots(); weapon.switchSlot(me.slot || rules.defaultWeaponSlot); secondary(false);
       }
@@ -287,12 +292,22 @@ export async function createGame(hooks, config) {
     const muted = sounds.toggleMute(); sounds.resume(true); hooks.soundChanged?.(muted); return muted;
   }
   function reload() { if (active()) weapon.reload(); }
-  function fire() {
+  function currentView(delta) {
+    if (useThirdPerson && inMatch && local && !scoped) {
+      return shoulder.update(player.getPose(), delta);
+    }
+    shoulder?.reset();
+    return camera;
+  }
+  function fire(view) {
     if (!active()) return;
     const shot = weapon.shoot();
     if (!shot.ok) { if (shot.reason === "empty") reload(); return; }
-    const direction = camera.getWorldDirection(new THREE.Vector3()).toArray();
+    // Pointer events can arrive after a look change but before the next frame.
+    view ??= currentView(0);
+    const direction = view.getWorldDirection(new THREE.Vector3()).toArray();
     const data = { direction, slot: shot.slot, seed: (Math.random() * 0x7fffffff) | 0, life: localLife };
+    if (view !== camera) data.viewOrigin = view.position.toArray();
     hooks.fire(data);
     if (!shot.ammo) reload();
   }
@@ -316,12 +331,12 @@ export async function createGame(hooks, config) {
       scene.add(line); traces.push({ line, life: .07, shot });
     }
   }
-  function updateTraces(delta) {
+  function updateTraces(delta, thirdPerson) {
     for (let i = traces.length - 1; i >= 0; i--) {
       const trace = traces[i], shot = trace.shot;
       if (shot) {
         tracerStart.fromArray(shot.origin);
-        if (shot.actor === hooks.localId) {
+        if (shot.actor === hooks.localId && !thirdPerson) {
           if (!scoped && local?.hp > 0 && shot.life === localLife && shot.slot === weapon.getHudState().weaponSlot
               && weapon.getMuzzlePosition(tracerStart)) {
             // Match the viewmodel's screen position in the world camera while
@@ -364,27 +379,30 @@ export async function createGame(hooks, config) {
     if (!ready || (inMatch && paused)) return;
     if (rotate) { touch.update(); return; }
     const playing = active();
-    player.update(delta, playing); world.update(delta, camera); touch.update(delta);
+    player.update(delta, playing);
+    const view = currentView(delta), thirdPerson = view !== camera;
+    world.update(delta, view); touch.update(delta);
     if (playing && player.inputState.footstep) sounds.playFootstep(player.inputState.speed01);
     if (playing && player.inputState.jumped) sounds.playJump();
-    if (playing && player.inputState.mouseDown) fire();
+    if (playing && player.inputState.mouseDown) fire(view);
     weapon.update(delta, inMatch && local?.hp > 0 && !hooks.isEnded(), player.inputState);
-    actors.update(delta);
+    actors.update(delta, thirdPerson && local.hp > 0 ? getPose() : null);
     muzzleEffects.update(delta);
     projectiles.update(delta);
     impacts.update(delta);
     bulletHoles.update(delta);
     hud.update({ ...weapon.getHudState(), health: local?.hp ?? 100, timer: hooks.timerText() });
     hud.setCrosshairVisible(local?.hp > 0 && !hooks.isEnded());
-    const originalPitch = camera.rotation.x;
-    camera.rotation.x -= viewPunch; viewPunch *= Math.exp(-20 * delta);
+    const originalPitch = view.rotation.x;
+    view.rotation.x -= viewPunch; viewPunch *= Math.exp(-20 * delta);
     weaponCamera.position.copy(camera.position); weaponCamera.quaternion.copy(camera.quaternion);
     weaponRoot.position.copy(camera.position); weaponRoot.quaternion.copy(camera.quaternion);
-    camera.updateMatrixWorld(true); weaponRoot.updateMatrixWorld(true); weaponCamera.updateMatrixWorld(true); weapon.syncWorldEffects();
-    updateTraces(delta);
-    renderer.clear(); renderer.render(scene, camera);
-    if (inMatch && local?.hp > 0 && !scoped) { renderer.clearDepth(); renderer.render(weaponScene, weaponCamera); }
-    camera.rotation.x = originalPitch;
+    view.updateMatrixWorld(true); weaponRoot.updateMatrixWorld(true); weaponCamera.updateMatrixWorld(true);
+    weapon.syncWorldEffects(thirdPerson ? actors.localMuzzle : null);
+    updateTraces(delta, thirdPerson);
+    renderer.clear(); renderer.render(scene, view);
+    if (inMatch && local?.hp > 0 && !scoped && !thirdPerson) { renderer.clearDepth(); renderer.render(weaponScene, weaponCamera); }
+    view.rotation.x = originalPitch;
   }
   window.addEventListener("resize", () => {
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1, Math.sqrt(MAX_RENDER_PIXELS / (innerWidth * innerHeight))));
@@ -406,6 +424,10 @@ export async function createGame(hooks, config) {
     if (e.code === "KeyR") reload();
     if (/^(Digit|Numpad)[1-9]$/.test(e.code)) switchWeapon(Number(e.code.slice(-1)));
     if (e.code === "KeyM" && !e.repeat) toggleSound();
+    if (e.code === "KeyV" && shoulder && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      useThirdPerson = !useThirdPerson;
+      hooks.viewChanged?.(useThirdPerson);
+    }
     if (e.code === "KeyF" && !e.repeat) hooks.fullscreen?.();
   });
   document.addEventListener("keyup", e => { player.onKeyUp(e); if (e.code === "Tab") hooks.scores(false); });
@@ -419,6 +441,12 @@ export async function createGame(hooks, config) {
     const slots = assets.weaponSlots.map(s => s.id), index = slots.indexOf(current);
     switchWeapon(slots[(index + (e.deltaY > 0 ? 1 : slots.length - 1)) % slots.length]);
   }, { passive: false });
+  function getPose() {
+    const status = weapon.getHudState(), motion = player.getMotion();
+    if (!active()) { motion.velocity = [0, 0, 0]; motion.grounded = true; }
+    motion.reload = status.isReloading ? status.reloadProgress : null;
+    return { ...player.getPose(), slot: status.weaponSlot, motion, life: localLife };
+  }
   return { weapons, hitboxes, ragdolls: actors.ragdolls, spawn, wallDistance, setState, setAppearance, showShot, showImpact,
     loadMap, capture, setPaused, toggleSound, equipWeapon,
     get equippedSlot() { return weapon.getHudState().weaponSlot; },
@@ -434,12 +462,7 @@ export async function createGame(hooks, config) {
       previews.add(menu); return menu;
     },
     get touch() { return touch.enabled; },
-    getPose() {
-      const status = weapon.getHudState(), motion = player.getMotion();
-      if (!active()) { motion.velocity = [0, 0, 0]; motion.grounded = true; }
-      motion.reload = status.isReloading ? status.reloadProgress : null;
-      return { ...player.getPose(), slot: status.weaponSlot, motion, life: localLife };
-    },
+    getPose,
     enterMatch() { inMatch = true; localLife = -1; },
     leaveMatch() { inMatch = false; local = null; localLife = -1; setPaused(true); sounds.stopAll(); actors.clear(); hitboxes.clear(); projectiles.clear(); clearShotEffects(); seenExplosions.clear(); projectileRound = null; world.resetPlayer(player); },
     dispose() { cancelAnimationFrame(frame); sounds.dispose(); previews.forEach(preview => preview.dispose()); clearShotEffects(); actors.dispose(); hitboxes.clear(); muzzleEffects.dispose(); projectiles.dispose(); impacts.dispose(); bulletHoles.dispose(); renderer.dispose(); renderer.domElement.remove(); }

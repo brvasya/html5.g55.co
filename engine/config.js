@@ -71,7 +71,7 @@ export function resolveGameConfig(input) {
   if (!Number.isInteger(rules.maxPlayers) || rules.maxPlayers < 2 || rules.maxPlayers > 16) throw new Error("maxPlayers must be 2–16.");
   return { ...input, mode: character.models.length === 2 ? "tdm" : "ffa", rules, maps: resolveMapConfig(input.maps),
     settingsKey: base.pathname, defaultName: input.defaultName || "Player",
-    player,
+    player, thirdPerson: input.thirdPerson === true,
     assets: resolveAssets(input.assets, base), sounds: resolveAssets(input.sounds || {}, base),
     ui: resolveAssets(input.ui || {}, base) };
 }

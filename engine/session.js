@@ -4,6 +4,7 @@ import { getProjectileSettings } from "./projectiles.js";
 import { launchProjectile, advanceProjectile, explosionHits } from "./projectileSimulation.js";
 import { chooseBotNames, chooseBotWeapon, createBotBrain, stepBot } from "./bots.js";
 import { normalizeAppearance, randomAppearance } from "./bodygroups.js";
+import { viewDirection } from "./thirdPerson.js";
 
 export const LOCAL_PLAYER_ID = 1;
 const SIMULATION_INTERVAL_MS = 100;
@@ -145,7 +146,7 @@ export class LocalMatch {
     if (!gun || data.slot !== shooter.slot) return;
     shooter.protected = false;
     this.hooks.hitboxes.sync(this.state.players, this.now);
-    const direction = [...data.direction];
+    const direction = data.viewOrigin ? viewDirection(shooter, data, this.state.players, this.hooks) : [...data.direction];
     const origin = [...shooter.p];
     const projectileSettings = getProjectileSettings(gun);
     const tracerEnds = [];
