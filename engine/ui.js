@@ -1,4 +1,4 @@
-import { mountLanguageMenu, onLanguageChange, t, translateElements } from "./i18n.js?v=controls1";
+import { mountLanguageMenu, onLanguageChange, t, translateElements } from "./i18n.js";
 export function formatRoundTime(milliseconds) {
   const seconds = Math.ceil(milliseconds / 1000);
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
@@ -158,7 +158,7 @@ export function mountGameUI(config) {
   };
   fitViewport();
   const link = document.createElement("link"); link.rel = "stylesheet";
-  link.href = new URL("./style.css?v=lang1", config.baseUrl).href;
+  link.href = new URL("./style.css", config.baseUrl).href;
   document.head.appendChild(link);
   if (config.ui.font) {
     const preload = document.createElement("link"); preload.rel = "preload"; preload.as = "font"; preload.type = "font/woff2";

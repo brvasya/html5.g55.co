@@ -1,4 +1,4 @@
-import { botName, language, t, teamName } from "./i18n.js?v=controls1";
+import { botName, language, t, teamName } from "./i18n.js";
 import { MODEL_TEAMS } from "./rules.js";
 
 export function createScoreboard(mode, localId) {

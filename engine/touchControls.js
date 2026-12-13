@@ -1,4 +1,4 @@
-import { onLanguageChange, t, translateElements, weaponName } from "./i18n.js?v=controls1";
+import { onLanguageChange, t, translateElements, weaponName } from "./i18n.js";
 const ICONS = {
   fire: '<circle cx="12" cy="12" r="6"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/>',
   reload: '<path d="M20 10a8 8 0 1 0-2 8M20 3v7h-7"/>',

@@ -1,4 +1,4 @@
-import { onLanguageChange, t, teamName } from "./i18n.js?v=controls1";
+import { onLanguageChange, t, teamName } from "./i18n.js";
 import { importEngine } from "./importEngine.js";
 import { MODEL_TEAMS } from "./rules.js";
 const { normalizeAppearance, randomAppearance, appearanceSchemaFor } = await importEngine("bodygroups.js");

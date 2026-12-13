@@ -1,4 +1,4 @@
-import { onLanguageChange, weaponName } from "./i18n.js?v=controls1";
+import { onLanguageChange, weaponName } from "./i18n.js";
 import { clone } from "./vendor/SkeletonUtils.js";
 import { createPreviewScene, visibleModelBounds } from "./previewScene.js";
 

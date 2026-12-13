@@ -1,11 +1,11 @@
-import { botName, onLanguageChange } from "./i18n.js?v=controls1";
+import { botName, onLanguageChange } from "./i18n.js";
 import { importEngine } from "./importEngine.js";
 import * as sourceMaterials from "./SourceMaterials.js";
-import { createMatchActors } from "./actors.js?v=view3";
+import { createMatchActors } from "./actors.js";
 import { createThirdPersonCamera } from "./thirdPerson.js";
 import { createPlayerHitboxes } from "./hitboxes.js";
 import { HITSCAN_RANGE } from "./rules.js";
-import { createWeaponMenu } from "./weaponMenu.js?v=lang2";
+import { createWeaponMenu } from "./weaponMenu.js";
 
 const MAX_RENDER_PIXELS = 960 * 540;
 
@@ -14,8 +14,8 @@ export async function createGame(hooks, config) {
   const [THREE, { createPlayer }, { createWeaponSystem }, { createMapWorld }, { createHud },
     { createSounds }, { createTouchControls }, { createPlayerSpawns }, { createProjectiles },
     { createCharacterPreview }, { createWorldMuzzleFlashes }, { createImpactParticles }, { createBulletHoles }] = await Promise.all([
-    importEngine("vendor/three.module.js"), importEngine("player.js"), importEngine("weapon.js?v=controls1"),
-    importEngine("mapManager.js"), importEngine("hud.js?v=lang2"), importEngine("sounds.js"), importEngine("touchControls.js?v=lang2"),
+    importEngine("vendor/three.module.js"), importEngine("player.js"), importEngine("weapon.js"),
+    importEngine("mapManager.js"), importEngine("hud.js"), importEngine("sounds.js"), importEngine("touchControls.js"),
     importEngine("spawnPoints.js"), importEngine("projectiles.js"),
     importEngine("characterPreview.js"),
     importEngine("muzzleFlash.js"), importEngine("impactParticles.js"), importEngine("bulletHoles.js")

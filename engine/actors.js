@@ -1,5 +1,5 @@
 import { importEngine } from "./importEngine.js";
-import { RULES } from "./config.js?v=vm1";
+import { RULES } from "./config.js";
 import { playerEyeHeight } from "./playerStance.js";
 import { createSkinnedBounds } from "./skinnedBounds.js";
 import { createContactShadows } from "./contactShadows.js";
