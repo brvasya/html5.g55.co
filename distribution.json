@@ -16873,8 +16873,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0198",
-          "latest_status": "skipped",
+          "latest_observation_id": "hourly-2026-12-13T13-00Z-webgame-guide",
+          "latest_status": "research_or_eligibility",
           "publication_records": [],
           "history": [
             {
@@ -16892,6 +16892,24 @@
                   "label": "Listing requirements",
                   "url": "https://webgame.guide/submit",
                   "type": "publisher_reference"
+                }
+              ]
+            },
+            {
+              "event_id": "hourly-2026-12-13T13-00Z-webgame-guide",
+              "source_section": "hourly-distribution-2026-12-13-1300-utc",
+              "status_label": "Japanese support verified; listing not submitted",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Japanese is available in the live game, resolving the earlier localization blocker. The free native Action submission accepts the official external URL and requires an editorial thumbnail. Listing prepared; nothing has been submitted and no receipt or publication is claimed.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://webgame.guide/submit"
                 }
               ]
             }
@@ -26380,7 +26398,7 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "hourly-2026-12-12T17-00Z-launchcade",
+          "latest_observation_id": "hourly-2026-12-13T13-00Z-launchcade",
           "latest_status": "research_or_eligibility",
           "publication_records": [],
           "history": [
@@ -26397,6 +26415,29 @@
               "public_links": [
                 {
                   "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.launchcade.com/submit"
+                }
+              ]
+            },
+            {
+              "event_id": "hourly-2026-12-13T13-00Z-launchcade",
+              "source_section": "hourly-distribution-2026-12-13-1300-utc",
+              "status_label": "Current login and license reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The official suggestion page still requires email sign-in. Current listing terms also grant platform-promotion rights and require asset-rights representations beyond the approved submission scope. No account or submission was made.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.launchcade.com/terms"
+                },
+                {
+                  "label": "Official publisher intake",
                   "type": "publisher_reference",
                   "url": "https://www.launchcade.com/submit"
                 }
