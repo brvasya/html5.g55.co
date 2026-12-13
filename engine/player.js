@@ -175,7 +175,10 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     keys.jumpQueued = true;
   }
 
-  function toggleCrouch() { crouchWanted = !crouchWanted; }
+  function toggleCrouch() {
+    if (!inputState.grounded || keys.jumpQueued) return;
+    crouchWanted = !crouchWanted;
+  }
 
   function updateStance(delta) {
     const step = delta / (config.crouchTransitionSeconds ?? .16);
