@@ -11037,9 +11037,17 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0386",
-          "latest_status": "pitch_sent",
-          "publication_records": [],
+          "latest_observation_id": "hourly-2026-12-13T15-00Z-ottersplay-live",
+          "latest_status": "published",
+          "publication_records": [
+            {
+              "url": "https://ottersplay.com/games/special-strike-js/",
+              "evidence_event_id": "hourly-2026-12-13T15-00Z-ottersplay-live",
+              "verification": "official_link_out",
+              "observed_play_url": "https://html5.g55.co/special-strike-js/",
+              "verified_on": "2026-12-13"
+            }
+          ],
           "history": [
             {
               "event_id": "html-0386",
@@ -11062,10 +11070,33 @@
                 }
               ],
               "private_evidence_archived": true
+            },
+            {
+              "event_id": "hourly-2026-12-13T15-00Z-ottersplay-live",
+              "source_section": "hourly-distribution-2026-12-13-1500-utc",
+              "status_label": "Official-link publication verified",
+              "state": "published",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Public listing credits G55.CO and its two new-tab play anchors point to the exact official self-hosted URL. The inline stage was not started or verified. This is a live verification of the earlier pitch, not a new submission or confirmed launch time.",
+              "public_links": [
+                {
+                  "label": "Public OttersPlay listing",
+                  "type": "listing",
+                  "url": "https://ottersplay.com/games/special-strike-js/"
+                },
+                {
+                  "label": "Official G55.CO play URL",
+                  "type": "official_play",
+                  "url": "https://html5.g55.co/special-strike-js/"
+                }
+              ]
             }
           ],
           "prior_outreach_recorded": true,
-          "publication_reported": false,
+          "publication_reported": true,
           "documented_submission_milestones": [
             {
               "date": "2026-12-09",
@@ -32760,6 +32791,266 @@
                   "label": "Official publisher reference",
                   "type": "publisher_reference",
                   "url": "https://support.antstream.com/hc/en-gb/articles/360002003117-Can-I-request-a-game"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "worldos": {
+      "name": "WorldOS",
+      "website_url": "https://worldos.gg/",
+      "known_domains": [
+        "worldos.gg",
+        "worldos.cc"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T15-00Z-worldos",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T15-00Z-worldos",
+              "source_section": "hourly-distribution-2026-12-13-1500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Developer documentation describes original-site linking after review, separate from build upload. The service terms require a sublicensable content license including adaptation and promotion, outside the approved original-link listing scope.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://worldos.gg/tos"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "asobiai": {
+      "name": "Asobiai",
+      "website_url": "https://asobiai.games/",
+      "known_domains": [
+        "asobiai.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T15-00Z-asobiai",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T15-00Z-asobiai",
+              "source_section": "hourly-distribution-2026-12-13-1500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Publishing guidance describes pasting code, uploading the game files or routing a project through GitHub to publish on the platform. No unchanged original-play link placement was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://asobiai.games/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "detourr": {
+      "name": "Detourr",
+      "website_url": "https://detourr.net/",
+      "known_domains": [
+        "detourr.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T15-00Z-detourr",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T15-00Z-detourr",
+              "source_section": "hourly-distribution-2026-12-13-1500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Ad-free browser collection of self-contained games and interactive toys. No verified developer intake or external original-game precedent for this release.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://detourr.net/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "ghostgames": {
+      "name": "GhostGames",
+      "website_url": "https://ghostgames.app/",
+      "known_domains": [
+        "ghostgames.app"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T15-00Z-ghostgames",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T15-00Z-ghostgames",
+              "source_section": "hourly-distribution-2026-12-13-1500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Catalog suggests recommending browser ports. No verified third-party route confirmed for an unchanged self-hosted original game.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://ghostgames.app/ghostgames/games/?cat=Arcade"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "zapludo": {
+      "name": "Zapludo",
+      "website_url": "https://zapludo.noyonrahman.com/",
+      "known_domains": [
+        "zapludo.noyonrahman.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T15-00Z-zapludo",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T15-00Z-zapludo",
+              "source_section": "hourly-distribution-2026-12-13-1500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The site describes its catalog as original HTML5 games and routes suggestions into its product roadmap; no current third-party original-link publishing intake was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://zapludo.noyonrahman.com/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "celtia-studios": {
+      "name": "Celtia Studios",
+      "website_url": "https://celtiastudios.com/",
+      "known_domains": [
+        "celtiastudios.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T15-00Z-celtia-studios",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T15-00Z-celtia-studios",
+              "source_section": "hourly-distribution-2026-12-13-1500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Spanish indie directory advertises free review and offers a prelaunch intake form. Its public catalog still says coming soon and the form does not expose a dedicated play-link field. A live compatible placement route was not verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://celtiastudios.com/publicar"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "mmorada": {
+      "name": "Mmorada",
+      "website_url": "https://www.mmorada.com/",
+      "known_domains": [
+        "mmorada.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T15-00Z-mmorada",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T15-00Z-mmorada",
+              "source_section": "hourly-distribution-2026-12-13-1500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Spanish-language developer page asks for porting to its platform, a platform manifest and a prepared build upload. No verified unchanged direct-link intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.mmorada.com/desarrollar"
                 }
               ]
             }
