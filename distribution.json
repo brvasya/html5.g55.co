@@ -28404,6 +28404,384 @@
           "publication_reported": false
         }
       }
+    },
+    "web-game-charts": {
+      "name": "Web Game Charts",
+      "website_url": "https://webgamecharts.com/",
+      "known_domains": [
+        "webgamecharts.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T01-00Z-web-game-charts",
+          "latest_status": "pending_review",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T01-00Z-web-game-charts",
+              "source_section": "hourly-distribution-2026-12-13-0100-utc",
+              "status_label": "Publisher confirmed moderator review",
+              "state": "pending_review",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Free Action & Shooter listing submitted with the exact official G55.CO link. The publisher dashboard confirmed moderator review. No public listing verified; no media, paid placement, votes or callback integration added.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://webgamecharts.com/faq"
+                },
+                {
+                  "label": "Official game link submitted",
+                  "type": "game_url",
+                  "url": "https://html5.g55.co/special-strike-js/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": true,
+          "publication_reported": false
+        }
+      }
+    },
+    "six-games-network": {
+      "name": "6games.eu / 6spiele",
+      "website_url": "https://6games.eu/",
+      "known_domains": [
+        "6games.eu",
+        "6spiele.de",
+        "7juegos.es",
+        "6jeux.eu"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T01-00Z-six-games-network",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T01-00Z-six-games-network",
+              "source_section": "hourly-distribution-2026-12-13-0100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Localized arcade network requires a registered submitter; public registration documents a username/password route and no Google option was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://6games.eu/about.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "arcadeish": {
+      "name": "Arcadeish",
+      "website_url": "https://www.arcadeish.com/",
+      "known_domains": [
+        "arcadeish.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T01-00Z-arcadeish",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T01-00Z-arcadeish",
+              "source_section": "hourly-distribution-2026-12-13-0100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Official contact is for support, feature or category suggestions and collaboration; no verified intake preserving unchanged original-host play.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.arcadeish.com/contact/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "fix-gaming-channel": {
+      "name": "Fix Gaming Channel",
+      "website_url": "https://fixgamingchannel.com/",
+      "known_domains": [
+        "fixgamingchannel.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T01-00Z-fix-gaming-channel",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T01-00Z-fix-gaming-channel",
+              "source_section": "hourly-distribution-2026-12-13-0100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Free editorial showcase requires a downloadable trailer and written rights to republish the video and supplied artwork. Exact official-browser eligibility not confirmed; no media or permissions sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://fixgamingchannel.com/fr/fix-gaming-showcase-2026/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "toolnex-ai-games": {
+      "name": "Toolnex AI Games Hub",
+      "website_url": "https://toolnexai.com/tools/games-hub/toolnexai-games-hub.html",
+      "known_domains": [
+        "toolnexai.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T01-00Z-toolnex-ai-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T01-00Z-toolnex-ai-games",
+              "source_section": "hourly-distribution-2026-12-13-0100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Family and no-violence catalog. Contact invites game ideas, not confirmed unchanged external distribution.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://toolnexai.com/tools/games-hub/toolnexai-games-hub.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "bizofgames": {
+      "name": "BizOfGames",
+      "website_url": "https://bizofgames.com/",
+      "known_domains": [
+        "bizofgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T01-00Z-bizofgames",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T01-00Z-bizofgames",
+              "source_section": "hourly-distribution-2026-12-13-0100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Official email intake accepts HTML5 links but explicitly excludes violent content.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://bizofgames.com/developer/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "free-micro-games": {
+      "name": "Free Micro Games",
+      "website_url": "https://freemicrogames.com/",
+      "known_domains": [
+        "freemicrogames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T01-00Z-free-micro-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T01-00Z-free-micro-games",
+              "source_section": "hourly-distribution-2026-12-13-0100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Family site solicits ideas to improve its collection and says its suggestions filter out advertising. No verified third-party listing route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://freemicrogames.com/confidentialite/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "scep-invaders": {
+      "name": "SCEP Invaders",
+      "website_url": "https://www.scepinvaders.com/jeux/",
+      "known_domains": [
+        "scepinvaders.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T01-00Z-scep-invaders",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T01-00Z-scep-invaders",
+              "source_section": "hourly-distribution-2026-12-13-0100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "French student association asks for board- and card-game suggestions for its own catalog, not browser FPS developer listings.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.scepinvaders.com/jeux/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "multijoueur-org": {
+      "name": "Multijoueur.org",
+      "website_url": "https://multijoueur.org/",
+      "known_domains": [
+        "multijoueur.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T01-00Z-multijoueur-org",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T01-00Z-multijoueur-org",
+              "source_section": "hourly-distribution-2026-12-13-0100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Multiplayer-oriented French promotional packs require payment. No verified free route for a single-player browser game.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://multijoueur.org/partenariat-jeu-multijoueur-presentez-votre-mmo-ou-jeu-en-ligne-sur-multijoueur-org/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "dropplay-games": {
+      "name": "DropPlay",
+      "website_url": "https://www.dropplay.games/",
+      "known_domains": [
+        "dropplay.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T01-00Z-dropplay-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T01-00Z-dropplay-games",
+              "source_section": "hourly-distribution-2026-12-13-0100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Independent bilingual operator builds its own short browser games. Email suggestions do not establish a third-party original-host listing route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.dropplay.games/de/ueber"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
