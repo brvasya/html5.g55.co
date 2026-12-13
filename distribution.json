@@ -30694,6 +30694,383 @@
           "publication_reported": false
         }
       }
+    },
+    "turn2base": {
+      "name": "turn2base",
+      "website_url": "https://turn2base.com/",
+      "known_domains": [
+        "turn2base.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T07-00Z-turn2base",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T07-00Z-turn2base",
+              "source_section": "hourly-distribution-2026-12-13-0700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The Turkish portal features the operator’s own browser games and multiplayer rooms. No compatible third-party publisher intake was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://turn2base.com/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "karaman-browser-games": {
+      "name": "Karaman Browser Games",
+      "website_url": "https://karaman.dev/games/",
+      "known_domains": [
+        "karaman.dev"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T07-00Z-karaman-browser-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T07-00Z-karaman-browser-games",
+              "source_section": "hourly-distribution-2026-12-13-0700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "This browser catalog showcases original games on the creator’s own site. No public third-party publishing route was found.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://karaman.dev/games/en/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "zipi": {
+      "name": "Zipi",
+      "website_url": "https://zipi.games/",
+      "known_domains": [
+        "zipi.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T07-00Z-zipi",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T07-00Z-zipi",
+              "source_section": "hourly-distribution-2026-12-13-0700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The Turkish catalog says all its games are designed and developed by the Zipi team. No compatible submission route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://zipi.games/tr/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "inlogic-game-club24": {
+      "name": "Inlogic Games / Game-Club24",
+      "website_url": "https://www.game-club24.com/",
+      "known_domains": [
+        "game-club24.com",
+        "inlogic.sk"
+      ],
+      "aliases": [
+        "Inlogic Games",
+        "Game-Club24"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T07-00Z-inlogic-game-club24",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T07-00Z-inlogic-game-club24",
+              "source_section": "hourly-distribution-2026-12-13-0700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The operator offers commercial HTML5 publishing models. The Game-Club24 form has no dedicated game URL field and asks about APK size. No free original-link or iframe placement was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.inlogic.sk/publishing/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "fantasy-game": {
+      "name": "Fantasy Game",
+      "website_url": "https://www.gamefantasy.fun/",
+      "known_domains": [
+        "gamefantasy.fun"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T07-00Z-fantasy-game",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T07-00Z-fantasy-game",
+              "source_section": "hourly-distribution-2026-12-13-0700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The submission instructions ask for an emailed playable demo and hosting/license details. Its contact form opens an email draft rather than delivering it. No compatible free unchanged original-link placement was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.gamefantasy.fun/pages/misc/developers.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "studio-inari": {
+      "name": "Studio INARI / Kureishi Tsushin",
+      "website_url": "https://studioinari.net/",
+      "known_domains": [
+        "studioinari.net"
+      ],
+      "aliases": [
+        "Kureishi Tsushin",
+        "INARIchallenge"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T07-00Z-studio-inari",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T07-00Z-studio-inari",
+              "source_section": "hourly-distribution-2026-12-13-0700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Its editorial showcase selects a game through a public social-media contest based on engagement, not a direct free publisher listing form.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://studioinari.net/es-419/blog/inari-challenge/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "o-0a": {
+      "name": "o-0a",
+      "website_url": "https://o-0a.com/",
+      "known_domains": [
+        "o-0a.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T07-00Z-o-0a",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T07-00Z-o-0a",
+              "source_section": "hourly-distribution-2026-12-13-0700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The Korean indie game and digital art site is under construction. No active catalog or submission form was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://o-0a.com/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "better-itch-search": {
+      "name": "better itch search",
+      "website_url": "https://better-itch-search.kalrog.com/",
+      "known_domains": [
+        "better-itch-search.kalrog.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T07-00Z-better-itch-search",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T07-00Z-better-itch-search",
+              "source_section": "hourly-distribution-2026-12-13-0700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Manual index additions accept only canonical itch.io game pages, not games on the creator’s own domain.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://better-itch-search.kalrog.com/submit"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "what-do-we-play": {
+      "name": "WhatDoWePlay",
+      "website_url": "https://whatdoweplay.games/",
+      "known_domains": [
+        "whatdoweplay.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T07-00Z-what-do-we-play",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T07-00Z-what-do-we-play",
+              "source_section": "hourly-distribution-2026-12-13-0700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The editorial directory lists browser games for groups and accepts suggestions by email. A solo game against bots does not meet that audience focus.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://whatdoweplay.games/es/acerca-de/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "viral-games-console": {
+      "name": "Viral Games Console",
+      "website_url": "https://viral-games.app/",
+      "known_domains": [
+        "viral-games.app"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T07-00Z-viral-games-console",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T07-00Z-viral-games-console",
+              "source_section": "hourly-distribution-2026-12-13-0700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Developer intake is for portal hosting. A playable demo link starts their build review, but they then arrange delivery of the build and assets.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://viral-games.app/developers"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
