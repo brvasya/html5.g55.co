@@ -32613,6 +32613,161 @@
       "publisher_intake_urls": [
         "https://brazucaindie.com.br/publicar.php"
       ]
+    },
+    "freegame-radar": {
+      "name": "Freegame Radar (フリゲレーダー)",
+      "website_url": "https://freegames.anosaka.com/",
+      "known_domains": [
+        "freegames.anosaka.com"
+      ],
+      "aliases": [
+        "フリゲレーダー"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T14-00Z-freegame-radar",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T14-00Z-freegame-radar",
+              "source_section": "hourly-distribution-2026-12-13-1400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Japanese free-browser editorial directory links to the original game. Its intake also requires a public X post introducing the exact title, which was not verified for this release. No new social post or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://freegames.anosaka.com/submit/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "viviana-arcade": {
+      "name": "Viviana Arcade",
+      "website_url": "https://vivianavl.com/",
+      "known_domains": [
+        "vivianavl.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T14-00Z-viviana-arcade",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T14-00Z-viviana-arcade",
+              "source_section": "hourly-distribution-2026-12-13-1400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The arcade says it has not yet opened a public contact channel. Game suggestions are anticipated, but no current route was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://vivianavl.com/en/contact"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "paperfox-studio": {
+      "name": "PaperFox Studios",
+      "website_url": "https://paperfox.studio/",
+      "known_domains": [
+        "paperfox.studio"
+      ],
+      "aliases": [
+        "PaperFox"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T14-00Z-paperfox-studio",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T14-00Z-paperfox-studio",
+              "source_section": "hourly-distribution-2026-12-13-1400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Application requires agreeing to an acceptance fee, ad revenue sharing and ads before or between rounds, along with kid-safe eligibility. Does not meet the current free ad-free campaign terms.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://paperfox.studio/submit-game"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "antstream-arcade": {
+      "name": "Antstream Arcade",
+      "website_url": "https://www.antstream.com/",
+      "known_domains": [
+        "antstream.com",
+        "support.antstream.com"
+      ],
+      "aliases": [
+        "Antstream"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T14-00Z-antstream-arcade",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T14-00Z-antstream-arcade",
+              "source_section": "hourly-distribution-2026-12-13-1400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Licensed retro game streaming service considers suggestions but says added games require licensing. No verified route for a free listing pointing to the unchanged original browser build.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://support.antstream.com/hc/en-gb/articles/360002003117-Can-I-request-a-game"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
