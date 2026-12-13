@@ -35061,6 +35061,304 @@
           "publication_reported": false
         }
       }
+    },
+    "glitchrealm": {
+      "name": "GlitchRealm",
+      "website_url": "https://glitchrealm.ca/",
+      "known_domains": [
+        "glitchrealm.ca",
+        "legal.glitchrealm.ca",
+        "glitchrealm.netlify.app"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T23-00Z-glitchrealm",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T23-00Z-glitchrealm",
+              "source_section": "hourly-distribution-2026-12-13-2300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Accepts external HTTPS builds, but its contributor terms require rights to all assets and grant hosting, technical modification and artwork promotion rights beyond this campaign.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://legal.glitchrealm.ca/developer-agreement"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "astrotown": {
+      "name": "AstroTown",
+      "website_url": "https://astro.town/gaming/",
+      "known_domains": [
+        "astro.town"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T23-00Z-astrotown",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T23-00Z-astrotown",
+              "source_section": "hourly-distribution-2026-12-13-2300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Uses the XMP container and player integration. No unchanged, exact official-link placement verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://astro.town/gaming/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "pikashowsgames": {
+      "name": "Pikashowsgames",
+      "website_url": "https://pikashowsgames.com/",
+      "known_domains": [
+        "pikashowsgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T23-00Z-pikashowsgames",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T23-00Z-pikashowsgames",
+              "source_section": "hourly-distribution-2026-12-13-2300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The portal takes game suggestions, but the current terms prohibit automated access. No form entry or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://pikashowsgames.com/terms-of-service"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "tidbit-arcade": {
+      "name": "Tidbit Arcade",
+      "website_url": "https://tidbitarcade.com/",
+      "known_domains": [
+        "tidbitarcade.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T23-00Z-tidbit-arcade",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T23-00Z-tidbit-arcade",
+              "source_section": "hourly-distribution-2026-12-13-2300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Original in-house games and an email channel for game ideas and licensing; no verified intake for unchanged third-party browser games.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://tidbitarcade.com/contact/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "rank-game": {
+      "name": "Rank Game",
+      "website_url": "https://rank-game.com/",
+      "known_domains": [
+        "rank-game.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T23-00Z-rank-game",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T23-00Z-rank-game",
+              "source_section": "hourly-distribution-2026-12-13-2300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The operator makes the catalog games and invites player ideas for future work. No verified third-party placement route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://rank-game.com/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "free-arcade-game": {
+      "name": "Free Arcade Game",
+      "website_url": "https://freearcadegame.com/",
+      "known_domains": [
+        "freearcadegame.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T23-00Z-free-arcade-game",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T23-00Z-free-arcade-game",
+              "source_section": "hourly-distribution-2026-12-13-2300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Credits an open-source catalog and game builds. Suggestions are email-only, and a compatible original-host placement model was not verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://freearcadegame.com/licenses/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "ubg365": {
+      "name": "Unblocked Games 365",
+      "website_url": "https://ubg365.gitlab.io/",
+      "known_domains": [
+        "ubg365.gitlab.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T23-00Z-ubg365",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T23-00Z-ubg365",
+              "source_section": "hourly-distribution-2026-12-13-2300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The portal mentions game suggestions, but a working intake and compatibility with unchanged official-host play were not verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://ubg365.gitlab.io/index.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "henry-stickmin-games": {
+      "name": "Henry Stickmin Games",
+      "website_url": "https://henrystickmingames.com/en/",
+      "known_domains": [
+        "henrystickmingames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T23-00Z-henry-stickmin-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T23-00Z-henry-stickmin-games",
+              "source_section": "hourly-distribution-2026-12-13-2300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The FAQ advertises a submission page; current compatible intake was not independently verified. No submission or rights attestation made.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://henrystickmingames.com/en/help-faq"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
