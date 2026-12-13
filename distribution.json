@@ -32527,6 +32527,51 @@
           "publication_reported": false
         }
       }
+    },
+    "brazucaindie": {
+      "name": "BrazucaIndie",
+      "website_url": "https://brazucaindie.com.br/",
+      "known_domains": [
+        "brazucaindie.com.br"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T12-00Z-brazucaindie",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T12-00Z-brazucaindie",
+              "source_section": "hourly-distribution-2026-12-13-1200-utc",
+              "status_label": "Free direct-link route verified; not submitted",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Verified free Brazilian browser-game directory and a native form that accepts the official original play URL. The listing requires a human-verification check before publication. No game submission or publication was made.",
+              "public_links": [
+                {
+                  "label": "Official publisher intake",
+                  "type": "publisher_reference",
+                  "url": "https://brazucaindie.com.br/publicar.php"
+                },
+                {
+                  "label": "Public community guidelines",
+                  "type": "publisher_reference",
+                  "url": "https://brazucaindie.com.br/diretrizes.php"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://brazucaindie.com.br/publicar.php"
+      ]
     }
   },
   "games": {
