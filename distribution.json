@@ -33645,6 +33645,305 @@
           "publication_reported": false
         }
       }
+    },
+    "all-a-to-z-games": {
+      "name": "All A to Z Games",
+      "website_url": "https://allatozgames.com/",
+      "known_domains": [
+        "allatozgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T18-00Z-all-a-to-z-games",
+          "latest_status": "pending_review",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T18-00Z-all-a-to-z-games",
+              "source_section": "hourly-distribution-2026-12-13-1800-utc",
+              "status_label": "Confirmed form receipt; editorial consideration",
+              "state": "pending_review",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The publisher’s game-submission contact form confirmed successful delivery of the exact official G55.CO play URL for editorial consideration. Studio credit, content disclosures and the requirement to preserve all three optional More Games links were included. No listing or playable embed verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://allatozgames.com/contact/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": true,
+          "publication_reported": false
+        }
+      },
+      "publisher_intake_urls": [
+        "https://allatozgames.com/contact/"
+      ]
+    },
+    "playtundra": {
+      "name": "PlayTundra",
+      "website_url": "https://www.playtundra.com/",
+      "known_domains": [
+        "playtundra.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T18-00Z-playtundra",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T18-00Z-playtundra",
+              "source_section": "hourly-distribution-2026-12-13-1800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Shooter precedent, but the current catalog uses licensed distribution networks. Email-only suggestions and a no-gore policy; no verified unchanged self-hosted intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.playtundra.com/contact/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "kral-oyun-skor": {
+      "name": "Kral Oyun Skor",
+      "website_url": "https://kraloyunskor.com/",
+      "known_domains": [
+        "kraloyunskor.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T18-00Z-kral-oyun-skor",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T18-00Z-kral-oyun-skor",
+              "source_section": "hourly-distribution-2026-12-13-1800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Turkish portal with shooting titles. Official contact offers email for business proposals, but no free dedicated submission form or unchanged self-hosted embedding terms were verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://kraloyunskor.com/iletisim/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "ai-game-dev": {
+      "name": "AI Game Dev",
+      "website_url": "https://ai-game.dev/",
+      "known_domains": [
+        "ai-game.dev"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T18-00Z-ai-game-dev",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T18-00Z-ai-game-dev",
+              "source_section": "hourly-distribution-2026-12-13-1800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Current desktop publisher supports a links-only gallery page without uploading game files. This route requires the publisher software and account; free applicable account access and rights limited to ordinary listing were not verified. No account or listing created.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://ai-game.dev/releases/0.38.0"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "mana-creator-program": {
+      "name": "Mana",
+      "website_url": "https://mana.am/",
+      "known_domains": [
+        "mana.am"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T18-00Z-mana-creator-program",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T18-00Z-mana-creator-program",
+              "source_section": "hourly-distribution-2026-12-13-1800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Existing-game intake is a mobile adaptation and publication on Mana with a creator program, not an unchanged official-link listing.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://mana.am/pt-BR/creators/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "venogame": {
+      "name": "VENOGAME",
+      "website_url": "https://venogame.com/",
+      "known_domains": [
+        "venogame.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T18-00Z-venogame",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T18-00Z-venogame",
+              "source_section": "hourly-distribution-2026-12-13-1800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Multilingual arcade primarily featuring VENO-branded titles alongside guides. No verified external developer submission route for a free official-link placement.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://venogame.com/en/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamex-studio": {
+      "name": "Gamex Studio",
+      "website_url": "https://gamex-studio.com/",
+      "known_domains": [
+        "gamex-studio.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T18-00Z-gamex-studio",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T18-00Z-gamex-studio",
+              "source_section": "hourly-distribution-2026-12-13-1800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Commercial PC and web publishing review asks for a proof of concept or demo; no standard free self-hosted listing found.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gamex-studio.com/game-publishing/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "geeky-house": {
+      "name": "Geeky House",
+      "website_url": "https://geeky.house/",
+      "known_domains": [
+        "geeky.house"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T18-00Z-geeky-house",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T18-00Z-geeky-house",
+              "source_section": "hourly-distribution-2026-12-13-1800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "HTML5 support is part of a contracted publishing and marketing relationship, not the current free official-link listing campaign.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://geeky.house/publishing"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
