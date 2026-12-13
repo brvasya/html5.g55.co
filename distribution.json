@@ -4477,7 +4477,7 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0407",
+          "latest_observation_id": "hourly-2026-12-13T00-00Z-foundplay",
           "latest_status": "held",
           "publication_records": [],
           "history": [
@@ -4501,6 +4501,24 @@
                   "label": "Publishing guide",
                   "url": "https://foundplay.io/agents",
                   "type": "publisher_reference"
+                }
+              ]
+            },
+            {
+              "event_id": "hourly-2026-12-13T00-00Z-foundplay",
+              "source_section": "hourly-distribution-2026-12-13-0000-utc",
+              "status_label": "Publisher eligibility on hold",
+              "state": "held",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Google sign-in is now offered, but the publisher guide still reserves sign-in and publication to the account holder. Its terms license adaptation and sharing of submitted media across promotional posts and its other listing channels. No account or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://foundplay.io/agents"
                 }
               ]
             }
@@ -28077,6 +28095,307 @@
                   "label": "Official publisher reference",
                   "type": "publisher_reference",
                   "url": "https://collepic.net/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "blackmango": {
+      "name": "BlackMango (검은망고)",
+      "website_url": "https://www.mangomarket.ai.kr/",
+      "known_domains": [
+        "mangomarket.ai.kr"
+      ],
+      "aliases": [
+        "검은망고",
+        "CPC AI"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T00-00Z-blackmango",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T00-00Z-blackmango",
+              "source_section": "hourly-distribution-2026-12-13-0000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Korean launch directory offers free original-site listings for foreign games and shows a single-player browser FPS example. Google sign-in exists, but the maker pathway specifies mobile phone verification after login. No account created or game submitted.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.mangomarket.ai.kr/submit"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "stillup": {
+      "name": "StillUp.to",
+      "website_url": "https://stillup.to/",
+      "known_domains": [
+        "stillup.to"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T00-00Z-stillup",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T00-00Z-stillup",
+              "source_section": "hourly-distribution-2026-12-13-0000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Project showcase offers direct game link-outs and a Google account chooser. Public listings also identify the submitter and show automated page snapshots. No eligible studio-only profile and listing terms were verified; no account created or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://stillup.to/category/game"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "relaydle": {
+      "name": "relaydle",
+      "website_url": "https://relaydle.com/",
+      "known_domains": [
+        "relaydle.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T00-00Z-relaydle",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T00-00Z-relaydle",
+              "source_section": "hourly-distribution-2026-12-13-0000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Free URL intake is for daily puzzles that change once a day and are the same for all players. Rotating maps in an anytime browser shooter do not qualify.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://relaydle.com/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "xrguide": {
+      "name": "XRGuide",
+      "website_url": "https://xrguide.app/games",
+      "known_domains": [
+        "xrguide.app"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T00-00Z-xrguide",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T00-00Z-xrguide",
+              "source_section": "hourly-distribution-2026-12-13-0000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Catalog and creator intake cover VR, AR, mixed reality and WebXR. An ordinary browser FPS without XR mode is not a fit.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://xrguide.app/games"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamecalendar-info": {
+      "name": "GameCalendar.info",
+      "website_url": "https://gamecalendar.info/",
+      "known_domains": [
+        "gamecalendar.info"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T00-00Z-gamecalendar-info",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T00-00Z-gamecalendar-info",
+              "source_section": "hourly-distribution-2026-12-13-0000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Release calendar accepts studio submissions without an account and asks for planned launch date, platforms and studio country. No verified date suitable for this already playable release; no submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gamecalendar.info/for-developers"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "link-arcade-kr": {
+      "name": "Link Arcade (링크오락실)",
+      "website_url": "https://link-arcade.kr/",
+      "known_domains": [
+        "link-arcade.kr"
+      ],
+      "aliases": [
+        "링크오락실"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T00-00Z-link-arcade-kr",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T00-00Z-link-arcade-kr",
+              "source_section": "hourly-distribution-2026-12-13-0000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Korean browser arcade is centered on invite-link multiplayer games. No verified developer intake for an independently hosted solo game.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://link-arcade.kr/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gptgames-dev": {
+      "name": "GPTGames",
+      "website_url": "https://www.gptgames.dev/",
+      "known_domains": [
+        "gptgames.dev"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T00-00Z-gptgames-dev",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T00-00Z-gptgames-dev",
+              "source_section": "hourly-distribution-2026-12-13-0000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Static catalogue invites repository pull requests for contributions; no verified listing form for linking an unchanged third-party game.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.gptgames.dev/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "toolfunhub": {
+      "name": "ToolFunHub",
+      "website_url": "https://toolfunhub.com/",
+      "known_domains": [
+        "toolfunhub.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T00-00Z-toolfunhub",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T00-00Z-toolfunhub",
+              "source_section": "hourly-distribution-2026-12-13-0000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Korean browser games and tools catalog runs its catalog locally in the browser. No official intake for unchanged self-hosted games verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://toolfunhub.com/c/game"
                 }
               ]
             }
