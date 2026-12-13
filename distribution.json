@@ -2210,9 +2210,16 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0130",
-          "latest_status": "pending_review",
-          "publication_records": [],
+          "latest_observation_id": "hourly-2026-12-13T16-00Z-brainbreak-public-listing",
+          "latest_status": "published",
+          "publication_records": [
+            {
+              "url": "https://brainbreak.io/game/special-strike-js",
+              "evidence_event_id": "hourly-2026-12-13T16-00Z-brainbreak-public-listing",
+              "verification": "publication_reported_play_path_unverified",
+              "verified_on": "2026-12-13"
+            }
+          ],
           "history": [
             {
               "event_id": "html-0130",
@@ -2243,10 +2250,28 @@
                   "type": "publisher_reference"
                 }
               ]
+            },
+            {
+              "event_id": "hourly-2026-12-13T16-00Z-brainbreak-public-listing",
+              "source_section": "hourly-distribution-2026-12-13-1600-utc",
+              "status_label": "Public listing verified; play destination unverified",
+              "state": "published",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The public listing names and credits the game and includes the studio's description. Play now points to an internal portal route, not a visible direct G55.CO link or iframe. The final play destination was not verified. This follows the existing submission; do not count as an exact-link placement.",
+              "public_links": [
+                {
+                  "label": "Public BrainBreak listing",
+                  "type": "listing",
+                  "url": "https://brainbreak.io/game/special-strike-js"
+                }
+              ]
             }
           ],
           "prior_outreach_recorded": true,
-          "publication_reported": false
+          "publication_reported": true
         }
       },
       "publisher_intake_urls": [
@@ -20446,16 +20471,20 @@
       "name": "FreeGames.gg",
       "website_url": "https://freegames.gg/",
       "known_domains": [
-        "freegames.gg"
+        "freegames.gg",
+        "games.foony.com",
+        "foony.com"
       ],
-      "aliases": [],
+      "aliases": [
+        "Foony"
+      ],
       "publisher_intake_urls": [
         "https://freegames.gg/developers"
       ],
       "games": {
         "special-strike-js": {
           "latest_status": "research_or_eligibility",
-          "latest_observation_id": "hourly-2026-12-11T22-00Z-freegames-gg",
+          "latest_observation_id": "hourly-2026-12-13T16-00Z-freegames-gg-foony",
           "prior_outreach_recorded": false,
           "publication_reported": false,
           "publication_records": [],
@@ -20473,6 +20502,29 @@
                   "label": "Official publisher reference",
                   "url": "https://freegames.gg/developers",
                   "type": "publisher_reference"
+                }
+              ]
+            },
+            {
+              "event_id": "hourly-2026-12-13T16-00Z-freegames-gg-foony",
+              "source_section": "hourly-distribution-2026-12-13-1600-utc",
+              "status_label": "Operator and upload requirement confirmed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "First-party About identifies Foony as the operator of FreeGames.gg, so these sites are one operator. Current developer requirements use build upload even for the unchanged game route; no direct original-link intake was verified.",
+              "public_links": [
+                {
+                  "label": "Official operator details",
+                  "type": "publisher_reference",
+                  "url": "https://games.foony.com/about"
+                },
+                {
+                  "label": "Official submission requirements",
+                  "type": "publisher_reference",
+                  "url": "https://games.foony.com/developers/docs/requirements"
                 }
               ]
             }
@@ -33051,6 +33103,117 @@
                   "label": "Official publisher reference",
                   "type": "publisher_reference",
                   "url": "https://www.mmorada.com/desarrollar"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamedevdb": {
+      "name": "GameDevDB",
+      "website_url": "https://gamedevdb.com/",
+      "known_domains": [
+        "gamedevdb.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T16-00Z-gamedevdb",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T16-00Z-gamedevdb",
+              "source_section": "hourly-distribution-2026-12-13-1600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The free directory accepts browser game URLs, but an original site remains a private draft until a publisher badge is installed and verified on the developer's site. No eligible badge-free path was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gamedevdb.com/editorial-policy"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "raku-game-lab": {
+      "name": "Raku Game Lab",
+      "website_url": "https://game.rakubank.com/",
+      "known_domains": [
+        "game.rakubank.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T16-00Z-raku-game-lab",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T16-00Z-raku-game-lab",
+              "source_section": "hourly-distribution-2026-12-13-1600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Chinese-language studio game hub links to its own projects; no native intake for an unchanged externally hosted game was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://game.rakubank.com/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "playmygame-com": {
+      "name": "PlayMyGame.com",
+      "website_url": "https://playmygame.com/",
+      "known_domains": [
+        "playmygame.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T16-00Z-playmygame-com",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T16-00Z-playmygame-com",
+              "source_section": "hourly-distribution-2026-12-13-1600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Current portal combines featured browser titles and a Make a Game route. No verified current developer submission route for an unchanged self-hosted URL; separate similarly named social groups are not counted here.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://playmygame.com/"
                 }
               ]
             }
