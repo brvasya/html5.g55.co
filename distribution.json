@@ -29525,6 +29525,314 @@
           "publication_reported": false
         }
       }
+    },
+    "great-games-network": {
+      "name": "Great Games Network / HyperPolished",
+      "website_url": "https://lol.dk/",
+      "known_domains": [
+        "lol.dk",
+        "funny.io"
+      ],
+      "aliases": [
+        "lol.dk",
+        "funny.io",
+        "HyperPolished ApS"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T04-00Z-great-games-network",
+          "latest_status": "pending_review",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T04-00Z-great-games-network",
+              "source_section": "hourly-distribution-2026-12-13-0400-utc",
+              "status_label": "Publisher receipt verified; editorial review",
+              "state": "pending_review",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "lol.dk confirmed receipt for human editorial review after one submission using the exact official G55.CO play URL. No listing verified. funny.io is the same operator and focuses on multiplayer .io games.",
+              "public_links": [
+                {
+                  "label": "Official submission form",
+                  "type": "publisher_reference",
+                  "url": "https://lol.dk/submit/"
+                },
+                {
+                  "label": "Official game URL submitted",
+                  "type": "official_game_url",
+                  "url": "https://html5.g55.co/special-strike-js/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": true,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamin-me": {
+      "name": "Gamin",
+      "website_url": "https://gamin.me/",
+      "known_domains": [
+        "gamin.me"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T04-00Z-gamin-me",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T04-00Z-gamin-me",
+              "source_section": "hourly-distribution-2026-12-13-0400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Russian game database accepts game links in its guide, but current add-game page requires an account and only local username/email and password were verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gamin.me/games/new"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "portedtobrowser": {
+      "name": "Ported2Browser.games",
+      "website_url": "https://ported2browser.games/",
+      "known_domains": [
+        "ported2browser.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T04-00Z-portedtobrowser",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T04-00Z-portedtobrowser",
+              "source_section": "hourly-distribution-2026-12-13-0400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Curated classics and ports catalog includes external play, but terms and public catalog do not establish a developer submission form for an original browser release.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://ported2browser.games/es/terms"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "mutop100": {
+      "name": "Mutop100",
+      "website_url": "https://www.mutop100.com/",
+      "known_domains": [
+        "mutop100.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T04-00Z-mutop100",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T04-00Z-mutop100",
+              "source_section": "hourly-distribution-2026-12-13-0400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Free multilingual listing provides a game website button, but the intake guide specifies email account registration and Google sign-in was not verified. No account or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.mutop100.com/ru/promote-your-indie-game"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "shariki-games": {
+      "name": "Shariki.games",
+      "website_url": "https://shariki.games/",
+      "known_domains": [
+        "shariki.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T04-00Z-shariki-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T04-00Z-shariki-games",
+              "source_section": "hourly-distribution-2026-12-13-0400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Russian catalog focuses on bubble, Zuma and other family-oriented puzzle games. A single-player 3D FPS is not a fit.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://shariki.games/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "zloy-net": {
+      "name": "Zloy.net",
+      "website_url": "https://zloy.net/",
+      "known_domains": [
+        "zloy.net"
+      ],
+      "aliases": [
+        "Zloy Studio"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T04-00Z-zloy-net",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T04-00Z-zloy-net",
+              "source_section": "hourly-distribution-2026-12-13-0400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Publisher documentation sends a built game to its own servers for review and describes platform requirements. No verified unchanged official-link listing route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://zloy.net/studio"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "minigame-jar": {
+      "name": "MiniGame Jar",
+      "website_url": "https://minigamejar.com/ko/about",
+      "known_domains": [
+        "minigamejar.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T04-00Z-minigame-jar",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T04-00Z-minigame-jar",
+              "source_section": "hourly-distribution-2026-12-13-0400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Korean site makes its own family-oriented browser games and accepts ideas for future games; no verified external developer intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://minigamejar.com/ko/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "homelab-arcade": {
+      "name": "HomeLab Arcade",
+      "website_url": "https://homelabstart.com/",
+      "known_domains": [
+        "homelabstart.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T04-00Z-homelab-arcade",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T04-00Z-homelab-arcade",
+              "source_section": "hourly-distribution-2026-12-13-0400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Korean self-produced catalog accepts gameplay ideas and feature suggestions, not a verified third-party game listing.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://homelabstart.com/contact"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
