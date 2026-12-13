@@ -34538,6 +34538,228 @@
           "publication_reported": false
         }
       }
+    },
+    "king-games-org": {
+      "name": "King Games",
+      "website_url": "https://kinggames.org/en/",
+      "known_domains": [
+        "kinggames.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T21-00Z-king-games-org",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T21-00Z-king-games-org",
+              "source_section": "hourly-distribution-2026-12-13-2100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The developer form accepts a live URL, but submission grants hosting rights and requires distribution-rights confirmation. The site also prohibits automated access. No compatible submission made.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://kinggames.org/en/submit-a-game"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "pixelbreak-games": {
+      "name": "Pixel Break",
+      "website_url": "https://pixelbreak.games/",
+      "known_domains": [
+        "pixelbreak.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T21-00Z-pixelbreak-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T21-00Z-pixelbreak-games",
+              "source_section": "hourly-distribution-2026-12-13-2100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The outlet builds its own games and invites ideas by email. No unchanged third-party embedding or official-link submission route was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://pixelbreak.games/contact.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "arcadium-kyan-mai": {
+      "name": "Arcadium by Kyan Mai",
+      "website_url": "https://kyanmai.com/",
+      "known_domains": [
+        "kyanmai.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T21-00Z-arcadium-kyan-mai",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T21-00Z-arcadium-kyan-mai",
+              "source_section": "hourly-distribution-2026-12-13-2100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "This is the operator’s own-game catalog; the contact page requests concepts the operator can build rather than published third-party games.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://kyanmai.com/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "crazy-games-uk-com": {
+      "name": "Crazy Games (crazygames.uk.com)",
+      "website_url": "https://crazygames.uk.com/",
+      "known_domains": [
+        "crazygames.uk.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T21-00Z-crazy-games-uk-com",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T21-00Z-crazy-games-uk-com",
+              "source_section": "hourly-distribution-2026-12-13-2100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The site invites suggestions, but the live form has no declared delivery endpoint or named fields; its acknowledgement element is present before any action. Independent of the other similarly named leads. Compatible external placement not verified; no message sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://crazygames.uk.com/contact-us/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamefan-io": {
+      "name": "GameFan",
+      "website_url": "https://gamefan.io/",
+      "known_domains": [
+        "gamefan.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T21-00Z-gamefan-io",
+          "latest_status": "unavailable",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T21-00Z-gamefan-io",
+              "source_section": "hourly-distribution-2026-12-13-2100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "unavailable",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The indexed public site advertises suggestions and a developers link. The live browser returned a connection timeout, so the current form, terms, and official-link eligibility could not be verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gamefan.io/contact-us/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "playzorie": {
+      "name": "Playzorie",
+      "website_url": "https://playzorie.com/",
+      "known_domains": [
+        "playzorie.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T21-00Z-playzorie",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T21-00Z-playzorie",
+              "source_section": "hourly-distribution-2026-12-13-2100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The public site advertises publisher submissions, but its editorial policy requires family-friendly content. No live intake with compatible unchanged official-link placement was verified; no submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://playzorie.com/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
