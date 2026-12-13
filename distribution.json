@@ -32301,6 +32301,232 @@
           "publication_reported": false
         }
       }
+    },
+    "kongregate": {
+      "name": "Kongregate",
+      "website_url": "https://www.kongregate.com/",
+      "known_domains": [
+        "kongregate.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T11-00Z-kongregate",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T11-00Z-kongregate",
+              "source_section": "hourly-distribution-2026-12-13-1100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Developer documentation lists an iframe option, but the publication workflow requires approved developer registration and a license granting sublicensable hosting, distribution and promotion rights. No standalone free official-link route under the campaign terms was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://blog.kongregate.com/hc/en-us/articles/44205164389005-SUBMISSION-How-do-I-submit-a-game-to-Kongregate-It-s-Easy"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "indie-game-br": {
+      "name": "Indie Game BR",
+      "website_url": "https://indiegamebrazil.com/",
+      "known_domains": [
+        "indiegamebrazil.com"
+      ],
+      "aliases": [
+        "Indie Game Brazil"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T11-00Z-indie-game-br",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T11-00Z-indie-game-br",
+              "source_section": "hourly-distribution-2026-12-13-1100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Brazilian games and technology outlet invites suggestions and editorial proposals through email. No native game-intake form or standard free official-link listing was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://indiegamebrazil.com/contato/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "brasa-interactive": {
+      "name": "Brasa Interactive",
+      "website_url": "https://brasainteractive.com/",
+      "known_domains": [
+        "brasainteractive.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T11-00Z-brasa-interactive",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T11-00Z-brasa-interactive",
+              "source_section": "hourly-distribution-2026-12-13-1100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Brazilian publisher's application is for Steamworks publishing and store setup rather than listing a game using its existing browser URL.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://brasainteractive.com/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "portal-indie-game": {
+      "name": "Portal Indie Game",
+      "website_url": "https://www.indiegame.com.br/",
+      "known_domains": [
+        "indiegame.com.br"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T11-00Z-portal-indie-game",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T11-00Z-portal-indie-game",
+              "source_section": "hourly-distribution-2026-12-13-1100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Brazilian editorial outlet describes organic editor selection and a separately paid guaranteed post. No active free intake for an official-link game placement was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.indiegame.com.br/publique-seu-jogo/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gameblast": {
+      "name": "GameBlast",
+      "website_url": "https://www.gameblast.com.br/",
+      "known_domains": [
+        "gameblast.com.br"
+      ],
+      "aliases": [
+        "Nintendo Blast"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T11-00Z-gameblast",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T11-00Z-gameblast",
+              "source_section": "hourly-distribution-2026-12-13-1100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Brazilian publications and press coverage, including indie interviews. The verified contact route is for publicity or public relations, not a free self-hosted browser-game listing.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.gameblast.com.br/p/sobre.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "claude-game": {
+      "name": "ClaudeGame",
+      "website_url": "https://claude.game/",
+      "known_domains": [
+        "claude.game"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T11-00Z-claude-game",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T11-00Z-claude-game",
+              "source_section": "hourly-distribution-2026-12-13-1100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The intake accepts a public GitHub repository with a visible open-source license or a public Claude Artifact game URL, not the official self-hosted production play URL. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://claude.game/submit"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
