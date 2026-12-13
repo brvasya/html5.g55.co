@@ -6688,9 +6688,17 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0371",
-          "latest_status": "receipt_confirmed",
-          "publication_records": [],
+          "latest_observation_id": "hourly-2026-12-13T10-00Z-gggames",
+          "latest_status": "published",
+          "publication_records": [
+            {
+              "url": "https://gggames.cc/game/special-strike-js",
+              "evidence_event_id": "hourly-2026-12-13T10-00Z-gggames",
+              "verification": "official_link_out",
+              "observed_play_url": "https://html5.g55.co/special-strike-js/",
+              "verified_on": "2026-12-13"
+            }
+          ],
           "history": [
             {
               "event_id": "html-0371",
@@ -6709,10 +6717,34 @@
                   "type": "publisher_reference"
                 }
               ]
+            },
+            {
+              "event_id": "hourly-2026-12-13T10-00Z-gggames",
+              "source_section": "hourly-distribution-2026-12-13-1000-utc",
+              "status_label": "Verified live official link",
+              "state": "published",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-12",
+                "2026-12-13"
+              ],
+              "detail": "Public game page credits G55 and its visible Start playing and official-site links use the exact original G55.CO URL in a new tab. The page displays December 12, 2026. The Multiplayer tag differs from its copy describing solo play against bots; no gameplay or player-count claim.",
+              "public_links": [
+                {
+                  "label": "Public listing",
+                  "type": "publication",
+                  "url": "https://gggames.cc/game/special-strike-js"
+                },
+                {
+                  "label": "Official play destination",
+                  "type": "game_url",
+                  "url": "https://html5.g55.co/special-strike-js/"
+                }
+              ]
             }
           ],
           "prior_outreach_recorded": true,
-          "publication_reported": false
+          "publication_reported": true
         }
       }
     },
@@ -8952,9 +8984,17 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0236",
-          "latest_status": "pending_review",
-          "publication_records": [],
+          "latest_observation_id": "hourly-2026-12-13T10-00Z-koosha",
+          "latest_status": "published",
+          "publication_records": [
+            {
+              "url": "https://koosha.app/en/game/special-strike-js",
+              "evidence_event_id": "hourly-2026-12-13T10-00Z-koosha",
+              "verification": "official_link_out",
+              "observed_play_url": "https://html5.g55.co/special-strike-js/",
+              "verified_on": "2026-12-13"
+            }
+          ],
           "history": [
             {
               "event_id": "html-0236",
@@ -8978,10 +9018,33 @@
                   "type": "publisher_reference"
                 }
               ]
+            },
+            {
+              "event_id": "hourly-2026-12-13T10-00Z-koosha",
+              "source_section": "hourly-distribution-2026-12-13-1000-utc",
+              "status_label": "Verified live official link",
+              "state": "published",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Public Koosha page credits G55.CO. Both Official site and Website links use the exact original self-hosted game URL in a new tab. First verified December 13; publication timestamp and gameplay unverified.",
+              "public_links": [
+                {
+                  "label": "Public listing",
+                  "type": "publication",
+                  "url": "https://koosha.app/en/game/special-strike-js"
+                },
+                {
+                  "label": "Official play destination",
+                  "type": "game_url",
+                  "url": "https://html5.g55.co/special-strike-js/"
+                }
+              ]
             }
           ],
           "prior_outreach_recorded": true,
-          "publication_reported": false
+          "publication_reported": true
         }
       },
       "publisher_intake_urls": [
@@ -31895,6 +31958,341 @@
                   "label": "Official publisher reference",
                   "type": "publisher_reference",
                   "url": "https://playnimbo.com/about.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "nextgenrungames": {
+      "name": "NextGenRunGames",
+      "website_url": "https://www.nextgenrungames.com/",
+      "known_domains": [
+        "nextgenrungames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T10-00Z-nextgenrungames",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T10-00Z-nextgenrungames",
+              "source_section": "hourly-distribution-2026-12-13-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Stock publisher workflow uploads a game build, creates a public page and enables partner distribution. No unchanged self-hosted link-only route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.nextgenrungames.com/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "flashpoint-archive": {
+      "name": "Flashpoint Archive",
+      "website_url": "https://flashpointarchive.org/",
+      "known_domains": [
+        "flashpointarchive.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T10-00Z-flashpoint-archive",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T10-00Z-flashpoint-archive",
+              "source_section": "hourly-distribution-2026-12-13-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Preservation catalog with its own downloadable tooling and archived game data, not an unchanged self-hosted publisher placement.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://flashpointarchive.org/datahub/Extended_FAQ"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "idc-games": {
+      "name": "IDC Games",
+      "website_url": "https://idcgames.com/",
+      "known_domains": [
+        "idcgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T10-00Z-idc-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T10-00Z-idc-games",
+              "source_section": "hourly-distribution-2026-12-13-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Developer intake is by email for a platform integration and shared publishing terms. No free direct listing of the existing browser URL was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://about.idcgames.com/distribute-your-game-with-idc-games/join-idc-games.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "asobihako": {
+      "name": "Asobihako",
+      "website_url": "https://asobihako.com/",
+      "known_domains": [
+        "asobihako.com"
+      ],
+      "aliases": [
+        "あそび箱"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T10-00Z-asobihako",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T10-00Z-asobihako",
+              "source_section": "hourly-distribution-2026-12-13-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Japanese editorial guide covers browser games and streaming permissions. Public contact is presented for corrections; no ordinary first-party publisher intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://asobihako.com/streamer-games/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "alcomgames": {
+      "name": "AlComGames",
+      "website_url": "https://alcomgames.com/",
+      "known_domains": [
+        "alcomgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T10-00Z-alcomgames",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T10-00Z-alcomgames",
+              "source_section": "hourly-distribution-2026-12-13-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Multiplayer party, competition and workplace catalog. No compatible solo shooter intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://alcomgames.com/fr"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "minuis": {
+      "name": "MINUIS",
+      "website_url": "https://www.minuis.com/",
+      "known_domains": [
+        "minuis.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T10-00Z-minuis",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T10-00Z-minuis",
+              "source_section": "hourly-distribution-2026-12-13-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Specializes in its daily multilingual puzzle series. No third-party shooter submission route established.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.minuis.com/es/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "wictories": {
+      "name": "Wictories",
+      "website_url": "https://wictories.com/",
+      "known_domains": [
+        "wictories.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T10-00Z-wictories",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T10-00Z-wictories",
+              "source_section": "hourly-distribution-2026-12-13-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Creator studio adapts videos into camera-controlled challenges. No original-link intake for a conventional browser shooter.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://wictories.com/es/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "get-playtests": {
+      "name": "Get Playtests",
+      "website_url": "https://getplaytests.dev/",
+      "known_domains": [
+        "getplaytests.dev"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T10-00Z-get-playtests",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T10-00Z-get-playtests",
+              "source_section": "hourly-distribution-2026-12-13-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Service is intended to recruit playtesters and collect feedback, not as a standard free browser-game publisher.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://getplaytests.dev/guides/where-to-post-your-game-for-feedback"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "outpost-traffic": {
+      "name": "Outpost",
+      "website_url": "https://outposttraffic.com/",
+      "known_domains": [
+        "outposttraffic.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T10-00Z-outpost-traffic",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T10-00Z-outpost-traffic",
+              "source_section": "hourly-distribution-2026-12-13-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Provides industry guidance and advertises a service waitlist. No active first-party player catalog or game intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://outposttraffic.com/industries/web-games"
                 }
               ]
             }
