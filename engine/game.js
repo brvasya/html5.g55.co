@@ -13,8 +13,8 @@ export async function createGame(hooks, config) {
   const [THREE, { createPlayer }, { createWeaponSystem }, { createMapWorld }, { createHud },
     { createSounds }, { createTouchControls }, { createPlayerSpawns }, { createProjectiles },
     { createCharacterPreview }, { createWorldMuzzleFlashes }, { createImpactParticles }, { createBulletHoles }] = await Promise.all([
-    importEngine("vendor/three.module.js"), importEngine("player.js"), importEngine("weapon.js?v=view3"),
-    importEngine("mapManager.js"), importEngine("hud.js?v=lang1"), importEngine("sounds.js"), importEngine("touchControls.js?v=lang1"),
+    importEngine("vendor/three.module.js"), importEngine("player.js"), importEngine("weapon.js?v=controls1"),
+    importEngine("mapManager.js"), importEngine("hud.js?v=controls1"), importEngine("sounds.js"), importEngine("touchControls.js?v=controls1"),
     importEngine("spawnPoints.js"), importEngine("projectiles.js"),
     importEngine("characterPreview.js"),
     importEngine("muzzleFlash.js"), importEngine("impactParticles.js"), importEngine("bulletHoles.js")
@@ -35,7 +35,7 @@ export async function createGame(hooks, config) {
   let useThirdPerson = !!shoulder && hooks.startThirdPerson === true;
   const sounds = createSounds(config.sounds);
   const hud = createHud();
-  const weapon = createWeaponSystem({ THREE, weaponScene: weaponRoot, worldScene: scene, weaponCamera,
+  const weapon = createWeaponSystem({ THREE, weaponScene: weaponRoot, worldScene: scene,
     isThirdPerson: () => useThirdPerson,
     handsAsset: assets.hands, weaponSlots: assets.weaponSlots, onDeployStart: () => sounds.playDeploy(),
     onReloadStart: () => sounds.playReload(), onShootSecondaryStart: () => sounds.playReload() });
@@ -63,12 +63,10 @@ export async function createGame(hooks, config) {
     setMove: (x, y) => player.setTouchMove(x, y), setFire: active => { player.setFiring(active); if (active) fire(); },
     look: (x, y) => player.addLookDelta(x, y, scoped ? .2 : .72), jump: () => player.queueJump(),
     toggleCrouch: () => { if (active()) player.toggleCrouch(); },
-    reload: () => reload(), toggleScope: () => secondary(!scoped), clearScope: () => secondary(false),
+    reload: () => reload(), toggleScope: () => setScope(!scoped), clearScope: () => setScope(false),
     pause: () => hooks.pause(), getWeapons: () => weapon.getWeaponList(),
     switchWeapon: slot => switchWeapon(slot), getStatus: () => ({ ...weapon.getHudState(),
-      crouched: player.inputState.crouched,
-      canScope: weapon.hasScope() || weapon.hasFlashlightAttachment(), scoped: scoped || weapon.isFlashlightActive(),
-      secondaryLabel: weapon.hasScope() ? "Scope" : "Light" })
+      crouched: player.inputState.crouched, canScope: weapon.hasScope(), scoped })
   });
 
   const manager = THREE.DefaultLoadingManager, previousProgress = manager.onProgress;
@@ -146,7 +144,7 @@ export async function createGame(hooks, config) {
     ready = false;
     sounds.stopAll();
     const token = ++mapLoadId;
-    player.clearMovement(); touch.reset(); secondary(false); touch.update();
+    player.clearMovement(); touch.reset(); setScope(false); touch.update();
     hud.setCrosshairVisible(false);
     const next = mapLoad.catch(() => {}).then(() => prepareMap(id, token));
     mapLoad = next;
@@ -233,15 +231,15 @@ export async function createGame(hooks, config) {
         viewPunch = 0;
         shoulder?.reset();
         localLife = me.life; player.reset({ position: new THREE.Vector3(...me.p), yaw: me.yaw });
-        weapon.resetSlots(); weapon.switchSlot(me.slot || rules.defaultWeaponSlot); secondary(false);
+        weapon.resetSlots(); weapon.switchSlot(me.slot || rules.defaultWeaponSlot); setScope(false);
       }
       if (local && me.hp < local.hp) {
         sounds.playPlayerHit();
         const flash = document.getElementById("damageFlash"); flash.style.opacity = ".6";
         setTimeout(() => { flash.style.opacity = "0"; }, 160);
         if (me.hp === 0) {
-          sounds.playPlayerDie(); player.clearMovement(); secondary(false);
-          weapon.resetLights();
+          sounds.playPlayerDie(); player.clearMovement(); setScope(false);
+          weapon.resetMuzzleFlash();
         }
       }
       local = { ...me };
@@ -259,7 +257,7 @@ export async function createGame(hooks, config) {
   }
   function active(allowPicker = false) { return ready && inMatch && !paused && local?.hp > 0 && !hooks.isEnded() && !document.hidden && (allowPicker || !touch.isPickerOpen) && !touch.isPortrait(); }
   function setPaused(value) {
-    paused = value; player.clearMovement(); touch.reset(); secondary(false);
+    paused = value; player.clearMovement(); touch.reset(); setScope(false);
     lastFrame = performance.now();
     touch.update();
     if (value) sounds.stopAll();
@@ -280,14 +278,14 @@ export async function createGame(hooks, config) {
       });
     } catch { return false; }
   }
-  function secondary(pressed) {
-    if (pressed && !active()) return;
-    if (weapon.hasScope()) scoped = pressed;
-    else if (pressed && weapon.hasFlashlightAttachment()) weapon.setFlashlight(!weapon.isFlashlightActive());
-    if (!pressed) scoped = false;
-    camera.fov = scoped ? (weapon.getCurrentAsset().behavior.zoomFov ?? 22) : 75; camera.updateProjectionMatrix(); hud.setScope(scoped);
+  function setScope(pressed) {
+    if (scoped === pressed || (pressed && (!active() || !weapon.hasScope()))) return;
+    scoped = pressed;
+    camera.fov = scoped ? (weapon.getCurrentAsset().behavior.zoomFov ?? 22) : 75;
+    camera.updateProjectionMatrix();
+    hud.setScope(scoped);
   }
-  function equipWeapon(slot) { secondary(false); return weapon.switchSlot(slot); }
+  function equipWeapon(slot) { setScope(false); return weapon.switchSlot(slot); }
   function switchWeapon(slot) { return active(true) && equipWeapon(slot); }
   function toggleSound() {
     const muted = sounds.toggleMute(); sounds.resume(true); hooks.soundChanged?.(muted); return muted;
@@ -434,8 +432,8 @@ export async function createGame(hooks, config) {
   });
   document.addEventListener("keyup", e => { player.onKeyUp(e); if (e.code === "Tab") hooks.scores(false); });
   document.addEventListener("mousemove", e => { if (active()) player.onMouseMove(e, scoped ? .25 : 1); });
-  document.addEventListener("mousedown", e => { if (!active()) return; player.onMouseDown(e); if (e.button === 0) fire(); if (e.button === 2) secondary(true); });
-  document.addEventListener("mouseup", e => { player.onMouseUp(e); if (e.button === 2) secondary(false); });
+  document.addEventListener("mousedown", e => { if (!active()) return; player.onMouseDown(e); if (e.button === 0) fire(); if (e.button === 2) setScope(true); });
+  document.addEventListener("mouseup", e => { player.onMouseUp(e); if (e.button === 2) setScope(false); });
   renderer.domElement.addEventListener("contextmenu", e => e.preventDefault());
   renderer.domElement.addEventListener("wheel", e => {
     if (!active()) return; e.preventDefault();

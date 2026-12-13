@@ -1,8 +1,6 @@
 export const LAUNCHER = {
 holdType: "grenade",
 name: "Grenade",
-attachment: "",
-attachmentRotation: [0, Math.PI/2, 0],
 muzzleFlash: "",
 shellEject: "",
 behavior: {

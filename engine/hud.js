@@ -1,5 +1,5 @@
 import { t, weaponName } from "./i18n.js";
-import { isTouchDevice } from "./touchControls.js?v=lang1";
+import { isTouchDevice } from "./touchControls.js?v=controls1";
 
 export function createHud() {
   const hud = document.getElementById("hud"), crosshair = document.getElementById("crosshair");

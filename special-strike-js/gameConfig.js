@@ -1,11 +1,11 @@
 import { SOLDIER } from "./assets/soldier.js";
 import { HANDS } from "./assets/hands.js";
-import { PISTOL } from "./assets/pistol.js";
-import { SMG } from "./assets/smg.js";
-import { RIFLE } from "./assets/rifle.js";
-import { SHOTGUN } from "./assets/shotgun.js";
-import { SNIPER } from "./assets/sniper.js";
-import { LAUNCHER } from "./assets/launcher.js";
+import { PISTOL } from "./assets/pistol.js?v=controls1";
+import { SMG } from "./assets/smg.js?v=controls1";
+import { RIFLE } from "./assets/rifle.js?v=controls1";
+import { SHOTGUN } from "./assets/shotgun.js?v=controls1";
+import { SNIPER } from "./assets/sniper.js?v=controls1";
+import { LAUNCHER } from "./assets/launcher.js?v=controls1";
 
 export const GAME_ASSETS = {
 character: SOLDIER,

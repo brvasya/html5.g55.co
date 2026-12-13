@@ -299,9 +299,6 @@ export function createTouchControls(api) {
     crouchButton.classList.toggle("selected", Boolean(status.crouched));
     crouchButton.setAttribute("aria-pressed", String(Boolean(status.crouched)));
     scopeButton.hidden = !status.canScope;
-    const secondaryLabel = t(status.secondaryLabel === "Light" ? "light" : "scope");
-    scopeButton.querySelector(".touch-button-label").textContent = secondaryLabel;
-    scopeButton.setAttribute("aria-label", secondaryLabel);
     scopeButton.classList.toggle("selected", status.scoped);
     scopeButton.setAttribute("aria-pressed", String(status.scoped));
     reloadButton.disabled = status.isReloading || status.ammo >= status.magazineSize || status.reserveAmmo <= 0;

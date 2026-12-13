@@ -7,7 +7,7 @@ export async function bootstrapGame(configUrl) {
   try {
     const url = new URL(configUrl, document.baseURI);
     const [{ startGame }, module] = await Promise.all([
-      import("./main.js?v=view3"), import(url.href)
+      import("./main.js?v=controls1"), import(url.href)
     ]);
     await startGame(module.GAME_CONFIG || module.default, preloader);
   } catch (error) { preloader.fail(); throw error; }

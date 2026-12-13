@@ -2,7 +2,7 @@ import { onLanguageChange, t } from "./i18n.js";
 import { resolveGameConfig, validWeaponSlot } from "./config.js";
 import { LocalMatch, LOCAL_PLAYER_ID } from "./session.js?v=view1";
 import { cleanName } from "./rules.js";
-import { createGame } from "./game.js?v=view3";
+import { createGame } from "./game.js?v=controls1";
 import { createPlayerCustomization } from "./customization.js?v=lang1";
 import { formatRoundTime, mountGameUI } from "./ui.js?v=view1";
 import { createKillFeed } from "./killFeed.js?v=lang1";

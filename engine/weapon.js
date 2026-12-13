@@ -3,7 +3,8 @@ import { loadWeaponAsset } from "./weaponLoader.js";
 import { createMuzzleFlashTexture } from "./muzzleFlash.js";
 import * as SkeletonUtils from "./vendor/SkeletonUtils.js";
 
-export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamera, weaponSlots, handsAsset, isThirdPerson = () => false, onDeployStart, onReloadStart, onShootSecondaryStart }) {
+export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponSlots, handsAsset,
+  isThirdPerson = () => false, onDeployStart, onReloadStart, onShootSecondaryStart }) {
   const handsModels = Array.isArray(handsAsset.model) ? handsAsset.model : [handsAsset.model];
   let handsPath = handsModels[0];
   const VALVEBIPED_SOURCE_PREFIX = "ValveBiped.Bip01";
@@ -56,42 +57,20 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
   let currentState = "idle";
   let currentStateTime = 0;
   let currentStateDuration = 0;
-  let attachmentBone = null;
   let muzzleFlashBone = null;
-  let flashlightActive = false;
   let muzzleFlashTime = 0;
   const boneMergeLocalMatrix = new THREE.Matrix4();
   const boneMergeParentInverse = new THREE.Matrix4();
-  const effectPosition = new THREE.Vector3();
-  const effectQuaternion = new THREE.Quaternion();
-  const attachmentRotationEuler = new THREE.Euler(0, 0, 0, "XYZ");
-  const attachmentRotationQuaternion = new THREE.Quaternion();
-  const effectDirection = new THREE.Vector3();
-  const cameraForward = new THREE.Vector3();
-
-  const FLASHLIGHT_INTENSITY = 42;
-  // Keep the spotlight registered in Three.js from startup at zero intensity.
-  // Toggling .visible on the first use changes the active light set and can
-  // force a world-material shader compile, causing a noticeable flashlight delay.
-  const flashlight = new THREE.SpotLight(0xffffff, 0, 34, Math.PI / 7, 0.55, 1.35);
-  flashlight.name = "WeaponFlashlight";
-  flashlight.visible = true;
-  flashlight.castShadow = false;
-  const flashlightTarget = new THREE.Object3D();
-  flashlightTarget.name = "WeaponFlashlightTarget";
 
   // Keep the point light in the active Three.js light set from startup.
   // Toggling a light from invisible -> visible on the first shot can force
   // expensive world-material shader compilation in the firing frame.
   const muzzleLight = new THREE.PointLight(0xffc36a, 0, 6, 2);
-  muzzleLight.name = "WeaponMuzzleFlashLight";
+  muzzleLight.name = "WeaponMuzzleLight";
   muzzleLight.visible = true;
   muzzleLight.castShadow = false;
 
-  if (worldScene) {
-    worldScene.add(flashlight, flashlightTarget, muzzleLight);
-    flashlight.target = flashlightTarget;
-  }
+  worldScene?.add(muzzleLight);
 
   const muzzleFlashTexture = createMuzzleFlashTexture(THREE);
   const muzzleFlashMaterial = new THREE.SpriteMaterial({
@@ -687,8 +666,7 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
       disposeModel(model);
     }
 
-    resetLights();
-    attachmentBone = null;
+    resetMuzzleFlash();
     muzzleFlashBone = null;
 
     model = null;
@@ -1120,12 +1098,7 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
 
   function setupWeaponEffects() {
     const config = currentModelConfig();
-    attachmentBone = findWeaponObjectByName(config.attachment);
     muzzleFlashBone = findWeaponObjectByName(config.muzzleFlash);
-
-    if (config.attachment && !attachmentBone) {
-      console.warn(`Missing weapon flashlight attachment bone: ${config.attachment}`);
-    }
 
     if (config.muzzleFlash && !muzzleFlashBone) {
       console.warn(`Missing weapon muzzle flash bone: ${config.muzzleFlash}`);
@@ -1138,15 +1111,12 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
       muzzleFlashSprite.visible = true;
       muzzleFlashSprite.material.opacity = 0;
     }
-
-    setFlashlight(false);
   }
 
-  function resetLights() {
+  function resetMuzzleFlash() {
     muzzleFlashTime = 0;
     muzzleFlashSprite.material.opacity = 0;
     muzzleLight.intensity = 0;
-    setFlashlight(false);
   }
 
   function triggerMuzzleFlash() {
@@ -1174,72 +1144,20 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
     muzzleLight.intensity = 10 + 22 * strength;
   }
 
-  function setFlashlight(active) {
-    flashlightActive = Boolean(active && attachmentBone);
-    flashlight.intensity = flashlightActive ? FLASHLIGHT_INTENSITY : 0;
-
-    // Apply the attachment transform immediately on activation instead of
-    // waiting for the next animation/update pass. The normal render sync will
-    // continue tracking the animated bone every frame after this.
-    if (flashlightActive) syncFlashlightTransform();
-  }
-
   function hasScope() {
     const behavior = currentModelConfig().behavior;
     // Existing snipers keep their scope; other weapons opt in independently.
     return Boolean(behavior.hasScope || behavior.isSniper);
   }
 
-  function hasFlashlightAttachment() {
-    return Boolean(currentModelConfig().attachment);
-  }
-
-  function isFlashlightActive() {
-    return flashlightActive;
-  }
-
-  function syncFlashlightTransform() {
-    if (!model || !attachmentBone) return;
-
-    model.updateWorldMatrix(true, true);
-    attachmentBone.getWorldPosition(effectPosition);
-    attachmentBone.getWorldQuaternion(effectQuaternion);
-    flashlight.position.copy(effectPosition);
-
-    const attachmentRotation = currentModelConfig().attachmentRotation ?? [0, 0, 0];
-    attachmentRotationEuler.set(
-      attachmentRotation[0] ?? 0,
-      attachmentRotation[1] ?? 0,
-      attachmentRotation[2] ?? 0,
-      "XYZ"
-    );
-    attachmentRotationQuaternion.setFromEuler(attachmentRotationEuler);
-    effectQuaternion.multiply(attachmentRotationQuaternion);
-
-    effectDirection.set(0, 0, 1).applyQuaternion(effectQuaternion).normalize();
-    cameraForward.set(0, 0, -1).applyQuaternion(weaponCamera.quaternion).normalize();
-    if (effectDirection.dot(cameraForward) < 0) effectDirection.negate();
-
-    flashlightTarget.position.copy(effectPosition).addScaledVector(effectDirection, 24);
-    flashlightTarget.updateMatrixWorld(true);
-  }
-
   function syncWorldEffects(worldMuzzle = null) {
     if (worldFlash) worldFlash.visible = false;
     if (!model) {
-      flashlight.intensity = 0;
       muzzleLight.intensity = 0;
       return;
     }
 
     model.updateWorldMatrix(true, true);
-
-    if (attachmentBone && flashlightActive) {
-      syncFlashlightTransform();
-      flashlight.intensity = FLASHLIGHT_INTENSITY;
-    } else {
-      flashlight.intensity = 0;
-    }
 
     if (worldMuzzle && worldScene) {
       if (!worldFlash) {
@@ -1287,11 +1205,8 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
     getWeaponList,
     getCurrentAsset,
     getMuzzlePosition,
-    resetLights,
-    setFlashlight,
+    resetMuzzleFlash,
     hasScope,
-    hasFlashlightAttachment,
-    isFlashlightActive,
     syncWorldEffects
   };
 }
