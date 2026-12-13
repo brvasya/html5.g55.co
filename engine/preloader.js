@@ -1,4 +1,4 @@
-import { t } from "./i18n.js";
+import { t } from "./i18n.js?v=controls1";
 // Shared branded loading screen. Game-specific artwork stays in game assets.
 export function createPreloader() {
   // Adopt the initial HTML instead of replacing it after JavaScript arrives.

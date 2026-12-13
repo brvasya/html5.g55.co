@@ -1,4 +1,4 @@
-import { botName, language, onLanguageChange, t } from "./i18n.js";
+import { botName, language, onLanguageChange, t } from "./i18n.js?v=controls1";
 const VISIBLE_LIMIT = 3, VISIBLE_MS = 5500;
 
 // Expire kill notifications on the match clock so pausing preserves them.
