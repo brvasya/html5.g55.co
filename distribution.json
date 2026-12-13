@@ -30245,6 +30245,455 @@
           "publication_reported": false
         }
       }
+    },
+    "gekikara-review": {
+      "name": "Gekikara Review",
+      "website_url": "https://gekikarareview.com/",
+      "known_domains": [
+        "gekikarareview.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T06-00Z-gekikara-review",
+          "latest_status": "submission_unconfirmed",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T06-00Z-gekikara-review",
+              "source_section": "hourly-distribution-2026-12-13-0600-utc",
+              "status_label": "Submission attempted; receipt unconfirmed",
+              "state": "submission_unconfirmed",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Japanese creator self-recommendation submitted once with the exact official G55.CO link. Form returned to the populated fields with no recorded-response confirmation. Delivery is unconfirmed; do not repeat without reliable non-delivery evidence.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gekikarareview.com/toukou/toukou.html"
+                },
+                {
+                  "label": "Official game URL used",
+                  "type": "official_game_url",
+                  "url": "https://html5.g55.co/special-strike-js/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": true,
+          "publication_reported": false
+        }
+      }
+    },
+    "lemonlime-arcade": {
+      "name": "lemonlime",
+      "website_url": "https://lemonli.me/",
+      "known_domains": [
+        "lemonli.me"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T06-00Z-lemonlime-arcade",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T06-00Z-lemonlime-arcade",
+              "source_section": "hourly-distribution-2026-12-13-0600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Publishes only its own games; no licensed or third-party embeds.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://lemonli.me/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "games-mostly": {
+      "name": "Games Mostly",
+      "website_url": "https://games-mostly.com/",
+      "known_domains": [
+        "games-mostly.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T06-00Z-games-mostly",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T06-00Z-games-mostly",
+              "source_section": "hourly-distribution-2026-12-13-0600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "General game suggestions are accepted by email; the form states that it is not connected. Catalog emphasizes puzzles and gambling demos, with no verified compatible FPS placement.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://games-mostly.com/contact-us/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamefinity": {
+      "name": "Gamefinity",
+      "website_url": "https://gamefinity.io/",
+      "known_domains": [
+        "gamefinity.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T06-00Z-gamefinity",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T06-00Z-gamefinity",
+              "source_section": "hourly-distribution-2026-12-13-0600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Uptime Holdings catalog makes its games in-house. Its suggestions route is not external publisher intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gamefinity.io/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "game-shamrock": {
+      "name": "GameShamrock",
+      "website_url": "https://gameshamrock.com/",
+      "known_domains": [
+        "gameshamrock.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T06-00Z-game-shamrock",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T06-00Z-game-shamrock",
+              "source_section": "hourly-distribution-2026-12-13-0600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Suggest-a-game contact is email-only and unchanged independent FPS placement is not verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gameshamrock.com/contact"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamezipper": {
+      "name": "GameZipper",
+      "website_url": "https://gamezipper.com/",
+      "known_domains": [
+        "gamezipper.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T06-00Z-gamezipper",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T06-00Z-gamezipper",
+              "source_section": "hourly-distribution-2026-12-13-0600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Editorial policy excludes violence from its family-oriented browser catalog.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gamezipper.com/about.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "bonkergames": {
+      "name": "BonkerGames",
+      "website_url": "https://www.bonkergames.com/",
+      "known_domains": [
+        "bonkergames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T06-00Z-bonkergames",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T06-00Z-bonkergames",
+              "source_section": "hourly-distribution-2026-12-13-0600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Builds and hosts its own games. Suggestions help plan its future titles, not list external games.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.bonkergames.com/faq"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "pixel-play-careerli": {
+      "name": "Pixel Play",
+      "website_url": "https://careerli.online/",
+      "known_domains": [
+        "careerli.online"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T06-00Z-pixel-play-careerli",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T06-00Z-pixel-play-careerli",
+              "source_section": "hourly-distribution-2026-12-13-0600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Homepage is an empty arcade scaffold and does not demonstrate an active original-link catalog.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://careerli.online/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamesmunch": {
+      "name": "GamesMunch",
+      "website_url": "https://www.gamesmunch.com/",
+      "known_domains": [
+        "gamesmunch.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T06-00Z-gamesmunch",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T06-00Z-gamesmunch",
+              "source_section": "hourly-distribution-2026-12-13-0600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Developer suggestions are invited by email; terms describe use of licensed distribution partners. No verified free direct embed route outside those partners.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.gamesmunch.com/page/contact-us/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamezstrike": {
+      "name": "GamezStrike",
+      "website_url": "https://gamezstrike.com/",
+      "known_domains": [
+        "gamezstrike.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T06-00Z-gamezstrike",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T06-00Z-gamezstrike",
+              "source_section": "hourly-distribution-2026-12-13-0600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Catalog features publisher feeds and its own games. The ordinary player suggestion route does not establish an original-link developer placement.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gamezstrike.com/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "topidle": {
+      "name": "TopIdle",
+      "website_url": "https://topidle.com/",
+      "known_domains": [
+        "topidle.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T06-00Z-topidle",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T06-00Z-topidle",
+              "source_section": "hourly-distribution-2026-12-13-0600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Brazilian idle-game ranking focuses on idle titles and servers; intake guide asks for a root domain without path, incompatible with the exact game URL.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://topidle.com/termos.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "portedgames": {
+      "name": "PortedGames",
+      "website_url": "https://portedgames.com/",
+      "known_domains": [
+        "portedgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T06-00Z-portedgames",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T06-00Z-portedgames",
+              "source_section": "hourly-distribution-2026-12-13-0600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Distinct catalog of classic fan ports accepts tips by email. No relevant standalone submission route for this original browser FPS verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://portedgames.com/about/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
