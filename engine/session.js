@@ -1,4 +1,4 @@
-import { RULES, validWeaponSlot } from "./config.js";
+import { RULES, validWeaponSlot } from "./config.js?v=vm1";
 import { cleanName, HITSCAN_RANGE, isOnTeam, MODEL_TEAMS, shotDirections } from "./rules.js";
 import { getProjectileSettings } from "./projectiles.js";
 import { launchProjectile, advanceProjectile, explosionHits } from "./projectileSimulation.js";

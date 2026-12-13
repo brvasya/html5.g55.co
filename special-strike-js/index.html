@@ -15,10 +15,10 @@
   </div>
   <button id="preloaderRetry" type="button" hidden>Reload Game</button>
 </div>
-<script type="module" data-game-config="./gameConfig.js?v=controls1">
+<script type="module" data-game-config="./gameConfig.js?v=vm1">
 try {
   const config = new URL(document.querySelector("script[data-game-config]").dataset.gameConfig, document.baseURI);
-  const engine = await import("../engine/bootstrap.js?v=lang2");
+  const engine = await import("../engine/bootstrap.js?v=vm1");
   await engine.bootstrapGame(config);
 } catch (error) {
   const preloader = document.getElementById("preloader");

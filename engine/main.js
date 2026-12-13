@@ -1,5 +1,5 @@
 import { onLanguageChange, t } from "./i18n.js?v=controls1";
-import { resolveGameConfig, validWeaponSlot } from "./config.js";
+import { resolveGameConfig, validWeaponSlot } from "./config.js?v=vm1";
 import { LocalMatch, LOCAL_PLAYER_ID } from "./session.js?v=view1";
 import { cleanName } from "./rules.js";
 import { createGame } from "./game.js?v=lang2";
