@@ -34204,6 +34204,340 @@
           "publication_reported": false
         }
       }
+    },
+    "routeplay-top": {
+      "name": "Routeplay",
+      "website_url": "https://routeplay.top/",
+      "known_domains": [
+        "routeplay.top"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T20-00Z-routeplay-top",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T20-00Z-routeplay-top",
+              "source_section": "hourly-distribution-2026-12-13-2000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The FAQ invites suggestions, but the live contact form has no declared delivery endpoint and the published email links have empty recipients. No working intake verified and no data submitted.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://routeplay.top/info/contact.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "irwaa": {
+      "name": "Irwaa",
+      "website_url": "https://irwaa.com/",
+      "known_domains": [
+        "irwaa.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T20-00Z-irwaa",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T20-00Z-irwaa",
+              "source_section": "hourly-distribution-2026-12-13-2000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Comparable shooter listings, but editorial policy sources games through established HTML5 networks; direct creator-host intake unverified. General terms restrict use of automated tools without permission. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://irwaa.com/editorial-policy"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "tsukurulog": {
+      "name": "Tsukurulog",
+      "website_url": "https://tsukurulog.com/",
+      "known_domains": [
+        "tsukurulog.com",
+        "showcase-vert-mu.vercel.app"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T20-00Z-tsukurulog",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T20-00Z-tsukurulog",
+              "source_section": "hourly-distribution-2026-12-13-2000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Free Japanese link-out catalog with some browser games, but the current submission page explicitly limits eligibility to Japan-based creators. Localization by itself does not qualify.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://tsukurulog.com/submit/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "crazygames-poki-independent": {
+      "name": "CrazyGames-Poki (independent catalog)",
+      "website_url": "https://crazygames-poki.com/",
+      "known_domains": [
+        "crazygames-poki.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T20-00Z-crazygames-poki-independent",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T20-00Z-crazygames-poki-independent",
+              "source_section": "hourly-distribution-2026-12-13-2000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Independent catalog, not affiliated with CrazyGames or Poki according to its terms. Support and partnership contact do not establish a free direct creator-link intake. No outreach.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://crazygames-poki.com/terms"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "playboard-gg": {
+      "name": "Playboard",
+      "website_url": "https://playboard.gg/",
+      "known_domains": [
+        "playboard.gg"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T20-00Z-playboard-gg",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T20-00Z-playboard-gg",
+              "source_section": "hourly-distribution-2026-12-13-2000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Localized proprietary board, card and puzzle catalog. No verified third-party shooter submission route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://playboard.gg/pt-br/faq"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "game-hub-pro": {
+      "name": "GameHub.pro",
+      "website_url": "https://game-hub.pro/",
+      "known_domains": [
+        "game-hub.pro"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T20-00Z-game-hub-pro",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T20-00Z-game-hub-pro",
+              "source_section": "hourly-distribution-2026-12-13-2000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Older indexed contact page advertised a game-suggestion form, but current homepage evidence shows a parked domain. No current functioning game intake confirmed. Distinct from similarly named GameHub sites.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://game-hub.pro/contact"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "zupieegames": {
+      "name": "ZUPIEEGAMES",
+      "website_url": "https://zupieegames.com/",
+      "known_domains": [
+        "zupieegames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T20-00Z-zupieegames",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T20-00Z-zupieegames",
+              "source_section": "hourly-distribution-2026-12-13-2000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Accepts game suggestions, but says its playable catalog is supplied through game distribution networks. No current unchanged direct studio link precedent verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://zupieegames.com/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "indie-game-inn": {
+      "name": "IndieGameInn",
+      "website_url": "https://www.indiegameinn.com/",
+      "known_domains": [
+        "indiegameinn.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T20-00Z-indie-game-inn",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T20-00Z-indie-game-inn",
+              "source_section": "hourly-distribution-2026-12-13-2000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Free editorial showcase requires a creator-made video presentation, artwork and details for publication on its YouTube channel. Not an ordinary self-hosted web-game listing.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.indiegameinn.com/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "find-next-play": {
+      "name": "Find Next Play",
+      "website_url": "https://www.findnextplay.com/",
+      "known_domains": [
+        "findnextplay.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T20-00Z-find-next-play",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T20-00Z-find-next-play",
+              "source_section": "hourly-distribution-2026-12-13-2000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Older first-party material described free listings with an account and external play link. Current site and Google sign-in could not be verified; no account or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.findnextplay.com/blog/welcome-to-find-next-play"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
