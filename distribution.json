@@ -34760,6 +34760,307 @@
           "publication_reported": false
         }
       }
+    },
+    "freestuffcrazy": {
+      "name": "FreeStuffCrazy",
+      "website_url": "https://freestuffcrazy.com/",
+      "known_domains": [
+        "freestuffcrazy.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T22-00Z-freestuffcrazy",
+          "latest_status": "attempted_unconfirmed",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T22-00Z-freestuffcrazy",
+              "source_section": "hourly-distribution-2026-12-13-2200-utc",
+              "status_label": "Attempted; no receipt verified",
+              "state": "attempted_unconfirmed",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Editorial direct-link intake for free games. The single attempt used the exact official game URL and returned a generic error without a receipt. No publication verified. Do not repeat without definitive delivery evidence.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://freestuffcrazy.com/submit"
+                },
+                {
+                  "label": "Official game link",
+                  "type": "game_url",
+                  "url": "https://html5.g55.co/special-strike-js/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": true,
+          "publication_reported": false
+        }
+      }
+    },
+    "game-dev-assembly": {
+      "name": "Game Dev Assembly Indie Directory",
+      "website_url": "https://gamedevassembly.com/",
+      "known_domains": [
+        "gamedevassembly.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T22-00Z-game-dev-assembly",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T22-00Z-game-dev-assembly",
+              "source_section": "hourly-distribution-2026-12-13-2200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Accepts published browser games, but the live form says submitting also signs up for marketing emails. Not submitted.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gamedevassembly.com/pages/submit-indie-game-directory"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "the-oasis-game-market": {
+      "name": "The Oasis",
+      "website_url": "https://www.oasisgamemarket.com/",
+      "known_domains": [
+        "oasisgamemarket.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T22-00Z-the-oasis-game-market",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T22-00Z-the-oasis-game-market",
+              "source_section": "hourly-distribution-2026-12-13-2200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Free editorial review can link to the creator, but the current submission account uses email and password, with no Google option shown. Draft terms also permit hosting submitted material.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.oasisgamemarket.com/support"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "juegos-ilimitados": {
+      "name": "Unlimited Games / Juegos Ilimitados",
+      "website_url": "https://juegosilimitados.com/",
+      "known_domains": [
+        "juegosilimitados.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T22-00Z-juegos-ilimitados",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T22-00Z-juegos-ilimitados",
+              "source_section": "hourly-distribution-2026-12-13-2200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The publisher FAQ mentions a dedicated game submission page but does not link to it. A live general support form exists; a compatible direct-link or official iframe publication route was not established.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://juegosilimitados.com/about.php"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "igru-catalog": {
+      "name": "Igru",
+      "website_url": "https://igru.website.yandexcloud.net/",
+      "known_domains": [
+        "igru.website.yandexcloud.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T22-00Z-igru-catalog",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T22-00Z-igru-catalog",
+              "source_section": "hourly-distribution-2026-12-13-2200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Editorial catalog explicitly targets children and school audiences and screens for suitability. No compatible creator intake verified or submission made.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://igru.website.yandexcloud.net/about/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "hongchaneet-redtea-arcade": {
+      "name": "Hongchaneet Arcade (Redtea)",
+      "website_url": "https://redtea.kr/lab/game/",
+      "known_domains": [
+        "redtea.kr"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T22-00Z-hongchaneet-redtea-arcade",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T22-00Z-hongchaneet-redtea-arcade",
+              "source_section": "hourly-distribution-2026-12-13-2200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The documented arcade listing route requires integrated account and score-ranking code. Public Google sign-in does not remove the game integration requirement; no registration or changes made.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://redtea.kr/lab/game/api/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "zobra-ru": {
+      "name": "Zobra",
+      "website_url": "https://zobra.ru/",
+      "known_domains": [
+        "zobra.ru"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T22-00Z-zobra-ru",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T22-00Z-zobra-ru",
+              "source_section": "hourly-distribution-2026-12-13-2200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The public help describes moderated game catalog entries. No currently verified intake supporting the exact official play link or Google account creation.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://zobra.ru/page/faq-writing.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "textadventures-uk": {
+      "name": "Text Adventures",
+      "website_url": "https://textadventures.co.uk/",
+      "known_domains": [
+        "textadventures.co.uk"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T22-00Z-textadventures-uk",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T22-00Z-textadventures-uk",
+              "source_section": "hourly-distribution-2026-12-13-2200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "External-link intake is aimed at interactive fiction, not this FPS. The operator also explicitly requires people to submit games themselves rather than through agents.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://textadventures.co.uk/help/ai-policy"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
