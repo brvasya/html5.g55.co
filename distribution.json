@@ -6534,7 +6534,8 @@
       "name": "GenGame (AI Cloud Arcade)",
       "website_url": "https://gengame.cloud/",
       "known_domains": [
-        "gengame.cloud"
+        "gengame.cloud",
+        "gengame.pages.dev"
       ],
       "aliases": [
         "AI Cloud Arcade",
@@ -6605,6 +6606,24 @@
                   "label": "Official game URL",
                   "url": "https://html5.g55.co/special-strike-js/",
                   "type": "official_game_url"
+                }
+              ]
+            },
+            {
+              "event_id": "hourly-2026-12-13T17-00Z-gengame-domain-alias",
+              "source_section": "hourly-distribution-2026-12-13-1700-utc",
+              "status_label": "Publisher domain alias documented",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The pages.dev deployment and the canonical GenGame site show the same branded catalog and Special Strike JS detail page. Recorded as an operator domain alias, not a separate publication.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gengame.pages.dev/games/special-strike-js/"
                 }
               ]
             }
@@ -33214,6 +33233,381 @@
                   "label": "Official publisher reference",
                   "type": "publisher_reference",
                   "url": "https://playmygame.com/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "vibecade-chaosgoo": {
+      "name": "Vibecade",
+      "website_url": "https://play.chaosgoo.com/",
+      "known_domains": [
+        "play.chaosgoo.com",
+        "chaosgoo.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T17-00Z-vibecade-chaosgoo",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T17-00Z-vibecade-chaosgoo",
+              "source_section": "hourly-distribution-2026-12-13-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Independent bilingual link-out directory. Requests suggestions by email with creator and repository or discovery-post evidence; no native intake form. No outreach.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://play.chaosgoo.com/en/contact"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "onlineparty-games": {
+      "name": "OnlineParty.Games",
+      "website_url": "https://onlineparty.games/",
+      "known_domains": [
+        "onlineparty.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T17-00Z-onlineparty-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T17-00Z-onlineparty-games",
+              "source_section": "hourly-distribution-2026-12-13-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Native suggestion form, but listings require a visible backlink. Party and group-play focus also does not match the solo game. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://onlineparty.games/submit-game"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "8204-me": {
+      "name": "8204",
+      "website_url": "https://8204.me/",
+      "known_domains": [
+        "8204.me"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T17-00Z-8204-me",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T17-00Z-8204-me",
+              "source_section": "hourly-distribution-2026-12-13-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Publisher directs game suggestions to email. General submission terms include perpetual modification and distribution rights; no narrow listing-only terms were verified. No outreach.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://8204.me/terms/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gogygo": {
+      "name": "Gogygo",
+      "website_url": "https://www.gogygo.com/",
+      "known_domains": [
+        "gogygo.com",
+        "www.gogygo.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T17-00Z-gogygo",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T17-00Z-gogygo",
+              "source_section": "hourly-distribution-2026-12-13-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Takes suggestions, but its stated catalog is curated for family-friendly content. No suitability attestation or submission for this title.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.gogygo.com/faq"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "tabby-arcade": {
+      "name": "Tabby Arcade",
+      "website_url": "https://www.tabbyarcade.com/",
+      "known_domains": [
+        "tabbyarcade.com",
+        "www.tabbyarcade.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T17-00Z-tabby-arcade",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T17-00Z-tabby-arcade",
+              "source_section": "hourly-distribution-2026-12-13-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Offers licensing and embeds for its own catalog, primarily for schools and sites; no third-party intake for an unchanged self-hosted game was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.tabbyarcade.com/license"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "cutegames-net": {
+      "name": "cutegames",
+      "website_url": "https://cutegames.net/",
+      "known_domains": [
+        "cutegames.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T17-00Z-cutegames-net",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T17-00Z-cutegames-net",
+              "source_section": "hourly-distribution-2026-12-13-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Localized curated directory explicitly excludes shooters and violent themes. Reviewed intake is by email and existing games use licensed GameMonetize embeds. No outreach.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://cutegames.net/zh/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "nexusplay-in": {
+      "name": "NexusPlay",
+      "website_url": "https://nexusplay.in/",
+      "known_domains": [
+        "nexusplay.in"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T17-00Z-nexusplay-in",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T17-00Z-nexusplay-in",
+              "source_section": "hourly-distribution-2026-12-13-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Suggestions are for the operator's development roadmap, and the catalog explicitly excludes violence. No applicable listing route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://nexusplay.in/faq"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "lumio-games": {
+      "name": "Lumio Games",
+      "website_url": "https://lumio.games/",
+      "known_domains": [
+        "lumio.games",
+        "lumiogames.cn",
+        "blog.lumiogames.cn"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T17-00Z-lumio-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T17-00Z-lumio-games",
+              "source_section": "hourly-distribution-2026-12-13-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Chinese creator platform has relevant genre categories, but documented publication requires a packaged build hosted on its platform. No unchanged self-hosted URL route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://blog.lumiogames.cn/posts/claude-code-codex-h5-game-to-lumio.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamehub-kr": {
+      "name": "GameHub Korea",
+      "website_url": "https://gamehub.kr/",
+      "known_domains": [
+        "gamehub.kr"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T17-00Z-gamehub-kr",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T17-00Z-gamehub-kr",
+              "source_section": "hourly-distribution-2026-12-13-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Korean, English and Japanese mini-game catalog. Official publisher page offers bug reporting but no verified independent developer intake, and current genres are puzzles, board games, quiz and sports.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gamehub.kr/en/about/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "playfulo": {
+      "name": "Playfulo",
+      "website_url": "https://playfulo.com/",
+      "known_domains": [
+        "playfulo.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T17-00Z-playfulo",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T17-00Z-playfulo",
+              "source_section": "hourly-distribution-2026-12-13-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Korean casual platform describes its own browser-game production. Contact page offers general feedback and paid promotion but no verified free third-party game-listing route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://playfulo.com/en/contact"
                 }
               ]
             }
