@@ -33944,6 +33944,266 @@
           "publication_reported": false
         }
       }
+    },
+    "indie-games-kakurega": {
+      "name": "Indie Games Kakurega",
+      "website_url": "https://indie-games-kakurega.pages.dev/",
+      "known_domains": [
+        "indie-games-kakurega.pages.dev"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T19-00Z-indie-games-kakurega",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T19-00Z-indie-games-kakurega",
+              "source_section": "hourly-distribution-2026-12-13-1900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Free Japanese and English editorial link-out with a shooter section. Current form requires both permission to use screenshots and a declaration that the creator holds rights or permission for all materials used in the game. Not submitted because that blanket declaration has not been cleared.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://indie-games-kakurega.pages.dev/submit"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "arcade-bros-uk": {
+      "name": "Arcade Bros",
+      "website_url": "https://arcadebros.uk/",
+      "known_domains": [
+        "arcadebros.uk"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T19-00Z-arcade-bros-uk",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T19-00Z-arcade-bros-uk",
+              "source_section": "hourly-distribution-2026-12-13-1900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Clash title precedent and a curated external-build catalog. Game suggestions are email-only; ordinary unchanged official-link placement terms are not verified. No outreach.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://arcadebros.uk/contact/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "topof-games": {
+      "name": "TopOf.Games",
+      "website_url": "https://topof.games/",
+      "known_domains": [
+        "topof.games",
+        "topofgames.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T19-00Z-topof-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T19-00Z-topof-games",
+              "source_section": "hourly-distribution-2026-12-13-1900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Browser shooter precedent and iframe curation. Published suggestion channels are social messages; no verified native developer intake for the official link. No outreach.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://topof.games/page/contact"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "classroom6x-net": {
+      "name": "Classroom 6x (Sarkar Games)",
+      "website_url": "https://classroom6x.net/",
+      "known_domains": [
+        "classroom6x.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T19-00Z-classroom6x-net",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T19-00Z-classroom6x-net",
+              "source_section": "hourly-distribution-2026-12-13-1900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The operator accepts suggestions by email and describes a school-oriented audience. No verified suitable intake under the current content and official-link requirements. No outreach.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://classroom6x.net/contact-us/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "browser-games-hq": {
+      "name": "BrowserGamesHQ",
+      "website_url": "https://browsergameshq.com/",
+      "known_domains": [
+        "browsergameshq.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T19-00Z-browser-games-hq",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T19-00Z-browser-games-hq",
+              "source_section": "hourly-distribution-2026-12-13-1900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Comparable shooter listing; public support is not a verified developer intake route, and terms prohibit automated messages. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://browsergameshq.com/terms-of-service"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "bom-games": {
+      "name": "Bom Games",
+      "website_url": "https://bom-games.com/",
+      "known_domains": [
+        "bom-games.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T19-00Z-bom-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T19-00Z-bom-games",
+              "source_section": "hourly-distribution-2026-12-13-1900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Arabic game portal with shooter precedent. Its terms state games are hosted through third-party distribution partners; no verified direct creator-link route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://bom-games.com/c/terms-of-service-"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "play-smash-fest": {
+      "name": "Play Smash Fest",
+      "website_url": "https://playsmashfest.com/ja/",
+      "known_domains": [
+        "playsmashfest.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T19-00Z-play-smash-fest",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T19-00Z-play-smash-fest",
+              "source_section": "hourly-distribution-2026-12-13-1900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Multilingual single-game site and guide; contact form is for its own game and related editorial or support requests, not a verified independent publisher catalog.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://playsmashfest.com/ja/contact/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
