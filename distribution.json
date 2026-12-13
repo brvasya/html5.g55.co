@@ -28782,6 +28782,379 @@
           "publication_reported": false
         }
       }
+    },
+    "playfry": {
+      "name": "Playfry",
+      "website_url": "https://playfry.com/",
+      "known_domains": [
+        "playfry.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T02-00Z-playfry",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T02-00Z-playfry",
+              "source_section": "hourly-distribution-2026-12-13-0200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Developer guide accepts an iframe link, but its submission terms require a perpetual license to host, display and use the submission. Not authorized for the official-link-only campaign.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://playfry.com/terms"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "bregogames": {
+      "name": "BregoGames",
+      "website_url": "https://www.bregogames.com/en/",
+      "known_domains": [
+        "bregogames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T02-00Z-bregogames",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T02-00Z-bregogames",
+              "source_section": "hourly-distribution-2026-12-13-0200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Publisher accepts suggestions and refers to external developer titles, but the terms make the display license transferable and no narrower unchanged-embed intake was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.bregogames.com/en/terms/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "poki2-network": {
+      "name": "Poki2 Network",
+      "website_url": "https://poki2.online/",
+      "known_domains": [
+        "poki2.online",
+        "play.poki2.online",
+        "azgames.poki2.online",
+        "gamepix.poki2.online"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T02-00Z-poki2-network",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T02-00Z-poki2-network",
+              "source_section": "hourly-distribution-2026-12-13-0200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The shared network accepts official-link suggestions but terms prohibit automated access without prior written permission. No direct browser action or submission. Separate from Poki and Poki.game.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://poki2.online/terms"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "oynava": {
+      "name": "OYNAVA",
+      "website_url": "https://www.oynava.com/",
+      "known_domains": [
+        "oynava.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T02-00Z-oynava",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T02-00Z-oynava",
+              "source_section": "hourly-distribution-2026-12-13-0200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Turkish portal describes distributor feeds and has its own originals. No direct intake verified for an ad-free external build under the official host.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.oynava.com/blog/ucretsiz-oyunlar-nasil-ucretsiz-gelir-modeli"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "bgames-skill-catalog": {
+      "name": "bgames (Skill and Reflex Games)",
+      "website_url": "https://bgames.website.yandexcloud.net/",
+      "known_domains": [
+        "bgames.website.yandexcloud.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T02-00Z-bgames-skill-catalog",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T02-00Z-bgames-skill-catalog",
+              "source_section": "hourly-distribution-2026-12-13-0200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Multilingual skill-game portal embeds third-party games but accepts suggestions in focused genres by email. No form or original-host conditions for this FPS verified; no email sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://bgames.website.yandexcloud.net/ru/contact/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "7xstudio": {
+      "name": "7xstudio",
+      "website_url": "https://www.7xstudio.net/",
+      "known_domains": [
+        "7xstudio.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T02-00Z-7xstudio",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T02-00Z-7xstudio",
+              "source_section": "hourly-distribution-2026-12-13-0200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Portal showcases the studio’s own browser games and tools. No verified external developer intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.7xstudio.net/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "suntongames": {
+      "name": "Suntongames",
+      "website_url": "https://suntongames.com/",
+      "known_domains": [
+        "suntongames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T02-00Z-suntongames",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T02-00Z-suntongames",
+              "source_section": "hourly-distribution-2026-12-13-0200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Indonesian publisher review is centered on casual puzzle and lightweight arcade games. No verified shooter fit or unchanged link-out intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://suntongames.com/contact.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "wildlife-studios": {
+      "name": "Wildlife Studios",
+      "website_url": "https://wildlifestudios.com/",
+      "known_domains": [
+        "wildlifestudios.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T02-00Z-wildlife-studios",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T02-00Z-wildlife-studios",
+              "source_section": "hourly-distribution-2026-12-13-0200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Publishing application asks for mobile builds or store links. No verified browser-only embed or link-out route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://wildlifestudios.com/pt-br/publishing/envie-o-seu-jogo/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "saikey-studios": {
+      "name": "Saikey Studios",
+      "website_url": "https://saikeystudios.com/",
+      "known_domains": [
+        "saikeystudios.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T02-00Z-saikey-studios",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T02-00Z-saikey-studios",
+              "source_section": "hourly-distribution-2026-12-13-0200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Publishing partnerships focus on Steam releases or uploading a build to its store for sale, not an unchanged direct browser link.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://saikeystudios.com/publishing/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "crmprp": {
+      "name": "CRMPRP.com",
+      "website_url": "https://crmprp.com/",
+      "known_domains": [
+        "crmprp.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T02-00Z-crmprp",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T02-00Z-crmprp",
+              "source_section": "hourly-distribution-2026-12-13-0200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Official contact accepts links for editorial suggestions, but its catalog is focused on roleplay servers, launchers and guides. No suitable browser FPS listing route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://crmprp.com/contacts/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
