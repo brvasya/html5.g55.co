@@ -31071,6 +31071,388 @@
           "publication_reported": false
         }
       }
+    },
+    "ai-inspiration-world": {
+      "name": "AI Inspiration World",
+      "website_url": "https://inspirationworld.ai/zh-cn",
+      "known_domains": [
+        "inspirationworld.ai"
+      ],
+      "aliases": [
+        "AI灵感世界",
+        "AIW"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T08-00Z-ai-inspiration-world",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T08-00Z-ai-inspiration-world",
+              "source_section": "hourly-distribution-2026-12-13-0800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The curated AI Games directory has exact creator-link precedents. The live image-use notice allows screenshots from the official game even without an upload and use on official social accounts. Held without accepting the image terms or submitting.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://inspirationworld.ai/zh-cn/contact?reason=recommend"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "play-arcade-gg": {
+      "name": "Play Arcade",
+      "website_url": "https://playarcade.gg/",
+      "known_domains": [
+        "playarcade.gg"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T08-00Z-play-arcade-gg",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T08-00Z-play-arcade-gg",
+              "source_section": "hourly-distribution-2026-12-13-0800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "A sampled game uses an unsandboxed external iframe with fullscreen. The Game suggestion form opens a local email draft instead of submitting to the site. No message sent or listing requested through email.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://playarcade.gg/contact/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "jawal-games": {
+      "name": "Jawal Games",
+      "website_url": "https://jawalgames.com/",
+      "known_domains": [
+        "jawalgames.com",
+        "jawalgames.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T08-00Z-jawal-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T08-00Z-jawal-games",
+              "source_section": "hourly-distribution-2026-12-13-0800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The developer page invites demos by email. The published iframe examples are hosted by Jawal; a free placement using the unchanged creator-hosted game was not verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://jawalgames.com/developers/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "elky-games": {
+      "name": "Elky Games",
+      "website_url": "https://elkygames.com/",
+      "known_domains": [
+        "elkygames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T08-00Z-elky-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T08-00Z-elky-games",
+              "source_section": "hourly-distribution-2026-12-13-0800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The portal describes sourcing through publisher networks such as Playgama. No direct self-hosted developer intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://elkygames.com/faq"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gcores-booom": {
+      "name": "GCORES / BOOOM",
+      "website_url": "https://www.gcores.com/",
+      "known_domains": [
+        "gcores.com"
+      ],
+      "aliases": [
+        "机核",
+        "暴造",
+        "BOOOM"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T08-00Z-gcores-booom",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T08-00Z-gcores-booom",
+              "source_section": "hourly-distribution-2026-12-13-0800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The documented playable-web route uses a ZIP with index.html or a self-contained HTML file uploaded to the portal, not the official website embed.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.gcores.com/articles/166349"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "ytplaybridge": {
+      "name": "YTPlayBridge",
+      "website_url": "https://ytplaybridge.com/",
+      "known_domains": [
+        "ytplaybridge.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T08-00Z-ytplaybridge",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T08-00Z-ytplaybridge",
+              "source_section": "hourly-distribution-2026-12-13-0800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Initial link review leads to build adaptation to YouTube Playables and a service plan, not an unchanged link-out or iframe listing.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://ytplaybridge.com/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "fudaken-press-start": {
+      "name": "fudaken / PRESS START",
+      "website_url": "https://fudaken.giziru.com/",
+      "known_domains": [
+        "fudaken.giziru.com"
+      ],
+      "aliases": [
+        "fudaken"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T08-00Z-fudaken-press-start",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T08-00Z-fudaken-press-start",
+              "source_section": "hourly-distribution-2026-12-13-0800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Japanese indie news digest based on linked coverage and social posts. No verified developer listing or browser-game intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://fudaken.giziru.com/indiegames.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "thehypackel": {
+      "name": "TheHypackel",
+      "website_url": "https://thehypackel.com/",
+      "known_domains": [
+        "thehypackel.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T08-00Z-thehypackel",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T08-00Z-thehypackel",
+              "source_section": "hourly-distribution-2026-12-13-0800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The current catalog is for Android titles and directs players to Google Play. No browser-game intake found.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://thehypackel.com/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "appmikke": {
+      "name": "AppMikke",
+      "website_url": "https://appmikke.com/",
+      "known_domains": [
+        "appmikke.com"
+      ],
+      "aliases": [
+        "アプリみっけ！"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T08-00Z-appmikke",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T08-00Z-appmikke",
+              "source_section": "hourly-distribution-2026-12-13-0800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Accepts a Japanese-language website with in-product imagery, but the documented workflow calls for item-specific confirmation and cross-channel social promotion. Not submitted under the ordinary directory mandate.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://appmikke.com/ai-submit"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "iaxaix": {
+      "name": "IAXAIX",
+      "website_url": "https://iaxaix.com/",
+      "known_domains": [
+        "iaxaix.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T08-00Z-iaxaix",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T08-00Z-iaxaix",
+              "source_section": "hourly-distribution-2026-12-13-0800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "The site advertises creator publishing as a future feature. No compatible live developer intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://iaxaix.com/create"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
