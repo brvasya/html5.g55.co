@@ -203,7 +203,10 @@ export async function createMatchActors({ scene, world, asset, weaponSlots, move
     },
     showShot(shot) {
       const a = actors.get(shot.actor);
-      if (a && (shot.life == null || shot.life === a.life) && shot.slot === a.slot) {
+      if (a && (shot.life == null || shot.life === a.life)) {
+        // The local player can switch and fire before the next render frame.
+        if (a.id === localId) setWeapon(a, shot.slot);
+        if (shot.slot !== a.slot) return;
         a.animator.trigger?.("fire");
         if (a.id !== localId) muzzleEffects?.trigger(a.root);
       }

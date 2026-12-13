@@ -3,7 +3,7 @@ import { loadWeaponAsset } from "./weaponLoader.js";
 import { createMuzzleFlashTexture } from "./muzzleFlash.js";
 import * as SkeletonUtils from "./vendor/SkeletonUtils.js";
 
-export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamera, weaponSlots, handsAsset, onDeployStart, onReloadStart, onShootSecondaryStart }) {
+export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamera, weaponSlots, handsAsset, isThirdPerson = () => false, onDeployStart, onReloadStart, onShootSecondaryStart }) {
   const handsModels = Array.isArray(handsAsset.model) ? handsAsset.model : [handsAsset.model];
   let handsPath = handsModels[0];
   const VALVEBIPED_SOURCE_PREFIX = "ValveBiped.Bip01";
@@ -21,7 +21,6 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
 
   let currentSlotIndex = 0;
   let weaponTime = 0; // Milliseconds of active weapon simulation, never wall time.
-  let lastShotTime = Number.NEGATIVE_INFINITY;
   let isReloading = false;
   let reloadStartedAt = 0;
   let reloadDuration = 0;
@@ -131,6 +130,7 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
       reserveAmmo,
       defaultReserveAmmo: reserveAmmo,
       fireCooldownMs: behavior.fireCooldownMs,
+      lastShotTime: Number.NEGATIVE_INFINITY,
     };
   }
 
@@ -272,8 +272,6 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
     if (isReloading) cancelReload();
 
     currentSlotIndex = index;
-    lastShotTime = Number.NEGATIVE_INFINITY;
-
     attachCurrentModel();
 
     return true;
@@ -286,10 +284,10 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
     slots.forEach(slot => {
       slot.ammo = slot.magazineSize;
       slot.reserveAmmo = slot.defaultReserveAmmo;
+      slot.lastShotTime = Number.NEGATIVE_INFINITY;
     });
 
     currentSlotIndex = 0;
-    lastShotTime = Number.NEGATIVE_INFINITY;
     cancelReload();
     attachCurrentModel();
   }
@@ -300,13 +298,13 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
 
     if (currentState === "deploy") return { ok: false, reason: "deploying" };
     if (isReloading) return { ok: false, reason: "reloading" };
-    if (now < shootSequenceEndTime || now - lastShotTime < slot.fireCooldownMs) {
+    if (now < shootSequenceEndTime || now - slot.lastShotTime < slot.fireCooldownMs) {
       return { ok: false, reason: "cooldown" };
     }
 
     if (slot.ammo <= 0) return { ok: false, reason: "empty" };
 
-    lastShotTime = now;
+    slot.lastShotTime = now;
     // Start the fire animation immediately, then trigger all shot effects in
     // the same accepted-shot call. This prevents effect timing from waiting
     // on a later animation/update frame.
@@ -555,9 +553,8 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
     setupValveBipedBoneMerge();
     setupWeaponEffects();
 
-    // Evaluate the deploy pose and merge the hands before either is exposed.
-    // Weapons without a configured deploy action start in idle.
-    play(actions.has("deploy") ? "deploy" : "idle");
+    // The hidden first-person draw must never delay third-person input.
+    play(!isThirdPerson() && actions.has("deploy") ? "deploy" : "idle");
     if (!activeAction) syncValveBipedBoneMerge();
     model.visible = true;
     if (handsModel) handsModel.visible = boneMergePairs.length > 0;
@@ -1285,6 +1282,7 @@ export function createWeaponSystem({ THREE, weaponScene, worldScene, weaponCamer
     reload,
     switchSlot,
     resetSlots,
+    skipDeploy() { if (currentState === "deploy") play("idle"); },
     getHudState,
     getWeaponList,
     getCurrentAsset,

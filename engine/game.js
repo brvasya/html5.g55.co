@@ -1,6 +1,6 @@
 import { botName, onLanguageChange } from "./i18n.js";
 import { importEngine } from "./importEngine.js";
-import { createMatchActors } from "./actors.js?v=view1";
+import { createMatchActors } from "./actors.js?v=view3";
 import { createThirdPersonCamera } from "./thirdPerson.js";
 import { createPlayerHitboxes } from "./hitboxes.js";
 import { HITSCAN_RANGE } from "./rules.js";
@@ -13,7 +13,7 @@ export async function createGame(hooks, config) {
   const [THREE, { createPlayer }, { createWeaponSystem }, { createMapWorld }, { createHud },
     { createSounds }, { createTouchControls }, { createPlayerSpawns }, { createProjectiles },
     { createCharacterPreview }, { createWorldMuzzleFlashes }, { createImpactParticles }, { createBulletHoles }] = await Promise.all([
-    importEngine("vendor/three.module.js"), importEngine("player.js"), importEngine("weapon.js?v=view1"),
+    importEngine("vendor/three.module.js"), importEngine("player.js"), importEngine("weapon.js?v=view3"),
     importEngine("mapManager.js"), importEngine("hud.js?v=lang1"), importEngine("sounds.js"), importEngine("touchControls.js?v=lang1"),
     importEngine("spawnPoints.js"), importEngine("projectiles.js"),
     importEngine("characterPreview.js"),
@@ -36,6 +36,7 @@ export async function createGame(hooks, config) {
   const sounds = createSounds(config.sounds);
   const hud = createHud();
   const weapon = createWeaponSystem({ THREE, weaponScene: weaponRoot, worldScene: scene, weaponCamera,
+    isThirdPerson: () => useThirdPerson,
     handsAsset: assets.hands, weaponSlots: assets.weaponSlots, onDeployStart: () => sounds.playDeploy(),
     onReloadStart: () => sounds.playReload(), onShootSecondaryStart: () => sounds.playReload() });
   weapon.rig.addEventListener("childadded", ({ child }) => applyViewLighting(child));
@@ -426,6 +427,7 @@ export async function createGame(hooks, config) {
     if (e.code === "KeyM" && !e.repeat) toggleSound();
     if (e.code === "KeyV" && shoulder && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) {
       useThirdPerson = !useThirdPerson;
+      if (useThirdPerson) weapon.skipDeploy();
       hooks.viewChanged?.(useThirdPerson);
     }
     if (e.code === "KeyF" && !e.repeat) hooks.fullscreen?.();
