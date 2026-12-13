@@ -31453,6 +31453,456 @@
           "publication_reported": false
         }
       }
+    },
+    "endless-browser-arcade": {
+      "name": "Endless",
+      "website_url": "https://games.endless.sbs/",
+      "known_domains": [
+        "games.endless.sbs"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T09-00Z-endless-browser-arcade",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T09-00Z-endless-browser-arcade",
+              "source_section": "hourly-distribution-2026-12-13-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Indexed public pages advertise a browser-game intake and show shooter listings. The live site returned a browser protocol error; the form and play source could not be verified. Nothing submitted.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://games.endless.sbs/new-games/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "selqo": {
+      "name": "Selqo",
+      "website_url": "https://selqorvani.net/",
+      "known_domains": [
+        "selqorvani.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T09-00Z-selqo",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T09-00Z-selqo",
+              "source_section": "hourly-distribution-2026-12-13-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Portuguese directory documents original-site links and accepts suggestions. The site returned a browser protocol error, so the current form could not be verified. Nothing submitted.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://selqorvani.net/faq.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "savepoint": {
+      "name": "SavePoint",
+      "website_url": "https://savepoint.com.br/",
+      "known_domains": [
+        "savepoint.com.br",
+        "savepointmag.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T09-00Z-savepoint",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T09-00Z-savepoint",
+              "source_section": "hourly-distribution-2026-12-13-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Brazilian editorial outlet with browser-game coverage. Its public tips form directs studios to the press route, which takes pitches by email. No outreach sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://savepoint.com.br/contato/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "jogos-de-habilidade": {
+      "name": "Jogos de Habilidade",
+      "website_url": "https://jogosdehabilidade.com.br/",
+      "known_domains": [
+        "jogosdehabilidade.com.br"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T09-00Z-jogos-de-habilidade",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T09-00Z-jogos-de-habilidade",
+              "source_section": "hourly-distribution-2026-12-13-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Portuguese editorial portal publishes type-of-game guides and states it does not recommend specific websites or apps. No compatible original-link placement established.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://jogosdehabilidade.com.br/sobre"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "clairo": {
+      "name": "Clairo",
+      "website_url": "https://clairo.gg/",
+      "known_domains": [
+        "clairo.gg"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T09-00Z-clairo",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T09-00Z-clairo",
+              "source_section": "hourly-distribution-2026-12-13-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Tracks free claims on supported PC and mobile storefronts. Not a browser-game listing directory.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://clairo.gg/pt/sobre"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "launchfree": {
+      "name": "LaunchFree / The Runway",
+      "website_url": "https://launchfree.io/",
+      "known_domains": [
+        "launchfree.io"
+      ],
+      "aliases": [
+        "The Runway"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T09-00Z-launchfree",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T09-00Z-launchfree",
+              "source_section": "hourly-distribution-2026-12-13-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Offers free launch listings but asks for rights to reproduce and promote submitted content in newsletters and social media. Held without accepting the terms.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://launchfree.io/terms.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "mudverse": {
+      "name": "MUDVerse",
+      "website_url": "https://www.mudverse.com/",
+      "known_domains": [
+        "mudverse.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T09-00Z-mudverse",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T09-00Z-mudverse",
+              "source_section": "hourly-distribution-2026-12-13-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Web-only links are intended for text-based multiplayer games such as MUDs and MUSHs, not this browser shooter.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.mudverse.com/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "pixelarcade-cc": {
+      "name": "PixelArcade",
+      "website_url": "https://pixelarcade.cc/",
+      "known_domains": [
+        "pixelarcade.cc"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T09-00Z-pixelarcade-cc",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T09-00Z-pixelarcade-cc",
+              "source_section": "hourly-distribution-2026-12-13-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Contact page says its form is forthcoming and describes requests for new games the site may build. No live third-party submission route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://pixelarcade.cc/contact"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "clean-arcade": {
+      "name": "Clean Arcade",
+      "website_url": "https://cleanarcade.com/",
+      "known_domains": [
+        "cleanarcade.com",
+        "ldsolutions.ai"
+      ],
+      "aliases": [
+        "CA PLAY"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T09-00Z-clean-arcade",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T09-00Z-clean-arcade",
+              "source_section": "hourly-distribution-2026-12-13-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Family-first game portal curated for children. Not a fit for the current game's simulated combat and blood effects.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://cleanarcade.com/faq?lang=en"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "playmastersx": {
+      "name": "playmastersx",
+      "website_url": "https://playmastersx.com/",
+      "known_domains": [
+        "playmastersx.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T09-00Z-playmastersx",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T09-00Z-playmastersx",
+              "source_section": "hourly-distribution-2026-12-13-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "General suggestion route exists, but sampled arcade titles are sourced from a distribution-network catalog and an independent original-link precedent was not verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://playmastersx.com/info/faq.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "axogamer": {
+      "name": "AxoGamer",
+      "website_url": "https://www.axogamer.com/",
+      "known_domains": [
+        "axogamer.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T09-00Z-axogamer",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T09-00Z-axogamer",
+              "source_section": "hourly-distribution-2026-12-13-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Developer portal requires an uploaded ZIP with index.html and hosts the game on its own CDN. No supported unchanged creator-hosted listing verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.axogamer.com/developer"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "playnimbo": {
+      "name": "PlayNimbo",
+      "website_url": "https://playnimbo.com/",
+      "known_domains": [
+        "playnimbo.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T09-00Z-playnimbo",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T09-00Z-playnimbo",
+              "source_section": "hourly-distribution-2026-12-13-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Independent publisher makes its own puzzles and casual browser games. No compatible third-party intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://playnimbo.com/about.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
