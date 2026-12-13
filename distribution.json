@@ -29155,6 +29155,376 @@
           "publication_reported": false
         }
       }
+    },
+    "games-for-gamers-g4g": {
+      "name": "Games for Gamers (G4G.it)",
+      "website_url": "https://www.g4g.it/",
+      "known_domains": [
+        "g4g.it"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T03-00Z-games-for-gamers-g4g",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T03-00Z-games-for-gamers-g4g",
+              "source_section": "hourly-distribution-2026-12-13-0300-utc",
+              "status_label": "Publisher eligibility on hold",
+              "state": "held",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Active freeware review intake permits an official link and explicitly lets the author decline rehosting. The comment form has a human-verification arithmetic field. No submission made.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.g4g.it/submit-a-game/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "456lane": {
+      "name": "456Lane Games",
+      "website_url": "https://www.456lane.com/",
+      "known_domains": [
+        "456lane.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T03-00Z-456lane",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T03-00Z-456lane",
+              "source_section": "hourly-distribution-2026-12-13-0300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Feedback invites suggestions for games the team might build. No third-party unchanged-link intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.456lane.com/contact.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamepool-kr": {
+      "name": "GamePool",
+      "website_url": "https://gamepool.kr/",
+      "known_domains": [
+        "gamepool.kr"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T03-00Z-gamepool-kr",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T03-00Z-gamepool-kr",
+              "source_section": "hourly-distribution-2026-12-13-0300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Korean portal describes its games as in-house and invites ideas for future builds. Terms prohibit automated access; no browser action or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.gamepool.kr/terms"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "woow-games": {
+      "name": "Woow Games",
+      "website_url": "https://woow.games/",
+      "known_domains": [
+        "woow.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T03-00Z-woow-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T03-00Z-woow-games",
+              "source_section": "hourly-distribution-2026-12-13-0300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Family-friendly portal sources licensed games from GamePix. No verified direct publisher route outside that network.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://woow.games/contact/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "bosslevel-fun": {
+      "name": "BossLevel",
+      "website_url": "https://bosslevel.fun/",
+      "known_domains": [
+        "bosslevel.fun"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T03-00Z-bosslevel-fun",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T03-00Z-bosslevel-fun",
+              "source_section": "hourly-distribution-2026-12-13-0300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Free casual browser portal invites game ideas. No developer submission or original-host link route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://bosslevel.fun/terms/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "mini-game-web": {
+      "name": "Mini Game Platform",
+      "website_url": "https://minigameweb.com/ko/",
+      "known_domains": [
+        "minigameweb.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T03-00Z-mini-game-web",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T03-00Z-mini-game-web",
+              "source_section": "hourly-distribution-2026-12-13-0300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Korean curator asks for ideas to build and emphasizes measurable fairness in puzzles and minigames. No external game intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://minigameweb.com/ko/contact/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "winzgames": {
+      "name": "WinzGames",
+      "website_url": "https://winzgames.com/",
+      "known_domains": [
+        "winzgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T03-00Z-winzgames",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T03-00Z-winzgames",
+              "source_section": "hourly-distribution-2026-12-13-0300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Developer contact accepts playable links for review, but the general-audience editorial criteria exclude realistic violence. This release contains simulated combat and blood effects; no submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://winzgames.com/about-us/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "urz-game": {
+      "name": "URZ Game",
+      "website_url": "https://www.urzgame.com/",
+      "known_domains": [
+        "urzgame.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T03-00Z-urz-game",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T03-00Z-urz-game",
+              "source_section": "hourly-distribution-2026-12-13-0300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Original and curated casual browser catalog has general feedback but no verified developer intake permitting unchanged third-party play.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.urzgame.com/editorial-policy/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "vogimo": {
+      "name": "Vogimo",
+      "website_url": "https://vogimo.com/",
+      "known_domains": [
+        "vogimo.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T03-00Z-vogimo",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T03-00Z-vogimo",
+              "source_section": "hourly-distribution-2026-12-13-0300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "Catalog describes own-server hosting and Playgama feeds. Offers publisher review by email but no verified unchanged official-host route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://vogimo.com/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "free-grand-prix": {
+      "name": "Free Grand Prix",
+      "website_url": "https://freegrandprix.com/",
+      "known_domains": [
+        "freegrandprix.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-13T03-00Z-free-grand-prix",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-13T03-00Z-free-grand-prix",
+              "source_section": "hourly-distribution-2026-12-13-0300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "General suggestions route does not verify an original-host developer listing and the site discloses marketing email or SMS consent on submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://freegrandprix.com/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
