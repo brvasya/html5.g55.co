@@ -10,7 +10,7 @@ export function createThirdPersonCamera({ THREE, eye, colliders, playerHeight })
   const direction = new THREE.Vector3(), origin = new THREE.Vector3();
   const ray = new THREE.Raycaster(), hits = [];
   const probes = [[0, 0], [-1, -1], [-1, 1], [1, -1], [1, 1]];
-  let distance = length, closeUp = false;
+  let distance = length;
 
   function update({ p, yaw, pitch }, delta) {
     if (view.aspect !== eye.aspect) {
@@ -32,17 +32,13 @@ export function createThirdPersonCamera({ THREE, eye, colliders, playerHeight })
       ray.intersectObjects(colliders, false, hits);
       if (hits.length) limit = Math.max(0, hits[0].distance - pad);
     }
-    // Pull in immediately, ease back out. In very tight spaces use the
-    // unobstructed eye view until the camera can clear the character again.
+    // Pull in immediately, ease back out.
     distance = Math.min(limit, distance + (length - distance) * (1 - Math.exp(-12 * delta)));
-    // Separate entry and exit thresholds avoid flicker along uneven walls.
-    closeUp = distance < (closeUp ? .98 : .8) * scale;
-    if (closeUp) return eye;
     view.position.addScaledVector(direction, distance);
     return view;
   }
 
-  return { update, reset() { distance = length; closeUp = false; } };
+  return { update, reset() { distance = length; } };
 }
 
 // Find the point under the reticle using the same surfaces and poses as
