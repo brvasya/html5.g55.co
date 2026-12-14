@@ -1,6 +1,34 @@
 import * as THREE from "./vendor/three.module.js";
 import { crouchAmount } from "./playerStance.js";
 
+function animationType(holdType) {
+  const type = String(holdType || "").trim().toLowerCase();
+  return type === "smg" ? "smg1" : type === "normal" ? "all" : type;
+}
+
+function reloadSequence(type, config) {
+  if (type === "grenade") return null;
+  return config?.sets?.[type]?.reload ?? `reload_${type}`;
+}
+
+// Validate every selectable model. The first model sets the shared duration in seconds.
+export function reloadDuration(holdType, characterModels) {
+  const type = animationType(holdType);
+  if (!type) throw new Error("Each weapon needs a holdType.");
+  if (!characterModels?.length) throw new Error("Reload timing requires loaded character animations.");
+  let seconds;
+  for (const { template, asset } of characterModels) {
+    const name = reloadSequence(type, asset.playerAnimation);
+    if (name === null) return 0;
+    const sampler = template.animationSampler;
+    if (!sampler.has(name)) throw new Error(`Missing reload animation "${name}" for hold type "${type}".`);
+    const { duration } = sampler.info(name, asset.poseParameters);
+    if (!Number.isFinite(duration) || duration <= 0) throw new Error(`Invalid duration for "${name}".`);
+    seconds ??= duration;
+  }
+  return seconds;
+}
+
 // Native Source sequences drive players, bots and previews. Each
 // player owns its cycles, transitions and bones while sharing the raw bank.
 export function createCharacterAnimator(model, sampler, asset = {}, { playerSpeed, walkSpeed }) {
@@ -16,8 +44,7 @@ export function createCharacterAnimator(model, sampler, asset = {}, { playerSpee
   const profiles = new Map();
   const first = names => names.flat().find(name => name && sampler.has(name));
   function profile(type) {
-    type = String(type || config.defaultHoldType || "ar2").trim().toLowerCase();
-    type = ({ smg: "smg1", dual: "dual", normal: "all" })[type] || type;
+    type = animationType(type || config.defaultHoldType || "ar2");
     if (!profiles.has(type)) {
       const custom = config.sets?.[type] || {}, fallback = config.defaultHoldType || "ar2";
       const fallbackIdle = `idle_${fallback}`;
@@ -27,21 +54,21 @@ export function createCharacterAnimator(model, sampler, asset = {}, { playerSpee
       for (const state of ["walk", "run", "jump"]) {
         set[state] = first([custom[state], `${state}_${type}`, `${state}_${fallback}`]);
       }
-      // A thrown item can have its own hold and throw but no reload gesture.
-      set.reload = first([custom.reload, `reload_${type}`, idle === fallbackIdle && `reload_${fallback}`]);
       set.crouchIdle = first([custom.crouchIdle, `cidle_${type}`, `cidle_${fallback}`]);
       set.crouchWalk = first([custom.crouchWalk, `cwalk_${type}`, `cwalk_${fallback}`]);
       set.fire = first([custom.fire, `range_${type}`, `range_${fallback}`]);
       set.land = first([custom.land, "jump_land"]);
       // Validate only the configured/used profile, including its native layers.
       for (const name of new Set(Object.values(set).filter(Boolean))) sampler.info(name);
+      // Only equipped slots require reloads. The unarmed preview has no such clip.
+      set.reload = reloadSequence(type, config);
       profiles.set(type, set);
     }
     return profiles.get(type);
   }
   let holdType = config.defaultHoldType || "ar2", set = profile(holdType);
   let sequence = null, cycle = 0, lastPose = null, transition = null, blend = 1;
-  let grounded = true, fire = null, landing = null, reload = null;
+  let grounded = true, fire = null, landing = null;
   let forward = 0, sideways = 0, pitch = 0, aimYaw = 0;
   const poseParameters = { ...asset.poseParameters };
   const currentPose = sampler.createPose(), otherPose = sampler.createPose(), transitionPose = sampler.createPose();
@@ -54,7 +81,7 @@ export function createCharacterAnimator(model, sampler, asset = {}, { playerSpee
   function setHoldType(type) {
     type ||= config.defaultHoldType || "ar2";
     if (type === holdType) return;
-    set = profile(type); holdType = type; sequence = null; fire = null; reload = null;
+    set = profile(type); holdType = type; sequence = null; fire = null;
   }
   function trigger(action) {
     if (action === "fire" && set.fire) fire = { time: 0, name: set.fire };
@@ -114,9 +141,8 @@ export function createCharacterAnimator(model, sampler, asset = {}, { playerSpee
       else landing = null;
     }
     if (motion?.reload != null && set.reload) {
-      reload = reload == null || motion.reload < reload - .2 ? motion.reload : reload + (motion.reload - reload) * smooth;
-      overlays.push({ name: set.reload, cycle: reload, weight: 1, mask: upper.size ? upper : null });
-    } else reload = null;
+      overlays.push({ name: set.reload, cycle: motion.reload, weight: 1, mask: upper.size ? upper : null });
+    }
     const crouchBase = set.crouchIdle || set.idle;
     const pose = sampler.sample(sequence, cycle, mixer.time, poseParameters, crouch > .5 ? crouchBase : set.idle, overlays, currentPose);
     // Blend the actual stance fraction, including partially raised poses under

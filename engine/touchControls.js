@@ -301,6 +301,7 @@ export function createTouchControls(api) {
     scopeButton.hidden = !status.canScope;
     scopeButton.classList.toggle("selected", status.scoped);
     scopeButton.setAttribute("aria-pressed", String(status.scoped));
+    reloadButton.hidden = !status.reloadable;
     reloadButton.disabled = status.isReloading || status.ammo >= status.magazineSize || status.reserveAmmo <= 0;
     reloadButton.classList.toggle("reloading", status.isReloading);
     reloadLabel.textContent = status.isReloading ? "…" : t("reload");

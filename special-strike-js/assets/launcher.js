@@ -6,7 +6,6 @@ behavior: {
 magazineSize: 1,
 damage: 200,
 fireCooldownMs: 1000,
-reloadMs: 1000,
 pellets: 1,
 spread: 0,
 projectile: "grenade"

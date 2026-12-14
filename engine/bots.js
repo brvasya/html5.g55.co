@@ -1,4 +1,4 @@
-import { isOnTeam } from "./rules.js";
+import { advanceReload, isOnTeam } from "./rules.js";
 
 const CALLSIGNS = [
   "Atlas", "Beacon", "Blaze", "Bolt", "Cinder", "Comet", "Dash", "Delta",
@@ -30,9 +30,8 @@ export function chooseBotWeapon(slots, activePlayers, previousSlot) {
 
 export function createBotBrain(bot, gun, { playerSpeed, walkSpeed }) {
   bot.botAmmo ??= gun.magazineSize;
-  const reloadLeft = bot.botAmmo === 0 ? (1 - (bot.motion?.reload ?? 0)) * 2 / (gun.reloadSpeed || 1) : 0;
   return { target: null, playerContact: null, thinkIn: 0, routeIn: 0, path: [], waypoint: 0,
-    fireIn: .5, reloadLeft, stopRange: 7 + Math.random() * 6, walkSpeed, runSpeed: playerSpeed };
+    fireIn: .5, stopRange: 7 + Math.random() * 6, walkSpeed, runSpeed: playerSpeed };
 }
 
 // Aim at the body. A physical map ray also accounts for cover above the navigation grid.
@@ -71,14 +70,12 @@ function walkPath(bot, brain, distance) {
 
 export function stepBot(bot, brain, contenders, dt, hooks, gun) {
   const motion = { velocity: [0, 0, 0], grounded: true, walking: bot.motion?.walking ?? true, reload: null };
+  if (bot.botAmmo === 0 && gun.reloadSeconds) {
+    motion.reload = advanceReload(bot.motion?.reload ?? 0, dt, gun.reloadSeconds);
+    if (motion.reload === null) bot.botAmmo = gun.magazineSize;
+  }
   bot.motion = motion;
   brain.thinkIn -= dt; brain.routeIn -= dt; brain.fireIn -= dt;
-  const reloadSeconds = 2 / (gun.reloadSpeed || 1);
-  if (brain.reloadLeft > 0) {
-    brain.reloadLeft = Math.max(0, brain.reloadLeft - dt);
-    if (brain.reloadLeft) motion.reload = 1 - brain.reloadLeft / reloadSeconds;
-    else bot.botAmmo = gun.magazineSize;
-  }
 
   const isOpponent = p => p.id !== bot.id && p.hp > 0 && !isOnTeam(p, bot.team);
   let target = contenders.find(p => p.id === brain.target && isOpponent(p));
@@ -117,13 +114,13 @@ export function stepBot(bot, brain, contenders, dt, hooks, gun) {
   bot.yaw += step;
   bot.pitch = aim ? Math.asin(aim[1]) : 0;
   if (!aim || Math.abs(turn - step) > .1 || bot.protected || target.protected
-      || brain.fireIn > 0 || brain.playerContact?.fireIn > 0 || brain.reloadLeft > 0) return null;
+      || brain.fireIn > 0 || brain.playerContact?.fireIn > 0 || motion.reload !== null) return null;
 
   // Keep the normal cooldown separate so switching to another bot drops the player-only delay.
   const cooldown = gun.fireCooldownMs / 1000, delay = Math.random() * .28;
   brain.fireIn = Math.max(.18, cooldown) + delay;
   if (brain.playerContact) brain.playerContact.fireIn = Math.max(.28, cooldown) + delay;
-  if (--bot.botAmmo <= 0) { brain.reloadLeft = reloadSeconds; motion.reload = 0; }
+  if (gun.reloadSeconds && --bot.botAmmo === 0) motion.reload = 0;
   const aimError = target.bot ? .045 : .075;
   const shot = aim.map(n => n + (Math.random() - .5) * aimError);
   const length = Math.hypot(...shot);

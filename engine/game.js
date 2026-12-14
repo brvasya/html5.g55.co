@@ -35,8 +35,6 @@ export async function createGame(hooks, config) {
   const shoulder = createThirdPersonCamera({ THREE, camera, colliders: world.colliders, playerHeight: rules.playerHeight });
   const sounds = createSounds(config.sounds);
   const hud = createHud();
-  const weapon = createWeaponSystem({ weaponSlots: assets.weaponSlots, onReloadStart: sounds.playReload });
-  const weapons = Object.fromEntries(assets.weaponSlots.map(s => [s.id, { ...s.asset.behavior }]));
   const projectiles = createProjectiles({ THREE, scene, weaponSlots: assets.weaponSlots });
   const muzzleEffects = createWorldMuzzleFlashes({ THREE, scene, capacity: rules.maxPlayers });
   const impacts = createImpactParticles({ THREE, scene, camera });
@@ -48,7 +46,7 @@ export async function createGame(hooks, config) {
   const raycaster = new THREE.Raycaster(), origin = new THREE.Vector3(), direction = new THREE.Vector3();
   const wallNormal = new THREE.Vector3(), normalMatrix = new THREE.Matrix3(), instanceMatrix = new THREE.Matrix4();
   let ready = false, paused = true, inMatch = false, local = null, localLife = -1;
-  let scoped = false, arena, actors, hitboxes;
+  let scoped = false, arena, actors, hitboxes, weapon;
   let mapLoad = Promise.resolve(), mapLoadId = 0;
   let lastFrame = performance.now(), frame, viewPunch = 0;
   const previews = new Set();
@@ -77,12 +75,15 @@ export async function createGame(hooks, config) {
       .then(value => { actors = value; });
     await Promise.all([world.ready, models, projectiles.ready,
       sounds.preload(assets.weaponSlots.map(slot => slot.asset.fireSound))]);
+    weapon = createWeaponSystem({ weaponSlots: assets.weaponSlots, characterModels: actors.characterModels,
+      onReloadStart: sounds.playReload });
     hooks.progress?.(95);
     hitboxes = createPlayerHitboxes({ models: actors.characterModels, appearanceSchema: actors.appearanceSchema,
       weaponSlots: assets.weaponSlots, rules, movement, traceRagdoll: actors.ragdolls.trace });
     await loadMap(world.mapId);
     hooks.progress?.(99);
   } catch (error) {
+    actors?.dispose();
     projectiles.dispose();
     bulletHoles.dispose();
     impacts.dispose();
@@ -92,6 +93,7 @@ export async function createGame(hooks, config) {
   } finally {
     manager.onProgress = previousProgress;
   }
+  const { weapons } = weapon;
   weapon.switchSlot(rules.defaultWeaponSlot); ready = true;
   frame = requestAnimationFrame(animate);
 

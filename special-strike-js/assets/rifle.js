@@ -5,7 +5,6 @@ behavior: {
 magazineSize: 30,
 damage: 35,
 fireCooldownMs: 120,
-reloadMs: 73 / 30 * 1000,
 pellets: 1,
 spread: 0.05,
 },
