@@ -41238,6 +41238,154 @@
           "publication_reported": false
         }
       }
+    },
+    "secraft": {
+      "name": "Secraft",
+      "website_url": "https://secraft-games.com/",
+      "known_domains": [
+        "secraft-games.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T22-00Z-secraft",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T22-00Z-secraft",
+              "source_section": "hourly-distribution-2026-12-14-2200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Japanese creator portal documents a hosted HTML or ZIP upload workflow for existing games; no exact official-link intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://secraft-games.com/guide",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "dinogame-gg": {
+      "name": "Dinogame GG",
+      "website_url": "https://dinogame.gg/",
+      "known_domains": [
+        "dinogame.gg"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T22-00Z-dinogame-gg",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T22-00Z-dinogame-gg",
+              "source_section": "hourly-distribution-2026-12-14-2200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Playable URLs are accepted for evaluation, but the publisher says it does not use third-party iframes and builds or substantially modifies the games it publishes. No unchanged play route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://dinogame.gg/about/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "playbyt": {
+      "name": "PlayByT",
+      "website_url": "https://playbyt.com/",
+      "known_domains": [
+        "playbyt.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T22-00Z-playbyt",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T22-00Z-playbyt",
+              "source_section": "hourly-distribution-2026-12-14-2200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Developer route uses HTML5 ZIP uploads. Google sign-in is available, but does not remove the incompatible upload and hosting workflow.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://playbyt.com/publish-guide/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "clickcade": {
+      "name": "ClickCade",
+      "website_url": "https://clickcade.com/",
+      "known_domains": [
+        "clickcade.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T22-00Z-clickcade",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T22-00Z-clickcade",
+              "source_section": "hourly-distribution-2026-12-14-2200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Indexed homepage advertises creator intake, but the current site did not load in the browser. Could not verify terms, form or an unchanged self-hosted path; nothing submitted.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://clickcade.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
