@@ -37576,6 +37576,247 @@
           "publication_reported": false
         }
       }
+    },
+    "gamehavn": {
+      "name": "GameHavn",
+      "website_url": "https://gamehavn.com/",
+      "known_domains": [
+        "gamehavn.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T07-00Z-gamehavn",
+          "latest_status": "published",
+          "publication_records": [
+            {
+              "url": "https://gamehavn.com/games/special-strike-js",
+              "evidence_event_id": "hourly-2026-12-14T07-00Z-gamehavn",
+              "verification": "official_play_target_observed_runtime_unverified",
+              "observed_play_url": "https://html5.g55.co/special-strike-js/",
+              "verified_on": "2026-12-14"
+            }
+          ],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T07-00Z-gamehavn",
+              "source_section": "hourly-distribution-2026-12-14-0700-utc",
+              "status_label": "Public listing saved; play redirect not tested",
+              "state": "published",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Created and verified the standalone listing on the public visibility setting. Both saved play fields contain the exact official G55.CO URL; inline play is off. The listing's Play in browser control uses the publisher's outbound intermediary and describes opening the G55.CO host in a new tab. End-to-end redirect and signed-out view were not tested.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gamehavn.com/submit-game"
+                },
+                {
+                  "label": "Publisher listing",
+                  "type": "listing",
+                  "url": "https://gamehavn.com/games/special-strike-js"
+                },
+                {
+                  "label": "Official submitted game",
+                  "type": "game_url",
+                  "url": "https://html5.g55.co/special-strike-js/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": true,
+          "publication_reported": true
+        }
+      }
+    },
+    "indieproto": {
+      "name": "indieproto",
+      "website_url": "https://indieproto.com/",
+      "known_domains": [
+        "indieproto.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T07-00Z-indieproto",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T07-00Z-indieproto",
+              "source_section": "hourly-distribution-2026-12-14-0700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Verified prototype-feedback catalog with public preview pages. No verified direct submission route for the released standalone browser build; no submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://indieproto.com/p/gargoyle-drip"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "cartoongames": {
+      "name": "CartoonGames",
+      "website_url": "https://cartoongames.games/",
+      "known_domains": [
+        "cartoongames.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T07-00Z-cartoongames",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T07-00Z-cartoongames",
+              "source_section": "hourly-distribution-2026-12-14-0700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Developer intake is email-only and requests screenshots and a demo or playable URL. No compatible unchanged embedding and link permissions or approved email were verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://cartoongames.games/contact"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "coplay-forge": {
+      "name": "CoPlay Forge",
+      "website_url": "https://coplayforge.com/",
+      "known_domains": [
+        "coplayforge.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T07-00Z-coplay-forge",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T07-00Z-coplay-forge",
+              "source_section": "hourly-distribution-2026-12-14-0700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Creator pilot requires a GitHub repository for review and is focused on cooperative games. No route for the official self-hosted link alone. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://coplayforge.com/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "exe-ru": {
+      "name": "EXE.ru",
+      "website_url": "https://exe.ru/",
+      "known_domains": [
+        "exe.ru",
+        "dev.exe.ru"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T07-00Z-exe-ru",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T07-00Z-exe-ru",
+              "source_section": "hourly-distribution-2026-12-14-0700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Russian portal's official developer rules require monetization and exclude games linking outside the portal, incompatible with this no-ads build and its optional More Games links. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://dev.exe.ru/doc/rules"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "text-adventure-studio": {
+      "name": "Text Adventure Studio",
+      "website_url": "https://textadventurestudio.com/",
+      "known_domains": [
+        "textadventurestudio.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T07-00Z-text-adventure-studio",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T07-00Z-text-adventure-studio",
+              "source_section": "hourly-distribution-2026-12-14-0700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Text adventure creation and sharing platform rather than a third-party 3D browser game publisher. No compatible intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://textadventurestudio.com/faq"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
