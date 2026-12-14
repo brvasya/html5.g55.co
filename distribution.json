@@ -37817,6 +37817,359 @@
           "publication_reported": false
         }
       }
+    },
+    "playbound": {
+      "name": "PlayBound",
+      "website_url": "https://playbound.club/",
+      "known_domains": [
+        "playbound.club"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T08-00Z-playbound",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T08-00Z-playbound",
+              "source_section": "hourly-distribution-2026-12-14-0800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Free browser link-out precedent verified on PoolSim, but the current intake says accepted games will be hosted by PlayBound. A link-only exception for this intake is not established; no submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://playbound.club/submit-game"
+                },
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://playbound.club/games/poolsim"
+                },
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://playbound.club/terms"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "igry-zlo": {
+      "name": "Igry-Zlo",
+      "website_url": "https://igry-zlo.ru/",
+      "known_domains": [
+        "igry-zlo.ru"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T08-00Z-igry-zlo",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T08-00Z-igry-zlo",
+              "source_section": "hourly-distribution-2026-12-14-0800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Russian game catalog with a shooter category and an HTML5 category. The published intake is a general contact mailbox; compatible exact-link placement is not established. No pitch sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://igry-zlo.ru/contact"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "playminit": {
+      "name": "PLAYMINIT",
+      "website_url": "https://playminit.com/",
+      "known_domains": [
+        "playminit.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T08-00Z-playminit",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T08-00Z-playminit",
+              "source_section": "hourly-distribution-2026-12-14-0800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Official FAQ describes a catalog of original HTML5 minigames, and the contact page describes feedback and problem reporting. No third-party link-only game intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://playminit.com/faq/"
+                },
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://playminit.com/contact/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "001-game-creator": {
+      "name": "001 Game Creator",
+      "website_url": "https://001gamecreator.com/",
+      "known_domains": [
+        "001gamecreator.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T08-00Z-001-game-creator",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T08-00Z-001-game-creator",
+              "source_section": "hourly-distribution-2026-12-14-0800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "The showcase is for games made with 001 Game Creator and its intake specifies generally age-10-plus content, at most mild violence, and required images. This release is not a fit.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://001gamecreator.com/contribute/"
+                },
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://001gamecreator.com/share-your-game/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "webgempick": {
+      "name": "WebGemPick",
+      "website_url": "https://webgempick.com/",
+      "known_domains": [
+        "webgempick.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T08-00Z-webgempick",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T08-00Z-webgempick",
+              "source_section": "hourly-distribution-2026-12-14-0800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Korean creator intake requires a ZIP or a downloadable build and explicitly excludes violent content. The playable URL field for recommending someone else's game does not make the studio submission eligible.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://webgempick.com/upload/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gameworld7": {
+      "name": "GameWorld7",
+      "website_url": "https://gameworld7.com/",
+      "known_domains": [
+        "gameworld7.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T08-00Z-gameworld7",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T08-00Z-gameworld7",
+              "source_section": "hourly-distribution-2026-12-14-0800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Korean indie arcade requires a game folder or ZIP with an index.html file and offers publisher email/password registration. No self-hosted original-link submission route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gameworld7.com/indie/upload/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "inxanity-labs": {
+      "name": "INXANITY Labs",
+      "website_url": "https://www.inxanitylabs.com/",
+      "known_domains": [
+        "inxanitylabs.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T08-00Z-inxanity-labs",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T08-00Z-inxanity-labs",
+              "source_section": "hourly-distribution-2026-12-14-0800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Suggests titles through its browser catalog, but the stated scope is PC and console ports, recompilations and emulation. No suitable path for this standalone release established.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.inxanitylabs.com/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "arcadesparks": {
+      "name": "ArcadeSparks",
+      "website_url": "https://arcadesparks.com/",
+      "known_domains": [
+        "arcadesparks.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T08-00Z-arcadesparks",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T08-00Z-arcadesparks",
+              "source_section": "hourly-distribution-2026-12-14-0800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Its suggestion route is for ideas that ArcadeSparks builds as its own five-to-fifteen-second challenges, not finished third-party titles played on the developer's site.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://arcadesparks.com/faqs"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "nobraingame": {
+      "name": "NoBrainGame",
+      "website_url": "https://nobraingame.com/",
+      "known_domains": [
+        "nobraingame.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T08-00Z-nobraingame",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T08-00Z-nobraingame",
+              "source_section": "hourly-distribution-2026-12-14-0800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "French and English browser party platform; player suggestions guide its own catalog of social challenges and solo waiting-room games. No third-party FPS link-out intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://nobraingame.com/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
