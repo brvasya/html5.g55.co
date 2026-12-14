@@ -38339,6 +38339,273 @@
           "publication_reported": false
         }
       }
+    },
+    "games-retro": {
+      "name": "Games Retrô",
+      "website_url": "https://gamesretro.app.br/",
+      "known_domains": [
+        "gamesretro.app.br",
+        "custommind.com.br"
+      ],
+      "aliases": [
+        "Custom Mind"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T09-00Z-games-retro",
+          "latest_status": "pending_review",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T09-00Z-games-retro",
+              "source_section": "hourly-distribution-2026-12-14-0900-utc",
+              "status_label": "Editorial review queue confirmed",
+              "state": "pending_review",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "The public suggestion form confirmed entry into the editorial review queue. Submitted the exact official G55.CO URL as a free link-out only, with Portuguese copy, G55.CO credit, and content and AI disclosures. Publication is unverified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gamesretro.app.br/sugerir"
+                },
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gamesretro.app.br/sobre"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": true,
+          "publication_reported": false
+        }
+      }
+    },
+    "movimento-eu-crio-jogos": {
+      "name": "Movimento Eu Crio Jogos",
+      "website_url": "https://eucriojogos.com.br/",
+      "known_domains": [
+        "eucriojogos.com.br"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T09-00Z-movimento-eu-crio-jogos",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T09-00Z-movimento-eu-crio-jogos",
+              "source_section": "hourly-distribution-2026-12-14-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Brazilian creator showcase describes itself as a directory of Brazilian games and requires a state. No verified eligibility for this release; Portuguese localization alone does not establish Brazilian origin.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://eucriojogos.com.br/participar.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "game-asobita": {
+      "name": "Game Asobita",
+      "website_url": "https://asobita.jp/",
+      "known_domains": [
+        "asobita.jp"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T09-00Z-game-asobita",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T09-00Z-game-asobita",
+              "source_section": "hourly-distribution-2026-12-14-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Japanese publisher lists WOLF RPG Editor titles and requires Data.wolf and screenshots. No original-link intake for this release.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://asobita.jp/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "boxingrandom-net": {
+      "name": "BoxingRandom.net",
+      "website_url": "https://boxingrandom.net/",
+      "known_domains": [
+        "boxingrandom.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T09-00Z-boxingrandom-net",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T09-00Z-boxingrandom-net",
+              "source_section": "hourly-distribution-2026-12-14-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Developer intake is for boxing, physics-based sports, and related local multiplayer titles, not a solo browser FPS.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://boxingrandom.net/developer/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "digital-kodomo-base": {
+      "name": "Digital Kodomo BASE",
+      "website_url": "https://digitalkodomo.jp/",
+      "known_domains": [
+        "digitalkodomo.jp"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T09-00Z-digital-kodomo-base",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T09-00Z-digital-kodomo-base",
+              "source_section": "hourly-distribution-2026-12-14-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Its AI Game Plaza is for browser games made by children using AI in an educational program. Not a fit for this studio release.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://digitalkodomo.jp/news/2026-09-09-ai-game-plaza-launch.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamespice": {
+      "name": "GameSpice",
+      "website_url": "https://gamespice.net/",
+      "known_domains": [
+        "gamespice.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T09-00Z-gamespice",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T09-00Z-gamespice",
+              "source_section": "hourly-distribution-2026-12-14-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Catalog is for games created on its Godot-based platform and has its own versioned distribution. No intake for the existing standalone browser URL.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gamespice.net/es"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "ryusei-games": {
+      "name": "Ryusei Games",
+      "website_url": "https://games.ryusei.io/",
+      "known_domains": [
+        "games.ryusei.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T09-00Z-ryusei-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T09-00Z-ryusei-games",
+              "source_section": "hourly-distribution-2026-12-14-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Multilingual browser board and tabletop game collection. Shared links are game invitations; no third-party action release intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://games.ryusei.io/pt"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
