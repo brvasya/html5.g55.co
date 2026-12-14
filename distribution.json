@@ -40109,6 +40109,228 @@
           "publication_reported": false
         }
       }
+    },
+    "yozgames": {
+      "name": "YOZGAMES",
+      "website_url": "https://yozgames.com/",
+      "known_domains": [
+        "yozgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T16-00Z-yozgames",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T16-00Z-yozgames",
+              "source_section": "hourly-distribution-2026-12-14-1600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Turkish ad-free arcade says all games are written for the site. It accepts ideas and feedback, not a verified third-party listing route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://yozgames.com/hakkinda",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "oyunova": {
+      "name": "Oyunova",
+      "website_url": "https://oyunova.online/",
+      "known_domains": [
+        "oyunova.online"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T16-00Z-oyunova",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T16-00Z-oyunova",
+              "source_section": "hourly-distribution-2026-12-14-1600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Turkish arcade serves a general audience. No creator intake or compatible original-link precedent verified; terms restrict automation and unauthorized promotion. No outreach.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://oyunova.online/kullanim-sartlari",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "dumen-games": {
+      "name": "Dümen Games",
+      "website_url": "https://dumengames.com/",
+      "known_domains": [
+        "dumengames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T16-00Z-dumen-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T16-00Z-dumen-games",
+              "source_section": "hourly-distribution-2026-12-14-1600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Turkish development studio markets its own TikTok, desktop and mobile titles. No open third-party browser distribution route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://dumengames.com/hakkimizda/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "playzone-sarkarishivam": {
+      "name": "PlayZone",
+      "website_url": "https://sarkarishivam.com/",
+      "known_domains": [
+        "sarkarishivam.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T16-00Z-playzone-sarkarishivam",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T16-00Z-playzone-sarkarishivam",
+              "source_section": "hourly-distribution-2026-12-14-1600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Site describes its catalog as in-house originals and family safe. No compatible third-party route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://sarkarishivam.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "mgnit-gaming": {
+      "name": "MGNIT Gaming",
+      "website_url": "https://mgnitgaming.com/",
+      "known_domains": [
+        "mgnitgaming.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T16-00Z-mgnit-gaming",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T16-00Z-mgnit-gaming",
+              "source_section": "hourly-distribution-2026-12-14-1600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Submission policy requires an irrevocable worldwide license to host, modify and distribute uploaded games or assets. No compatible limited-rights original-link path verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.mgnitgaming.com/page/mgnit-gaming-ltd-user-policy",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "heyfun": {
+      "name": "HeyFun",
+      "website_url": "https://heyfungame.com/",
+      "known_domains": [
+        "heyfungame.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T16-00Z-heyfun",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T16-00Z-heyfun",
+              "source_section": "hourly-distribution-2026-12-14-1600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Multilingual arcade invites player suggestions and has a shooting category, but describes its catalog as family friendly for all ages. Acceptance of simulated blood and an unchanged official-link placement are unverified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://heyfungame.com/faq/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
