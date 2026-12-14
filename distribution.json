@@ -40701,6 +40701,154 @@
           "publication_reported": false
         }
       }
+    },
+    "snackgame": {
+      "name": "SnackGame",
+      "website_url": "https://snackgame.io/",
+      "known_domains": [
+        "snackgame.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T19-00Z-snackgame",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T19-00Z-snackgame",
+              "source_section": "hourly-distribution-2026-12-14-1900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Multilingual mini-game catalog describes all titles as originals. It welcomes suggestions by email but no third-party creator intake was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://snackgame.io/en",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "allart-studio": {
+      "name": "AllArt",
+      "website_url": "https://allart.studio/",
+      "known_domains": [
+        "allart.studio"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T19-00Z-allart-studio",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T19-00Z-allart-studio",
+              "source_section": "hourly-distribution-2026-12-14-1900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "French indie publishing studio accepts pitches for mobile, Steam and Mac. No free official-link listing for a browser-only release was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://allart.studio/en/publishing/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "game-adda": {
+      "name": "Game Adda",
+      "website_url": "https://gameadda.cloud/",
+      "known_domains": [
+        "gameadda.cloud"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T19-00Z-game-adda",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T19-00Z-game-adda",
+              "source_section": "hourly-distribution-2026-12-14-1900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Browser arcade invites ideas for games it builds. No third-party creator listing or original-link embed route was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.gameadda.cloud/about",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "foolfish-games": {
+      "name": "FoolFish Games",
+      "website_url": "https://foolfishgames.com/",
+      "known_domains": [
+        "foolfishgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T19-00Z-foolfish-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T19-00Z-foolfish-games",
+              "source_section": "hourly-distribution-2026-12-14-1900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Developer documentation describes submitting a packaged playable export even on the basic path. No official-URL-only alternative was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://foolfishgames.com/developers/?guide=overview",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
