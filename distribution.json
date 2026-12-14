@@ -38875,8 +38875,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "hourly-2026-12-14T11-00Z-browsergaming",
-          "latest_status": "held",
+          "latest_observation_id": "browsergaming-2026-12-14-pitch-sent",
+          "latest_status": "pitch_sent",
           "publication_records": [],
           "history": [
             {
@@ -38896,9 +38896,28 @@
                   "url": "https://browsergaming.com/about/"
                 }
               ]
+            },
+            {
+              "event_id": "browsergaming-2026-12-14-pitch-sent",
+              "source_section": "2026-12-14-approved-publisher-outreach",
+              "status_label": "Email pitch sent",
+              "state": "pitch_sent",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "The approved editorial pitch was sent with the exact official G55.CO play link and a link-out-only request. No publisher receipt or public listing verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://browsergaming.com/about/"
+                }
+              ],
+              "private_evidence_archived": true
             }
           ],
-          "prior_outreach_recorded": false,
+          "prior_outreach_recorded": true,
           "publication_reported": false
         }
       }
