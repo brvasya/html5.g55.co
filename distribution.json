@@ -39813,6 +39813,154 @@
           "publication_reported": false
         }
       }
+    },
+    "romdeck-youhe": {
+      "name": "RomDeck · 游盒",
+      "website_url": "https://romdeck.com/",
+      "known_domains": [
+        "romdeck.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T14-00Z-romdeck-youhe",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T14-00Z-romdeck-youhe",
+              "source_section": "hourly-distribution-2026-12-14-1400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Chinese browser-game showcase advertises free creator submissions and a separate sandbox hosting model. First-party intake was not accessible during screening and an unchanged direct-link or external embed route was not verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://romdeck.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "zenyuha-games": {
+      "name": "Zenyuha Games",
+      "website_url": "https://zenyuhagames.com/",
+      "known_domains": [
+        "zenyuhagames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T14-00Z-zenyuha-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T14-00Z-zenyuha-games",
+              "source_section": "hourly-distribution-2026-12-14-1400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "HTML5 arcade accepts suggestions and describes publishing and hosting games. Unchanged self-hosted placement terms and a compatible play precedent were not established. No outreach.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://zenyuhagames.com/about",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "caen-games": {
+      "name": "CAEN Games",
+      "website_url": "https://caen.games/",
+      "known_domains": [
+        "caen.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T14-00Z-caen-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T14-00Z-caen-games",
+              "source_section": "hourly-distribution-2026-12-14-1400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Multilingual solo studio publishes its own browser games. The contact page is for feedback, business and press; no third-party game listing intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://caen.games/en/contact",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "idleradar": {
+      "name": "IdleRadar",
+      "website_url": "https://idleradar.com/",
+      "known_domains": [
+        "idleradar.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T14-00Z-idleradar",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T14-00Z-idleradar",
+              "source_section": "hourly-distribution-2026-12-14-1400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Brazilian discovery and promotion site targets idle and incremental games. Its sponsorship offer is outside the free-only mandate and the browser FPS does not fit the idle catalog.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://idleradar.com/en/anunciar?game=ragnaidle",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
