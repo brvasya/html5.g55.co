@@ -36550,6 +36550,490 @@
           "publication_reported": false
         }
       }
+    },
+    "alphatron-games": {
+      "name": "Alphatron Games",
+      "website_url": "https://alphatron.games/",
+      "known_domains": [
+        "alphatron.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T04-00Z-alphatron-games",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T04-00Z-alphatron-games",
+              "source_section": "hourly-distribution-2026-12-14-0400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Developer rules require family-friendly games and removal of outgoing links. The current build must preserve all three optional More Games links.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://developers.alphatron.games/guide"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "sorcade": {
+      "name": "Sorcade",
+      "website_url": "https://sorcade.uairi.org/",
+      "known_domains": [
+        "sorcade.uairi.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T04-00Z-sorcade",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T04-00Z-sorcade",
+              "source_section": "hourly-distribution-2026-12-14-0400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Multilingual discovery catalog links to official browser play, but it specializes in open-source games. No eligible listing for the current build was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://sorcade.uairi.org/?hl=en"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "meaningful-games": {
+      "name": "Meaningful Games",
+      "website_url": "https://meaningfulgames.com/",
+      "known_domains": [
+        "meaningfulgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T04-00Z-meaningful-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T04-00Z-meaningful-games",
+              "source_section": "hourly-distribution-2026-12-14-0400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "English and Spanish editorial catalog accepts suggestions by email only, with a family and meaningful-play focus. No compatible direct publication route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://meaningfulgames.com/es/contact"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "cumulative-web-arcade": {
+      "name": "Cumulative Web Arcade",
+      "website_url": "https://cumulativeweb.com/",
+      "known_domains": [
+        "cumulativeweb.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T04-00Z-cumulative-web-arcade",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T04-00Z-cumulative-web-arcade",
+              "source_section": "hourly-distribution-2026-12-14-0400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "The arcade publishes games made in-house. Its developer contact is for selective music licensing collaborations, not an unchanged outside game listing.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://cumulativeweb.com/games.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "wakame": {
+      "name": "Wakame",
+      "website_url": "https://wakame.dev/",
+      "known_domains": [
+        "wakame.dev"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T04-00Z-wakame",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T04-00Z-wakame",
+              "source_section": "hourly-distribution-2026-12-14-0400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Japanese creator portfolio showcases the operator’s own web games and tools. No third-party game submission route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://wakame.dev/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "rick-the-rick": {
+      "name": "Rick the Rick Game Shelf",
+      "website_url": "https://rickther1ck.com/",
+      "known_domains": [
+        "rickther1ck.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T04-00Z-rick-the-rick",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T04-00Z-rick-the-rick",
+              "source_section": "hourly-distribution-2026-12-14-0400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Japanese arcade offers original browser games made by the operator, with support contact rather than third-party creator intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://rickther1ck.com/about/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "1-billion-games": {
+      "name": "1 Billion Games",
+      "website_url": "https://1b.games/",
+      "known_domains": [
+        "1b.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T04-00Z-1-billion-games",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T04-00Z-1-billion-games",
+              "source_section": "hourly-distribution-2026-12-14-0400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "A Game Developer submission choice exists on the contact form, but the live developer FAQ requires family-friendly games. The current title has simulated combat, blood effects and flashes; no family-friendly claim or submission was made.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://1b.games/faq"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "fix-games-fixoyun": {
+      "name": "Fix Games",
+      "website_url": "https://www.fixoyun.net/",
+      "known_domains": [
+        "fixoyun.net",
+        "www.fixoyun.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T04-00Z-fix-games-fixoyun",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T04-00Z-fix-games-fixoyun",
+              "source_section": "hourly-distribution-2026-12-14-0400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Turkish and English portal expressly invites developers to email a game catalogue and preferred embedding method. No exact unchanged embed arrangement has been verified and no email was sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.fixoyun.net/en/page/contact/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "fungame-funnygames-me": {
+      "name": "FunGame",
+      "website_url": "https://www.funnygames.me/",
+      "known_domains": [
+        "funnygames.me",
+        "www.funnygames.me"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T04-00Z-fungame-funnygames-me",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T04-00Z-fungame-funnygames-me",
+              "source_section": "hourly-distribution-2026-12-14-0400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "The multilingual portal invites HTML5 game links and descriptions by email. Its contact page emphasizes an all-ages audience. Compatibility with the current game and exact original-host play has not been established.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.funnygames.me/bn/contact/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "crazygamesonline": {
+      "name": "CrazyGamesOnline",
+      "website_url": "https://www.crazygamesonline.com/",
+      "known_domains": [
+        "crazygamesonline.com",
+        "www.crazygamesonline.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T04-00Z-crazygamesonline",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T04-00Z-crazygamesonline",
+              "source_section": "hourly-distribution-2026-12-14-0400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "The operator mentions indie game submissions via a contact form and lists FPS games. Terms and catalog did not establish a compatible unchanged original-host placement for this game. No form entry or send.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.crazygamesonline.com/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "caisual": {
+      "name": "Caisual",
+      "website_url": "https://caisual.com/",
+      "known_domains": [
+        "caisual.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T04-00Z-caisual",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T04-00Z-caisual",
+              "source_section": "hourly-distribution-2026-12-14-0400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "The creator service requires uploading the game to its hosting and exclusivity while published; neither fits the existing release.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://caisual.com/docs/limits-and-rules"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamefork": {
+      "name": "GameFork",
+      "website_url": "https://gamefork.io/",
+      "known_domains": [
+        "gamefork.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T04-00Z-gamefork",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T04-00Z-gamefork",
+              "source_section": "hourly-distribution-2026-12-14-0400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "The publishing route requires GitHub sign-in and serves the source repository commit in an iframe with a forking workflow. It does not list the unchanged creator-hosted play URL.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gamefork.io/docs"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "mini-games-us": {
+      "name": "Mini Games (.us)",
+      "website_url": "https://mini-games.us/",
+      "known_domains": [
+        "mini-games.us"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T04-00Z-mini-games-us",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T04-00Z-mini-games-us",
+              "source_section": "hourly-distribution-2026-12-14-0400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Game catalog explicitly has no submission form and advertises email only for site feedback and other support. No first-party route for an unchanged external creator-hosted game verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://mini-games.us/contact/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
