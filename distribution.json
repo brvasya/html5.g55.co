@@ -41016,6 +41016,228 @@
           "publication_reported": false
         }
       }
+    },
+    "twozy-games": {
+      "name": "TwozyGames",
+      "website_url": "https://twozygames.com/",
+      "known_domains": [
+        "twozygames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T21-00Z-twozy-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T21-00Z-twozy-games",
+              "source_section": "hourly-distribution-2026-12-14-2100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Multiplayer-focused catalog advertises game suggestions, but describes its third-party embeds as GameDistribution-served. No route verified for an unchanged, self-hosted solo shooter.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://twozygames.com/about/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "playgrid-arcade": {
+      "name": "PlayGrid Arcade",
+      "website_url": "https://playgridarcade.com/",
+      "known_domains": [
+        "playgridarcade.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T21-00Z-playgrid-arcade",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T21-00Z-playgrid-arcade",
+              "source_section": "hourly-distribution-2026-12-14-2100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Korean browser arcade carries originals and licensed games. General contact exists; no verified creator intake or compatible external play route for this game.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://playgridarcade.com/terms",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "magic-tree-games": {
+      "name": "MagicTree Games",
+      "website_url": "https://games.magictree7.com/",
+      "known_domains": [
+        "games.magictree7.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T21-00Z-magic-tree-games",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T21-00Z-magic-tree-games",
+              "source_section": "hourly-distribution-2026-12-14-2100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Korean browser studio describes its portal as its own games rather than third-party curation. No suitable creator intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://games.magictree7.com/about/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "arcade-whale": {
+      "name": "Arcade Whale",
+      "website_url": "https://arcadewhale.com/",
+      "known_domains": [
+        "arcadewhale.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T21-00Z-arcade-whale",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T21-00Z-arcade-whale",
+              "source_section": "hourly-distribution-2026-12-14-2100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Studio publishes its own browser games and explicitly does not host games uploaded by other developers.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://arcadewhale.com/zh/about/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "lifesim": {
+      "name": "lifesim",
+      "website_url": "https://www.lifesimulator.io/",
+      "known_domains": [
+        "lifesimulator.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T21-00Z-lifesim",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T21-00Z-lifesim",
+              "source_section": "hourly-distribution-2026-12-14-2100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Mobile simulation discovery directory requires an App Store or Google Play link. The official self-hosted browser game is outside the submission scope.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.lifesimulator.io/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "era-games": {
+      "name": "ERA Games",
+      "website_url": "https://games.era.ca/",
+      "known_domains": [
+        "games.era.ca"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T21-00Z-era-games",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T21-00Z-era-games",
+              "source_section": "hourly-distribution-2026-12-14-2100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "The published game intake is a recycling-themed contest requiring an uploaded ZIP. Its theme and package requirements do not fit this campaign.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.era.ca/games/competition/pt-br/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
