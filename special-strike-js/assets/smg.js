@@ -8,6 +8,6 @@ fireCooldownMs: 90,
 pellets: 1,
 spread: 0.05,
 },
-model: "./assets/smg/w_smg_p90.mdl",
+model: "./assets/smg/smg.mdl",
 fireSound: "./assets/sounds/smg.ogg"
 };
