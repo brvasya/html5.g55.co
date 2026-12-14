@@ -35411,7 +35411,7 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "hourly-2026-12-14T00-00Z-lemonarcade",
+          "latest_observation_id": "hourly-2026-12-14T01-00Z-lemonarcade",
           "latest_status": "held",
           "publication_records": [],
           "history": [
@@ -35425,6 +35425,24 @@
                 "2026-12-14"
               ],
               "detail": "Free nonexclusive publisher review accepts an original-host embed without an SDK. The live submission form integrates a human-verification widget; no entry or send while the verification requirement is unresolved.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://lemonarcade.com/for-studios.html"
+                }
+              ]
+            },
+            {
+              "event_id": "hourly-2026-12-14T01-00Z-lemonarcade",
+              "source_section": "hourly-distribution-2026-12-14-0100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "The live studio form offers a free publishing option. Its verification widget displayed a test-only notice rather than a confirmed production verification state. No submission was attempted; wait for a reliable intake route.",
               "public_links": [
                 {
                   "label": "Official publisher reference",
@@ -35689,6 +35707,228 @@
                   "label": "Official publisher reference",
                   "type": "publisher_reference",
                   "url": "https://gamegpt.gg/promo"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "boonan-io": {
+      "name": "Boonan.io",
+      "website_url": "https://boonan.io/",
+      "known_domains": [
+        "boonan.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T01-00Z-boonan-io",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T01-00Z-boonan-io",
+              "source_section": "hourly-distribution-2026-12-14-0100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Russian action and arcade catalog publishes projects built in its own visual editor after moderation. No route verified for an unchanged game hosted by its creator.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://boonan.io/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "myindie": {
+      "name": "MyIndie",
+      "website_url": "https://myindie.net/",
+      "known_domains": [
+        "myindie.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T01-00Z-myindie",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T01-00Z-myindie",
+              "source_section": "hourly-distribution-2026-12-14-0100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Russian indie catalog offers free creator pages and browser play. Publisher documentation describes providing a build; an exact external play route without a build and compatible sign-in were not verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://myindie.net/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "snapplay-store": {
+      "name": "SnapPlay",
+      "website_url": "https://snapplay.store/",
+      "known_domains": [
+        "snapplay.store"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T01-00Z-snapplay-store",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T01-00Z-snapplay-store",
+              "source_section": "hourly-distribution-2026-12-14-0100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Russian browser portal advertises creator publishing. Its indexed developer terms describe indemnification and non-Google signup methods; the current legal page did not load in the live check. An exact-link submission with acceptable terms was not verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://snapplay.store/legal.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "free-online-games-dev": {
+      "name": "Free Online Games (.dev)",
+      "website_url": "https://freeonlinegames.dev/",
+      "known_domains": [
+        "freeonlinegames.dev"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T01-00Z-free-online-games-dev",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T01-00Z-free-online-games-dev",
+              "source_section": "hourly-distribution-2026-12-14-0100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Chinese browser catalog describes its games as original, open-source recreations, or aggregated through FreeToGame and GameZipper. No first-party route for independent creator submission was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://freeonlinegames.dev/faq"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "saola-games": {
+      "name": "Saola Games",
+      "website_url": "https://saolagames.com/",
+      "known_domains": [
+        "saolagames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T01-00Z-saola-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T01-00Z-saola-games",
+              "source_section": "hourly-distribution-2026-12-14-0100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Vietnamese and English portal documents manually arranged self-hosted HTTPS embeds, promise of pointer lock and fullscreen, and Google sign-in for studio applications. Whether the unchanged official build can publish without SDK integration and retain its three More Games links is not verified. No application sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://saolagames.com/developers?locale=en"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "projpilot": {
+      "name": "ProjPilot",
+      "website_url": "https://projpilot.com/",
+      "known_domains": [
+        "projpilot.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T01-00Z-projpilot",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T01-00Z-projpilot",
+              "source_section": "hourly-distribution-2026-12-14-0100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Free reviewed game directory can use an official external website. Normal intake requires a square logo, an actual screenshot and an emailed verification link; media permission and a suitable path to a completed submission have not been established.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://projpilot.com/submit/"
                 }
               ]
             }
