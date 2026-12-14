@@ -38865,6 +38865,302 @@
           "publication_reported": false
         }
       }
+    },
+    "browsergaming": {
+      "name": "BrowserGaming",
+      "website_url": "https://browsergaming.com/",
+      "known_domains": [
+        "browsergaming.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T11-00Z-browsergaming",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T11-00Z-browsergaming",
+              "source_section": "hourly-distribution-2026-12-14-1100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Editorial directory opens the creator's site directly in a new tab; no embeds or rehosting. It covers AI-assisted shooters and accepts suggestions by email or X only. Compatible pitch prepared for approval; not sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://browsergaming.com/about/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "ryt-games": {
+      "name": "RYT Games",
+      "website_url": "https://rytgames.com/",
+      "known_domains": [
+        "rytgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T11-00Z-ryt-games",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T11-00Z-ryt-games",
+              "source_section": "hourly-distribution-2026-12-14-1100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Uses original-site link-outs but sends the original tab to a sponsored page when Play is clicked. No clean play route or native submission form established.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://rytgames.com/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "pony-games": {
+      "name": "Pony Games",
+      "website_url": "https://pony.games/",
+      "known_domains": [
+        "pony.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T11-00Z-pony-games",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T11-00Z-pony-games",
+              "source_section": "hourly-distribution-2026-12-14-1100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Moderated submissions are specifically for pony games; a generic shooter genre field does not qualify this release.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://pony.games/submit"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "play-bolt-games": {
+      "name": "Play Bolt Games",
+      "website_url": "https://playboltgames.com/",
+      "known_domains": [
+        "playboltgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T11-00Z-play-bolt-games",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T11-00Z-play-bolt-games",
+              "source_section": "hourly-distribution-2026-12-14-1100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Contact page takes game suggestions, but the catalog policy is family-friendly; its stated violence allowance is mild cartoon violence.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://playboltgames.com/faq"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "browser-quest-hub": {
+      "name": "BrowserQuestHub",
+      "website_url": "https://browserquesthub.com/",
+      "known_domains": [
+        "browserquesthub.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T11-00Z-browser-quest-hub",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T11-00Z-browser-quest-hub",
+              "source_section": "hourly-distribution-2026-12-14-1100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Editorial reviews focus on browser game shops and monetization. No verified general distribution intake or eligible form.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://browserquesthub.com/contact/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "one1games": {
+      "name": "ONE1GAMES",
+      "website_url": "https://www.one1games.com/",
+      "known_domains": [
+        "one1games.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T11-00Z-one1games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T11-00Z-one1games",
+              "source_section": "hourly-distribution-2026-12-14-1100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "General suggestion form exists. Example playable third-party listings use GamePix and GameMonetize; no compatible official self-hosted link precedent established.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.one1games.com/contact.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "top100zone": {
+      "name": "Top100Zone",
+      "website_url": "https://www.top100zone.com/",
+      "known_domains": [
+        "top100zone.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T11-00Z-top100zone",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T11-00Z-top100zone",
+              "source_section": "hourly-distribution-2026-12-14-1100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Invites developers to send official links for editorial review but selects family-friendly browser games.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.top100zone.com/developers/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "bb-online-game": {
+      "name": "BB Online Game",
+      "website_url": "https://bbonlinegame.com/",
+      "known_domains": [
+        "bbonlinegame.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T11-00Z-bb-online-game",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T11-00Z-bb-online-game",
+              "source_section": "hourly-distribution-2026-12-14-1100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Catalog accepts suggestions in principle but expressly excludes violent titles, notwithstanding its shooter category.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://bbonlinegame.com/es/games?sort=popular"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
