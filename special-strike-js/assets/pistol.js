@@ -8,6 +8,6 @@ fireCooldownMs: 200,
 pellets: 1,
 spread: 0.025,
 },
-model: "./assets/pistol/w_pist_glock18.mdl",
+model: "./assets/pistol/pistol.mdl",
 fireSound: "./assets/sounds/pistol.ogg"
 };
