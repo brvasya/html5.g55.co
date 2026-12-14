@@ -37034,6 +37034,270 @@
           "publication_reported": false
         }
       }
+    },
+    "threej": {
+      "name": "Threej",
+      "website_url": "https://threej.in/",
+      "known_domains": [
+        "threej.in"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T05-00Z-threej",
+          "latest_status": "receipt_confirmed",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T05-00Z-threej",
+              "source_section": "hourly-distribution-2026-12-14-0500-utc",
+              "status_label": "First receipt confirmed; pending editorial review",
+              "state": "receipt_confirmed",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Native suggestion form confirmed receipt of the exact official G55.CO URL for editorial review. Requested link-only placement with G55.CO credit and no rehosting. No public listing verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://threej.in/suggest-game"
+                },
+                {
+                  "label": "Official submitted game",
+                  "type": "game_url",
+                  "url": "https://html5.g55.co/special-strike-js/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": true,
+          "publication_reported": false
+        }
+      }
+    },
+    "xpbar": {
+      "name": "XpBar",
+      "website_url": "https://xpbar.ru/",
+      "known_domains": [
+        "xpbar.ru"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T05-00Z-xpbar",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T05-00Z-xpbar",
+              "source_section": "hourly-distribution-2026-12-14-0500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Russian community catalog has playable web projects but requires a publisher account. The public sign-in page offered username or email and password; no Google sign-in or eligible independent intake verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://xpbar.ru/projects"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "arcadethunder": {
+      "name": "ArcadeThunder",
+      "website_url": "https://arcadethunder.com/",
+      "known_domains": [
+        "arcadethunder.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T05-00Z-arcadethunder",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T05-00Z-arcadethunder",
+              "source_section": "hourly-distribution-2026-12-14-0500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "The public request form is for players; the same page explicitly directs developers to email game files or promotional information. No confirmed unchanged original-link developer route or approved email. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://arcadethunder.com/page/submit-game"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "berkogame": {
+      "name": "berkogame",
+      "website_url": "https://berkogame.com/",
+      "known_domains": [
+        "berkogame.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T05-00Z-berkogame",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T05-00Z-berkogame",
+              "source_section": "hourly-distribution-2026-12-14-0500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Turkish arcade invites a game title and official link by email. It checks playability, device support, and publication permissions; unchanged direct link or compatible iframe is not confirmed. No email or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://berkogame.com/iletisim"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "bize-oyun-oner": {
+      "name": "Bize Oyun Öner",
+      "website_url": "https://oyunoner.com/",
+      "known_domains": [
+        "oyunoner.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T05-00Z-bize-oyun-oner",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T05-00Z-bize-oyun-oner",
+              "source_section": "hourly-distribution-2026-12-14-0500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Turkish community game-discovery directory advertises an add route. Current form fields, permitted platform, and applicable creator-link terms could not be verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.oyunoner.com/add"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gogamego": {
+      "name": "GoGameGo",
+      "website_url": "https://gogamego.io/",
+      "known_domains": [
+        "gogamego.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T05-00Z-gogamego",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T05-00Z-gogamego",
+              "source_section": "hourly-distribution-2026-12-14-0500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Arcade advertises play for kids and families. No compatible creator submission route for this disclosed build or unchanged official URL was established. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gogamego.io/info-for-parents/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "egamers-io": {
+      "name": "eGamers.io",
+      "website_url": "https://egamers.io/",
+      "known_domains": [
+        "egamers.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T05-00Z-egamers-io",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T05-00Z-egamers-io",
+              "source_section": "hourly-distribution-2026-12-14-0500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Submission page serves a blockchain gaming discovery portal. No suitable intake or genre placement for the unchanged standalone browser game was verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://egamers.io/submit/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
