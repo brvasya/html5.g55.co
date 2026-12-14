@@ -39961,6 +39961,154 @@
           "publication_reported": false
         }
       }
+    },
+    "minigameatlas": {
+      "name": "MiniGameAtlas",
+      "website_url": "https://minigameatlas.com/",
+      "known_domains": [
+        "minigameatlas.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T15-00Z-minigameatlas",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T15-00Z-minigameatlas",
+              "source_section": "hourly-distribution-2026-12-14-1500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Multilingual short-game directory accepts playable URLs by email and has original-site link-out precedents. Its catalog emphasizes puzzles, quick reactions and relaxing games; shooter and simulated-blood fit unverified. No pitch sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://minigameatlas.com/zh/contact",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "minijuegos-ya": {
+      "name": "Minijuegos Ya",
+      "website_url": "https://minijuegosya.com/",
+      "known_domains": [
+        "minijuegosya.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T15-00Z-minijuegos-ya",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T15-00Z-minijuegos-ya",
+              "source_section": "hourly-distribution-2026-12-14-1500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Current editorial policy uses GameMonetize player embeds, and parent guidance excludes intense violence. No exact self-hosted route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://minijuegosya.com/editorial-policy/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "nikas-play": {
+      "name": "Nikas Play",
+      "website_url": "https://nikasplay.com/",
+      "known_domains": [
+        "nikasplay.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T15-00Z-nikas-play",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T15-00Z-nikas-play",
+              "source_section": "hourly-distribution-2026-12-14-1500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Brazilian games editorial site has a suggestion form, but explicitly limits reviews to Steam PC titles. Browser-only release is out of scope.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://nikasplay.com/contato",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "tretasgame": {
+      "name": "TretasGame",
+      "website_url": "https://tretasgame.com.br/",
+      "known_domains": [
+        "tretasgame.com.br"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T15-00Z-tretasgame",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T15-00Z-tretasgame",
+              "source_section": "hourly-distribution-2026-12-14-1500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Brazilian party-game service runs its own shared-room modes and takes suggestions for that service. No verified third-party solo browser game intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://tretasgame.com.br/sobre",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
