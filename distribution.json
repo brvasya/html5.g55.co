@@ -610,9 +610,17 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0266",
-          "latest_status": "pending_review",
-          "publication_records": [],
+          "latest_observation_id": "public-check-2026-12-14-ai-game-vault-play-destination",
+          "latest_status": "published",
+          "publication_records": [
+            {
+              "url": "https://aigamevault.com/games/special-strike-js",
+              "evidence_event_id": "public-check-2026-12-14-ai-game-vault-play-destination",
+              "verification": "official_link_out",
+              "observed_play_url": "https://html5.g55.co/special-strike-js/",
+              "verified_on": "2026-12-14"
+            }
+          ],
           "history": [
             {
               "event_id": "html-0266",
@@ -631,10 +639,34 @@
                   "type": "publisher_reference"
                 }
               ]
+            },
+            {
+              "event_id": "public-check-2026-12-14-ai-game-vault-play-destination",
+              "source_section": "public-placement-verification",
+              "status_label": "Published",
+              "state": "published",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "The signed-out public build-log listing credits G55.CO. Its Play Special Strike JS link uses the publisher's internal play route and opens the exact official G55.CO game URL in a new tab.",
+              "public_links": [
+                {
+                  "label": "Public listing",
+                  "url": "https://aigamevault.com/games/special-strike-js",
+                  "type": "listing"
+                },
+                {
+                  "label": "Observed Play destination",
+                  "url": "https://html5.g55.co/special-strike-js/",
+                  "type": "game_url"
+                }
+              ],
+              "observed_play_url": "https://html5.g55.co/special-strike-js/"
             }
           ],
           "prior_outreach_recorded": true,
-          "publication_reported": false
+          "publication_reported": true
         }
       },
       "publisher_intake_urls": [
@@ -8732,9 +8764,17 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0370",
-          "latest_status": "receipt_confirmed",
-          "publication_records": [],
+          "latest_observation_id": "public-check-2026-12-14-just1more-play-destination",
+          "latest_status": "published",
+          "publication_records": [
+            {
+              "url": "https://just1more.games/games/special-strike-js",
+              "evidence_event_id": "public-check-2026-12-14-just1more-play-destination",
+              "verification": "link_out_to_other_hosted_build",
+              "observed_play_url": "https://play.vibegamebox.com/demos/special-strike-js-77b0a14b/index.html?utm_source=just1more.games&utm_medium=referral",
+              "verified_on": "2026-12-14"
+            }
+          ],
           "history": [
             {
               "event_id": "html-0370",
@@ -8753,10 +8793,34 @@
                   "type": "publisher_reference"
                 }
               ]
+            },
+            {
+              "event_id": "public-check-2026-12-14-just1more-play-destination",
+              "source_section": "public-placement-verification",
+              "status_label": "Published",
+              "state": "published",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "The live listing credits G55.CO, but its Play now link points to a VibeGameBox demo rather than the official G55.CO build. Exclude from official placements.",
+              "public_links": [
+                {
+                  "label": "Public listing",
+                  "url": "https://just1more.games/games/special-strike-js",
+                  "type": "listing"
+                },
+                {
+                  "label": "Observed Play destination",
+                  "url": "https://play.vibegamebox.com/demos/special-strike-js-77b0a14b/index.html?utm_source=just1more.games&utm_medium=referral",
+                  "type": "game_url"
+                }
+              ],
+              "observed_play_url": "https://play.vibegamebox.com/demos/special-strike-js-77b0a14b/index.html?utm_source=just1more.games&utm_medium=referral"
             }
           ],
           "prior_outreach_recorded": true,
-          "publication_reported": false
+          "publication_reported": true
         }
       },
       "publisher_intake_urls": [
