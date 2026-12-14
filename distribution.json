@@ -39180,6 +39180,413 @@
           "publication_reported": false
         }
       }
+    },
+    "maygame": {
+      "name": "MayGame",
+      "website_url": "https://maygame.online/",
+      "known_domains": [
+        "maygame.online"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T12-00Z-maygame",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T12-00Z-maygame",
+              "source_section": "hourly-distribution-2026-12-14-1200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Editorial H5 portal covers browser shooters and disallows graphic violence. Its FPS precedent is distributor-embedded and its developer FAQ directs submissions to email; compatible direct embedding and content fit are not established. No pitch sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://maygame.online/contact"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "play-foyer": {
+      "name": "Play Foyer",
+      "website_url": "https://playfoyer.com/en",
+      "known_domains": [
+        "playfoyer.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T12-00Z-play-foyer",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T12-00Z-play-foyer",
+              "source_section": "hourly-distribution-2026-12-14-1200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "The catalog documents hosting only homebrew or public-domain games with permission. No self-hosted original link-only route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://playfoyer.com/en"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "metaurban-games": {
+      "name": "MetaUrban Games",
+      "website_url": "https://games.metaurban.com/",
+      "known_domains": [
+        "games.metaurban.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T12-00Z-metaurban-games",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T12-00Z-metaurban-games",
+              "source_section": "hourly-distribution-2026-12-14-1200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "The link suggestion form is subject to perpetual, irrevocable rights to reproduce, modify, adapt and distribute submissions. No submission or grant made.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://games.metaurban.com/newgame"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "dotplays": {
+      "name": "Dotplays",
+      "website_url": "https://dotplays.com/play",
+      "known_domains": [
+        "dotplays.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T12-00Z-dotplays",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T12-00Z-dotplays",
+              "source_section": "hourly-distribution-2026-12-14-1200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Vietnamese-founded arcade requires uploading an HTML5 ZIP or HTML file and account sign-in for creator publishing. No self-hosted play route documented.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://dotplays.com/page/gioi-thieu"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "ddalkkakrank": {
+      "name": "DdalkkakRank",
+      "website_url": "https://ddalkkakrank.kr/",
+      "known_domains": [
+        "ddalkkakrank.kr"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T12-00Z-ddalkkakrank",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T12-00Z-ddalkkakrank",
+              "source_section": "hourly-distribution-2026-12-14-1200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Korean AI discovery directory supports games and Google sign-in, but creator publication requires ownership verification via DNS TXT or a hosted token file. No account created or submission sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://ddalkkakrank.kr/faq"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "totally-science": {
+      "name": "Totally Science",
+      "website_url": "https://totallyxscience.com/",
+      "known_domains": [
+        "totallyxscience.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T12-00Z-totally-science",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T12-00Z-totally-science",
+              "source_section": "hourly-distribution-2026-12-14-1200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "The contact page requires open licenses for both source and artwork on the games it hosts. No compatible self-hosted submission route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://totallyxscience.com/contact/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "slope-arcade": {
+      "name": "Slope Arcade",
+      "website_url": "https://slopearcade.com/",
+      "known_domains": [
+        "slopearcade.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T12-00Z-slope-arcade",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T12-00Z-slope-arcade",
+              "source_section": "hourly-distribution-2026-12-14-1200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Its suggestions are for the Slope and related runner catalog. No fit for this release.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://slopearcade.com/contact/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "quickshot-arcade": {
+      "name": "QuickShot Arcade",
+      "website_url": "https://whattoshoot.com/",
+      "known_domains": [
+        "whattoshoot.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T12-00Z-quickshot-arcade",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T12-00Z-quickshot-arcade",
+              "source_section": "hourly-distribution-2026-12-14-1200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "The contact page invites publishing partner inquiries by email; no compatible exact-link intake for an independent release verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://whattoshoot.com/contact/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "openclaw-arcade": {
+      "name": "OpenClaw Arcade",
+      "website_url": "https://openclawarcade.org/",
+      "known_domains": [
+        "openclawarcade.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T12-00Z-openclaw-arcade",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T12-00Z-openclaw-arcade",
+              "source_section": "hourly-distribution-2026-12-14-1200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Retro browser arcade promotes optional wallet-linked rewards. No suitable original-link submission pathway documented.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://openclawarcade.org/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "pokyygame": {
+      "name": "PokyyGame",
+      "website_url": "https://pokyygame.com/",
+      "known_domains": [
+        "pokyygame.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T12-00Z-pokyygame",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T12-00Z-pokyygame",
+              "source_section": "hourly-distribution-2026-12-14-1200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Offers developer contact for inquiries; no verified direct self-hosted intake and no submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://pokyygame.com/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "guessingame": {
+      "name": "Guessingame",
+      "website_url": "https://guessingame.org/ru",
+      "known_domains": [
+        "guessingame.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T12-00Z-guessingame",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T12-00Z-guessingame",
+              "source_section": "hourly-distribution-2026-12-14-1200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Its suggestion channel serves daily guessing and puzzle games, not browser shooters.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://guessingame.org/ru"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
