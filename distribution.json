@@ -151,8 +151,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0256",
-          "latest_status": "pitch_sent",
+          "latest_observation_id": "email-delivery-failure-2xgames-2026-12-13T0821Z",
+          "latest_status": "failed",
           "publication_records": [],
           "history": [
             {
@@ -172,6 +172,19 @@
                   "type": "publisher_reference"
                 }
               ],
+              "private_evidence_archived": true
+            },
+            {
+              "event_id": "email-delivery-failure-2xgames-2026-12-13T0821Z",
+              "source_section": "2026-12-14-delivery-reconciliation",
+              "status_label": "Email delivery failed",
+              "state": "failed",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "A final delivery notice reported that the earlier email attempt did not reach the publisher. The email contained the exact official G55.CO game link. This is a transport outcome for this attempt, not an editorial decision or proof that the mailbox is permanently invalid.",
+              "public_links": [],
               "private_evidence_archived": true
             }
           ],
@@ -3044,8 +3057,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0274",
-          "latest_status": "pitch_sent",
+          "latest_observation_id": "email-delivery-failure-chpoki-2026-12-13T0039Z",
+          "latest_status": "failed",
           "publication_records": [],
           "history": [
             {
@@ -3065,6 +3078,19 @@
                   "type": "publisher_reference"
                 }
               ],
+              "private_evidence_archived": true
+            },
+            {
+              "event_id": "email-delivery-failure-chpoki-2026-12-13T0039Z",
+              "source_section": "2026-12-14-delivery-reconciliation",
+              "status_label": "Email delivery failed",
+              "state": "failed",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "A final delivery notice reported that the earlier email attempt did not reach the publisher. The email contained the exact official G55.CO game link. This is a transport outcome for this attempt, not an editorial decision or proof that the mailbox is permanently invalid.",
+              "public_links": [],
               "private_evidence_archived": true
             }
           ],
@@ -4740,8 +4766,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0272",
-          "latest_status": "pitch_sent",
+          "latest_observation_id": "email-delivery-failure-free-pc-games-2026-12-13T0133Z",
+          "latest_status": "failed",
           "publication_records": [],
           "history": [
             {
@@ -4761,6 +4787,19 @@
                   "type": "publisher_reference"
                 }
               ],
+              "private_evidence_archived": true
+            },
+            {
+              "event_id": "email-delivery-failure-free-pc-games-2026-12-13T0133Z",
+              "source_section": "2026-12-14-delivery-reconciliation",
+              "status_label": "Email delivery failed",
+              "state": "failed",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "A final delivery notice reported that the earlier email attempt did not reach the publisher. The email contained the exact official G55.CO game link. This is a transport outcome for this attempt, not an editorial decision or proof that the mailbox is permanently invalid.",
+              "public_links": [],
               "private_evidence_archived": true
             }
           ],
@@ -6191,8 +6230,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0263",
-          "latest_status": "pitch_sent",
+          "latest_observation_id": "email-delivery-failure-gameshubonline-2026-12-13T1115Z",
+          "latest_status": "failed",
           "publication_records": [],
           "history": [
             {
@@ -6212,6 +6251,19 @@
                   "type": "publisher_reference"
                 }
               ],
+              "private_evidence_archived": true
+            },
+            {
+              "event_id": "email-delivery-failure-gameshubonline-2026-12-13T1115Z",
+              "source_section": "2026-12-14-delivery-reconciliation",
+              "status_label": "Email delivery failed",
+              "state": "failed",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "A final delivery notice reported that the earlier email attempt did not reach the publisher. The email contained the exact official G55.CO game link. This is a transport outcome for this attempt, not an editorial decision or proof that the mailbox is permanently invalid.",
+              "public_links": [],
               "private_evidence_archived": true
             }
           ],
@@ -6405,8 +6457,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0196",
-          "latest_status": "pitch_sent",
+          "latest_observation_id": "email-delivery-failure-gamezi-2026-12-13T1633Z",
+          "latest_status": "failed",
           "publication_records": [],
           "history": [
             {
@@ -6426,6 +6478,19 @@
                   "type": "publisher_reference"
                 }
               ],
+              "private_evidence_archived": true
+            },
+            {
+              "event_id": "email-delivery-failure-gamezi-2026-12-13T1633Z",
+              "source_section": "2026-12-14-delivery-reconciliation",
+              "status_label": "Email delivery failed",
+              "state": "failed",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "A final delivery notice reported that the earlier email attempt did not reach the publisher. The email contained the exact official G55.CO game link. This is a transport outcome for this attempt, not an editorial decision or proof that the mailbox is permanently invalid.",
+              "public_links": [],
               "private_evidence_archived": true
             }
           ],
@@ -7075,8 +7140,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0384",
-          "latest_status": "delivery_delayed",
+          "latest_observation_id": "email-delivery-failure-goplayfree-2026-12-12T1355Z",
+          "latest_status": "failed",
           "publication_records": [],
           "history": [
             {
@@ -7096,6 +7161,19 @@
                   "type": "publisher_reference"
                 }
               ],
+              "private_evidence_archived": true
+            },
+            {
+              "event_id": "email-delivery-failure-goplayfree-2026-12-12T1355Z",
+              "source_section": "2026-12-14-delivery-reconciliation",
+              "status_label": "Email delivery failed",
+              "state": "failed",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "A final delivery notice reported that the earlier email attempt did not reach the publisher. The older email did not contain the exact official G55.CO game link. This is a transport outcome for this attempt, not an editorial decision or proof that the mailbox is permanently invalid.",
+              "public_links": [],
               "private_evidence_archived": true
             }
           ],
@@ -11331,8 +11409,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0303",
-          "latest_status": "pitch_sent",
+          "latest_observation_id": "email-delivery-failure-ozyn-games-2026-12-12T2012Z",
+          "latest_status": "failed",
           "publication_records": [],
           "history": [
             {
@@ -11352,6 +11430,19 @@
                   "type": "publisher_reference"
                 }
               ],
+              "private_evidence_archived": true
+            },
+            {
+              "event_id": "email-delivery-failure-ozyn-games-2026-12-12T2012Z",
+              "source_section": "2026-12-14-delivery-reconciliation",
+              "status_label": "Email delivery failed",
+              "state": "failed",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "A final delivery notice reported that the earlier email attempt did not reach the publisher. The email contained the exact official G55.CO game link. This is a transport outcome for this attempt, not an editorial decision or proof that the mailbox is permanently invalid.",
+              "public_links": [],
               "private_evidence_archived": true
             }
           ],
@@ -12611,8 +12702,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0240",
-          "latest_status": "pitch_sent",
+          "latest_observation_id": "email-delivery-failure-playnexa-2026-12-13T1022Z",
+          "latest_status": "failed",
           "publication_records": [],
           "history": [
             {
@@ -12632,6 +12723,19 @@
                   "type": "publisher_reference"
                 }
               ],
+              "private_evidence_archived": true
+            },
+            {
+              "event_id": "email-delivery-failure-playnexa-2026-12-13T1022Z",
+              "source_section": "2026-12-14-delivery-reconciliation",
+              "status_label": "Email delivery failed",
+              "state": "failed",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "A final delivery notice reported that the earlier email attempt did not reach the publisher. The email contained the exact official G55.CO game link. This is a transport outcome for this attempt, not an editorial decision or proof that the mailbox is permanently invalid.",
+              "public_links": [],
               "private_evidence_archived": true
             }
           ],
@@ -13050,8 +13154,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0402",
-          "latest_status": "delivery_delayed",
+          "latest_observation_id": "email-delivery-failure-playvio-2026-12-12T1007Z",
+          "latest_status": "failed",
           "publication_records": [],
           "history": [
             {
@@ -13072,6 +13176,19 @@
                 }
               ],
               "private_evidence_archived": true
+            },
+            {
+              "event_id": "email-delivery-failure-playvio-2026-12-12T1007Z",
+              "source_section": "2026-12-14-delivery-reconciliation",
+              "status_label": "Email delivery failed",
+              "state": "failed",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "A final delivery notice reported that the earlier email attempt did not reach the publisher. The older email did not contain the exact official G55.CO game link. This is a transport outcome for this attempt, not an editorial decision or proof that the mailbox is permanently invalid.",
+              "public_links": [],
+              "private_evidence_archived": true
             }
           ],
           "prior_outreach_recorded": true,
@@ -13091,8 +13208,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0245",
-          "latest_status": "pitch_sent",
+          "latest_observation_id": "email-delivery-failure-playxim-2026-12-13T0832Z",
+          "latest_status": "failed",
           "publication_records": [],
           "history": [
             {
@@ -13112,6 +13229,19 @@
                   "type": "publisher_reference"
                 }
               ],
+              "private_evidence_archived": true
+            },
+            {
+              "event_id": "email-delivery-failure-playxim-2026-12-13T0832Z",
+              "source_section": "2026-12-14-delivery-reconciliation",
+              "status_label": "Email delivery failed",
+              "state": "failed",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "A final delivery notice reported that the earlier email attempt did not reach the publisher. The email contained the exact official G55.CO game link. This is a transport outcome for this attempt, not an editorial decision or proof that the mailbox is permanently invalid.",
+              "public_links": [],
               "private_evidence_archived": true
             }
           ],
@@ -13249,8 +13379,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0288",
-          "latest_status": "pitch_sent",
+          "latest_observation_id": "email-delivery-failure-pokiieplay-2026-12-12T2255Z",
+          "latest_status": "failed",
           "publication_records": [],
           "history": [
             {
@@ -13270,6 +13400,19 @@
                   "type": "publisher_reference"
                 }
               ],
+              "private_evidence_archived": true
+            },
+            {
+              "event_id": "email-delivery-failure-pokiieplay-2026-12-12T2255Z",
+              "source_section": "2026-12-14-delivery-reconciliation",
+              "status_label": "Email delivery failed",
+              "state": "failed",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "A final delivery notice reported that the earlier email attempt did not reach the publisher. The email contained the exact official G55.CO game link. This is a transport outcome for this attempt, not an editorial decision or proof that the mailbox is permanently invalid.",
+              "public_links": [],
               "private_evidence_archived": true
             }
           ],
@@ -15071,8 +15214,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0321",
-          "latest_status": "pitch_sent",
+          "latest_observation_id": "email-delivery-failure-tapcraftbox-2026-12-12T2004Z",
+          "latest_status": "failed",
           "publication_records": [],
           "history": [
             {
@@ -15092,6 +15235,19 @@
                   "type": "publisher_reference"
                 }
               ],
+              "private_evidence_archived": true
+            },
+            {
+              "event_id": "email-delivery-failure-tapcraftbox-2026-12-12T2004Z",
+              "source_section": "2026-12-14-delivery-reconciliation",
+              "status_label": "Email delivery failed",
+              "state": "failed",
+              "batch_date": "2026-12-12",
+              "dates_mentioned": [
+                "2026-12-12"
+              ],
+              "detail": "A final delivery notice reported that the earlier email attempt did not reach the publisher. The email contained the exact official G55.CO game link. This is a transport outcome for this attempt, not an editorial decision or proof that the mailbox is permanently invalid.",
+              "public_links": [],
               "private_evidence_archived": true
             }
           ],
@@ -16954,8 +17110,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0182",
-          "latest_status": "pitch_sent",
+          "latest_observation_id": "email-delivery-failure-webbrowser-games-2026-12-13T1311Z",
+          "latest_status": "failed",
           "publication_records": [],
           "history": [
             {
@@ -16975,6 +17131,19 @@
                   "type": "publisher_reference"
                 }
               ],
+              "private_evidence_archived": true
+            },
+            {
+              "event_id": "email-delivery-failure-webbrowser-games-2026-12-13T1311Z",
+              "source_section": "2026-12-14-delivery-reconciliation",
+              "status_label": "Email delivery failed",
+              "state": "failed",
+              "batch_date": "2026-12-13",
+              "dates_mentioned": [
+                "2026-12-13"
+              ],
+              "detail": "A final delivery notice reported that the earlier email attempt did not reach the publisher. The email contained the exact official G55.CO game link. This is a transport outcome for this attempt, not an editorial decision or proof that the mailbox is permanently invalid.",
+              "public_links": [],
               "private_evidence_archived": true
             }
           ],
