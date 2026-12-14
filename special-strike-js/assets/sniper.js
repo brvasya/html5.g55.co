@@ -10,6 +10,6 @@ spread: 0,
 isSniper: true,
 zoomFov: 10
 },
-model: "./assets/sniper/w_snip_awp.mdl",
+model: "./assets/sniper/sniper.mdl",
 fireSound: "./assets/sounds/sniper.ogg"
 };
