@@ -40331,6 +40331,191 @@
           "publication_reported": false
         }
       }
+    },
+    "igry-pro": {
+      "name": "Igry Pro",
+      "website_url": "https://igry.pro/",
+      "known_domains": [
+        "igry.pro"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T17-00Z-igry-pro",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T17-00Z-igry-pro",
+              "source_section": "hourly-distribution-2026-12-14-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Russian catalog has a dedicated shooter section and invites suggestions through feedback. The form includes an anti-spam step, and exact self-hosted iframe compatibility and permissions are unverified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://igry.pro/o-sajte.html",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gcup": {
+      "name": "GcUp",
+      "website_url": "https://gcup.ru/",
+      "known_domains": [
+        "gcup.ru"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T17-00Z-gcup",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T17-00Z-gcup",
+              "source_section": "hourly-distribution-2026-12-14-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Russian developer community permits links from registered users, but link submission is gated and no Google sign-in or compatible unauthenticated route was verified. Full game-file submission requires an archive.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gcup.ru/index/add/0-22",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "flashplayer-ru": {
+      "name": "FlashPlayer.ru",
+      "website_url": "https://flashplayer.ru/",
+      "known_domains": [
+        "flashplayer.ru"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T17-00Z-flashplayer-ru",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T17-00Z-flashplayer-ru",
+              "source_section": "hourly-distribution-2026-12-14-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Russian legacy browser arcade has public shooting-game pages and historical forum discussions about adding games. No current compatible HTML5 creator intake could be verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.flashplayer.ru/forum/index.php?board=2.0",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "doodle-playground": {
+      "name": "Doodle Playground",
+      "website_url": "https://doodleplayground.com/",
+      "known_domains": [
+        "doodleplayground.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T17-00Z-doodle-playground",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T17-00Z-doodle-playground",
+              "source_section": "hourly-distribution-2026-12-14-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Multilingual curated archive embeds interactive Google Doodles exclusively, not third-party independent games.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://doodleplayground.com/ru/about/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "vesperwatch-editorial": {
+      "name": "Vesperwatch Editorial",
+      "website_url": "https://tower-defense.games/",
+      "known_domains": [
+        "tower-defense.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T17-00Z-vesperwatch-editorial",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T17-00Z-vesperwatch-editorial",
+              "source_section": "hourly-distribution-2026-12-14-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Reviews tower-defense titles and discloses ownership of Vesperwatch. The browser FPS is outside the reviewed genre.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://tower-defense.games/reviews/about/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
