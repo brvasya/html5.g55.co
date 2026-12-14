@@ -12194,8 +12194,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "playgoma-2026-12-12-delivery_delayed",
-          "latest_status": "delivery_delayed",
+          "latest_observation_id": "email-delivery-failure-playgoma-2026-12-14T1212Z",
+          "latest_status": "failed",
           "publication_records": [],
           "history": [
             {
@@ -12230,6 +12230,20 @@
               ],
               "detail": "The December 11 inquiry remains in temporary delivery retry (SMTP 4.4.1). No verified receipt or permanent bounce as of December 12. This was an inquiry, not a submitted listing.",
               "public_links": []
+            },
+            {
+              "event_id": "email-delivery-failure-playgoma-2026-12-14T1212Z",
+              "source_section": "2026-12-14-delivery-reconciliation",
+              "status_label": "Inquiry delivery failed",
+              "state": "failed",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-11",
+                "2026-12-14"
+              ],
+              "detail": "A final delivery notice confirmed that the December 11 eligibility inquiry did not reach PlayGoma after connection retries. It was not a game submission or an editorial rejection. This does not establish that the mailbox is permanently invalid.",
+              "public_links": [],
+              "private_evidence_archived": true
             }
           ],
           "prior_outreach_recorded": true,
