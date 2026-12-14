@@ -36254,6 +36254,302 @@
           "publication_reported": false
         }
       }
+    },
+    "arcadestreak": {
+      "name": "ArcadeStreak",
+      "website_url": "https://arcadestreak.com/",
+      "known_domains": [
+        "arcadestreak.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T03-00Z-arcadestreak",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T03-00Z-arcadestreak",
+              "source_section": "hourly-distribution-2026-12-14-0300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Official-link editorial directory only takes daily-reset puzzle or trivia games. The current FPS does not match the required daily format.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://arcadestreak.com/contact"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "7x-games": {
+      "name": "7X.games",
+      "website_url": "https://7x.games/",
+      "known_domains": [
+        "7x.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T03-00Z-7x-games",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T03-00Z-7x-games",
+              "source_section": "hourly-distribution-2026-12-14-0300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "The suggestion route proposes ideas for games it builds itself. No external creator-hosted publishing route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://7x.games/contact"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "bloxlike": {
+      "name": "Bloxlike",
+      "website_url": "https://bloxlike.com/",
+      "known_domains": [
+        "bloxlike.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T03-00Z-bloxlike",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T03-00Z-bloxlike",
+              "source_section": "hourly-distribution-2026-12-14-0300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Roblox and browser-alternative directory welcomes WebGL suggestions by email. Exact external play destination and compatible placement rules have not been verified; no message sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://bloxlike.com/contact"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "robixgame": {
+      "name": "RobixGame",
+      "website_url": "https://robixgame.com/",
+      "known_domains": [
+        "robixgame.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T03-00Z-robixgame",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T03-00Z-robixgame",
+              "source_section": "hourly-distribution-2026-12-14-0300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Developer page welcomes playable browser links by email and asks for factual browser and device testing details. No compatible exact-link publishing arrangement verified; no draft approved or message sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://robixgame.com/developer/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamenxg": {
+      "name": "GameNXG",
+      "website_url": "https://gamenxg.com/",
+      "known_domains": [
+        "gamenxg.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T03-00Z-gamenxg",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T03-00Z-gamenxg",
+              "source_section": "hourly-distribution-2026-12-14-0300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Browser-game catalog takes suggestions by email only. It embeds some third-party provider experiences; no verified route to retain the unchanged official game URL and optional links.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gamenxg.com/contact/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "ai-game-atlas": {
+      "name": "AI Game Atlas",
+      "website_url": "https://aigameatlas.com/",
+      "known_domains": [
+        "aigameatlas.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T03-00Z-ai-game-atlas",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T03-00Z-ai-game-atlas",
+              "source_section": "hourly-distribution-2026-12-14-0300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Free reviewed directory accepts AI-assisted browser games and official play links. The live form requires a cover image or supported public video as the cover, with a media-permission confirmation. No media shared and no submission attempted.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://aigameatlas.com/submit-game/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "initiate-launchpad": {
+      "name": "INITIATE Launchpad",
+      "website_url": "https://initiateugc.com/",
+      "known_domains": [
+        "initiateugc.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T03-00Z-initiate-launchpad",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T03-00Z-initiate-launchpad",
+              "source_section": "hourly-distribution-2026-12-14-0300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Indie studio discovery and support platform documents publishing from a Steam game URL. No verified exact-link publishing route for a browser-only game.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://initiateugc.com/docs/game-support"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "idlerank": {
+      "name": "IdleRank",
+      "website_url": "https://idlerank.com/",
+      "known_domains": [
+        "idlerank.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T03-00Z-idlerank",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T03-00Z-idlerank",
+              "source_section": "hourly-distribution-2026-12-14-0300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Portuguese and English catalog accepts submissions for idle games. The current browser shooter does not fit the catalog.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://idlerank.com/en"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
