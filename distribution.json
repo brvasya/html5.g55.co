@@ -40516,6 +40516,191 @@
           "publication_reported": false
         }
       }
+    },
+    "blib-jogos": {
+      "name": "Blib Jogos",
+      "website_url": "https://blib.tech/",
+      "known_domains": [
+        "blib.tech"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T18-00Z-blib-jogos",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T18-00Z-blib-jogos",
+              "source_section": "hourly-distribution-2026-12-14-1800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Portuguese AI-assisted web game directory accepts original HTTPS links and has an editorial form. Terms include a game/cover rights declaration and use of listing assets in site promotions. No approved submission under the current limited media scope.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://blib.tech/enviar",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "oyun-molasi": {
+      "name": "Oyun Molası",
+      "website_url": "https://oyunmolasi.com/",
+      "known_domains": [
+        "oyunmolasi.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T18-00Z-oyun-molasi",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T18-00Z-oyun-molasi",
+              "source_section": "hourly-distribution-2026-12-14-1800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Turkish classic, logic and strategy portal. The suggestion form opens a prefilled email instead of submitting online, and exact self-hosted FPS fit is unverified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://oyunmolasi.com/iletisim",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "oyun-kosesi": {
+      "name": "Oyun Köşesi",
+      "website_url": "https://oyunkosesi.com/",
+      "known_domains": [
+        "oyunkosesi.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T18-00Z-oyun-kosesi",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T18-00Z-oyun-kosesi",
+              "source_section": "hourly-distribution-2026-12-14-1800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Turkish portal explicitly obtains games through GameMonetize. It invites suggestions by email, but no unchanged official-build listing path was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://oyunkosesi.com/hakkinda/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "etheria-games": {
+      "name": "Etheria Games",
+      "website_url": "https://etheria.games/",
+      "known_domains": [
+        "etheria.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T18-00Z-etheria-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T18-00Z-etheria-games",
+              "source_section": "hourly-distribution-2026-12-14-1800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Multilingual arcade publishes the Noju team's own browser experiences. No publisher intake or unchanged external-game play precedent was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://etheria.games/about/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "consolyte": {
+      "name": "Consolyte",
+      "website_url": "https://consolyte.gg/",
+      "known_domains": [
+        "consolyte.gg"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T18-00Z-consolyte",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T18-00Z-consolyte",
+              "source_section": "hourly-distribution-2026-12-14-1800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Game review and reference project with curated discovery and an arcade. No public creator submission or third-party original-link pathway suitable for the title was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://consolyte.gg/methodology",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
