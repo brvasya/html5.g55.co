@@ -39665,6 +39665,154 @@
           "publication_reported": false
         }
       }
+    },
+    "gamevonic": {
+      "name": "Gamevonic",
+      "website_url": "https://gamevonic.com/",
+      "known_domains": [
+        "gamevonic.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T13-00Z-gamevonic",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T13-00Z-gamevonic",
+              "source_section": "hourly-distribution-2026-12-14-1300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Multilingual download and discovery catalog invites title and official website suggestions. File hosting is a separate permission-based route. Its form requires human verification, and browser-only playable placement is not verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gamevonic.com/de/info/kontakt/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "computersluggish": {
+      "name": "ComputerSluggish",
+      "website_url": "https://computersluggish.com/",
+      "known_domains": [
+        "computersluggish.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T13-00Z-computersluggish",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T13-00Z-computersluggish",
+              "source_section": "hourly-distribution-2026-12-14-1300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Free PC game discovery directory accepts an official website link. The audience and intake target the Windows utility and PC games; a browser-only release precedent was not verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://computersluggish.com/why-list-your-game/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "metro-oyunlari": {
+      "name": "Metro Oyunları",
+      "website_url": "https://metrooyunlari.com/",
+      "known_domains": [
+        "metrooyunlari.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T13-00Z-metro-oyunlari",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T13-00Z-metro-oyunlari",
+              "source_section": "hourly-distribution-2026-12-14-1300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Turkish game discovery site accepts suggestions but lists native iOS, Android and HarmonyOS titles using store links. The browser-only release is outside the advertised platforms.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://metrooyunlari.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "lat4m": {
+      "name": "Lat4m",
+      "website_url": "https://lat4m.gg/",
+      "known_domains": [
+        "lat4m.gg"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T13-00Z-lat4m",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T13-00Z-lat4m",
+              "source_section": "hourly-distribution-2026-12-14-1300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Spanish and English browser portal accepts suggestions but says all catalog games are developed in-house. No third-party direct-link or embed precedent verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://lat4m.gg/es/acerca-de",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
