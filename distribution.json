@@ -41499,6 +41499,191 @@
           "publication_reported": false
         }
       }
+    },
+    "hanmoa": {
+      "name": "HANMOA",
+      "website_url": "https://hanmoa.kr/",
+      "known_domains": [
+        "hanmoa.kr"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T00-00Z-hanmoa",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T00-00Z-hanmoa",
+              "source_section": "hourly-distribution-2026-12-15-0000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Korean portal supports free external play for unrated games after noncommercial review and publishes separate game submission rules. Compatibility with the existing More Games links and exact noncommercial attestation is unverified; no application made.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://hanmoa.kr/?lang=en&view=games",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "dreamboat": {
+      "name": "Dreamboat",
+      "website_url": "https://dreamboat.kr/",
+      "known_domains": [
+        "dreamboat.kr"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T00-00Z-dreamboat",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T00-00Z-dreamboat",
+              "source_section": "hourly-distribution-2026-12-15-0000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Korean maker directory promotes games on-site and on social media. Its submission terms grant promotional reuse of submitted content; current permission does not cover that broader use.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://dreamboat.kr/terms",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "disquiet": {
+      "name": "Disquiet",
+      "website_url": "https://disquiet.io/",
+      "known_domains": [
+        "disquiet.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T00-00Z-disquiet",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T00-00Z-disquiet",
+              "source_section": "hourly-distribution-2026-12-15-0000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Korean maker product directory contains some game projects, but no current creator intake terms and suitable player-facing route were verified for this title.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://disquiet.io/products",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "yegiye": {
+      "name": "Yegiye",
+      "website_url": "https://yegiye.com/",
+      "known_domains": [
+        "yegiye.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T00-00Z-yegiye",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T00-00Z-yegiye",
+              "source_section": "hourly-distribution-2026-12-15-0000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Korean general link directory lists game platform homepages and official lookup services, not individual indie game listings.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://yegiye.com/about",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "sber-salute": {
+      "name": "Sber Salute",
+      "website_url": "https://developers.sber.ru/",
+      "known_domains": [
+        "developers.sber.ru"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T00-00Z-sber-salute",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T00-00Z-sber-salute",
+              "source_section": "hourly-distribution-2026-12-15-0000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "HTML5 game publication is a porting and archive-upload workflow for Sber apps and devices, not an unchanged external play link.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://developers.sber.ru/docs/ru/va/html/step-by-step/setup",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
