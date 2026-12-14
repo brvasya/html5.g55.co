@@ -41386,6 +41386,119 @@
           "publication_reported": false
         }
       }
+    },
+    "indie-brasil": {
+      "name": "Indie Brasil",
+      "website_url": "https://indiesbrasil.com.br/",
+      "known_domains": [
+        "indiesbrasil.com.br"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T23-00Z-indie-brasil",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T23-00Z-indie-brasil",
+              "source_section": "hourly-distribution-2026-12-14-2300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Editorial directory focuses on Brazilian-developed indie games and studios. Brazilian Portuguese localization by itself does not qualify the title.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://indiesbrasil.com.br/termos",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "playtested": {
+      "name": "Playtested",
+      "website_url": "https://playtested.co.uk/",
+      "known_domains": [
+        "playtested.co.uk"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T23-00Z-playtested",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T23-00Z-playtested",
+              "source_section": "hourly-distribution-2026-12-14-2300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Developer intake is for recruiting testers and collecting build-specific feedback. No ordinary publisher listing route verified for this campaign.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://playtested.co.uk/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "play-logicers": {
+      "name": "Play Logicers",
+      "website_url": "https://play.logicers.com/",
+      "known_domains": [
+        "play.logicers.com"
+      ],
+      "aliases": [
+        "Playdle"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T23-00Z-play-logicers",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T23-00Z-play-logicers",
+              "source_section": "hourly-distribution-2026-12-14-2300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Playdle indexes daily puzzle directories, rather than taking general shooter submissions. No suitable route for this game.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://play.logicers.com/playdle/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
