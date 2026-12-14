@@ -16,11 +16,10 @@ const upperBodyLayers = new Set([
 ]);
 const characterFits = new WeakMap();
 
-export function createCharacterInstance(template, asset, bodygroups, movement, height = 1.9) {
+export function createCharacterInstance(template, asset, movement, height = 1.9) {
   const model = clone(template.scene);
   const animator = createCharacterAnimator(model, template.animationSampler, asset, movement);
-  // Measure the template's default idle appearance before pruning any variants.
-  // Every visible player and collision rig shares this fit, regardless of gear.
+  // Share the idle pose fit between visible characters and their collision rigs.
   let fit = characterFits.get(template);
   if (!fit) {
     model.updateMatrixWorld(true);
@@ -30,7 +29,6 @@ export function createCharacterInstance(template, asset, bodygroups, movement, h
     fit = nativeHeight > 0 ? { scale: 1 / nativeHeight, offset: -bounds.min.y / nativeHeight } : null;
     if (fit) characterFits.set(template, fit);
   }
-  applyCharacterBodygroups(model, bodygroups);
   model.scale.setScalar(fit ? height * fit.scale : .0254);
   model.position.y = fit ? height * fit.offset : 0;
   return { model, animator };
@@ -39,49 +37,6 @@ export function createCharacterInstance(template, asset, bodygroups, movement, h
 // Animation-only MDLs need their .ani companion, but no VVD/VTX geometry.
 // Raw libraries are shared by every character; failed requests can be retried.
 const animationLibraries = new Map();
-
-function characterBodygroupOptions(asset) {
-  const bodygroups = {};
-  for (const [name, configured] of Object.entries(asset.source?.bodygroups || {})) {
-    if (Array.isArray(configured)) {
-      if (!configured.length) throw new Error(`Character bodygroup ${name} requires at least one variant.`);
-      bodygroups[name] = configured[0];
-    } else {
-      bodygroups[name] = configured;
-    }
-  }
-  return { ...asset.source, bodygroups, allBodygroups: true };
-}
-
-export function applyCharacterBodygroups(model, selections = {}, { prune = true } = {}) {
-  const unused = [], retainedSkeletons = new Set();
-  const source = model.userData.source;
-  function visit(object) {
-    const nested = object.userData.source;
-    // Attached weapons are independent MDLs and can reuse the same group indexes.
-    if (source && nested && (nested.checksum !== source.checksum || nested.name !== source.name)) return;
-    const bodygroup = object.userData.sourceBodygroup;
-    if (bodygroup && bodygroup.variant !== (selections[bodygroup.index] ?? selections[bodygroup.name] ?? 0)) {
-      object.visible = false;
-      if (prune) unused.push(object);
-    } else {
-      if (bodygroup) object.visible = true;
-      if (object.isSkinnedMesh) retainedSkeletons.add(object.skeleton);
-    }
-    for (const child of object.children) visit(child);
-  }
-  visit(model);
-  const disposedSkeletons = new Set();
-  for (const object of unused) {
-    object.removeFromParent();
-    // SkeletonUtils owns the cloned skeletons; geometry, materials and textures
-    // still belong to the shared model pool and must not be disposed here.
-    if (object.isSkinnedMesh && !retainedSkeletons.has(object.skeleton) && !disposedSkeletons.has(object.skeleton)) {
-      object.skeleton.dispose();
-      disposedSkeletons.add(object.skeleton);
-    }
-  }
-}
 
 export function attachCharacterWeapon(model, template, asset, clone) {
   const placement = template?.attachment || {}, bone = placement.bone ?? asset.weaponBone;
@@ -139,7 +94,7 @@ export async function loadCharacterAsset(src, asset = {}) {
     layers: upperBodyLayers
   };
   const [result, library] = await Promise.all([
-    new SourceModelLoader().loadAsync(src, { ...characterBodygroupOptions(asset), runtimeAnimations: true, upperBody }),
+    new SourceModelLoader().loadAsync(src, { ...asset.source, runtimeAnimations: true, upperBody }),
     asset.animations ? loadCharacterAnimations(asset.animations, asset.animationSource) : null
   ]);
   // Character hit detection always uses this model's native set, never the

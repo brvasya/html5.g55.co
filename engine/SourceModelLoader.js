@@ -191,24 +191,6 @@ function meshIndices(vtx, mesh, vertexCount, layout) {
   return indices;
 }
 
-// PC Source v48/v49: bodyparts are 16 bytes; each model record is 148 bytes.
-// Read every authored variant, including blanks, independently of mesh loading.
-export function parseSourceBodygroups(mdl) {
-  const count = mdl.i32(232), start = mdl.i32(236);
-  mdl.table(start, count, 16);
-  return Array.from({ length: count }, (_, index) => {
-    const part = start + index * 16, modelCount = mdl.i32(part + 4), models = part + mdl.i32(part + 12);
-    if (modelCount < 1) throw new Error("Source bodygroup must contain at least one model.");
-    mdl.table(models, modelCount, 148);
-    return { index, name: mdl.relativeString(part), base: mdl.i32(part + 8),
-      variants: Array.from({ length: modelCount }, (_, variant) => {
-        const model = models + variant * 148, meshCount = mdl.i32(model + 72);
-        if (meshCount < 0) throw new Error("Invalid Source bodygroup mesh count.");
-        return { index: variant, name: mdl.string(model, 64), blank: meshCount === 0 };
-      }) };
-  });
-}
-
 function buildMeshes(mdl, vtx, vertices, root, skeleton, materials, options) {
   if (vtx.i32(0) !== 7) throw new Error("Expected Source VTX version 7.");
   if (vtx.i32(16) !== mdl.i32(8)) throw new Error("MDL/VTX checksums differ. Use matching .mdl/.vvd/.dx90.vtx files.");
@@ -223,57 +205,41 @@ function buildMeshes(mdl, vtx, vertices, root, skeleton, materials, options) {
   mdl.table(skinStart, skinRefs * skinFamilies, 2);
   for (let bpIndex = 0; bpIndex < count; bpIndex++) {
     const bp = start + bpIndex * 16, vb = vtxStart + bpIndex * 8;
+    // A fixed model uses the first record of each Source bodypart, including empty parts.
     const name = mdl.relativeString(bp), modelCount = mdl.i32(bp + 4);
-    if (modelCount !== vtx.i32(vb)) throw new Error("MDL/VTX bodygroup counts differ.");
-    const selected = options.bodygroups?.[name] ?? options.bodygroups?.[bpIndex] ?? 0;
-    if (!Number.isInteger(selected) || selected < 0 || selected >= modelCount) throw new Error(`Invalid bodygroup ${name}: ${selected}.`);
-    // Characters can preload a pool of alternatives without duplicating their
-    // bones, animations or textures for every possible appearance combination.
-    const configuredVariants = options.allBodygroups ? Array.from({ length: modelCount }, (_, i) => i)
-      : options.bodygroupVariants?.[name] ?? options.bodygroupVariants?.[bpIndex];
-    if (configuredVariants !== undefined && (!Array.isArray(configuredVariants) || !configuredVariants.length)) {
-      throw new Error(`Bodygroup ${name} variants must be a nonempty array.`);
-    }
-    const variants = [...new Set(configuredVariants === undefined ? [selected] : [selected, ...configuredVariants])];
-    for (const variant of variants) {
-      if (!Number.isInteger(variant) || variant < 0 || variant >= modelCount) throw new Error(`Invalid bodygroup ${name}: ${variant}.`);
-    }
-    mdl.table(bp + mdl.i32(bp + 12), modelCount, 148);
-    vtx.table(vb + vtx.i32(vb + 4), modelCount, 8);
-    for (const variant of variants) {
-      const model = bp + mdl.i32(bp + 12) + variant * 148;
-      const vm = vb + vtx.i32(vb + 4) + variant * 8;
-      const meshCount = mdl.i32(model + 72), modelVertexByte = mdl.i32(model + 84);
-      if (!meshCount) continue; // A legitimate blank bodygroup.
-      if (vtx.i32(vm) < 1 || modelVertexByte % 48) throw new Error("Invalid Source model vertex/LOD data.");
-      const lod = vm + vtx.i32(vm + 4);
-      if (vtx.i32(lod) !== meshCount) throw new Error("MDL/VTX mesh counts differ.");
-      const meshStart = model + mdl.i32(model + 76), vtxMeshStart = lod + vtx.i32(lod + 4);
-      mdl.table(meshStart, meshCount, 116);
-      vtx.table(vtxMeshStart, meshCount, 9);
-      for (let meshIndex = 0; meshIndex < meshCount; meshIndex++) {
-        const mesh = meshStart + meshIndex * 116;
-        const length = mdl.i32(mesh + 8), first = modelVertexByte / 48 + mdl.i32(mesh + 12);
-        if (length < 0 || first < 0 || first + length > vertices.count) throw new Error("MDL mesh exceeds VVD vertices.");
-        if (!length) continue;
-        const geometry = new THREE.BufferGeometry();
-        for (const [attribute, field, size] of [["position", "positions", 3], ["normal", "normals", 3], ["uv", "uv", 2], ["skinIndex", "skinIndex", 4], ["skinWeight", "skinWeight", 4]]) {
-          geometry.setAttribute(attribute, new THREE.BufferAttribute(vertices[field].slice(first * size, (first + length) * size), size));
-        }
-        geometry.setIndex(meshIndices(vtx, vtxMeshStart + meshIndex * 9, length, layout));
-        geometry.computeBoundingSphere();
-        const ref = mdl.i32(mesh);
-        if (ref < 0 || (skinRefs && ref >= skinRefs)) throw new Error("Invalid Source mesh material reference.");
-        const materialIndex = skinFamilies ? mdl.u16(skinStart + (skin * skinRefs + ref) * 2) : ref;
-        if (!materials[materialIndex]) throw new Error(`Source material ${materialIndex} is missing.`);
-        const object = new THREE.SkinnedMesh(geometry, materials[materialIndex]);
-        object.name = `${name}_${variant}_${meshIndex}`;
-        object.userData.sourceBodygroup = { name, index: bpIndex, variant };
-        object.visible = variant === selected;
-        object.frustumCulled = false;
-        root.add(object);
-        object.bind(skeleton, new THREE.Matrix4());
+    if (modelCount < 1 || modelCount !== vtx.i32(vb)) throw new Error("Invalid MDL/VTX model count.");
+    const model = bp + mdl.i32(bp + 12), vm = vb + vtx.i32(vb + 4);
+    mdl.table(model, modelCount, 148);
+    vtx.table(vm, modelCount, 8);
+    const meshCount = mdl.i32(model + 72), modelVertexByte = mdl.i32(model + 84);
+    if (meshCount < 0) throw new Error("Invalid Source mesh count.");
+    if (!meshCount) continue;
+    if (vtx.i32(vm) < 1 || modelVertexByte % 48) throw new Error("Invalid Source model vertex/LOD data.");
+    const lod = vm + vtx.i32(vm + 4);
+    if (vtx.i32(lod) !== meshCount) throw new Error("MDL/VTX mesh counts differ.");
+    const meshStart = model + mdl.i32(model + 76), vtxMeshStart = lod + vtx.i32(lod + 4);
+    mdl.table(meshStart, meshCount, 116);
+    vtx.table(vtxMeshStart, meshCount, 9);
+    for (let meshIndex = 0; meshIndex < meshCount; meshIndex++) {
+      const mesh = meshStart + meshIndex * 116;
+      const length = mdl.i32(mesh + 8), first = modelVertexByte / 48 + mdl.i32(mesh + 12);
+      if (length < 0 || first < 0 || first + length > vertices.count) throw new Error("MDL mesh exceeds VVD vertices.");
+      if (!length) continue;
+      const geometry = new THREE.BufferGeometry();
+      for (const [attribute, field, size] of [["position", "positions", 3], ["normal", "normals", 3], ["uv", "uv", 2], ["skinIndex", "skinIndex", 4], ["skinWeight", "skinWeight", 4]]) {
+        geometry.setAttribute(attribute, new THREE.BufferAttribute(vertices[field].slice(first * size, (first + length) * size), size));
       }
+      geometry.setIndex(meshIndices(vtx, vtxMeshStart + meshIndex * 9, length, layout));
+      geometry.computeBoundingSphere();
+      const ref = mdl.i32(mesh);
+      if (ref < 0 || (skinRefs && ref >= skinRefs)) throw new Error("Invalid Source mesh material reference.");
+      const materialIndex = skinFamilies ? mdl.u16(skinStart + (skin * skinRefs + ref) * 2) : ref;
+      if (!materials[materialIndex]) throw new Error(`Source material ${materialIndex} is missing.`);
+      const object = new THREE.SkinnedMesh(geometry, materials[materialIndex]);
+      object.name = `${name}_${bpIndex}_${meshIndex}`;
+      object.frustumCulled = false;
+      root.add(object);
+      object.bind(skeleton, new THREE.Matrix4());
     }
   }
 }
@@ -337,7 +303,6 @@ export class SourceModelLoader {
     const mdl = new BinaryReader(mdlBuffer, "MDL");
     this.validateHeader(mdl);
     const boneData = parseSourceBones(mdl);
-    const bodygroups = parseSourceBodygroups(mdl);
     const hitboxSets = parseSourceHitboxSets(mdl, boneData.length);
     const bones = boneData.map((data, index) => {
       const bone = new THREE.Bone();
@@ -390,7 +355,7 @@ export class SourceModelLoader {
     }
     const procedural = boneData.filter(bone => bone.procedure && bone.procedure !== 2);
     if (procedural.length) warnings.push(`Source procedural bones use their bind transforms: ${procedural.map(bone => bone.sourceName).join(", ")}`);
-    const metadata = { format: "source-mdl", checksum: mdl.i32(8), version: mdl.i32(4), name: mdl.string(12, 64), bodygroups, materialNames, directories, attachments, includedModels, proceduralBones, sequences: describeSequences(mdl).map(sequence => sequence.name) };
+    const metadata = { format: "source-mdl", checksum: mdl.i32(8), version: mdl.i32(4), name: mdl.string(12, 64), materialNames, directories, attachments, includedModels, proceduralBones, sequences: describeSequences(mdl).map(sequence => sequence.name) };
     scene.userData.source = metadata;
     return { scene, animations, animationSampler: sampler, metadata, materials, warnings, boneData, hitboxSets };
   }

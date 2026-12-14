@@ -60,6 +60,7 @@ export function mountGameUI(config) {
       <div class="mp-match-column">
         <div id="mpSetup">
           <label class="mp-name-field" for="mpName"><span data-i18n="playerName"></span><input id="mpName" dir="auto" autocomplete="nickname" maxlength="20" disabled></label>
+          <label class="mp-name-field" id="mpPlayerModelField" for="mpPlayerModel" hidden><span data-i18n="model"></span><select id="mpPlayerModel" disabled></select></label>
           <label class="mp-name-field" for="mpMap"><span data-i18n="map"></span><select id="mpMap" dir="auto" disabled></select></label>
         </div>
         <div id="mpPlayActions" class="mp-play-actions"><button id="mpPlay" class="mp-primary mp-play" type="button" disabled></button>${moreGamesLink("mpMoreGames")}</div>
@@ -69,21 +70,10 @@ export function mountGameUI(config) {
           <div id="mpWeaponGrid" class="mp-weapon-grid"></div>
         </fieldset>
       </div>
-      <section id="mpCustomization" class="mp-customization" data-i18n-label="customize">
-        <button id="mpCustomizeToggle" type="button" aria-expanded="false" aria-controls="mpCustomizationBody" hidden data-i18n="customize"></button>
-        <div id="mpCustomizationBody" class="mp-customization-body">
-          <div class="mp-model-column">
-            <label id="mpPlayerModelField" hidden><span></span><select id="mpPlayerModel" disabled></select></label>
-            <div id="mpCharacterPreview" class="mp-character-preview" role="img" data-i18n-label="preview"></div>
-            <span id="mpPreviewError" role="status" hidden data-i18n="previewError"></span>
-          </div>
-          <fieldset id="mpAppearanceControls" class="mp-customization-options" data-i18n-label="appearance" disabled>
-            <div id="mpBodygroups"></div>
-            <div class="mp-customization-actions"><button id="mpCustomizeReset" type="button" data-i18n="reset"></button><button id="mpCustomizeRandom" type="button" data-i18n="random"></button></div>
-            <p id="mpCustomizeMessage" data-i18n="autoSave"></p>
-          </fieldset>
-        </div>
-      </section>
+      <div class="mp-model-column">
+        <div id="mpCharacterPreview" class="mp-character-preview" role="img" data-i18n-label="preview"></div>
+        <span id="mpPreviewError" role="status" hidden data-i18n="previewError"></span>
+      </div>
     </div>
     </div>
     <footer id="mpControls" class="mp-controls" data-i18n-label="controls" tabindex="0"></footer>
@@ -126,34 +116,22 @@ export function mountGameUI(config) {
   const menu = document.getElementById("mpMenu");
   const actions = document.getElementById("mpMobileActions"), controls = document.getElementById("mpControls");
   const play = document.getElementById("mpPlayActions");
-  const toggle = document.getElementById("mpCustomizeToggle"), customization = document.getElementById("mpCustomizationBody");
   // Move the existing controls so handlers, focus and values survive rotation.
   const playPosition = document.createComment("play controls");
   play.before(playPosition);
-  let portrait, expanded = false;
-  function showCustomization() {
-    const hidden = portrait && !expanded;
-    toggle.setAttribute("aria-expanded", String(!hidden));
-    if (customization.hidden !== hidden) {
-      customization.hidden = hidden;
-      customization.dispatchEvent(new menuWindow.Event("mpvisibilitychange"));
-    }
-  }
-  toggle.onclick = () => { expanded = !expanded; showCustomization(); };
+  let portrait;
   updateLayout = () => {
     const next = menuWindow.innerWidth < 560 || (menuWindow.innerWidth <= 900 && menuWindow.innerHeight >= menuWindow.innerWidth);
     const active = document.activeElement;
     controls.hidden = next || !!(menuWindow.matchMedia?.("(pointer: coarse)").matches || menuWindow.navigator.maxTouchPoints > 0);
     if (next === portrait) return;
     portrait = next; menu.classList.toggle("mp-portrait", portrait);
-    actions.hidden = !portrait; toggle.hidden = !portrait;
+    actions.hidden = !portrait;
     if (portrait) actions.append(play);
     else playPosition.after(play);
-    showCustomization();
     if (active && menu.contains(active)) {
       if (!active.closest("[hidden]")) active.focus({ preventScroll: true });
-      else if (customization.contains(active)) toggle.focus({ preventScroll: true });
-      else if (active === toggle || active === controls) play.querySelector("button").focus({ preventScroll: true });
+      else if (active === controls) play.querySelector("button").focus({ preventScroll: true });
     }
   };
   fitViewport();

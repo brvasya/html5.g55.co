@@ -78,7 +78,7 @@ export async function createGame(hooks, config) {
     weapon = createWeaponSystem({ weaponSlots: assets.weaponSlots, characterModels: actors.characterModels,
       onReloadStart: sounds.playReload });
     hooks.progress?.(95);
-    hitboxes = createPlayerHitboxes({ models: actors.characterModels, appearanceSchema: actors.appearanceSchema,
+    hitboxes = createPlayerHitboxes({ models: actors.characterModels,
       weaponSlots: assets.weaponSlots, rules, movement, traceRagdoll: actors.ragdolls.trace });
     await loadMap(world.mapId);
     hooks.progress?.(99);
@@ -383,10 +383,10 @@ export async function createGame(hooks, config) {
     loadMap, capture, setPaused, toggleSound, equipWeapon,
     get equippedSlot() { return weapon.getHudState().weaponSlot; },
     botRoute: (from, to) => arena.route(from, to),
-    appearanceSchema: actors.appearanceSchema,
+    playerModels: actors.playerModels,
     createCharacterPreview(container) {
       const preview = createCharacterPreview({ THREE, container, models: actors.characterModels, movement,
-        schema: actors.appearanceSchema, worldWeapons: actors.worldWeapons, defaultWeaponSlot: rules.defaultWeaponSlot });
+        worldWeapons: actors.worldWeapons, defaultWeaponSlot: rules.defaultWeaponSlot });
       previews.add(preview); return preview;
     },
     createWeaponMenu(grid, onSelect) {

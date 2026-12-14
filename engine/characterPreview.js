@@ -1,15 +1,14 @@
 import { clone } from "./vendor/SkeletonUtils.js";
-import { applyCharacterBodygroups, attachCharacterWeapon, createCharacterAnimator } from "./characterLoader.js";
-import { normalizeAppearance } from "./bodygroups.js";
+import { attachCharacterWeapon, createCharacterAnimator } from "./characterLoader.js";
 import { updateSourceProceduralBones } from "./SourceProcedural.js";
 import { createPreviewScene, visibleModelBounds } from "./previewScene.js";
 
 // Preview instances share the loaded player and world-weapon assets with the match.
-export function createCharacterPreview({ THREE, container, schema, models, movement, worldWeapons, defaultWeaponSlot }) {
+export function createCharacterPreview({ THREE, container, models, movement, worldWeapons, defaultWeaponSlot }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
   renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio || 1, 1.5));
   renderer.domElement.setAttribute("aria-hidden", "true"); container.appendChild(renderer.domElement);
-  const scene = createPreviewScene(THREE, "Character customization preview"); scene.background = new THREE.Color(0x10202d);
+  const scene = createPreviewScene(THREE, "Character preview"); scene.background = new THREE.Color(0x10202d);
   const camera = new THREE.OrthographicCamera();
   const pivot = new THREE.Group(); scene.add(pivot);
   let model, animator, selected, heldWeapon, weaponSlot = defaultWeaponSlot, frontYaw = 0;
@@ -72,12 +71,10 @@ export function createCharacterPreview({ THREE, container, schema, models, movem
       width = w; height = h; renderer.setSize(width, height); needsFit = true;
     }
   }
-  function setAppearance(value, slot = weaponSlot) {
-    const appearance = normalizeAppearance(schema, value);
-    const entry = models.find(entry => entry.schema.model === appearance.model) || models[0];
+  function setModel(index, slot = weaponSlot) {
+    const entry = models[index];
     const modelChanged = selected !== entry;
     if (modelChanged) selectModel(entry);
-    applyCharacterBodygroups(model, appearance.bodygroups, { prune: false });
     if (modelChanged || slot !== weaponSlot) {
       // The attachment helper gives each held weapon its own socket and cloned skeleton.
       removeClone(heldWeapon?.parent);
@@ -98,10 +95,10 @@ export function createCharacterPreview({ THREE, container, schema, models, movem
     if (needsFit) fit();
     renderer.render(scene, camera);
   }
-  function start({ resetView = true } = {}) {
+  function start() {
     if (active) return;
-    if (!model) setAppearance(null);
-    if (resetView) { pivot.rotation.y = frontYaw; needsFit = true; }
+    if (!model) setModel(0);
+    pivot.rotation.y = frontYaw; needsFit = true;
     active = true; previous = performance.now(); resize(); frame = requestAnimationFrame(render);
   }
   function stop() {
@@ -130,7 +127,7 @@ export function createCharacterPreview({ THREE, container, schema, models, movem
   window.addEventListener("resize", onResize);
   const observer = globalThis.ResizeObserver ? new globalThis.ResizeObserver(onResize) : null;
   observer?.observe(container);
-  return { setAppearance, start, stop,
+  return { setModel, start, stop,
     dispose() {
       stop(); observer?.disconnect(); window.removeEventListener("resize", onResize);
       container.removeEventListener("pointerdown", down); container.removeEventListener("pointermove", move);

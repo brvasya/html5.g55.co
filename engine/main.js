@@ -3,7 +3,7 @@ import { resolveGameConfig, validWeaponSlot } from "./config.js";
 import { LocalMatch, LOCAL_PLAYER_ID } from "./session.js";
 import { cleanName } from "./rules.js";
 import { createGame } from "./game.js";
-import { createPlayerCustomization } from "./customization.js";
+import { createCharacterMenu } from "./characterMenu.js";
 import { formatRoundTime, mountGameUI } from "./ui.js";
 import { createKillFeed } from "./killFeed.js";
 import { createScoreboard } from "./scoreboard.js";
@@ -13,7 +13,7 @@ export async function startGame(definition, preloader = createPreloader()) {
   const config = resolveGameConfig(definition), { rules } = config;
   preloader.setThumbnail(config.ui.preloaderThumbnail);
   mountGameUI(config);
-  const ui = Object.fromEntries(["Menu", "Setup", "Name", "Map", "Play", "Quit", "Sound", "Fullscreen", "Notice", "Feed",
+  const ui = Object.fromEntries(["Menu", "Setup", "Name", "PlayerModel", "Map", "Play", "Quit", "Sound", "Fullscreen", "Notice", "Feed",
     "Scores", "ScoreHint", "ScoreActions", "NextMap"].map(key => [key, document.getElementById("mp" + key)]));
   const feed = createKillFeed(ui.Feed, () => match?.me.name);
   const updateScoreboard = createScoreboard(config.mode, LOCAL_PLAYER_ID);
@@ -33,7 +33,7 @@ export async function startGame(definition, preloader = createPreloader()) {
     // Apply the edit to the latest record in case another tab saved a change.
     edit(readSettings());
     try {
-      const raw = JSON.stringify(settings);
+      const raw = JSON.stringify(settings, ["name", "selectedModel", "weaponSlot"]);
       localStorage.setItem(config.settingsKey, raw);
       lastStored = raw;
     } catch { /* The edit still applies for this session. */ }
@@ -42,7 +42,7 @@ export async function startGame(definition, preloader = createPreloader()) {
   const saved = readSettings();
   const savedSlot = saved.weaponSlot;
   let startingSlot = validWeaponSlot(savedSlot, rules) ? savedSlot : rules.defaultWeaponSlot;
-  let game, customization, weaponMenu, match, loadingRound = 0, capturing = false, captureAttempt = 0, scoreHeld = false;
+  let game, characterMenu, weaponMenu, match, loadingRound = 0, capturing = false, captureAttempt = 0, scoreHeld = false;
   ui.Menu.setAttribute("inert", "");
   let useDefaultName = !(typeof saved.name === "string" && saved.name);
   ui.Name.value = useDefaultName ? ui.Name.placeholder : saved.name;
@@ -56,10 +56,12 @@ export async function startGame(definition, preloader = createPreloader()) {
     ui.Notice.hidden = !text;
   }
   function updateMenu() {
-    ui.Setup.hidden = !!match; ui.Quit.hidden = !match;
+    ui.Name.parentElement.hidden = ui.Map.parentElement.hidden = !!match;
+    ui.Setup.hidden = !!match && config.assets.character.models.length === 1;
+    ui.Quit.hidden = !match;
     ui.Play.textContent = t(match ? "resume" : "play");
     ui.Play.disabled = !game || capturing;
-    ui.Name.disabled = ui.Map.disabled = !game || capturing;
+    ui.Name.disabled = ui.PlayerModel.disabled = ui.Map.disabled = !game || capturing;
   }
   const isIntermission = () => match?.state.phase === "ended";
   function scores(show) {
@@ -76,7 +78,7 @@ export async function startGame(definition, preloader = createPreloader()) {
     showNotice(notice);
     if (match) match.paused = visible;
     if (visible) { game?.setPaused(true); if (game) ui.Play.focus(); }
-    customization?.setVisible(visible);
+    characterMenu?.setVisible(visible);
     weaponMenu?.setVisible(visible, menuWeaponSlot());
     scores(false);
   }
@@ -155,10 +157,10 @@ export async function startGame(definition, preloader = createPreloader()) {
         const name = cleanName(ui.Name.value.trim() || ui.Name.placeholder);
         ui.Name.value = name;
         updateSettings(settings => { if (useDefaultName) delete settings.name; else settings.name = name; });
-        match = new LocalMatch(config, { appearanceSchema: game.appearanceSchema, hitboxes: game.hitboxes, ragdolls: game.ragdolls,
+        match = new LocalMatch(config, { hitboxes: game.hitboxes, ragdolls: game.ragdolls,
           weapons: game.weapons, spawn: game.spawn, wallDistance: game.wallDistance, botRoute: game.botRoute,
           onState: updateState, onShot: game.showShot, onImpact: game.showImpact },
-          { name, map: ui.Map.value, appearance: customization.value, weaponSlot: startingSlot });
+          { name, map: ui.Map.value, modelIndex: ui.PlayerModel.selectedIndex, weaponSlot: startingSlot });
         game.enterMatch(); void loadRound(match);
       }
       menu(false);
@@ -196,7 +198,7 @@ export async function startGame(definition, preloader = createPreloader()) {
     if (e.shiftKey && document.activeElement === nodes[0]) { e.preventDefault(); nodes.at(-1)?.focus(); }
     else if (!e.shiftKey && document.activeElement === nodes.at(-1)) { e.preventDefault(); nodes[0]?.focus(); }
   });
-  window.addEventListener("pagehide", () => { pause(); customization?.setVisible(false); weaponMenu?.setVisible(false); });
+  window.addEventListener("pagehide", () => { pause(); characterMenu?.setVisible(false); weaponMenu?.setVisible(false); });
   window.addEventListener("pageshow", e => { if (e.persisted) pause(); });
   refreshMenuText();
   // Preload the configured maps alongside the models.
@@ -205,15 +207,18 @@ export async function startGame(definition, preloader = createPreloader()) {
     soundChanged,
     fire: data => { if (match?.playing) { match.pose(game.getPose()); match.fire(data); } }
   }, config), Promise.all(config.maps.items.map(map => map.load()))]);
-  customization = createPlayerCustomization({ game, mode: config.mode, readSettings, updateSettings, getWeaponSlot: menuWeaponSlot,
-    onChange: appearance => match?.setAppearance(appearance) });
-  customization.setVisible(true); customization.setEnabled(true);
+  characterMenu = createCharacterMenu({ game, mode: config.mode, selectedModel: readSettings().selectedModel,
+    getWeaponSlot: menuWeaponSlot, onSelect(index, id) {
+      updateSettings(settings => { settings.selectedModel = id; });
+      match?.selectModel(index);
+    } });
+  characterMenu.setVisible(true);
   weaponMenu = game.createWeaponMenu(document.getElementById("mpWeaponGrid"), slot => {
     startingSlot = slot;
     updateSettings(settings => { settings.weaponSlot = slot; });
     if (match?.state.phase === "playing" && match.me.hp > 0) game.equipWeapon(slot);
     match?.selectWeapon(slot);
-    customization.updatePreview();
+    characterMenu.updatePreview();
   });
   weaponMenu.setVisible(true, startingSlot);
   ui.Sound.disabled = false; updateMenu(); preloader.finish(); ui.Menu.removeAttribute("inert");

@@ -4,8 +4,6 @@ import { playerEyeHeight } from "./playerStance.js";
 import { createSkinnedBounds } from "./skinnedBounds.js";
 import { createContactShadows } from "./contactShadows.js";
 
-const { createBodygroupSchema, normalizeAppearance, sameAppearance } = await importEngine("bodygroups.js");
-
 // Living replicas and corpses have different lifetimes. A respawn must never
 // move a corpse or reconnect an animation mixer to a physics-driven skeleton.
 export async function createMatchActors({ scene, world, asset, weaponSlots, movement, localId, makeLabel, muzzleEffects = null, physicsConfig = {}, rules = RULES }) {
@@ -17,7 +15,7 @@ export async function createMatchActors({ scene, world, asset, weaponSlots, move
   const actors = new Map(), visuals = new Map(), deadLives = new Map();
   const physics = createRagdolls({ colliders: world.colliders, floorObjects: world.floorObjects,
     config: physicsConfig, onExpire: disposeRoot });
-  let soldiers, loadedWeapons, characterModels;
+  let soldiers, loadedWeapons, characterModels, playerModels;
   try {
     [soldiers, loadedWeapons] = await Promise.all([
       Promise.all(asset.models.map(model => characters.loadCharacterAsset(model, asset))),
@@ -28,19 +26,19 @@ export async function createMatchActors({ scene, world, asset, weaponSlots, move
       })),
       physics.initialize()
     ]);
-    characterModels = await Promise.all(soldiers.map(async (template, index) => ({
-      template, asset,
-      schema: createBodygroupSchema(template.metadata, asset.source?.bodygroups),
-      physics: await physics.loadModel(asset.models[index], template, asset.ragdoll)
-    })));
-    if (new Set(characterModels.map(entry => entry.schema.model)).size !== characterModels.length) {
+    // Save the native ID across visits. During a match all systems share the config order.
+    playerModels = soldiers.map(({ metadata: { format, version, checksum, name } }) => ({
+      id: `${format}:${version}:${checksum >>> 0}:${name}`, name
+    }));
+    if (new Set(playerModels.map(entry => entry.id)).size !== playerModels.length) {
       throw new Error("Selectable player models must have distinct native model identities.");
     }
+    characterModels = await Promise.all(soldiers.map(async (template, index) => ({
+      template, asset, physics: await physics.loadModel(asset.models[index], template, asset.ragdoll)
+    })));
   } catch (error) { physics.dispose(); throw error; }
   const worldWeapons = new Map(loadedWeapons);
   const defaultSlot = worldWeapons.has(rules.defaultWeaponSlot) ? rules.defaultWeaponSlot : weaponSlots[0].id;
-  const appearanceSchema = { ...characterModels[0].schema, models: characterModels.map(entry => entry.schema) };
-  const modelsById = new Map(characterModels.map(entry => [entry.schema.model, entry]));
   const shadows = createContactShadows({ scene });
 
   // Geometry/textures stay shared, while each body and equipped weapon owns
@@ -91,19 +89,18 @@ export async function createMatchActors({ scene, world, asset, weaponSlots, move
     delete a.root.userData.weaponHistory;
   }
 
-  function create(p) {
-    const appearance = normalizeAppearance(appearanceSchema, p.hp <= 0 ? p.death?.appearance || p.appearance : p.appearance);
-    const entry = modelsById.get(appearance.model), soldier = entry.template;
+  function create(p, modelIndex) {
+    const entry = characterModels[modelIndex];
     const root = new THREE.Group();
-    const { model, animator } = characters.createCharacterInstance(soldier, asset, appearance.bodygroups, movement, 1.9 * rules.playerHeight / 1.75);
+    const { model, animator } = characters.createCharacterInstance(entry.template, asset, movement, 1.9 * rules.playerHeight / 1.75);
     root.name = `Soldier ${p.id}, life ${p.life}`;
     const { mixer } = animator;
     const materials = ownMaterials(model);
     root.add(model); const nameplate = makeLabel(p.name, p.team); root.add(nameplate);
     nameplate.visible = p.id !== localId;
     root.position.set(p.p[0], p.p[1] - playerEyeHeight(p.motion, rules), p.p[2]); root.rotation.y = p.yaw + Math.PI;
-    Object.assign(root.userData, { model, mixer, appearance, ragdollDefinition: entry.physics, isDead: false });
-    const actor = { root, model, animator, nameplate, appearance, materials, slot: null, weaponMaterials: [],
+    Object.assign(root.userData, { model, mixer, ragdollDefinition: entry.physics, isDead: false });
+    const actor = { root, model, animator, nameplate, modelIndex, materials, slot: null, weaponMaterials: [],
       target: root.position.clone(), yaw: root.rotation.y, pose: p, life: p.life, id: p.id };
     actors.set(p.id, actor); visuals.set(root, actor); scene.add(root);
     return actor;
@@ -142,10 +139,10 @@ export async function createMatchActors({ scene, world, asset, weaponSlots, move
     if (p.life < 1 || (p.hp <= 0 && !p.death)) return;
     let a = actors.get(p.id);
     if ((deadLives.get(p.id) ?? -1) >= p.life || (a && a.life > p.life)) return;
-    const appearance = normalizeAppearance(appearanceSchema, p.hp <= 0 ? p.death?.appearance || p.appearance : p.appearance);
-    if (a && (a.life !== p.life || !sameAppearance(a.appearance, appearance))) { disposeRoot(a.root); a = null; }
+    const modelIndex = p.death?.modelIndex ?? p.modelIndex;
+    if (a && (a.life !== p.life || a.modelIndex !== modelIndex)) { disposeRoot(a.root); a = null; }
     const created = !a;
-    a ||= create(p);
+    a ||= create(p, modelIndex);
     setWeapon(a, p.hp <= 0 ? p.death?.slot ?? p.slot : p.slot);
     if (created) a.animator.snap?.({ ...p, motion: p.hp <= 0 ? p.death?.motion || p.motion : p.motion });
     if (p.hp <= 0) {
@@ -209,6 +206,6 @@ export async function createMatchActors({ scene, world, asset, weaponSlots, move
         muzzleEffects?.trigger(a.root);
       }
     },
-    appearanceSchema, characterModels, worldWeapons
+    playerModels, characterModels, worldWeapons
   };
 }

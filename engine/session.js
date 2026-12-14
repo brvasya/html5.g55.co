@@ -3,14 +3,13 @@ import { cleanName, HITSCAN_RANGE, isOnTeam, MODEL_TEAMS, shotDirections } from 
 import { getProjectileSettings } from "./projectiles.js";
 import { launchProjectile, advanceProjectile, explosionHits } from "./projectileSimulation.js";
 import { chooseBotNames, chooseBotWeapon, createBotBrain, stepBot } from "./bots.js";
-import { normalizeAppearance, randomAppearance } from "./bodygroups.js";
 import { viewDirection } from "./thirdPerson.js";
 
 export const LOCAL_PLAYER_ID = 1;
 const SIMULATION_INTERVAL_MS = 100;
 
 export class LocalMatch {
-  constructor(config, hooks, { name, map = config.maps.defaultId, appearance, weaponSlot } = {}) {
+  constructor(config, hooks, { name, map = config.maps.defaultId, modelIndex = 0, weaponSlot } = {}) {
     this.rules = { ...RULES, ...config.rules };
     this.startingWeaponSlot = validWeaponSlot(weaponSlot, this.rules) ? weaponSlot : this.rules.defaultWeaponSlot;
     this.maps = config.maps.items;
@@ -26,16 +25,15 @@ export class LocalMatch {
     const humanName = cleanName(name);
     const names = [humanName, ...chooseBotNames(humanName, this.rules.maxPlayers - 1)];
     const players = {};
-    const schema = hooks.appearanceSchema;
-    const selected = schema ? normalizeAppearance(schema, appearance) : null;
-    this.teamModels = config.mode === "tdm" ? schema.models : null;
-    const firstTeam = this.teamModels?.findIndex(model => model.model === selected.model) ?? 0;
+    this.modelCount = config.assets.character.models.length;
+    this.teamMode = config.mode === "tdm";
+    if (!Number.isInteger(modelIndex) || modelIndex < 0 || modelIndex >= this.modelCount) modelIndex = 0;
     for (const [index, name] of names.entries()) {
       const id = LOCAL_PLAYER_ID + index, bot = id !== LOCAL_PLAYER_ID;
-      const teamIndex = (firstTeam + index) % MODEL_TEAMS.length;
-      const team = this.teamModels ? MODEL_TEAMS[teamIndex] : null;
-      const look = bot && schema ? randomAppearance(this.teamModels?.[teamIndex] ?? schema) : selected;
-      players[id] = { id, name, bot, team, appearance: look,
+      const selected = this.teamMode ? (modelIndex + index) % MODEL_TEAMS.length
+        : bot ? Math.floor(Math.random() * this.modelCount) : modelIndex;
+      const team = this.teamMode ? MODEL_TEAMS[selected] : null;
+      players[id] = { id, name, bot, team, modelIndex: selected,
         p: [0, this.rules.playerHeight, 0], yaw: 0, pitch: 0, slot: bot ? this.rules.defaultWeaponSlot : this.startingWeaponSlot,
         kills: 0, deaths: 0, hp: 0, life: 0, died: 0, protected: false, death: null, motion: null };
     }
@@ -55,7 +53,7 @@ export class LocalMatch {
     if (this.state.phase !== "loading") return;
     this.state.phase = "playing";
     this.state.started = this.lastStep = this.now;
-    if (this.teamModels) this.state.teamScores = { Blue: 0, Red: 0 };
+    if (this.teamMode) this.state.teamScores = { Blue: 0, Red: 0 };
     this.state.feed = []; this.state.projectiles = []; this.state.explosions = [];
     this.botBrains.clear();
     const players = Object.values(this.state.players);
@@ -67,16 +65,15 @@ export class LocalMatch {
     this.hooks.onState?.(this.state);
   }
 
-  setAppearance(appearance) {
-    const next = normalizeAppearance(this.hooks.appearanceSchema, appearance);
-    if (this.teamModels && next.model !== this.me.appearance.model) {
-      // Swap sides with a bot so the original team sizes and earned points survive model changes.
-      const bot = Object.values(this.state.players).find(p => p.bot && p.appearance.model === next.model);
-      const formerModel = this.teamModels.find(model => model.model === this.me.appearance.model);
-      bot.appearance = randomAppearance(formerModel);
+  selectModel(index) {
+    if (!Number.isInteger(index) || index < 0 || index >= this.modelCount || index === this.me.modelIndex) return;
+    if (this.teamMode) {
+      // Swap sides with a bot so team sizes and earned points survive model changes.
+      const bot = Object.values(this.state.players).find(p => p.bot && p.modelIndex === index);
+      bot.modelIndex = this.me.modelIndex;
       [this.me.team, bot.team] = [bot.team, this.me.team];
     }
-    this.me.appearance = next;
+    this.me.modelIndex = index;
     this.hooks.onState?.(this.state);
   }
 
@@ -112,7 +109,7 @@ export class LocalMatch {
 
   kill(victim, attacker, headshot = false, impact = null, firingTeam = attacker?.team) {
     if (victim.hp <= 0 || !this.playing || isOnTeam(victim, firingTeam)) return;
-    victim.death = { p: [...victim.p], yaw: victim.yaw, slot: victim.slot, appearance: victim.appearance ? structuredClone(victim.appearance) : null,
+    victim.death = { p: [...victim.p], yaw: victim.yaw, slot: victim.slot, modelIndex: victim.modelIndex,
       motion: victim.motion ? structuredClone(victim.motion) : null,
       point: impact?.point || null, direction: impact?.direction || null, damage: impact?.damage || 0, blastRadius: impact?.blastRadius || 0 };
     victim.hp = 0; victim.deaths++; victim.died = this.now;

@@ -145,7 +145,7 @@ export function createRagdolls({ colliders = [], floorObjects = [], config = {},
   async function loadWeapon(src, result, setting = {}) {
     setting ||= {};
     const url = setting.phy || src.replace(/\.mdl(?=([?#]|$))/i, ".phy");
-    // Idle pose/bodygroup variants can need different frames for the same PHY.
+    // Different idle poses can need different frames for the same PHY.
     const key = JSON.stringify([url, result.metadata.checksum, result.scene.uuid, setting]);
     if (!weapons.has(key)) weapons.set(key, (async () => {
       try {
