@@ -6951,7 +6951,7 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "2026-12-12-gogashare-public-card",
+          "latest_observation_id": "hourly-2026-12-14T02-00Z-gogashare",
           "latest_status": "published",
           "publication_records": [
             {
@@ -6994,6 +6994,24 @@
                   "label": "Game-specific play feed",
                   "type": "publisher_reference",
                   "url": "https://gogashare.u-zu.co.jp/?game=g34392e3a"
+                }
+              ]
+            },
+            {
+              "event_id": "hourly-2026-12-14T02-00Z-gogashare",
+              "source_section": "hourly-distribution-2026-12-14-0200-utc",
+              "status_label": "Existing publication checked",
+              "state": "published",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "The existing public card still credits G55.CO. Its Play buttons lead to a Gogashare feed route, not a directly observable official game link, and the public card has no game iframe. The card flags in-game login despite its text saying no account is needed. No new placement or exact play destination verified; no edit or resubmission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gogashare.u-zu.co.jp/en/games/g34392e3a/"
                 }
               ]
             }
@@ -35929,6 +35947,305 @@
                   "label": "Official publisher reference",
                   "type": "publisher_reference",
                   "url": "https://projpilot.com/submit/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "kkarihan": {
+      "name": "Kkarihan",
+      "website_url": "https://www.kkarihan.com/",
+      "known_domains": [
+        "www.kkarihan.com",
+        "kkarihan.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T02-00Z-kkarihan",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T02-00Z-kkarihan",
+              "source_section": "hourly-distribution-2026-12-14-0200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Korean browser-game and utility site publishes its own games. Its public contact is for site operation, bug reports and privacy; no third-party creator intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.kkarihan.com/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "ormgames": {
+      "name": "Orm Games",
+      "website_url": "https://ormgames.com/",
+      "known_domains": [
+        "ormgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T02-00Z-ormgames",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T02-00Z-ormgames",
+              "source_section": "hourly-distribution-2026-12-14-0200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Korean, English and Japanese HTML5 catalog says it develops all listed games itself. Its suggestion route requests games for the site to make; no creator-hosted game intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://ormgames.com/about/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "durna-oyun-toplulugu": {
+      "name": "Durna Oyun Topluluğu",
+      "website_url": "https://oyun.hikmetdurna.com/",
+      "known_domains": [
+        "oyun.hikmetdurna.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T02-00Z-durna-oyun-toplulugu",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T02-00Z-durna-oyun-toplulugu",
+              "source_section": "hourly-distribution-2026-12-14-0200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Turkish gaming community takes audience suggestions for editorial coverage and tracks store titles. The form requires a YouTube handle. No exact self-hosted browser-game publishing route established.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://oyun.hikmetdurna.com/oner"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "indie-game-buzz": {
+      "name": "Indie Game Buzz",
+      "website_url": "https://indiegamebuzz.com/",
+      "known_domains": [
+        "indiegamebuzz.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T02-00Z-indie-game-buzz",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T02-00Z-indie-game-buzz",
+              "source_section": "hourly-distribution-2026-12-14-0200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Editorial outlet no longer offers free promotion on its submission page. Current coverage packages are paid.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://indiegamebuzz.com/contact/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamezop": {
+      "name": "Gamezop",
+      "website_url": "https://www.gamezop.com/",
+      "known_domains": [
+        "www.gamezop.com",
+        "gamezop.com",
+        "business.gamezop.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T02-00Z-gamezop",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T02-00Z-gamezop",
+              "source_section": "hourly-distribution-2026-12-14-0200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Official Gamezop Business offers HTML5 publishing, but developer documentation describes SDK integration and preparing an export. No unchanged original-hosted link-only intake was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://advergame.atlassian.net/wiki/spaces/GD/overview"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamezop-independent-browser-catalog": {
+      "name": "Gamezop (independent browser catalog)",
+      "website_url": "https://gamezop.website.yandexcloud.net/",
+      "known_domains": [
+        "gamezop.website.yandexcloud.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T02-00Z-gamezop-independent-browser-catalog",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T02-00Z-gamezop-independent-browser-catalog",
+              "source_section": "hourly-distribution-2026-12-14-0200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "This multilingual catalog says it is independent of the similarly named business and excludes violent content. It is not a fit for the current game.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gamezop.website.yandexcloud.net/vi/about/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "funsoft": {
+      "name": "Funsoft",
+      "website_url": "https://funsoft.co.kr/",
+      "known_domains": [
+        "funsoft.co.kr"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T02-00Z-funsoft",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T02-00Z-funsoft",
+              "source_section": "hourly-distribution-2026-12-14-0200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Korean browser-game portal describes a catalog of games made in-house and advertises development services. No submission route for independently hosted games was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://funsoft.co.kr/making/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "jeux-navigateur-fr": {
+      "name": "Jeux Navigateur",
+      "website_url": "https://jeuxnavigateur.fr/",
+      "known_domains": [
+        "jeuxnavigateur.fr"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T02-00Z-jeux-navigateur-fr",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T02-00Z-jeux-navigateur-fr",
+              "source_section": "hourly-distribution-2026-12-14-0200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "French browser-game directory includes a standalone free HTML5 catalog, but no current first-party developer submission route or unchanged exact-link precedent was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://jeuxnavigateur.fr/html"
                 }
               ]
             }
