@@ -40849,6 +40849,154 @@
           "publication_reported": false
         }
       }
+    },
+    "wireplay": {
+      "name": "Wireplay",
+      "website_url": "https://wireplay.gg/",
+      "known_domains": [
+        "wireplay.gg"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T20-00Z-wireplay",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T20-00Z-wireplay",
+              "source_section": "hourly-distribution-2026-12-14-2000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Multilingual browser catalog invites game suggestions by email. It has a self-hosted single-player shooter precedent with a creator-site link and says games remain with their developers. No email sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://wireplay.gg/about/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "lobbyhub-ru": {
+      "name": "LobbyHub",
+      "website_url": "https://lobbyhub.ru/",
+      "known_domains": [
+        "lobbyhub.ru"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T20-00Z-lobbyhub-ru",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T20-00Z-lobbyhub-ru",
+              "source_section": "hourly-distribution-2026-12-14-2000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Russian game directory is organized around finding teammates and forming lobbies. No suitable single-player browser release listing or verified creator intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://lobbyhub.ru/games.php",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "flashterra": {
+      "name": "Flashterra",
+      "website_url": "https://flashterra.ru/",
+      "known_domains": [
+        "flashterra.ru"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T20-00Z-flashterra",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T20-00Z-flashterra",
+              "source_section": "hourly-distribution-2026-12-14-2000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Russian legacy Flash/SWF arcade has a general feedback route. Current exact-host HTML5 intake and wrapper compatibility not verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://flashterra.ru/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "akousa": {
+      "name": "Akousa",
+      "website_url": "https://akousa.net/",
+      "known_domains": [
+        "akousa.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T20-00Z-akousa",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T20-00Z-akousa",
+              "source_section": "hourly-distribution-2026-12-14-2000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Russian-language tools site maintains a browser game section but no verified indie publisher intake or compatible unchanged self-hosted submission route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://akousa.net/ru/faq",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
