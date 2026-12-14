@@ -35359,6 +35359,344 @@
           "publication_reported": false
         }
       }
+    },
+    "raschild-arcade": {
+      "name": "Raschild Arcade",
+      "website_url": "https://raschild.com/games-apps",
+      "known_domains": [
+        "raschild.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T00-00Z-raschild-arcade",
+          "latest_status": "receipt_confirmed",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T00-00Z-raschild-arcade",
+              "source_section": "hourly-distribution-2026-12-14-0000-utc",
+              "status_label": "First receipt confirmed; pending editorial review",
+              "state": "receipt_confirmed",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "The native form confirmed receipt for a free editorial feature review using only the exact official play link and descriptive text. No paid promotion, artwork or build files submitted. No public listing verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://raschild.com/games-apps"
+                },
+                {
+                  "label": "Official submitted game",
+                  "type": "game_url",
+                  "url": "https://html5.g55.co/special-strike-js/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": true,
+          "publication_reported": false
+        }
+      }
+    },
+    "lemonarcade": {
+      "name": "LemonArcade",
+      "website_url": "https://lemonarcade.com/",
+      "known_domains": [
+        "lemonarcade.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T00-00Z-lemonarcade",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T00-00Z-lemonarcade",
+              "source_section": "hourly-distribution-2026-12-14-0000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Free nonexclusive publisher review accepts an original-host embed without an SDK. The live submission form integrates a human-verification widget; no entry or send while the verification requirement is unresolved.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://lemonarcade.com/for-studios.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "h5-game-arena": {
+      "name": "H5 Game Arena",
+      "website_url": "https://h5gamearena.com/",
+      "known_domains": [
+        "h5gamearena.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T00-00Z-h5-game-arena",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T00-00Z-h5-game-arena",
+              "source_section": "hourly-distribution-2026-12-14-0000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Accepts suggestions with an existing game URL by email only. No game submission sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://h5gamearena.com/contact"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "todaygames-io": {
+      "name": "TodayGames",
+      "website_url": "https://todaygames.io/",
+      "known_domains": [
+        "todaygames.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T00-00Z-todaygames-io",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T00-00Z-todaygames-io",
+              "source_section": "hourly-distribution-2026-12-14-0000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "The catalog describes playing games on developers' own hosts and invites suggestions by email. No native submission or approved pitch sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://todaygames.io/contact"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "playfrog": {
+      "name": "Playfrog",
+      "website_url": "https://playfrog.gg/",
+      "known_domains": [
+        "playfrog.gg"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T00-00Z-playfrog",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T00-00Z-playfrog",
+              "source_section": "hourly-distribution-2026-12-14-0000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Publishing uploads the playable build to Playfrog hosting. No exact creator-hosted link-only listing verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://playfrog.gg/publish"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "arcadia-studio-arcade": {
+      "name": "Arcadia Studio Arcade",
+      "website_url": "https://arcadia.arcadiastudio.games/",
+      "known_domains": [
+        "arcadia.arcadiastudio.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T00-00Z-arcadia-studio-arcade",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T00-00Z-arcadia-studio-arcade",
+              "source_section": "hourly-distribution-2026-12-14-0000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "The browser arcade documents publishing through the Arcadia Studio authoring workflow. No unchanged external play URL submission verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://arcadia.arcadiastudio.games/publish"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "yupi-io": {
+      "name": "Yupi.io",
+      "website_url": "https://yupi.io/",
+      "known_domains": [
+        "yupi.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T00-00Z-yupi-io",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T00-00Z-yupi-io",
+              "source_section": "hourly-distribution-2026-12-14-0000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "A general game suggestions path is advertised. Native publisher intake and compatible exact creator-hosted play were not verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://yupi.io/contact"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "joygemi": {
+      "name": "JoyGemi",
+      "website_url": "https://joygemi.com/",
+      "known_domains": [
+        "joygemi.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T00-00Z-joygemi",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T00-00Z-joygemi",
+              "source_section": "hourly-distribution-2026-12-14-0000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "The catalog lists own games and trusted distribution partners. General suggestions are accepted, but a direct developer-hosted intake and content fit were not verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://joygemi.com/about/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamegpt-arcade": {
+      "name": "GameGPT Arcade",
+      "website_url": "https://gamegpt.gg/",
+      "known_domains": [
+        "gamegpt.gg"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T00-00Z-gamegpt-arcade",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T00-00Z-gamegpt-arcade",
+              "source_section": "hourly-distribution-2026-12-14-0000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "The publisher's promotion guide directs creators to make games in its Builder before arcade review. No compatible independent original-host listing verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gamegpt.gg/promo"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
