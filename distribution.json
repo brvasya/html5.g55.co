@@ -17699,7 +17699,7 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0333",
+          "latest_observation_id": "hourly-2026-12-14T06-00Z-yeoul-roundup",
           "latest_status": "published",
           "publication_records": [
             {
@@ -17741,6 +17741,25 @@
               "dates_mentioned": [],
               "detail": "Public listing reported.",
               "public_links": []
+            },
+            {
+              "event_id": "hourly-2026-12-14T06-00Z-yeoul-roundup",
+              "source_section": "hourly-distribution-2026-12-14-0600-utc",
+              "status_label": "Existing listing promotion observed",
+              "state": "published",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-13",
+                "2026-12-14"
+              ],
+              "detail": "Publisher’s existing Korean listing identifies its December 13 Instagram roundup, item 2 of 8. This is a promotion of the existing listing, not a new placement. Its Language field says English and its public Go play link points to the publisher’s own intermediary. No play click, final destination, referral traffic or listing edits verified.",
+              "public_links": [
+                {
+                  "label": "Existing publisher listing and promotion evidence",
+                  "type": "listing",
+                  "url": "https://yeoulgame.com/about/ua78b3494"
+                }
+              ]
             }
           ],
           "prior_outreach_recorded": true,
@@ -37290,6 +37309,265 @@
                   "label": "Official publisher reference",
                   "type": "publisher_reference",
                   "url": "https://egamers.io/submit/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "ogm-free-online-games": {
+      "name": "OGM Free Online Games",
+      "website_url": "https://onlinegames.men/",
+      "known_domains": [
+        "onlinegames.men"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T06-00Z-ogm-free-online-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T06-00Z-ogm-free-online-games",
+              "source_section": "hourly-distribution-2026-12-14-0600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Official FAQ invites suggestions and terms say games are externally embedded with attribution and no build rehosting. The live contact page had no form fields or general suggestion address; the only visible email was restricted to takedowns. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.onlinegames.men/contact"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "super-king-games": {
+      "name": "Super King Games",
+      "website_url": "https://superkinggames.com/",
+      "known_domains": [
+        "superkinggames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T06-00Z-super-king-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T06-00Z-super-king-games",
+              "source_section": "hourly-distribution-2026-12-14-0600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "The operator explicitly retired its third-party arcade. The current contact page requests ideas and maintenance feedback by email; no submission route for an unchanged outside game was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://superkinggames.com/about/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "clueffy-game": {
+      "name": "Clueffy Game",
+      "website_url": "https://clueffy-game.com/",
+      "known_domains": [
+        "clueffy-game.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T06-00Z-clueffy-game",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T06-00Z-clueffy-game",
+              "source_section": "hourly-distribution-2026-12-14-0600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Independent game and video guide collection documents original links and some original-site embeds. Its game suggestions are email-only. No earlier approval or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://clueffy-game.com/contact/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "fun-ai-games": {
+      "name": "Fun AI Games",
+      "website_url": "https://funaigames.com/",
+      "known_domains": [
+        "funaigames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T06-00Z-fun-ai-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T06-00Z-fun-ai-games",
+              "source_section": "hourly-distribution-2026-12-14-0600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Native form accepts ideas for two-player board-game rulesets for its own implementations; it does not accept third-party FPS listings or embeds. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://funaigames.com/contact"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "niagames": {
+      "name": "NiaGames",
+      "website_url": "https://niagames.com/",
+      "known_domains": [
+        "niagames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T06-00Z-niagames",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T06-00Z-niagames",
+              "source_section": "hourly-distribution-2026-12-14-0600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Live homepage returned a host-side TLS handshake failure (HTTP 525). No publisher intake or play compatibility verified; no submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://niagames.com/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "games-for-crowds": {
+      "name": "Games for Crowds",
+      "website_url": "https://gamesforcrowds.com/",
+      "known_domains": [
+        "gamesforcrowds.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T06-00Z-games-for-crowds",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T06-00Z-games-for-crowds",
+              "source_section": "hourly-distribution-2026-12-14-0600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "The verified catalog focuses on hosted group, classroom and event games, with no third-party browser FPS intake verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gamesforcrowds.com/faq"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "steamweb": {
+      "name": "SteamWeb",
+      "website_url": "https://steamweb.online/",
+      "known_domains": [
+        "steamweb.online"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T06-00Z-steamweb",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T06-00Z-steamweb",
+              "source_section": "hourly-distribution-2026-12-14-0600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Catalog is focused on retro ports and hosted or embedded games. No public creator intake or compatible unchanged official-link policy was verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://steamweb.online/"
                 }
               ]
             }
