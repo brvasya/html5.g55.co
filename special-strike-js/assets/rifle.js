@@ -8,6 +8,6 @@ fireCooldownMs: 120,
 pellets: 1,
 spread: 0.05,
 },
-model: "./assets/rifle/w_rif_ak47.mdl",
+model: "./assets/rifle/rifle.mdl",
 fireSound: "./assets/sounds/rifle.ogg"
 };
