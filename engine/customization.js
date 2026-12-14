@@ -65,7 +65,6 @@ export function createPlayerCustomization({ game, mode, readSettings, updateSett
   onLanguageChange(refreshLabels);
   function sync() {
     for (const [index, select] of selects) select.value = current.bodygroups[index];
-    game.setAppearance(current);
     updatePreview();
   }
   function buildFields() {

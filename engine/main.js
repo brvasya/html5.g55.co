@@ -202,8 +202,7 @@ export async function startGame(definition, preloader = createPreloader()) {
   // Preload the configured maps alongside the models.
   [game] = await Promise.all([createGame({ progress: preloader.progress, localId: LOCAL_PLAYER_ID,
     isEnded: () => match?.state.phase !== "playing", isIntermission, timerText, frame, fullscreen, pause, scores,
-    soundChanged, startThirdPerson: saved.thirdPerson === true,
-    viewChanged: enabled => updateSettings(settings => { settings.thirdPerson = enabled; }),
+    soundChanged,
     fire: data => { if (match?.playing) { match.pose(game.getPose()); match.fire(data); } }
   }, config), Promise.all(config.maps.items.map(map => map.load()))]);
   customization = createPlayerCustomization({ game, mode: config.mode, readSettings, updateSettings, getWeaponSlot: menuWeaponSlot,

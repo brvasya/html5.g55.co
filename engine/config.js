@@ -23,16 +23,6 @@ function resolveAssets(value, base) {
   return value;
 }
 
-// First-person hands live beside their player model. Keep URL parameters intact.
-function handsModelFor(model) {
-  const path = model.split(/[?#]/, 1)[0];
-  const hands = path.replace(/_pm\.mdl$/i, "_vm.mdl");
-  if (hands === path) {
-    throw new Error("Cannot resolve hands for " + path + ". Use a _pm.mdl filename or set assets.hands.model.");
-  }
-  return hands + model.slice(path.length);
-}
-
 export function resolveGameConfig(input) {
   if (typeof input?.title !== "string" || !input.title.trim()) throw new Error("Game config needs a title.");
   if (typeof input.baseUrl !== "string") throw new Error("Game config needs baseUrl: import.meta.url.");
@@ -45,13 +35,6 @@ export function resolveGameConfig(input) {
       || new Set(character.models).size !== character.models.length) {
     throw new Error("Character models must be unique Source MDL paths.");
   }
-  const hands = input.assets.hands?.model ?? character.models.map(handsModelFor);
-  const handsModels = Array.isArray(hands) ? hands : [hands];
-  if (handsModels.some(model => typeof model !== "string" || !/\.mdl(?:[?#]|$)/i.test(model))
-      || (handsModels.length !== 1 && handsModels.length !== character.models.length)) {
-    throw new Error("Provide one shared hands MDL or one hands MDL per character model, in the same order.");
-  }
-  const assets = { ...input.assets, hands: { ...input.assets.hands, model: hands } };
   const slots = input.assets.weaponSlots.map(slot => slot.id);
   if (new Set(slots).size !== slots.length || slots.some(id => !Number.isInteger(id) || id < 1 || id > 9)
       || input.assets.weaponSlots.some(slot => !slot.asset?.model || !slot.asset?.behavior)) {
@@ -82,7 +65,7 @@ export function resolveGameConfig(input) {
   if (!Number.isInteger(rules.maxPlayers) || rules.maxPlayers < 2 || rules.maxPlayers > 16) throw new Error("maxPlayers must be 2–16.");
   return { ...input, mode: character.models.length === 2 ? "tdm" : "ffa", rules, maps: resolveMapConfig(input.maps),
     settingsKey: base.pathname, defaultName: input.defaultName || "Player",
-    player, thirdPerson: input.thirdPerson === true,
-    assets: resolveAssets(assets, base), sounds: resolveAssets(input.sounds || {}, base),
+    player,
+    assets: resolveAssets(input.assets, base), sounds: resolveAssets(input.sounds || {}, base),
     ui: resolveAssets(input.ui || {}, base) };
 }

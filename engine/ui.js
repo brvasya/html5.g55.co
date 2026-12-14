@@ -118,7 +118,7 @@ export function mountGameUI(config) {
   function refreshText() {
     regions.forEach(translateElements);
     document.getElementById("mpName").placeholder = config.defaultName === "Player" ? t("player") : config.defaultName;
-    document.getElementById("mpControls").textContent = t("desktopKeys", { keys }) + (config.thirdPerson ? " · V " + t("switchView") : "");
+    document.getElementById("mpControls").textContent = t("desktopKeys", { keys });
   }
   mountLanguageMenu(document.getElementById("mpLanguage"));
   onLanguageChange(refreshText);

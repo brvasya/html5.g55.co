@@ -1,10 +1,9 @@
 import { HITSCAN_RANGE } from "./rules.js";
 
-// The player controller owns the eye camera and reads its position back for
-// movement and hitboxes. Only this second camera moves behind the character.
-export function createThirdPersonCamera({ THREE, eye, colliders, playerHeight }) {
+// The controller supplies a stance-adjusted pivot. Camera collision only
+// changes the shoulder offset and never moves the player.
+export function createThirdPersonCamera({ THREE, camera, colliders, playerHeight }) {
   const scale = playerHeight / 1.75;
-  const view = new THREE.PerspectiveCamera(65, eye.aspect, eye.near, eye.far);
   const offset = new THREE.Vector3(.78, .22, 2.1).multiplyScalar(scale);
   const length = offset.length();
   const direction = new THREE.Vector3(), origin = new THREE.Vector3();
@@ -13,19 +12,15 @@ export function createThirdPersonCamera({ THREE, eye, colliders, playerHeight })
   let distance = length;
 
   function update({ p, yaw, pitch }, delta) {
-    if (view.aspect !== eye.aspect) {
-      view.aspect = eye.aspect;
-      view.updateProjectionMatrix();
-    }
-    view.position.fromArray(p);
-    view.rotation.set(pitch, yaw, 0, "YXZ");
-    direction.copy(offset).applyQuaternion(view.quaternion).normalize();
+    camera.position.fromArray(p);
+    camera.rotation.set(pitch, yaw, 0, "YXZ");
+    direction.copy(offset).applyQuaternion(camera.quaternion).normalize();
     // Sweep the center and corners of the near plane. A single center ray
     // can let the camera look through the side of a door frame or a ceiling.
-    const pad = Math.max(.065 * scale, view.near * view.aspect);
+    const pad = Math.max(.065 * scale, camera.near * camera.aspect);
     let limit = length;
     for (const [x, y] of probes) {
-      origin.set(x * pad, y * pad, 0).applyQuaternion(view.quaternion).add(view.position);
+      origin.set(x * pad, y * pad, 0).applyQuaternion(camera.quaternion).add(camera.position);
       ray.set(origin, direction);
       ray.far = limit + pad;
       hits.length = 0;
@@ -34,8 +29,8 @@ export function createThirdPersonCamera({ THREE, eye, colliders, playerHeight })
     }
     // Pull in immediately, ease back out.
     distance = Math.min(limit, distance + (length - distance) * (1 - Math.exp(-12 * delta)));
-    view.position.addScaledVector(direction, distance);
-    return view;
+    camera.position.addScaledVector(direction, distance);
+    return camera;
   }
 
   return { update, reset() { distance = length; } };

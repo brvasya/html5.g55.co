@@ -370,8 +370,7 @@ export class SourceModelLoader {
       bones[bone].add(attachment);
       attachments.push(attachment.name);
     }
-    // Source viewmodels: X forward / Y left / Z up -> this rig's Z forward,
-    // X left / Y up. Keep Source units; the existing rig owns its PI yaw.
+    // Convert Source axes to the world model convention. The caller owns scale.
     scene.quaternion.set(-0.5, -0.5, -0.5, 0.5);
     scene.updateMatrixWorld(true);
     const ani = options.ani ? new BinaryReader(options.ani, "ANI") : null;

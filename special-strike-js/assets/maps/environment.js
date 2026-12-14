@@ -142,8 +142,7 @@ function bakeRooms(THREE, lighting, rooms) {
   return map;
 }
 
-// One shader for instanced scenery, animated characters and first-person
-// meshes. The inverse camera rotation recovers each fragment after skinning.
+// Scenery and animated characters share the same world-space lighting.
 function lightingShader(heights, rooms, sun) {
   const uniforms = { sunHeights: { value: heights }, roomFill: { value: rooms }, sunSlope: { value: sun } };
   return function modelShader(shader) {

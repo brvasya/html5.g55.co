@@ -117,10 +117,6 @@ export function createSounds(assets = {}) {
     playFromAsset(assets.explosion, volume);
   }
 
-  function playDeploy() {
-    playFromAsset(assets.deploy);
-  }
-
   function playReload() {
     playFromAsset(assets.reload);
   }
@@ -208,7 +204,6 @@ export function createSounds(assets = {}) {
     dispose,
     playShoot,
     playExplosion,
-    playDeploy,
     playReload,
     playPlayerHit,
     playFootstep,

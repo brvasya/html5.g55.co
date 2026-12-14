@@ -1,6 +1,6 @@
 import { playerEyeHeight } from "./playerStance.js";
 
-export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
+export function createPlayer({ THREE, config, colliders, lockTarget }) {
   const MOVE_TUNING = {
     maxGroundSpeed: config.playerSpeed,
     maxWalkSpeed: config.walkSpeed,
@@ -11,13 +11,6 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     counterStrafeBoost: 1.45,
     stepRunInterval: 0.34,
     stepWalkInterval: 0.5,
-    runBobAmount: 0.007,
-    walkBobAmount: 0.0035,
-    runRollAmount: 0.0014,
-    walkRollAmount: 0.0008,
-    runYawAmount: 0.0011,
-    walkYawAmount: 0.0007,
-    stepDipAmount: 0.006,
     stepHeight: 0.48,
     groundSnapDistance: 0.28,
     groundRayLength: 4,
@@ -39,13 +32,7 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
   };
 
   const inputState = {
-    yawRate: 0,
-    pitchRate: 0,
-    strideSway: 0,
-    strideLift: 0,
-    strafe: 0,
     mouseDown: false,
-    moving: false,
     walking: false,
     grounded: true,
     crouched: false,
@@ -54,6 +41,7 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     speed01: 0
   };
 
+  const position = new THREE.Vector3(0, config.playerHeight, 0);
   const velocity = new THREE.Vector3();
   const wishDirection = new THREE.Vector3();
   const forward = new THREE.Vector3();
@@ -74,16 +62,10 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
 
   let yaw = 0;
   let pitch = 0;
-  let previousYaw = 0;
-  let previousPitch = 0;
   let verticalVelocity = 0;
   let canJump = true;
   let stepPhase = null;
-  let cameraBobOffset = 0;
-  let cameraRollOffset = 0;
-  let cameraYawOffset = 0;
-  let stepDip = 0;
-  let baseCameraY = config.playerHeight;
+  let standingY = config.playerHeight;
   let groundY = null;
   let crouchWanted = false, crouch = 0;
   const headClearance = .19 * config.playerHeight / 1.75;
@@ -94,8 +76,6 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     [diagonal, diagonal], [-diagonal, diagonal], [diagonal, -diagonal], [-diagonal, -diagonal]];
   const colliderCache = new WeakMap();
   const sweepWalls = createWallSweep(THREE, colliders, colliderData, r);
-
-  applyCameraRotation();
 
   function isMouseCaptured() {
     return document.pointerLockElement === lockTarget;
@@ -151,12 +131,6 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     yaw -= deltaX * sensitivity;
     pitch -= deltaY * sensitivity;
     pitch = Math.max(-Math.PI / 2 + 0.02, Math.min(Math.PI / 2 - 0.02, pitch));
-    applyCameraRotation();
-  }
-
-  function applyCameraRotation() {
-    // Rebuild the view from the player's look direction so sway never accumulates.
-    camera.rotation.set(pitch, yaw + cameraYawOffset, cameraRollOffset, "YXZ");
   }
 
   function addLookDelta(deltaX, deltaY, sensitivityMultiplier = 1) {
@@ -185,7 +159,7 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     const step = delta / (config.crouchTransitionSeconds ?? .16);
     let next = crouchWanted ? Math.min(1, crouch + step) : Math.max(0, crouch - step);
     if (next < crouch) {
-      const feet = baseCameraY - config.playerHeight;
+      const feet = standingY - config.playerHeight;
       const nextHeight = playerEyeHeight({ crouch: next }, config);
       const ceiling = ceilingY(feet + .05, feet + nextHeight + headClearance);
       if (ceiling !== null) {
@@ -207,57 +181,35 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     keys.jumpQueued = false;
     touchInput.moveX = 0;
     touchInput.moveY = 0;
-    previousYaw = yaw;
-    previousPitch = pitch;
-    inputState.yawRate = 0;
-    inputState.pitchRate = 0;
     inputState.mouseDown = false;
   }
 
-  function reset(options = {}) {
-    const position = options.position ?? null;
-    const nextYaw = options.yaw ?? 0;
-
+  function reset({ position: spawn, yaw: nextYaw = 0 } = {}) {
     yaw = nextYaw;
     pitch = 0;
     verticalVelocity = 0;
     canJump = true;
     stepPhase = null;
-    cameraBobOffset = 0;
-    cameraRollOffset = 0;
-    cameraYawOffset = 0;
-    stepDip = 0;
     groundY = null;
     crouchWanted = false; crouch = 0;
 
-    if (position) camera.position.copy(position);
+    if (spawn) position.copy(spawn);
 
-    baseCameraY = camera.position.y;
+    standingY = position.y;
     velocity.set(0, 0, 0);
-    applyCameraRotation();
     clearMovement();
 
     inputState.footstep = false;
     inputState.jumped = false;
-    inputState.moving = false;
     inputState.walking = false;
     inputState.grounded = true;
     inputState.crouched = false;
     inputState.speed01 = 0;
-    inputState.strideSway = 0;
-    inputState.strideLift = 0;
-    inputState.strafe = 0;
   }
 
   function update(delta, isPlaying) {
     inputState.footstep = false;
     inputState.jumped = false;
-    // Measure actual look rotation in radians per second, excluding camera bob.
-    const invDelta = isPlaying && delta > 0 ? 1 / delta : 0;
-    inputState.yawRate = (yaw - previousYaw) * invDelta;
-    inputState.pitchRate = (pitch - previousPitch) * invDelta;
-    previousYaw = yaw;
-    previousPitch = pitch;
 
     if (isPlaying) {
       // A crouched jump press only stands up; consume it before the stance
@@ -271,18 +223,18 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     groundY = getGroundY();
 
     if (groundY !== null && !isPlaying) {
-      baseCameraY = groundY + config.playerHeight;
-      camera.position.y = baseCameraY - config.playerHeight + eyeHeight();
+      standingY = groundY + config.playerHeight;
+      position.y = standingY - config.playerHeight + eyeHeight();
     }
 
     if (!isPlaying) return;
 
     const hasGround = groundY !== null;
-    const targetGroundCameraY = hasGround ? groundY + config.playerHeight : baseCameraY;
-    const grounded = hasGround && baseCameraY <= targetGroundCameraY + MOVE_TUNING.groundSnapDistance && verticalVelocity <= 0;
+    const groundStandingY = hasGround ? groundY + config.playerHeight : standingY;
+    const grounded = hasGround && standingY <= groundStandingY + MOVE_TUNING.groundSnapDistance && verticalVelocity <= 0;
 
     if (grounded) {
-      baseCameraY = targetGroundCameraY;
+      standingY = groundStandingY;
       verticalVelocity = 0;
       canJump = true;
     } else {
@@ -299,10 +251,9 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
       keys.jumpQueued = false;
     }
 
-    // Camera sway is cosmetic; movement follows the player's actual facing.
     forward.set(-Math.sin(yaw), 0, -Math.cos(yaw));
 
-    side.crossVectors(camera.up, forward).normalize();
+    side.set(forward.z, 0, -forward.x);
     wishDirection.set(0, 0, 0);
 
     const moveForward = (keys.forward ? 1 : 0) - (keys.backward ? 1 : 0) - touchInput.moveY;
@@ -347,26 +298,26 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
 
     moveHorizontal(delta);
 
-    const oldBaseCameraY = baseCameraY;
+    const oldStandingY = standingY;
 
     // Probe at the new X/Z before a long frame can drop the ray below a ledge.
     groundY = getGroundY();
     verticalVelocity -= config.gravity * delta;
-    baseCameraY += verticalVelocity * delta;
+    standingY += verticalVelocity * delta;
 
-    if (verticalVelocity > 0 && hitsCeiling(oldBaseCameraY, baseCameraY)) {
+    if (verticalVelocity > 0 && hitsCeiling(oldStandingY, standingY)) {
       verticalVelocity = 0;
     }
 
     if (groundY !== null) {
-      const nextGroundCameraY = groundY + config.playerHeight;
+      const nextStandingY = groundY + config.playerHeight;
 
       // Keep contact on a descent within the same tolerance as the pre-move
       // ground check. A jump or a real drop must still leave the ground.
       const stepDown = grounded && !inputState.jumped &&
-        oldBaseCameraY - nextGroundCameraY <= MOVE_TUNING.groundSnapDistance;
-      if ((baseCameraY <= nextGroundCameraY || stepDown) && verticalVelocity <= 0) {
-        baseCameraY = nextGroundCameraY;
+        oldStandingY - nextStandingY <= MOVE_TUNING.groundSnapDistance;
+      if ((standingY <= nextStandingY || stepDown) && verticalVelocity <= 0) {
+        standingY = nextStandingY;
         verticalVelocity = 0;
         canJump = true;
       } else {
@@ -378,17 +329,12 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
 
     const currentMoveSpeed = Math.hypot(velocity.x, velocity.z);
     const aboveStepThreshold = currentMoveSpeed > 0.35;
-    inputState.moving = hasInput && aboveStepThreshold;
     inputState.walking = keys.walking || inputState.crouched;
     inputState.grounded = canJump;
     inputState.speed01 = Math.min(currentMoveSpeed / config.playerSpeed, 1);
-    // The movement basis points left, so positive strafe means moving right.
-    inputState.strafe = THREE.MathUtils.clamp(-velocity.dot(side) / config.playerSpeed, -1, 1);
+    updateFootsteps(delta, aboveStepThreshold && inputState.grounded, hasInput);
 
-    updateFootstepsAndBob(delta, aboveStepThreshold && inputState.grounded);
-
-    camera.position.y = baseCameraY - config.playerHeight + eyeHeight() + cameraBobOffset;
-    applyCameraRotation();
+    position.y = standingY - config.playerHeight + eyeHeight();
   }
 
   function hitsCeiling(fromY, toY) {
@@ -397,7 +343,7 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     const offset = eyeHeight() + headClearance - config.playerHeight;
     const ceiling = ceilingY(fromY + offset - .01, toY + offset);
     if (ceiling === null) return false;
-    baseCameraY = Math.max(fromY, ceiling - offset - .005);
+    standingY = Math.max(fromY, ceiling - offset - .005);
     return true;
   }
 
@@ -413,16 +359,16 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
   function ceilingY(bottom, top) {
     let nearest = null;
     const candidates = [];
-    const samples = headSamples.map(([x, z]) => [camera.position.x + x, camera.position.z + z, candidates]);
+    const samples = headSamples.map(([x, z]) => [position.x + x, position.z + z, candidates]);
     // Thin beams can fit between the radial rays. Add a ray through the
     // nearest part of each overlapping static collider's footprint; the mesh
     // intersection still decides clearance, not its bounding box alone.
     for (const collider of colliders) {
       const { bounds } = colliderData(collider);
       if (bounds.max.y <= bottom || bounds.min.y > top) continue;
-      const x = THREE.MathUtils.clamp(camera.position.x, bounds.min.x + .0001, bounds.max.x - .0001);
-      const z = THREE.MathUtils.clamp(camera.position.z, bounds.min.z + .0001, bounds.max.z - .0001);
-      if (Math.hypot(x - camera.position.x, z - camera.position.z) > r) continue;
+      const x = THREE.MathUtils.clamp(position.x, bounds.min.x + .0001, bounds.max.x - .0001);
+      const z = THREE.MathUtils.clamp(position.z, bounds.min.z + .0001, bounds.max.z - .0001);
+      if (Math.hypot(x - position.x, z - position.z) > r) continue;
       candidates.push(collider);
       if (bounds.min.y > bottom) samples.push([x, z, [collider]]);
     }
@@ -443,9 +389,9 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
 
   function getGroundY() {
     groundRayOrigin.set(
-      camera.position.x,
-      baseCameraY - config.playerHeight + MOVE_TUNING.stepHeight + .02,
-      camera.position.z
+      position.x,
+      standingY - config.playerHeight + MOVE_TUNING.stepHeight + .02,
+      position.z
     );
 
     groundRaycaster.set(groundRayOrigin, groundRayDirection);
@@ -459,7 +405,7 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
       const normal = hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
 
       if (normal.y < 0.45) continue;
-      if (hit.point.y > baseCameraY - config.playerHeight + MOVE_TUNING.stepHeight) continue;
+      if (hit.point.y > standingY - config.playerHeight + MOVE_TUNING.stepHeight) continue;
 
       return hit.point.y;
     }
@@ -469,7 +415,7 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
 
   function moveHorizontal(delta) {
     initialVelocity.copy(velocity);
-    const feet = baseCameraY - config.playerHeight;
+    const feet = standingY - config.playerHeight;
     // Keep the existing step clearance, except while rising through a jump.
     const bottom = feet + (verticalVelocity > 0 ? .01 : .35);
     const top = feet + eyeHeight() + headClearance - .005;
@@ -479,11 +425,11 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
       const speed = velocity.length(), distance = speed * delta;
       if (distance < 1e-8) return;
       wallDirection.copy(velocity).divideScalar(speed);
-      const travel = sweepWalls(camera.position, wallDirection, distance, bottom, top, wallNormal);
-      oldPosition.copy(camera.position);
-      camera.position.addScaledVector(wallDirection, travel);
+      const travel = sweepWalls(position, wallDirection, distance, bottom, top, wallNormal);
+      oldPosition.copy(position);
+      position.addScaledVector(wallDirection, travel);
       if (travel > 0 && ceilingY(feet + .05, top) !== null) {
-        camera.position.copy(oldPosition);
+        position.copy(oldPosition);
         velocity.set(0, 0, 0);
         return;
       }
@@ -496,61 +442,28 @@ export function createPlayer({ THREE, camera, config, colliders, lockTarget }) {
     velocity.set(0, 0, 0);
   }
 
-  function updateFootstepsAndBob(delta, movingOnGround) {
-    if (movingOnGround && inputState.moving) {
-      // Use the same speed blend for step timing and camera motion on every input device.
-      const { speed01 } = inputState;
-      const walk = config.walkMultiplier;
-      const runRate = 1 / MOVE_TUNING.stepRunInterval;
-      let runBlend = 1;
-      let stepRate = speed01 * runRate;
-      if (walk > 0 && walk < 1) {
-        const walkRate = 1 / MOVE_TUNING.stepWalkInterval;
-        runBlend = Math.max(0, (speed01 - walk) / (1 - walk));
-        stepRate = speed01 <= walk ? walkRate * (speed01 / walk) : THREE.MathUtils.lerp(walkRate, runRate, runBlend);
-      }
-
-      // One cycle spans two footfalls. Keep fractional progress when speed changes.
-      const previous = stepPhase;
-      stepPhase = previous === null ? 0 : (previous + delta * stepRate) % 2;
-      inputState.footstep = previous === null || Math.floor(stepPhase) !== Math.floor(previous);
-      if (inputState.footstep) stepDip = MOVE_TUNING.stepDipAmount * speed01;
-
-      const bobAngle = stepPhase * Math.PI;
-      const sway = Math.sin(bobAngle) * speed01;
-      inputState.strideSway = sway;
-      // A frame can cross the lowest point of the stride between samples.
-      inputState.strideLift = inputState.footstep ? 0 : Math.abs(sway);
-      const bobAmount = THREE.MathUtils.lerp(MOVE_TUNING.walkBobAmount, MOVE_TUNING.runBobAmount, runBlend);
-      const rollAmount = THREE.MathUtils.lerp(MOVE_TUNING.walkRollAmount, MOVE_TUNING.runRollAmount, runBlend);
-      const yawAmount = THREE.MathUtils.lerp(MOVE_TUNING.walkYawAmount, MOVE_TUNING.runYawAmount, runBlend);
-
-      const baseBob = Math.abs(sway) * bobAmount - bobAmount * 0.45 * speed01;
-      const subtleVertical = Math.sin(bobAngle * 2) * (bobAmount * 0.35) * speed01;
-
-      cameraBobOffset = baseBob + subtleVertical - stepDip;
-      cameraRollOffset = sway * rollAmount;
-      cameraYawOffset = sway * yawAmount;
-    } else {
-      // Brief input gaps should pause the stride while the player is still coasting.
-      if (!movingOnGround) stepPhase = null;
-      const settle = 1 - Math.exp(-16 * delta);
-      inputState.strideSway = THREE.MathUtils.lerp(inputState.strideSway, 0, settle);
-      inputState.strideLift = THREE.MathUtils.lerp(inputState.strideLift, 0, settle);
-      cameraBobOffset = THREE.MathUtils.lerp(cameraBobOffset, 0, settle);
-      cameraRollOffset = THREE.MathUtils.lerp(cameraRollOffset, 0, settle);
-      cameraYawOffset = THREE.MathUtils.lerp(cameraYawOffset, 0, settle);
+  function updateFootsteps(delta, movingOnGround, hasInput) {
+    if (!movingOnGround) { stepPhase = null; return; }
+    // Brief input gaps pause the stride while the player is still coasting.
+    if (!hasInput) return;
+    const { speed01 } = inputState;
+    const walk = config.walkMultiplier;
+    const runRate = 1 / MOVE_TUNING.stepRunInterval;
+    let stepRate = speed01 * runRate;
+    if (walk > 0 && walk < 1) {
+      const walkRate = 1 / MOVE_TUNING.stepWalkInterval;
+      stepRate = speed01 <= walk ? walkRate * speed01 / walk
+        : THREE.MathUtils.lerp(walkRate, runRate, (speed01 - walk) / (1 - walk));
     }
-
-    stepDip = THREE.MathUtils.lerp(stepDip, 0, 1 - Math.exp(-28 * delta));
+    const previous = stepPhase;
+    stepPhase = previous === null ? 0 : (previous + delta * stepRate) % 2;
+    inputState.footstep = previous === null || Math.floor(stepPhase) !== Math.floor(previous);
   }
 
   return {
-    velocity,
-    inputState,
-    // Gameplay positions are stance-adjusted eye positions without camera bob.
+    position, velocity, inputState,
     // Replicas and hitboxes subtract the same eye height to recover the feet.
-    getPose() { return { p: [camera.position.x, baseCameraY - config.playerHeight + eyeHeight(), camera.position.z], yaw, pitch }; },
+    getPose() { return { p: position.toArray(), yaw, pitch }; },
     getMotion() { return { velocity: [velocity.x, verticalVelocity, velocity.z],
       grounded: inputState.grounded, walking: inputState.walking, crouch }; },
 

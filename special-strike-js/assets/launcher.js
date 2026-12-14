@@ -1,24 +1,17 @@
 export const LAUNCHER = {
 holdType: "grenade",
 name: "Grenade",
-muzzleFlash: "",
-shellEject: "",
+muzzleFlash: false,
 behavior: {
 magazineSize: 1,
 damage: 200,
 fireCooldownMs: 1000,
-reloadSpeed: 1,
+reloadMs: 1000,
 pellets: 1,
 spread: 0,
 projectile: "grenade"
 },
-anim: {
-deploy: "deploy",
-idle: "idle",
-shoot: "throw",
-reload: "deploy"
-},
-model: "./assets/launcher/v_eq_fraggrenade.mdl",
+model: "./assets/launcher/w_eq_fraggrenade.mdl",
 projectileModel: "./assets/launcher/w_eq_fraggrenade.mdl",
 fireSound: "./assets/sounds/launcher.ogg"
 };

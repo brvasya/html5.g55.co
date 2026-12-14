@@ -8,6 +8,7 @@ import { HITSCAN_RANGE } from "./rules.js";
 import { createWeaponMenu } from "./weaponMenu.js";
 
 const MAX_RENDER_PIXELS = 960 * 540;
+const CAMERA_FOV = 65;
 
 export async function createGame(hooks, config) {
   const { assets, rules, player: movement } = config;
@@ -21,29 +22,23 @@ export async function createGame(hooks, config) {
     importEngine("muzzleFlash.js"), importEngine("impactParticles.js"), importEngine("bulletHoles.js")
   ]);
   hooks.progress?.(5);
-  const scene = new THREE.Scene(), weaponScene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(75, innerWidth / innerHeight, .02, 500);
-  const weaponCamera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, .001 * .0254, 100 * .0254);
-  const weaponRoot = new THREE.Group(); weaponRoot.scale.setScalar(.0254); weaponScene.add(weaponRoot);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(CAMERA_FOV, innerWidth / innerHeight, .02, 500);
+  const hemisphere = new THREE.HemisphereLight(), sun = new THREE.DirectionalLight();
+  scene.add(hemisphere, sun);
   const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1, Math.sqrt(MAX_RENDER_PIXELS / (innerWidth * innerHeight)))); renderer.setSize(innerWidth, innerHeight);
-  renderer.shadowMap.enabled = false; renderer.autoClear = false;
+  renderer.shadowMap.enabled = false;
   document.body.appendChild(renderer.domElement);
   const world = createMapWorld({ THREE, scene, maps: config.maps });
-  const player = createPlayer({ THREE, camera, colliders: world.colliders, lockTarget: renderer.domElement, config: movement });
-  const shoulder = config.thirdPerson ? createThirdPersonCamera({ THREE, eye: camera,
-    colliders: world.colliders, playerHeight: rules.playerHeight }) : null;
-  let useThirdPerson = !!shoulder && hooks.startThirdPerson === true;
+  const player = createPlayer({ THREE, colliders: world.colliders, lockTarget: renderer.domElement, config: movement });
+  const shoulder = createThirdPersonCamera({ THREE, camera, colliders: world.colliders, playerHeight: rules.playerHeight });
   const sounds = createSounds(config.sounds);
   const hud = createHud();
-  const weapon = createWeaponSystem({ THREE, weaponScene: weaponRoot, worldScene: scene,
-    isThirdPerson: () => useThirdPerson,
-    handsAsset: assets.hands, weaponSlots: assets.weaponSlots, onDeployStart: () => sounds.playDeploy(),
-    onReloadStart: () => sounds.playReload(), onShootSecondaryStart: () => sounds.playReload() });
-  weapon.rig.addEventListener("childadded", ({ child }) => applyViewLighting(child));
+  const weapon = createWeaponSystem({ weaponSlots: assets.weaponSlots, onReloadStart: sounds.playReload });
   const weapons = Object.fromEntries(assets.weaponSlots.map(s => [s.id, { ...s.asset.behavior }]));
   const projectiles = createProjectiles({ THREE, scene, weaponSlots: assets.weaponSlots });
-  const muzzleEffects = createWorldMuzzleFlashes({ THREE, scene, capacity: rules.maxPlayers - 1 });
+  const muzzleEffects = createWorldMuzzleFlashes({ THREE, scene, capacity: rules.maxPlayers });
   const impacts = createImpactParticles({ THREE, scene, camera });
   const bulletHoles = createBulletHoles({ THREE, scene });
   const seenExplosions = new Set();
@@ -56,7 +51,6 @@ export async function createGame(hooks, config) {
   let scoped = false, arena, actors, hitboxes;
   let mapLoad = Promise.resolve(), mapLoadId = 0;
   let lastFrame = performance.now(), frame, viewPunch = 0;
-  const lightPairs = [];
   const previews = new Set();
   const touch = createTouchControls({
     inMatch: () => inMatch && !paused,
@@ -81,7 +75,7 @@ export async function createGame(hooks, config) {
     const models = createMatchActors({ scene, world, asset: assets.character, weaponSlots: assets.weaponSlots,
       rules, movement, localId: hooks.localId, makeLabel: label, muzzleEffects })
       .then(value => { actors = value; });
-    await Promise.all([world.ready, weapon.preloadAll(), models, projectiles.ready,
+    await Promise.all([world.ready, models, projectiles.ready,
       sounds.preload(assets.weaponSlots.map(slot => slot.asset.fireSound))]);
     hooks.progress?.(95);
     hitboxes = createPlayerHitboxes({ models: actors.characterModels, appearanceSchema: actors.appearanceSchema,
@@ -101,48 +95,14 @@ export async function createGame(hooks, config) {
   weapon.switchSlot(rules.defaultWeaponSlot); ready = true;
   frame = requestAnimationFrame(animate);
 
-  // Hands can survive a map change. The rig also receives fresh material
-  // clones when a new model is equipped, independently of map loading.
-  function applyViewLighting(root, mapChanged = false) {
-    const hook = world.lighting?.modelShader;
-    if (!hook && !mapChanged) return;
-    const shader = hook || THREE.Material.prototype.onBeforeCompile;
-    root.traverse(object => {
-      if (!object.isMesh) return;
-      for (const material of [].concat(object.material)) {
-        if (!material.isMeshStandardMaterial || material.onBeforeCompile === shader) continue;
-        // Release cached programs and their references to the previous map's textures.
-        if (mapChanged) material.dispose();
-        material.onBeforeCompile = shader;
-        material.needsUpdate = true;
-      }
-    });
-  }
   function lights() {
-    applyViewLighting(weapon.rig, true);
-    for (const { source, copy } of lightPairs) {
-      source?.removeFromParent(); source?.dispose?.();
-      copy.removeFromParent(); copy.target?.removeFromParent(); copy.dispose?.();
-    }
-    lightPairs.length = 0;
     const l = world.lighting || {};
-    const hemi = new THREE.HemisphereLight(l.hemisphereSky ?? 0xffffff, l.hemisphereGround ?? 0x666666, l.hemisphereIntensity ?? 1.5);
-    const sun = new THREE.DirectionalLight(l.sunColor ?? 0xffffff, l.sunIntensity ?? 1.5);
+    hemisphere.color.set(l.hemisphereSky ?? 0xffffff);
+    hemisphere.groundColor.set(l.hemisphereGround ?? 0x666666);
+    hemisphere.intensity = l.hemisphereIntensity ?? 1.5;
+    sun.color.set(l.sunColor ?? 0xffffff);
+    sun.intensity = l.sunIntensity ?? 1.5;
     sun.position.set(...(l.sunPosition || [10, 30, 8]));
-    for (const source of [hemi, sun]) {
-      scene.add(source);
-      const copy = source.clone();
-      weaponScene.add(copy); if (copy.target) weaponScene.add(copy.target);
-      lightPairs.push({ source, copy });
-    }
-    // Fixed indoor fixtures belong to the map. Only own their first-person
-    // copies, so restarting a round cannot detach the originals.
-    for (const fixture of l.fixtures || []) {
-      const copy = fixture.clone();
-      fixture.getWorldPosition(copy.position);
-      weaponScene.add(copy);
-      lightPairs.push({ copy });
-    }
   }
   function loadMap(id) {
     ready = false;
@@ -166,7 +126,7 @@ export async function createGame(hooks, config) {
     actors.setMap(world.map);
     arena = createPlayerSpawns({ THREE, navigation: world.navigation, floorObjects: world.floorObjects,
       colliders: world.colliders, spawn: world.spawn, playerHeight: rules.playerHeight });
-    lights(); world.resetPlayer(player);
+    lights(); world.resetPlayer(player); shoulder.reset();
     lastFrame = performance.now();
     ready = token === mapLoadId;
   }
@@ -215,10 +175,6 @@ export async function createGame(hooks, config) {
     const sprite = new THREE.Sprite(material); sprite.position.y = 2.2; sprite.scale.set(2, .375, 1);
     return sprite;
   }
-  function setAppearance(appearance) {
-    const index = actors.appearanceSchema.models.findIndex(entry => entry.model === appearance?.model);
-    weapon.setHandsModel(Math.max(0, index));
-  }
   function setState(state) {
     if (!ready) return;
     if (state.phase === "ended" && document.pointerLockElement === renderer.domElement) document.exitPointerLock();
@@ -229,11 +185,10 @@ export async function createGame(hooks, config) {
       projectiles.clear(); seenExplosions.clear(); projectileRound = state.round;
     }
     if (me) {
-      if (!local || me.appearance?.model !== local.appearance?.model) setAppearance(me.appearance);
       if (me.life !== localLife && me.hp > 0) {
-        // Same-tick explosions must use the new camera position.
+        // Same-tick explosions must use the new player position.
         viewPunch = 0;
-        shoulder?.reset();
+        shoulder.reset();
         localLife = me.life; player.reset({ position: new THREE.Vector3(...me.p), yaw: me.yaw });
         weapon.resetSlots(); weapon.switchSlot(me.slot || rules.defaultWeaponSlot); setScope(false);
       }
@@ -243,7 +198,6 @@ export async function createGame(hooks, config) {
         setTimeout(() => { flash.style.opacity = "0"; }, 160);
         if (me.hp === 0) {
           sounds.playPlayerDie(); player.clearMovement(); setScope(false);
-          weapon.resetMuzzleFlash();
         }
       }
       local = { ...me };
@@ -254,7 +208,7 @@ export async function createGame(hooks, config) {
       seenExplosions.add(blast.id);
       const position = new THREE.Vector3(...blast.p);
       projectiles.showExplosion(position, blast.radius);
-      const distance = camera.position.distanceTo(position);
+      const distance = player.position.distanceTo(position);
       sounds.playExplosion(distance);
       viewPunch = Math.max(viewPunch, .04 * Math.max(0, 1 - distance / 18));
     }
@@ -285,7 +239,7 @@ export async function createGame(hooks, config) {
   function setScope(pressed) {
     if (scoped === pressed || (pressed && (!active() || !weapon.hasScope()))) return;
     scoped = pressed;
-    camera.fov = scoped ? (weapon.getCurrentAsset().behavior.zoomFov ?? 22) : 75;
+    camera.fov = scoped ? (weapon.getCurrentAsset().behavior.zoomFov ?? 22) : CAMERA_FOV;
     camera.updateProjectionMatrix();
     hud.setScope(scoped);
   }
@@ -295,23 +249,15 @@ export async function createGame(hooks, config) {
     const muted = sounds.toggleMute(); sounds.resume(true); hooks.soundChanged?.(muted); return muted;
   }
   function reload() { if (active()) weapon.reload(); }
-  function currentView(delta) {
-    if (useThirdPerson && inMatch && local && !scoped) {
-      return shoulder.update(player.getPose(), delta);
-    }
-    shoulder?.reset();
-    return camera;
-  }
   function fire(view) {
     if (!active()) return;
     const shot = weapon.shoot();
     if (!shot.ok) { if (shot.reason === "empty") reload(); return; }
     // Pointer events can arrive after a look change but before the next frame.
-    view ??= currentView(0);
+    view ??= shoulder.update(player.getPose(), 0);
     const direction = view.getWorldDirection(new THREE.Vector3()).toArray();
-    const data = { direction, slot: shot.slot, seed: (Math.random() * 0x7fffffff) | 0, life: localLife };
-    if (view !== camera) data.viewOrigin = view.position.toArray();
-    hooks.fire(data);
+    hooks.fire({ direction, viewOrigin: view.position.toArray(), slot: shot.slot,
+      seed: (Math.random() * 0x7fffffff) | 0, life: localLife });
     if (!shot.ammo) reload();
   }
   function showShot(shot) {
@@ -321,7 +267,7 @@ export async function createGame(hooks, config) {
     if (shot.actor === hooks.localId) {
       sounds.playShoot(weapon.getCurrentAsset()); hud.setCrosshairFire(); viewPunch = .012;
     } else {
-      const d = camera.position.distanceTo(new THREE.Vector3(...shot.origin));
+      const d = player.position.distanceTo(new THREE.Vector3(...shot.origin));
       if (d < 65) sounds.playShoot(assets.weaponSlots.find(s => s.id === shot.slot).asset, Math.max(.02, .22 * (1 - d / 65)));
     }
     if (gun.projectile) return;
@@ -329,27 +275,17 @@ export async function createGame(hooks, config) {
       const end = new THREE.Vector3(...endpoint);
       const start = new THREE.Vector3(...shot.origin);
       const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([start, end]), new THREE.LineBasicMaterial({ color: 0xffdf93, transparent: true, opacity: .7 }));
-      // Resolve the muzzle after this frame's animation and camera transforms.
+      // Resolve the muzzle after this frame's character animation.
       line.visible = false;
       scene.add(line); traces.push({ line, life: .07, shot });
     }
   }
-  function updateTraces(delta, thirdPerson) {
+  function updateTraces(delta) {
     for (let i = traces.length - 1; i >= 0; i--) {
       const trace = traces[i], shot = trace.shot;
       if (shot) {
         tracerStart.fromArray(shot.origin);
-        if (shot.actor === hooks.localId && !thirdPerson) {
-          if (!scoped && local?.hp > 0 && shot.life === localLife && shot.slot === weapon.getHudState().weaponSlot
-              && weapon.getMuzzlePosition(tracerStart)) {
-            // Match the viewmodel's screen position in the world camera while
-            // preserving depth: their FOVs and near/far planes are different.
-            tracerStart.applyMatrix4(weaponCamera.matrixWorldInverse);
-            tracerStart.x *= weaponCamera.projectionMatrix.elements[0] / camera.projectionMatrix.elements[0];
-            tracerStart.y *= weaponCamera.projectionMatrix.elements[5] / camera.projectionMatrix.elements[5];
-            tracerStart.applyMatrix4(camera.matrixWorld);
-          }
-        } else actors.getMuzzlePosition(shot, tracerStart);
+        actors.getMuzzlePosition(shot, tracerStart);
         const positions = trace.line.geometry.attributes.position;
         positions.setXYZ(0, tracerStart.x, tracerStart.y, tracerStart.z); positions.needsUpdate = true;
         trace.line.geometry.computeBoundingSphere();
@@ -383,13 +319,13 @@ export async function createGame(hooks, config) {
     if (rotate) { touch.update(); return; }
     const playing = active();
     player.update(delta, playing);
-    const view = currentView(delta), thirdPerson = view !== camera;
+    const view = shoulder.update(player.getPose(), delta);
     world.update(delta, view); touch.update(delta);
     if (playing && player.inputState.footstep) sounds.playFootstep(player.inputState.speed01);
     if (playing && player.inputState.jumped) sounds.playJump();
     if (playing && player.inputState.mouseDown) fire(view);
-    weapon.update(delta, inMatch && local?.hp > 0 && !hooks.isEnded(), player.inputState);
-    actors.update(delta, thirdPerson && local.hp > 0 ? getPose() : null);
+    weapon.update(delta, inMatch && local?.hp > 0 && !hooks.isEnded());
+    actors.update(delta, local?.hp > 0 ? getPose() : null);
     muzzleEffects.update(delta);
     projectiles.update(delta);
     impacts.update(delta);
@@ -398,20 +334,15 @@ export async function createGame(hooks, config) {
     hud.setCrosshairVisible(local?.hp > 0 && !hooks.isEnded());
     const originalPitch = view.rotation.x;
     view.rotation.x -= viewPunch; viewPunch *= Math.exp(-20 * delta);
-    weaponCamera.position.copy(camera.position); weaponCamera.quaternion.copy(camera.quaternion);
-    weaponRoot.position.copy(camera.position); weaponRoot.quaternion.copy(camera.quaternion);
-    view.updateMatrixWorld(true); weaponRoot.updateMatrixWorld(true); weaponCamera.updateMatrixWorld(true);
-    weapon.syncWorldEffects(thirdPerson ? actors.localMuzzle : null);
-    updateTraces(delta, thirdPerson);
-    renderer.clear(); renderer.render(scene, view);
-    if (inMatch && local?.hp > 0 && !scoped && !thirdPerson) { renderer.clearDepth(); renderer.render(weaponScene, weaponCamera); }
+    updateTraces(delta);
+    renderer.render(scene, view);
     view.rotation.x = originalPitch;
   }
   window.addEventListener("resize", () => {
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1, Math.sqrt(MAX_RENDER_PIXELS / (innerWidth * innerHeight))));
     renderer.setSize(innerWidth, innerHeight);
-    camera.aspect = weaponCamera.aspect = innerWidth / innerHeight;
-    camera.updateProjectionMatrix(); weaponCamera.updateProjectionMatrix();
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
   });
   document.addEventListener("pointerlockchange", () => {
     if (inMatch && !touch.enabled && !document.pointerLockElement && !paused && !hooks.isIntermission()) hooks.pause();
@@ -427,11 +358,6 @@ export async function createGame(hooks, config) {
     if (e.code === "KeyR") reload();
     if (/^(Digit|Numpad)[1-9]$/.test(e.code)) switchWeapon(Number(e.code.slice(-1)));
     if (e.code === "KeyM" && !e.repeat) toggleSound();
-    if (e.code === "KeyV" && shoulder && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      useThirdPerson = !useThirdPerson;
-      if (useThirdPerson) weapon.skipDeploy();
-      hooks.viewChanged?.(useThirdPerson);
-    }
     if (e.code === "KeyF" && !e.repeat) hooks.fullscreen?.();
   });
   document.addEventListener("keyup", e => { player.onKeyUp(e); if (e.code === "Tab") hooks.scores(false); });
@@ -451,7 +377,7 @@ export async function createGame(hooks, config) {
     motion.reload = status.isReloading ? status.reloadProgress : null;
     return { ...player.getPose(), slot: status.weaponSlot, motion, life: localLife };
   }
-  return { weapons, hitboxes, ragdolls: actors.ragdolls, spawn, wallDistance, setState, setAppearance, showShot, showImpact,
+  return { weapons, hitboxes, ragdolls: actors.ragdolls, spawn, wallDistance, setState, showShot, showImpact,
     loadMap, capture, setPaused, toggleSound, equipWeapon,
     get equippedSlot() { return weapon.getHudState().weaponSlot; },
     botRoute: (from, to) => arena.route(from, to),
@@ -468,7 +394,7 @@ export async function createGame(hooks, config) {
     get touch() { return touch.enabled; },
     getPose,
     enterMatch() { inMatch = true; localLife = -1; },
-    leaveMatch() { inMatch = false; local = null; localLife = -1; setPaused(true); sounds.stopAll(); actors.clear(); hitboxes.clear(); projectiles.clear(); clearShotEffects(); seenExplosions.clear(); projectileRound = null; world.resetPlayer(player); },
+    leaveMatch() { inMatch = false; local = null; localLife = -1; setPaused(true); sounds.stopAll(); actors.clear(); hitboxes.clear(); projectiles.clear(); clearShotEffects(); seenExplosions.clear(); projectileRound = null; world.resetPlayer(player); shoulder.reset(); },
     dispose() {
       cancelAnimationFrame(frame); sounds.dispose(); previews.forEach(preview => preview.dispose());
       clearShotEffects(); actors.dispose(); hitboxes.clear(); muzzleEffects.dispose();

@@ -2,7 +2,7 @@ import * as THREE from "./vendor/three.module.js";
 
 const cache = new WeakMap();
 
-// Source's quaternion-triggered corrective bones (used by GMod c_hands wrists).
+// Source's quaternion-triggered corrective bones.
 // Resolve per instance: SkeletonUtils.clone must never retain the source bones.
 export function updateSourceProceduralBones(root) {
   const definitions = root?.userData.source?.proceduralBones;

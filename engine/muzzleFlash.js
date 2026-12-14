@@ -1,4 +1,4 @@
-export function createMuzzleFlashTexture(THREE) {
+function createMuzzleFlashTexture(THREE) {
   const canvas = document.createElement("canvas");
   canvas.width = 128;
   canvas.height = 128;

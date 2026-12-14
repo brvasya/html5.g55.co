@@ -1,22 +1,15 @@
 export const SHOTGUN = {
 holdType: "shotgun",
 name: "Shotgun",
-muzzleFlash: "1",
-shellEject: "2",
 behavior: {
 magazineSize: 8,
 damage: 25,
 fireCooldownMs: 400,
-reloadSpeed: 1,
+reloadMs: { first: 20 / 30 * 1000, insert: 600, finish: 400 },
+reloadAfterCooldown: true,
 pellets: 6,
 spread: 0.1,
 },
-anim: {
-deploy: "draw",
-idle: "idle",
-shoot: ["shoot1"],
-reload: ["start_reload", "insert", "after_reload"]
-},
-model: "./assets/shotgun/v_shot_xm1014.mdl",
+model: "./assets/shotgun/w_shot_xm1014.mdl",
 fireSound: "./assets/sounds/shotgun.ogg"
 };

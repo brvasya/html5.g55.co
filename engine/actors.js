@@ -86,7 +86,7 @@ export async function createMatchActors({ scene, world, asset, weaponSlots, move
     Object.assign(a.root.userData, { weapon, weaponPhysics: entry.physics, weaponSlot: slot });
     a.muzzle = findWorldWeaponMuzzle(weapon, entry.template.muzzleFlash);
     a.bounds = createSkinnedBounds(a.root);
-    if (a.id !== localId) muzzleEffects?.bind(a.root, a.muzzle);
+    muzzleEffects?.bind(a.root, a.muzzle);
     // The old weapon's velocity samples belong to a different skeleton/frame.
     delete a.root.userData.weaponHistory;
   }
@@ -100,7 +100,7 @@ export async function createMatchActors({ scene, world, asset, weaponSlots, move
     const { mixer } = animator;
     const materials = ownMaterials(model);
     root.add(model); const nameplate = makeLabel(p.name, p.team); root.add(nameplate);
-    root.visible = nameplate.visible = p.id !== localId;
+    nameplate.visible = p.id !== localId;
     root.position.set(p.p[0], p.p[1] - playerEyeHeight(p.motion, rules), p.p[2]); root.rotation.y = p.yaw + Math.PI;
     Object.assign(root.userData, { model, mixer, appearance, ragdollDefinition: entry.physics, isDead: false });
     const actor = { root, model, animator, nameplate, appearance, materials, slot: null, weaponMaterials: [],
@@ -165,7 +165,6 @@ export async function createMatchActors({ scene, world, asset, weaponSlots, move
 
   function update(delta, localPose = null) {
     for (const a of actors.values()) {
-      if (a.id === localId) a.root.visible = !!localPose;
       if (a.id === localId && localPose) {
         // The match updates at 10 Hz. Follow the controller every frame
         // so the visible body stays aligned with the shoulder camera.
@@ -195,7 +194,6 @@ export async function createMatchActors({ scene, world, asset, weaponSlots, move
   return { sync, update, clear, setMap: shadows.setMap,
     dispose() { clear(); shadows.dispose(); physics.dispose(); },
     ragdolls: { onDeath: pose, trace: physics.trace, hit: physics.hit, explode: physics.explode },
-    get localMuzzle() { return actors.get(localId)?.muzzle; },
     getMuzzlePosition(shot, target) {
       const a = actors.get(shot.actor);
       if (!a?.root.visible || !a.muzzle || (shot.life != null && shot.life !== a.life) || shot.slot !== a.slot) return null;
@@ -208,7 +206,7 @@ export async function createMatchActors({ scene, world, asset, weaponSlots, move
         if (a.id === localId) setWeapon(a, shot.slot);
         if (shot.slot !== a.slot) return;
         a.animator.trigger?.("fire");
-        if (a.id !== localId) muzzleEffects?.trigger(a.root);
+        muzzleEffects?.trigger(a.root);
       }
     },
     appearanceSchema, characterModels, worldWeapons
