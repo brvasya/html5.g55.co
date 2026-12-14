@@ -38606,6 +38606,265 @@
           "publication_reported": false
         }
       }
+    },
+    "browsergame-index": {
+      "name": "Browsergame Index",
+      "website_url": "https://www.browsergame-index.de/",
+      "known_domains": [
+        "browsergame-index.de"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T10-00Z-browsergame-index",
+          "latest_status": "pending_review",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T10-00Z-browsergame-index",
+              "source_section": "hourly-distribution-2026-12-14-1000-utc",
+              "status_label": "Editorial submission received",
+              "state": "pending_review",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "The native form confirmed receipt for editorial review. Submitted the exact official G55.CO play URL as a link-out only with German copy, studio credit and content and AI disclosures. No public listing verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.browsergame-index.de/browsergame-melden/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": true,
+          "publication_reported": false
+        }
+      }
+    },
+    "tinyjar-games": {
+      "name": "TinyJar Games",
+      "website_url": "https://tinyjargames.com/",
+      "known_domains": [
+        "tinyjargames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T10-00Z-tinyjar-games",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T10-00Z-tinyjar-games",
+              "source_section": "hourly-distribution-2026-12-14-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Publishes only its own Unity games and explicitly does not host or embed third-party games.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://tinyjargames.com/about/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "wizcade": {
+      "name": "Wizcade",
+      "website_url": "https://wizcade.com/",
+      "known_domains": [
+        "wizcade.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T10-00Z-wizcade",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T10-00Z-wizcade",
+              "source_section": "hourly-distribution-2026-12-14-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Distributes partner-fed games for general audiences and describes pre-game or between-level ads. No compatible direct link-out route established.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://wizcade.com/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "everdle": {
+      "name": "Everdle",
+      "website_url": "https://everdle.com/",
+      "known_domains": [
+        "everdle.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T10-00Z-everdle",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T10-00Z-everdle",
+              "source_section": "hourly-distribution-2026-12-14-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Its free link suggestion form is for daily puzzles, not a browser FPS.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://everdle.com/submit"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "meme-game-studios": {
+      "name": "Meme Game Studios",
+      "website_url": "https://memegamestudios.com/",
+      "known_domains": [
+        "memegamestudios.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T10-00Z-meme-game-studios",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T10-00Z-meme-game-studios",
+              "source_section": "hourly-distribution-2026-12-14-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "An indie arcade featuring its own short satire games. No compatible finished third-party game intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://memegamestudios.com/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "pixelpicked": {
+      "name": "PixelPicked",
+      "website_url": "https://pixelpicked.com/",
+      "known_domains": [
+        "pixelpicked.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T10-00Z-pixelpicked",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T10-00Z-pixelpicked",
+              "source_section": "hourly-distribution-2026-12-14-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Mobile game listing focuses on Android and iOS releases; its browser demo route requires a ZIP upload and hosting through PixelPicked.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://pixelpicked.com/features/mobile-game-demo-hosting"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "nazol": {
+      "name": "NAZOL",
+      "website_url": "https://nazol.jp/",
+      "known_domains": [
+        "nazol.jp"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-14T10-00Z-nazol",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-14T10-00Z-nazol",
+              "source_section": "hourly-distribution-2026-12-14-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-14",
+              "dates_mentioned": [
+                "2026-12-14"
+              ],
+              "detail": "Japanese indie showcase requires a game created on or migrated to NAZOL and a NAZOL-hosted play URL.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://nazol.jp/indiegame/submit"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
