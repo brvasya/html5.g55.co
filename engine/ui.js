@@ -1,4 +1,6 @@
 import { mountLanguageMenu, onLanguageChange, t, translateElements } from "./i18n.js";
+import { mountMapMenu } from "./mapMenu.js";
+
 export function formatRoundTime(milliseconds) {
   const seconds = Math.ceil(milliseconds / 1000);
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
@@ -61,7 +63,9 @@ export function mountGameUI(config) {
         <div id="mpSetup">
           <label class="mp-name-field" for="mpName"><span data-i18n="playerName"></span><input id="mpName" dir="auto" autocomplete="nickname" maxlength="20" disabled></label>
           <label class="mp-name-field" id="mpPlayerModelField" for="mpPlayerModel" hidden><span data-i18n="model"></span><select id="mpPlayerModel" disabled></select></label>
-          <label class="mp-name-field" for="mpMap"><span data-i18n="map"></span><select id="mpMap" dir="auto" disabled></select></label>
+          <fieldset id="mpMapField" class="mp-name-field" disabled>
+            <label for="mpMap" data-i18n="map"></label><select id="mpMap" dir="auto"></select>
+          </fieldset>
         </div>
         <div id="mpPlayActions" class="mp-play-actions"><button id="mpPlay" class="mp-primary mp-play" type="button" disabled></button>${moreGamesLink("mpMoreGames")}</div>
         <button id="mpQuit" type="button" hidden data-i18n="endMatch"></button>
@@ -109,11 +113,10 @@ export function mountGameUI(config) {
       link.href = config.ui.moreGamesUrl; link.hidden = false;
     }
   }
-  for (const map of config.maps.items) document.getElementById("mpMap").add(new Option(map.name, map.id));
-  document.getElementById("mpMap").value = config.maps.defaultId;
+  mountMapMenu(document.getElementById("mpMap"), config);
   const slots = config.rules.weaponSlots;
   const keys = slots.every((id, i) => id === i + 1) ? `1–${slots.length}` : slots.join(", ");
-  const regions = document.querySelectorAll("#hud, #mpMenu, #mpScores");
+  const regions = document.querySelectorAll("#hud, #mpMenu, #mpScores, #mpMapDialog");
   function refreshText() {
     regions.forEach(translateElements);
     document.getElementById("mpName").placeholder = config.defaultName === "Player" ? t("player") : config.defaultName;

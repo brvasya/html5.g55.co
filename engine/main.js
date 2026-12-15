@@ -61,7 +61,7 @@ export async function startGame(definition, preloader = createPreloader()) {
     ui.Quit.hidden = !match;
     ui.Play.textContent = t(match ? "resume" : "play");
     ui.Play.disabled = !game || capturing;
-    ui.Name.disabled = ui.PlayerModel.disabled = ui.Map.disabled = !game || capturing;
+    ui.Name.disabled = ui.PlayerModel.disabled = ui.Map.parentElement.disabled = !game || capturing;
   }
   const isIntermission = () => match?.state.phase === "ended";
   function scores(show) {
