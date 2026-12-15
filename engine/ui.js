@@ -71,7 +71,16 @@ export function mountGameUI(config) {
         </fieldset>
       </div>
       <div class="mp-model-column">
-        <div id="mpCharacterPreview" class="mp-character-preview" role="img" data-i18n-label="preview"></div>
+        <div id="mpCharacterPreview" class="mp-character-preview" role="img" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight" data-i18n-label="preview"></div>
+        <div id="mpPreviewTools" class="mp-preview-tools" hidden>
+          <span class="mp-preview-hint" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M2 12h20m-6-6 6 6-6 6"/></svg>
+            <span data-i18n="previewDrag"></span>
+          </span>
+          <button type="button" id="mpPreviewReset" data-i18n-label="previewReset">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2.3 8.2M3 4v6h6"/></svg>
+          </button>
+        </div>
         <span id="mpPreviewError" role="status" hidden data-i18n="previewError"></span>
       </div>
     </div>

@@ -1,20 +1,26 @@
 import { clone } from "./vendor/SkeletonUtils.js";
 import { attachCharacterWeapon, createCharacterAnimator } from "./characterLoader.js";
 import { updateSourceProceduralBones } from "./SourceProcedural.js";
-import { createPreviewScene, visibleModelBounds } from "./previewScene.js";
+import { visibleModelBounds } from "./previewScene.js";
+import { createCharacterStage } from "./characterStage.js";
+
+const previewPose = { pitch: 0 };
+const elevation = .115;
 
 // Preview instances share the loaded player and world-weapon assets with the match.
 export function createCharacterPreview({ THREE, container, models, movement, worldWeapons, defaultWeaponSlot }) {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio || 1, 1.5));
   renderer.domElement.setAttribute("aria-hidden", "true"); container.appendChild(renderer.domElement);
-  const scene = createPreviewScene(THREE, "Character preview"); scene.background = new THREE.Color(0x10202d);
+  const pivot = new THREE.Group(), stage = createCharacterStage(THREE, pivot);
   const camera = new THREE.OrthographicCamera();
-  const pivot = new THREE.Group(); scene.add(pivot);
+  camera.rotation.x = -elevation;
+  const body = new THREE.Box3(), gear = new THREE.Box3(), bounds = new THREE.Box3(), scratch = new THREE.Box3();
+  const center = new THREE.Vector3(), point = new THREE.Vector3();
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let model, animator, selected, heldWeapon, weaponSlot = defaultWeaponSlot, frontYaw = 0;
-  const bounds = new THREE.Box3(), itemBounds = new THREE.Box3();
-  const target = new THREE.Vector3(), size = new THREE.Vector3(), point = new THREE.Vector3();
-  let active = false, frame = null, previous = 0, width = 0, height = 0, drag = null, needsFit = true;
+  let active = false, frame = null, previous = 0, width = 0, height = 0, drag = null;
+  let turn = 0, targetTurn = 0, needsFit = true;
 
   function removeClone(root) {
     if (!root) return;
@@ -34,41 +40,49 @@ export function createCharacterPreview({ THREE, container, models, movement, wor
       ...asset.playerAnimation, sets: { ...asset.playerAnimation?.sets, all: { idle, ...asset.playerAnimation?.sets?.all } }
     } };
     animator = createCharacterAnimator(model, template.animationSampler, previewAsset, movement);
-    // Source's +X forward becomes +Z in the loader, towards the preview camera.
-    frontYaw = Number.isFinite(asset.previewYaw) ? asset.previewYaw : 0;
-    pivot.rotation.y = frontYaw; updateSourceProceduralBones(model);
+    frontYaw = Number.isFinite(asset.previewYaw) ? asset.previewYaw : .67;
+  }
+
+  // Measure the skinned vertices only on a model or equipment change. Dragging
+  // rotates two cached boxes, keeping the camera steady until gear needs room.
+  function measure() {
+    pivot.rotation.y = 0;
+    model.position.set(0, 0, 0);
+    pivot.updateMatrixWorld(true);
+    visibleModelBounds(model, body, point, heldWeapon);
+    if (body.isEmpty()) body.set(new THREE.Vector3(-.5, 0, -.5), new THREE.Vector3(.5, 1.9, .5));
+    gear.makeEmpty();
+    if (heldWeapon) visibleModelBounds(heldWeapon, gear, point);
+    body.getCenter(center); center.y = body.min.y;
+    model.position.copy(center).negate();
+    body.translate(model.position); gear.translate(model.position);
+    stage.place(model, body.max.y, container.dataset.team);
+    needsFit = true;
   }
 
   function fit() {
-    // Frame the posed body first. Only shift or widen the view for gear that would clip.
-    scene.updateMatrixWorld(true);
-    visibleModelBounds(model, bounds, point, heldWeapon);
-    if (bounds.isEmpty()) bounds.set(new THREE.Vector3(-.5, 0, -.5), new THREE.Vector3(.5, 1.9, .5));
-    bounds.getCenter(target);
-    const bodyHeight = bounds.max.y - bounds.min.y;
-    if (heldWeapon) bounds.union(visibleModelBounds(heldWeapon, itemBounds, point));
-    bounds.getSize(size);
-
-    const aspect = width / height, bodyFill = .86, maxFillY = .88;
-    const halfHeight = Math.max(bodyHeight / bodyFill, size.y / maxFillY, size.x / (aspect * bodyFill), .001) / 2;
-    const halfWidth = halfHeight * aspect;
-    const limitX = halfWidth * bodyFill, limitY = halfHeight * maxFillY;
-    camera.position.set(
-      THREE.MathUtils.clamp(target.x, bounds.max.x - limitX, bounds.min.x + limitX),
-      THREE.MathUtils.clamp(target.y, bounds.max.y - limitY, bounds.min.y + limitY),
-      bounds.max.z + 1
-    );
-    camera.left = -halfWidth; camera.right = halfWidth;
-    camera.top = halfHeight; camera.bottom = -halfHeight;
-    camera.far = size.z + 2;
-    camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
+    pivot.rotation.y = frontYaw + turn;
+    pivot.updateMatrix();
+    bounds.copy(body).applyMatrix4(pivot.matrix);
+    if (!gear.isEmpty()) bounds.union(scratch.copy(gear).applyMatrix4(pivot.matrix));
+    const aspect = width / height, h = body.max.y;
+    const full = Math.max(h / .84, (bounds.max.x - bounds.min.x) / (aspect * .90));
+    const margin = full * aspect * .45;
+    const x = THREE.MathUtils.clamp(0, bounds.max.x - margin, bounds.min.x + margin);
+    const half = full / 2;
+    const focus = .47 * h;
+    camera.position.set(x, focus + 3 * h * Math.sin(elevation), 3 * h * Math.cos(elevation));
+    camera.left = -half * aspect; camera.right = -camera.left;
+    camera.top = half; camera.bottom = -half;
+    camera.far = 6 * h;
+    camera.updateProjectionMatrix();
     needsFit = false;
   }
   function resize() {
     const rect = container.getBoundingClientRect();
     const w = Math.max(1, container.clientWidth || rect.width || 320), h = Math.max(1, container.clientHeight || rect.height || 360);
     if (w !== width || h !== height) {
-      width = w; height = h; renderer.setSize(width, height); needsFit = true;
+      width = w; height = h; renderer.setSize(width, height, false); needsFit = true;
     }
   }
   function setModel(index, slot = weaponSlot) {
@@ -81,24 +95,28 @@ export function createCharacterPreview({ THREE, container, models, movement, wor
       const template = worldWeapons?.get(slot)?.template;
       heldWeapon = attachCharacterWeapon(model, template, entry.asset, clone);
       animator.setHoldType(heldWeapon ? template.holdType : "normal");
-      animator.snap(); updateSourceProceduralBones(model);
+      animator.snap(previewPose); updateSourceProceduralBones(model);
       weaponSlot = slot;
+      measure();
     }
-    needsFit = true;
   }
   function render(now) {
     if (!active) return;
     frame = requestAnimationFrame(render);
     if (document.hidden) { previous = now; return; }
-    animator.update(Math.min(.05, Math.max(0, (now - previous) / 1000))); previous = now;
-    updateSourceProceduralBones(model);
+    const dt = Math.min(.05, Math.max(0, (now - previous) / 1000)); previous = now;
+    if (turn !== targetTurn) {
+      const step = reducedMotion.matches ? 1 : 1 - Math.exp(-16 * dt);
+      turn = drag || Math.abs(turn - targetTurn) < .001 ? targetTurn : THREE.MathUtils.lerp(turn, targetTurn, step);
+      needsFit = true;
+    }
     if (needsFit) fit();
-    renderer.render(scene, camera);
+    animator.update(dt, previewPose); updateSourceProceduralBones(model);
+    renderer.render(stage.scene, camera);
   }
   function start() {
     if (active) return;
     if (!model) setModel(0);
-    pivot.rotation.y = frontYaw; needsFit = true;
     active = true; previous = performance.now(); resize(); frame = requestAnimationFrame(render);
   }
   function stop() {
@@ -113,26 +131,40 @@ export function createCharacterPreview({ THREE, container, models, movement, wor
   function down(event) {
     if (!active || event.button !== 0 || drag) return;
     event.preventDefault();
+    targetTurn = turn;
     drag = { id: event.pointerId, x: event.clientX };
     container.setPointerCapture?.(event.pointerId); container.classList.add("is-rotating");
   }
   function move(event) {
     if (!drag || drag.id !== event.pointerId) return;
-    pivot.rotation.y += (event.clientX - drag.x) * .012; drag.x = event.clientX; needsFit = true;
+    targetTurn += (event.clientX - drag.x) * Math.PI * 2 / width;
+    drag.x = event.clientX;
   }
   function up(event) { if (drag && drag.id === event.pointerId) finishDrag(); }
+  function reset() {
+    finishDrag();
+    turn = Math.atan2(Math.sin(turn), Math.cos(turn));
+    targetTurn = 0;
+  }
+  function keydown(event) {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    targetTurn += (event.key === "ArrowLeft" ? -1 : 1) * Math.PI / 8;
+  }
+  container.addEventListener("keydown", keydown);
   container.addEventListener("pointerdown", down); container.addEventListener("pointermove", move);
   for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) container.addEventListener(type, up);
   const onResize = () => { if (active) resize(); };
   window.addEventListener("resize", onResize);
   const observer = globalThis.ResizeObserver ? new globalThis.ResizeObserver(onResize) : null;
   observer?.observe(container);
-  return { setModel, start, stop,
+  return { setModel, start, stop, reset,
     dispose() {
       stop(); observer?.disconnect(); window.removeEventListener("resize", onResize);
+      container.removeEventListener("keydown", keydown);
       container.removeEventListener("pointerdown", down); container.removeEventListener("pointermove", move);
       for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) container.removeEventListener(type, up);
-      disposeModel();
+      disposeModel(); stage.dispose();
       // Geometry, materials and textures belong to the shared character pool.
       renderer.dispose(); renderer.domElement.remove(); pivot.removeFromParent();
     }

@@ -678,10 +678,34 @@ html:not(:lang(en)) .touch-device .cs-label { text-transform: none; letter-spaci
 .mp-match-column > * { flex-shrink: 0; }
 #mpSetup { display: grid; gap: 12px; }
 .mp-panel h2 { margin: 0; font-size: 13px; letter-spacing: .06em; color: var(--ui-accent-bright); }
-.mp-model-column { grid-area: player; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
-.mp-character-preview { flex: 1; box-sizing: border-box; position: relative; width: 100%; min-height: 0; overflow: hidden; border: 1px solid #ffffff18; border-radius: 6px; background: #10202d; touch-action: none; user-select: none; cursor: grab; }
-.mp-character-preview canvas { position: absolute; inset: 0; }
+.mp-model-column { grid-area: player; position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.mp-character-preview {
+  --studio-light: 99 160 201;
+  flex: 1; box-sizing: border-box; position: relative; width: 100%; min-height: 0; overflow: hidden;
+  border: 1px solid #ffffff24; border-radius: 6px; touch-action: none; user-select: none; cursor: grab;
+  background:
+    radial-gradient(ellipse 80% 16% at 50% 90%, rgb(var(--studio-light) / .29), transparent 75%),
+    linear-gradient(116deg, transparent 14%, #d6f1ff06 14%, #d6f1ff02 24%, transparent 24% 70%, #09111b1f 70% 73%, transparent 73%),
+    radial-gradient(ellipse 75% 70% at 51% 44%, rgb(var(--studio-light) / .66), transparent 82%),
+    linear-gradient(#101d2a, #213341 66%, #101e2b 84%, #0c1721);
+}
+.mp-character-preview[data-team="Red"] { --studio-light: 224 135 104; }
+.mp-character-preview canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .mp-character-preview.is-rotating { cursor: grabbing; }
+.mp-preview-tools {
+  position: absolute; inset: auto 10px 9px; display: flex; align-items: flex-end;
+  justify-content: space-between; gap: 4px; pointer-events: none; user-select: none;
+}
+.mp-preview-tools svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.mp-preview-hint { display: flex; gap: 6px; align-items: center; padding: 0 4px 4px; color: #bdcbd6; font-size: clamp(11px, 1.5vh, 15px); font-weight: 500; text-shadow: 0 1px 3px #0b1524; }
+.mp-preview-hint svg { width: 1.35em; height: 1.35em; }
+.mp-page #mpPreviewReset {
+  pointer-events: auto; flex: none; display: grid; place-items: center; padding: 0; width: 38px; height: 38px;
+  background: #0c1824a8; border-color: #ffffff3d; color: #e0e9ef;
+}
+.mp-page #mpPreviewReset:hover { color: var(--ui-accent-bright); border-color: currentColor; }
+.mp-character-preview.is-rotating + .mp-preview-tools .mp-preview-hint { visibility: hidden; }
+@media (pointer: coarse) { .mp-page #mpPreviewReset { width: 44px; height: 44px; } }
 .mp-header, .mp-match-column, .mp-score-list, .mp-controls { overscroll-behavior: contain; scrollbar-width: thin; touch-action: pan-y; }
 .mp-play-actions { display: flex; gap: 10px; }
 #mpSetup:not([hidden]) + .mp-play-actions { margin-top: 10px; }

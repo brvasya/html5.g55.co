@@ -10,12 +10,15 @@ function modelLabel(name) {
 export function createCharacterMenu({ game, mode, selectedModel, getWeaponSlot, onSelect }) {
   const select = document.getElementById("mpPlayerModel");
   const container = document.getElementById("mpCharacterPreview");
+  const tools = document.getElementById("mpPreviewTools");
+  const reset = document.getElementById("mpPreviewReset");
   const error = document.getElementById("mpPreviewError");
   const models = game.playerModels;
   document.getElementById("mpPlayerModelField").hidden = models.length < 2;
   for (const { id } of models) select.add(new Option("", id));
   select.selectedIndex = Math.max(0, models.findIndex(model => model.id === selectedModel));
   function refreshLabels() {
+    reset.title = t("previewReset");
     for (const [index, model] of models.entries()) {
       const label = modelLabel(model.name) || `${t("player")} ${index + 1}`;
       select.options[index].textContent = mode === "tdm" ? `${teamName(MODEL_TEAMS[index])} · ${label}` : label;
@@ -25,15 +28,19 @@ export function createCharacterMenu({ game, mode, selectedModel, getWeaponSlot, 
   onLanguageChange(refreshLabels);
 
   let preview, visible = false;
+  reset.onclick = () => preview.reset();
   function updatePreview() {
     if (!visible || document.hidden) { preview?.stop(); return; }
     try {
+      container.dataset.team = mode === "tdm" ? MODEL_TEAMS[select.selectedIndex] : "";
       preview ||= game.createCharacterPreview(container);
       preview.setModel(select.selectedIndex, getWeaponSlot());
       preview.start();
+      tools.hidden = false;
       error.hidden = true;
     } catch (cause) {
       console.warn("Player preview unavailable.", cause);
+      tools.hidden = true;
       error.hidden = false;
     }
   }
