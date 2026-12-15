@@ -26,7 +26,7 @@ export const GAME_CONFIG = {
   rules: { maxPlayers: 8, defaultWeaponSlot: 3 },
   sounds: { footsteps: "./assets/sounds/footsteps.ogg", jump: "./assets/sounds/jump.ogg", death: "./assets/sounds/death.ogg", hit: "./assets/sounds/damage.ogg", reload: "./assets/sounds/reload.ogg", explosion: "./assets/sounds/explosion.ogg" },
   maps: {
-    defaultId: "map_mansion",
+    defaultId: "map_office",
     items: [
       { id: "map_office", name: "Office", load: () => import("./assets/maps/map_office.js") },
       { id: "map_assault", name: "Assault", load: () => import("./assets/maps/map_assault.js") },
