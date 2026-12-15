@@ -44628,6 +44628,193 @@
           "publication_reported": false
         }
       }
+    },
+    "post-my-game": {
+      "name": "Post My Game",
+      "website_url": "https://postmygame.com/",
+      "known_domains": [
+        "postmygame.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T19-00Z-post-my-game",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T19-00Z-post-my-game",
+              "source_section": "hourly-distribution-2026-12-15-1900-utc",
+              "status_label": "Publisher requirements on hold",
+              "state": "held",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "The free form accepts a direct browser play link. Joining review requires control proof in a meta tag on the self-hosted game page, email verification and a landscape cover. No listing or site change was made.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://postmygame.com/agents",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "visiongame": {
+      "name": "VisionGame",
+      "website_url": "https://visiongame.cz/",
+      "known_domains": [
+        "visiongame.cz"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T19-00Z-visiongame",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T19-00Z-visiongame",
+              "source_section": "hourly-distribution-2026-12-15-1900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "The community submission route is for the Czech and Slovak game archive. No evidence that this release qualifies for that archive.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://visiongame.cz/pl/novy-visiongame",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "odpalone": {
+      "name": "odpalone.pl",
+      "website_url": "https://odpalone.pl/",
+      "known_domains": [
+        "odpalone.pl"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T19-00Z-odpalone",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T19-00Z-odpalone",
+              "source_section": "hourly-distribution-2026-12-15-1900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Polish-made technology and project directory, including some web games. No fit established under its creator-origin scope.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://odpalone.pl/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "busan-indie-connect": {
+      "name": "Busan Indie Connect Festival",
+      "website_url": "https://bicfest.org/",
+      "known_domains": [
+        "bicfest.org"
+      ],
+      "aliases": [
+        "BIC Festival"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T19-00Z-busan-indie-connect",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T19-00Z-busan-indie-connect",
+              "source_section": "hourly-distribution-2026-12-15-1900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "The 2026 exhibition intake is closed and the online exhibition asks for uploaded playable builds. No open evergreen exact-link submission route was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://bicfest.org/enroll/information",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "lovablejam": {
+      "name": "LovableJam",
+      "website_url": "https://lovablejam.com/",
+      "known_domains": [
+        "lovablejam.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T19-00Z-lovablejam",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T19-00Z-lovablejam",
+              "source_section": "hourly-distribution-2026-12-15-1900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "The December 19 jam is for a game made in Lovable for the event, not an existing self-hosted release.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://lovablejam.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
