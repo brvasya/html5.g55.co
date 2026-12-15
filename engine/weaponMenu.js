@@ -6,12 +6,11 @@ import { createPreviewScene, visibleModelBounds } from "./previewScene.js";
 export function createWeaponMenu({ THREE, grid, slots, worldWeapons, onSelect }) {
   const scene = createPreviewScene(THREE, "Menu weapon previews");
   const camera = new THREE.OrthographicCamera();
-  const size = new THREE.Vector3(), viewBounds = new THREE.Box3(), canvasSize = new THREE.Vector2();
+  const size = new THREE.Vector3(), bounds = new THREE.Box3(), canvasSize = new THREE.Vector2();
   const cards = new Map(), listeners = new AbortController();
   let renderer, visible = false, frame = 0;
   try {
     renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.domElement.setAttribute("aria-hidden", "true");
     grid.append(renderer.domElement);
   } catch (error) { console.warn("Weapon previews unavailable.", error); }
@@ -24,15 +23,19 @@ export function createWeaponMenu({ THREE, grid, slots, worldWeapons, onSelect })
     if (renderer) {
       view.className = "mp-weapon-view"; view.setAttribute("aria-hidden", "true");
       button.append(view);
-      card.model = clone(worldWeapons.get(id).template.scene);
+      // Turn only the preview copy. Measuring the posed vertices gives an exact
+      // fit for diagonal silhouettes without moving the lights on every card.
+      card.model = new THREE.Group();
+      card.model.add(clone(worldWeapons.get(id).template.scene));
       card.model.updateMatrixWorld(true);
-      card.bounds = visibleModelBounds(card.model, new THREE.Box3(), size);
-      card.center = card.bounds.getCenter(new THREE.Vector3());
-      card.bounds.getSize(size);
-      card.distance = Math.max(size.length(), .001) * 2;
-      const yaw = (size.z > size.x ? -Math.PI / 2 : 0) + .12;
-      card.cameraPosition = new THREE.Vector3(Math.sin(yaw), .12, Math.cos(yaw)).normalize()
-        .multiplyScalar(card.distance).add(card.center);
+      visibleModelBounds(card.model, bounds, size).getSize(size);
+      const yaw = (size.z > size.x ? Math.PI / 2 : 0) - .43;
+      card.model.rotation.set(.265, yaw, .295, "ZXY");
+      card.model.updateMatrixWorld(true);
+      visibleModelBounds(card.model, bounds, size);
+      card.size = bounds.getSize(new THREE.Vector3());
+      bounds.getCenter(card.model.position).negate();
+      card.distance = Math.max(card.size.length(), .001) * 2;
     }
     button.append(caption); grid.append(button); cards.set(id, card);
   }
@@ -42,15 +45,16 @@ export function createWeaponMenu({ THREE, grid, slots, worldWeapons, onSelect })
     const area = grid.getBoundingClientRect();
     if (!visible || document.hidden || !area.width || !area.height) return;
     renderer.getSize(canvasSize);
-    if (canvasSize.x !== area.width || canvasSize.y !== area.height) renderer.setSize(area.width, area.height, false);
+    if (canvasSize.x !== area.width || canvasSize.y !== area.height) {
+      // Supersample small thumbnails, tapering back to 1x on wide grids.
+      renderer.setDrawingBufferSize(area.width, area.height, THREE.MathUtils.clamp(1600 / area.width, 1, 2));
+    }
     renderer.setScissorTest(false); renderer.clear(); renderer.setScissorTest(true);
     for (const card of cards.values()) {
       const rect = card.view.getBoundingClientRect(), w = rect.width, h = rect.height;
-      if (!w || !h || card.bounds.isEmpty()) continue;
-      camera.position.copy(card.cameraPosition);
-      camera.lookAt(card.center); camera.updateMatrixWorld(true);
-      viewBounds.copy(card.bounds).applyMatrix4(camera.matrixWorldInverse).getSize(size);
-      const aspect = w / h, half = Math.max(size.y, size.x / aspect, .0001) * .54;
+      if (!w || !h || !card.size.lengthSq()) continue;
+      camera.position.z = card.distance;
+      const aspect = w / h, half = Math.max(card.size.y / .81, card.size.x / (aspect * .87), .0001) / 2;
       camera.top = half; camera.bottom = -half; camera.right = half * aspect; camera.left = -camera.right;
       camera.near = card.distance * .05; camera.far = card.distance * 2; camera.updateProjectionMatrix();
       const x = rect.left - area.left, y = area.bottom - rect.bottom;
