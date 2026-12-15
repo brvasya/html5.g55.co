@@ -43471,6 +43471,119 @@
           "publication_reported": false
         }
       }
+    },
+    "playpad": {
+      "name": "PlayPad",
+      "website_url": "https://playpad.si/",
+      "known_domains": [
+        "playpad.si"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T12-00Z-playpad",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T12-00Z-playpad",
+              "source_section": "hourly-distribution-2026-12-15-1200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Hosts or links browser games and provides no-coin examples, but third parties can create a coin tied to listed games. No verified opt-out that would keep the game separate from the token program.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://playpad.si/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "no1game": {
+      "name": "脱出ゲーム大百科",
+      "website_url": "https://www.no1game.net/",
+      "known_domains": [
+        "no1game.net",
+        "www.no1game.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T12-00Z-no1game",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T12-00Z-no1game",
+              "source_section": "hourly-distribution-2026-12-15-1200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Japanese third-party intake is for escape and point-and-click games and requests a finished SWF file, not a self-hosted HTML5 shooter URL.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.no1game.net/idea/001.php",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "jogatinando": {
+      "name": "Jogatinando",
+      "website_url": "https://www.jogatinando.com.br/",
+      "known_domains": [
+        "jogatinando.com.br",
+        "www.jogatinando.com.br"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T12-00Z-jogatinando",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T12-00Z-jogatinando",
+              "source_section": "hourly-distribution-2026-12-15-1200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Brazilian site is a portfolio CMS demonstration. It describes embedded external games but only documents ZIP upload for publishing, with no verified external developer listing route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.jogatinando.com.br/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
