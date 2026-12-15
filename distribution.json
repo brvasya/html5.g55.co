@@ -43584,6 +43584,192 @@
           "publication_reported": false
         }
       }
+    },
+    "candy-clicker-hub": {
+      "name": "Candy Clicker Digital Gaming Hub",
+      "website_url": "https://candy-clicker.github.io/",
+      "known_domains": [
+        "candy-clicker.github.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T13-00Z-candy-clicker-hub",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T13-00Z-candy-clicker-hub",
+              "source_section": "hourly-distribution-2026-12-15-1300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Developer contact accepts playable links, but the editorial policy describes an all-ages, kid-safe catalog. No fit verified for a shooter with blood effects.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://candy-clicker.github.io/about.html",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "joydigi": {
+      "name": "JOYDigi",
+      "website_url": "https://joydigi.net/",
+      "known_domains": [
+        "joydigi.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T13-00Z-joydigi",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T13-00Z-joydigi",
+              "source_section": "hourly-distribution-2026-12-15-1300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Vietnamese distribution agency describes contracted distribution and SDK integration. No independent free, SDK-free self-hosted listing verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://joydigi.net/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "tro-choi-poki": {
+      "name": "Trò Chơi Poki",
+      "website_url": "https://trochoipoki.com/",
+      "known_domains": [
+        "trochoipoki.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T13-00Z-tro-choi-poki",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T13-00Z-tro-choi-poki",
+              "source_section": "hourly-distribution-2026-12-15-1300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Vietnamese operator invites email pitches but says its catalog is embedded from distribution networks. No studio-hosted link or iframe precedent verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://trochoipoki.com/lien-he/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "drave-games": {
+      "name": "Drave Games",
+      "website_url": "https://drave.games/",
+      "known_domains": [
+        "drave.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T13-00Z-drave-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T13-00Z-drave-games",
+              "source_section": "hourly-distribution-2026-12-15-1300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Family game-making program requires a parent or guardian and an HTML or ZIP upload; no official external play URL route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://drave.games/teach",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "bluweo": {
+      "name": "Bluweo",
+      "website_url": "https://www.bluweo.com/",
+      "known_domains": [
+        "bluweo.com",
+        "www.bluweo.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T13-00Z-bluweo",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T13-00Z-bluweo",
+              "source_section": "hourly-distribution-2026-12-15-1300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Thai AI-builder community showcases link out to browser games. First-party terms require an account to post; no eligible publisher intake or supported sign-in for the showcase was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.bluweo.com/th/builders/showcase/game",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
