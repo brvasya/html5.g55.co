@@ -45337,6 +45337,309 @@
           "publication_reported": false
         }
       }
+    },
+    "gameburst": {
+      "name": "GameBurst",
+      "website_url": "https://gameburst.io/",
+      "known_domains": [
+        "gameburst.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T23-00Z-gameburst",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T23-00Z-gameburst",
+              "source_section": "hourly-distribution-2026-12-15-2300-utc",
+              "status_label": "Publisher submission on hold",
+              "state": "held",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Multilingual portal accepts emailed developer pitches. Its existing Special Strike page describes a separate multiplayer title, not a verified listing for this release. No unchanged self-hosted intake, terms for the optional outbound links, or receipt were verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gameburst.io/fr/page/contact-us",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gameflix-io": {
+      "name": "GAMEFLIX",
+      "website_url": "https://gameflix.io/",
+      "known_domains": [
+        "gameflix.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T23-00Z-gameflix-io",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T23-00Z-gameflix-io",
+              "source_section": "hourly-distribution-2026-12-15-2300-utc",
+              "status_label": "Publisher skipped",
+              "state": "skipped",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Brazilian HTML5 catalog accepts link pitches, but its publishing policy currently limits listings to licensed distributors and its contact page rules out games that open windows or redirect. No compatible official-link route was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gameflix.io/about",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "portol": {
+      "name": "Portol",
+      "website_url": "https://portol.games/",
+      "known_domains": [
+        "portol.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T23-00Z-portol",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T23-00Z-portol",
+              "source_section": "hourly-distribution-2026-12-15-2300-utc",
+              "status_label": "Publisher submission on hold",
+              "state": "held",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Free directory takes a game link and artwork, but ownership verification requires changing the game page to add a meta tag. Its separate referral network additionally needs a widget. No submission or code change.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://portol.games/developers",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "misekko-labo": {
+      "name": "Misekko Labo",
+      "website_url": "https://misekkolabo.com/",
+      "known_domains": [
+        "misekkolabo.com"
+      ],
+      "aliases": [
+        "見せっこラボ"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T23-00Z-misekko-labo",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T23-00Z-misekko-labo",
+              "source_section": "hourly-distribution-2026-12-15-2300-utc",
+              "status_label": "Publisher skipped",
+              "state": "skipped",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Japanese browser-works showcase publishes uploaded project files through its own hosted subdomains. No listing via the unchanged official game URL was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://misekkolabo.com/submit/guidelines",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamewith-indie": {
+      "name": "GameWith Indie",
+      "website_url": "https://indie.gamewith.jp/",
+      "known_domains": [
+        "indie.gamewith.jp",
+        "gamewith.jp"
+      ],
+      "aliases": [
+        "GameWith"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T23-00Z-gamewith-indie",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T23-00Z-gamewith-indie",
+              "source_section": "hourly-distribution-2026-12-15-2300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Japanese editorial discovery and development-log community emphasizes Steam store pages. No intake verified for a release whose only submission destination is its official self-hosted browser URL.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://indie.gamewith.jp/about",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "orynth": {
+      "name": "Orynth",
+      "website_url": "https://www.orynth.dev/",
+      "known_domains": [
+        "orynth.dev"
+      ],
+      "aliases": [
+        "Orynth Game Cup"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T23-00Z-orynth",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T23-00Z-orynth",
+              "source_section": "hourly-distribution-2026-12-15-2300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Its Game Cup arcade is in judging and not an open route for this run; no compatible ongoing submission path was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.orynth.dev/cup/games",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "players-beacon": {
+      "name": "Players Beacon",
+      "website_url": "https://playersbeacon.com/",
+      "known_domains": [
+        "playersbeacon.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T23-00Z-players-beacon",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T23-00Z-players-beacon",
+              "source_section": "hourly-distribution-2026-12-15-2300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "A showcase and funding program for projects in active development, with downloadable demos on its site. No unchanged link-only distribution for an existing release was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://playersbeacon.com/indiemand/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "incremental-games-org": {
+      "name": "Incremental Games",
+      "website_url": "https://incrementalgames.org/",
+      "known_domains": [
+        "incrementalgames.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T23-00Z-incremental-games-org",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T23-00Z-incremental-games-org",
+              "source_section": "hourly-distribution-2026-12-15-2300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Accepts official URL suggestions for idle, incremental and clicker games. This shooter is outside that catalog.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://incrementalgames.org/about",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
