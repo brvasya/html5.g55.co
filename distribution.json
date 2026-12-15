@@ -41832,6 +41832,154 @@
           "publication_reported": false
         }
       }
+    },
+    "gg-lounge": {
+      "name": "GG-Lounge",
+      "website_url": "https://gg-lounge.vercel.app/",
+      "known_domains": [
+        "gg-lounge.vercel.app"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T02-00Z-gg-lounge",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T02-00Z-gg-lounge",
+              "source_section": "hourly-distribution-2026-12-15-0200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Creator request requires uploading a self-contained HTML file for permanent hosting. No unchanged link-out or original-host embed intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gg-lounge.vercel.app/request-game",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "freeplayarena": {
+      "name": "FreePlayArena",
+      "website_url": "https://freeplayarena.com/",
+      "known_domains": [
+        "freeplayarena.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T02-00Z-freeplayarena",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T02-00Z-freeplayarena",
+              "source_section": "hourly-distribution-2026-12-15-0200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Action arcade describes sourcing from licensed game networks. General contact exists; no direct creator intake or unchanged self-hosted play route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://freeplayarena.com/about",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "play100": {
+      "name": "PLAY100",
+      "website_url": "https://play100.io/",
+      "known_domains": [
+        "play100.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T02-00Z-play100",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T02-00Z-play100",
+              "source_section": "hourly-distribution-2026-12-15-0200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Vietnamese small studio builds its own versions of classic games and publishes each on its own site. No third-party creator submission route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://play100.io/about/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "vgtimes": {
+      "name": "VGTimes",
+      "website_url": "https://vgtimes.ru/",
+      "known_domains": [
+        "vgtimes.ru"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T02-00Z-vgtimes",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T02-00Z-vgtimes",
+              "source_section": "hourly-distribution-2026-12-15-0200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Russian-language gaming publication maintains a game database and editorial contact. No current intake or suitable listing precedent for the unchanged self-hosted browser release was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://vgtimes.ru/about.html",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
