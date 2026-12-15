@@ -2152,13 +2152,26 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0077",
-          "latest_status": "receipt_confirmed",
+          "latest_observation_id": "bounty-board-arcade-approved-2026-12-14",
+          "latest_status": "published",
           "publication_records": [
             {
               "url": "https://www.bountyboard.gg/game/special-strike-js",
               "evidence_event_id": "html-0077",
               "verification": "official_link_out_with_referral"
+            },
+            {
+              "url": "https://www.bountyboard.gg/arcade/special-strike-js",
+              "evidence_event_id": "bounty-board-arcade-approved-2026-12-14",
+              "verification": "public_listing_play_route_unverified",
+              "verified_on": "2026-12-15"
+            },
+            {
+              "url": "https://www.bountyboard.gg/game/special-strike-js",
+              "evidence_event_id": "bounty-board-arcade-approved-2026-12-14",
+              "verification": "official_link_out_observed_final_url",
+              "observed_play_url": "https://html5.g55.co/special-strike-js/",
+              "verified_on": "2026-12-15"
             }
           ],
           "history": [
@@ -2196,11 +2209,40 @@
                   "type": "publisher_reference"
                 }
               ]
+            },
+            {
+              "event_id": "bounty-board-arcade-approved-2026-12-14",
+              "source_section": "publisher-status-verification-2026-12-15",
+              "status_label": "Arcade approved and live",
+              "state": "published",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-14",
+                "2026-12-15"
+              ],
+              "detail": "Arcade approval on December 14 at 17:37 UTC. The public Arcade listing credits G55.CO and is reachable from the directory page. The directory also offers an official game-site link; its final destination was observed at the bare official URL, but the original link may add referral parameters. The Arcade Play destination, compatibility and wrapper permissions remain unverified. Public copy still describes an earlier first-person build.",
+              "public_links": [
+                {
+                  "label": "Public Arcade listing",
+                  "url": "https://www.bountyboard.gg/arcade/special-strike-js",
+                  "type": "listing"
+                },
+                {
+                  "label": "Public directory listing",
+                  "url": "https://www.bountyboard.gg/game/special-strike-js",
+                  "type": "listing"
+                },
+                {
+                  "label": "Official game",
+                  "url": "https://html5.g55.co/special-strike-js/",
+                  "type": "game_url"
+                }
+              ]
             }
           ],
           "prior_outreach_recorded": true,
           "publication_reported": true,
-          "pending_action": "playable_arcade_review_separate_from_live_directory"
+          "pending_action": "verify_arcade_play_destination_and_wrapper"
         }
       },
       "publisher_intake_urls": [
@@ -7960,8 +8002,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0087",
-          "latest_status": "pending_review",
+          "latest_observation_id": "indiegames-gg-declined-2026-12-15",
+          "latest_status": "declined",
           "publication_records": [],
           "history": [
             {
@@ -7983,6 +8025,18 @@
                   "type": "publisher_reference"
                 }
               ]
+            },
+            {
+              "event_id": "indiegames-gg-declined-2026-12-15",
+              "source_section": "publisher-status-verification-2026-12-15",
+              "status_label": "Editorial review closed without listing",
+              "state": "declined",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Editorial decision received December 15 at 03:24 UTC. The publisher declined this submission; it is no longer under review. The submitted URL was the studio's own official host. No clarification or new submission was sent.",
+              "public_links": []
             }
           ],
           "prior_outreach_recorded": true,
