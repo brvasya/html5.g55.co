@@ -41980,6 +41980,156 @@
           "publication_reported": false
         }
       }
+    },
+    "polskie-indyki": {
+      "name": "Polskie Indyki",
+      "website_url": "https://polskieindyki.pl/pl",
+      "known_domains": [
+        "polskieindyki.pl"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T03-00Z-polskie-indyki",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T03-00Z-polskie-indyki",
+              "source_section": "hourly-distribution-2026-12-15-0300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Free Polish-language catalog supports external game links. Creator accounts use email and password, and publication requires cover art and promotional rights including social reuse. No application made.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://polskieindyki.pl/en/terms",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "pini-games": {
+      "name": "Pini Games",
+      "website_url": "https://pini.games/",
+      "known_domains": [
+        "pini.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T03-00Z-pini-games",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T03-00Z-pini-games",
+              "source_section": "hourly-distribution-2026-12-15-0300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Multilingual browser arcade states that all games are made for its own catalog. Google sign-in is for player progress, not a third-party creator intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://pini.games/en/about/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "retrohours": {
+      "name": "RetroHours",
+      "website_url": "https://retrohours.online/",
+      "known_domains": [
+        "retrohours.online"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T03-00Z-retrohours",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T03-00Z-retrohours",
+              "source_section": "hourly-distribution-2026-12-15-0300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Classic-game archive offers private uploads to user accounts, not public creator listings through that route. No compatible public intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://retrohours.online/terms/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "engines-of-creation": {
+      "name": "Engines of Creation",
+      "website_url": "https://eoc.technology/",
+      "known_domains": [
+        "eoc.technology"
+      ],
+      "aliases": [
+        "EnginesOfCreation.gold"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T03-00Z-engines-of-creation",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T03-00Z-engines-of-creation",
+              "source_section": "hourly-distribution-2026-12-15-0300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Playable catalog accompanies a game creation and export studio. Documentation covers its project publishing workflow; no direct intake for the unchanged externally hosted game was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://eoc.technology/docs/publishing-and-export",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
