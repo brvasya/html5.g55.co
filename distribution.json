@@ -44478,6 +44478,156 @@
           "publication_reported": false
         }
       }
+    },
+    "tims-game-lab": {
+      "name": "Tim's Game Lab",
+      "website_url": "https://game-factory.tech/",
+      "known_domains": [
+        "game-factory.tech"
+      ],
+      "aliases": [
+        "Game Factory"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T18-00Z-tims-game-lab",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T18-00Z-tims-game-lab",
+              "source_section": "hourly-distribution-2026-12-15-1800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Community intake requires an emailed sign-in link and a self-contained ZIP capped at 24 MB, hosted by the arcade. No compatible self-hosted submission route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://game-factory.tech/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "playgta5-net": {
+      "name": "PlayGTA5.net",
+      "website_url": "https://playgta5.net/",
+      "known_domains": [
+        "playgta5.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T18-00Z-playgta5-net",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T18-00Z-playgta5-net",
+              "source_section": "hourly-distribution-2026-12-15-1800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Catalog specializes in browser ports, recompilations and remakes. No verified intake for an independent browser-native release.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://playgta5.net/genres/browser-game/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "tdgames-io": {
+      "name": "TDGames.io",
+      "website_url": "https://www.tdgames.io/",
+      "known_domains": [
+        "tdgames.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T18-00Z-tdgames-io",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T18-00Z-tdgames-io",
+              "source_section": "hourly-distribution-2026-12-15-1800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Developer contact is by email for tower-defense games and closely related genres. No verified form or fit for a third-person shooter.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.tdgames.io/developers/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "partygames-app": {
+      "name": "PartyGames",
+      "website_url": "https://playpartygames.app/",
+      "known_domains": [
+        "playpartygames.app"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T18-00Z-partygames-app",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T18-00Z-partygames-app",
+              "source_section": "hourly-distribution-2026-12-15-1800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "The suggestion channel asks for tabletop party game ideas; no publisher route for a finished third-party browser game was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://playpartygames.app/support/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
