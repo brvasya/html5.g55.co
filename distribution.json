@@ -41684,6 +41684,154 @@
           "publication_reported": false
         }
       }
+    },
+    "flisk-games": {
+      "name": "Flisk Games",
+      "website_url": "https://games.flisk.si/",
+      "known_domains": [
+        "games.flisk.si"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T01-00Z-flisk-games",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T01-00Z-flisk-games",
+              "source_section": "hourly-distribution-2026-12-15-0100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Catalog permits the original HTTPS game link and link-out mode. Intake requires a public pull request and a 16:9 image committed to an MIT-licensed repository. Media licensing and public contribution were not authorized for this route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://github.com/flisk-sh/games",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "kids-games-now": {
+      "name": "KidsGamesNow",
+      "website_url": "https://www.kidsgamesnow.com/",
+      "known_domains": [
+        "kidsgamesnow.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T01-00Z-kids-games-now",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T01-00Z-kids-games-now",
+              "source_section": "hourly-distribution-2026-12-15-0100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Indexed developer form accepts hosted game links and asks for disclosure of mature content. Live intake and current terms could not be verified; the developer page timed out in the browser. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.kidsgamesnow.com/developers",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "komyo": {
+      "name": "Komyo",
+      "website_url": "https://komyo.online/",
+      "known_domains": [
+        "komyo.online"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T01-00Z-komyo",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T01-00Z-komyo",
+              "source_section": "hourly-distribution-2026-12-15-0100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Catalog is built around small offline games. The advertised third-party link opportunity is a reciprocal promotion swap, not ordinary game intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://komyo.online/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "snowbll": {
+      "name": "Snowbll",
+      "website_url": "https://www.snowbll.com/",
+      "known_domains": [
+        "snowbll.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T01-00Z-snowbll",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T01-00Z-snowbll",
+              "source_section": "hourly-distribution-2026-12-15-0100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Discovery marketplace links to existing home platforms or sells activation keys. No ordinary listing intake for the self-hosted browser release was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.snowbll.com/legal",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
