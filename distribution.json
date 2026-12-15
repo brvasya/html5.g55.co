@@ -3257,8 +3257,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "2026-12-11T18Z-conake-studios",
-          "latest_status": "no_route",
+          "latest_observation_id": "hourly-2026-12-15T07-00Z-conake-studios",
+          "latest_status": "held",
           "publication_records": [],
           "history": [
             {
@@ -3273,6 +3273,29 @@
                 {
                   "label": "Official publisher evidence",
                   "url": "https://conake.com/products",
+                  "type": "publisher_reference"
+                }
+              ]
+            },
+            {
+              "event_id": "hourly-2026-12-15T07-00Z-conake-studios",
+              "source_section": "hourly-distribution-2026-12-15-0700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "The publisher now documents an external game-link route, but the linked publishing form requires Google sign-in and acceptance of Hub terms granting hosting, copying and running rights. The privacy policy also mentions a no-account game intake, which was not verified as a separate live route. No account or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://conake.com/hub/create",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Conake Hub terms",
+                  "url": "https://conake.com/terms#hub",
                   "type": "publisher_reference"
                 }
               ]
@@ -42730,6 +42753,117 @@
                 {
                   "label": "Public eligibility reference",
                   "url": "https://condadobraveheart.com/forums/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "smart-game-jp": {
+      "name": "Smart Game",
+      "website_url": "https://smartgame.jp/",
+      "known_domains": [
+        "smartgame.jp"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T07-00Z-smart-game-jp",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T07-00Z-smart-game-jp",
+              "source_section": "hourly-distribution-2026-12-15-0700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Japanese action and shooting portal operated by wapon. Public support form is for bugs and feedback; no third-party developer intake or direct embed route was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://smartgame.jp/contact/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "new-game-map": {
+      "name": "New Game Map",
+      "website_url": "https://newgamemap.com/",
+      "known_domains": [
+        "newgamemap.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T07-00Z-new-game-map",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T07-00Z-new-game-map",
+              "source_section": "hourly-distribution-2026-12-15-0700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Free editorial directory links to original game sites, primarily covers daily games, and allows some evergreen entries. No verified comparable shooter placement; the published submission route is email. No pitch sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://newgamemap.com/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "streamarena": {
+      "name": "StreamArena",
+      "website_url": "https://streamarena.so/",
+      "known_domains": [
+        "streamarena.so"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T07-00Z-streamarena",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T07-00Z-streamarena",
+              "source_section": "hourly-distribution-2026-12-15-0700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Publisher requires games built with the StreamArena SDK as a single JavaScript file. No compliant direct-link route for the existing build.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://streamarena.so/faq/",
                   "type": "publisher_reference"
                 }
               ]
