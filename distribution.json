@@ -42130,6 +42130,191 @@
           "publication_reported": false
         }
       }
+    },
+    "coindrop-games": {
+      "name": "Coindrop",
+      "website_url": "https://coindrop.games/",
+      "known_domains": [
+        "coindrop.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T04-00Z-coindrop-games",
+          "latest_status": "pending_review",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T04-00Z-coindrop-games",
+              "source_section": "hourly-distribution-2026-12-15-0400-utc",
+              "status_label": "Receipt confirmed; pending editorial review",
+              "state": "pending_review",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "The free developer form confirmed receipt of the exact official self-hosted Special Strike JS URL. Requested a direct link-out, G55.CO credit, no rehosting, and preservation of the three optional More Games links. Editorial review pending; no live placement verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://coindrop.games/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": true,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamria": {
+      "name": "Gamria",
+      "website_url": "https://www.gamria.com/",
+      "known_domains": [
+        "gamria.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T04-00Z-gamria",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T04-00Z-gamria",
+              "source_section": "hourly-distribution-2026-12-15-0400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "The site accepts HTML5 submissions by email but describes the catalog as designed for all ages. Simulated combat with blood effects makes this a poor fit.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.gamria.com/faq",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "mezar-cafe": {
+      "name": "Mezar Café",
+      "website_url": "https://mezarcafe.com/",
+      "known_domains": [
+        "mezarcafe.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T04-00Z-mezar-cafe",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T04-00Z-mezar-cafe",
+              "source_section": "hourly-distribution-2026-12-15-0400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Turkish browser portal contains its own multiplayer board, table and card games. No relevant third-party intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://mezarcafe.com/hakkinda",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "ai4good-festival": {
+      "name": "AI4GOOD Festival",
+      "website_url": "https://ai4goodfestival.org/",
+      "known_domains": [
+        "ai4goodfestival.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T04-00Z-ai4good-festival",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T04-00Z-ai4good-festival",
+              "source_section": "hourly-distribution-2026-12-15-0400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Published contest rules describe a visual novel category using a dedicated platform and itch.io, not an open listing route for this browser shooter.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://ai4goodfestival.org/en/competition-rules-and-regulations/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "drops-de-jogos": {
+      "name": "Drops de Jogos",
+      "website_url": "https://dropsdejogos.uai.com.br/",
+      "known_domains": [
+        "dropsdejogos.uai.com.br"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T04-00Z-drops-de-jogos",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T04-00Z-drops-de-jogos",
+              "source_section": "hourly-distribution-2026-12-15-0400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Brazilian games press has an editorial release intake focused on Brazilian productions. A current compatible route for this title's official play link was not verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://dropsdejogos.uai.com.br/noticias/editorial/saiba-como-mandar-releases-de-jogos-brasileiros-para-serem-publicados-no-drops-de-jogos/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
