@@ -42517,6 +42517,228 @@
           "publication_reported": false
         }
       }
+    },
+    "indie-hunt": {
+      "name": "Indie Hunt",
+      "website_url": "https://indiehunt.org/",
+      "known_domains": [
+        "indiehunt.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T06-00Z-indie-hunt",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T06-00Z-indie-hunt",
+              "source_section": "hourly-distribution-2026-12-15-0600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Live review form lists a game link and requires login. Terms permit modifying and distributing submitted content and require a rights warranty; media scope is not cleared. No account created or submission made.",
+              "public_links": [
+                {
+                  "label": "Public eligibility reference",
+                  "url": "https://indiehunt.org/terms-of-service",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "zteam": {
+      "name": "Zteam",
+      "website_url": "https://zteam.6u.workers.dev/ja",
+      "known_domains": [
+        "zteam.6u.workers.dev"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T06-00Z-zteam",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T06-00Z-zteam",
+              "source_section": "hourly-distribution-2026-12-15-0600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "The developer documents externally hosted browser game URLs for free listings. The live publishing page requires an email-verified developer account; no eligible Google sign-in or published wrapper compatibility was verified. No account or submission.",
+              "public_links": [
+                {
+                  "label": "Public eligibility reference",
+                  "url": "https://zteam.6u.workers.dev/ja/publish",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "naszegierki": {
+      "name": "Nasze Gierki",
+      "website_url": "https://naszegierki.pl/",
+      "known_domains": [
+        "naszegierki.pl"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T06-00Z-naszegierki",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T06-00Z-naszegierki",
+              "source_section": "hourly-distribution-2026-12-15-0600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "The creator describes a free catalog for games made by Polish creators, with an account needed to add games. A Polish-language localization does not establish eligibility.",
+              "public_links": [
+                {
+                  "label": "Public eligibility reference",
+                  "url": "https://odpalone.pl/p/naszegierkipl",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "wadaiguide": {
+      "name": "WadaiGuide",
+      "website_url": "https://wadaiguide.com/",
+      "known_domains": [
+        "wadaiguide.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T06-00Z-wadaiguide",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T06-00Z-wadaiguide",
+              "source_section": "hourly-distribution-2026-12-15-0600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Japanese editorial site covers independently hosted browser games. No dedicated creator submission route or accepted game feature was verified.",
+              "public_links": [
+                {
+                  "label": "Public eligibility reference",
+                  "url": "https://wadaiguide.com/?category=web",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "playmaksi": {
+      "name": "PlayMaksi",
+      "website_url": "https://playmaksi.app/",
+      "known_domains": [
+        "playmaksi.app"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T06-00Z-playmaksi",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T06-00Z-playmaksi",
+              "source_section": "hourly-distribution-2026-12-15-0600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "The publishing workflow requires Scratch .sb3 files; this is not a listing or embed route for a self-hosted Three.js browser game.",
+              "public_links": [
+                {
+                  "label": "Public eligibility reference",
+                  "url": "https://playmaksi.app/pt",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "condado-braveheart": {
+      "name": "Condado Braveheart GameDev",
+      "website_url": "https://condadobraveheart.com/",
+      "known_domains": [
+        "condadobraveheart.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T06-00Z-condado-braveheart",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T06-00Z-condado-braveheart",
+              "source_section": "hourly-distribution-2026-12-15-0600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Brazilian developer community offers a member forum for completed games. No verified free direct-link publisher listing route for this game; no forum post or account creation.",
+              "public_links": [
+                {
+                  "label": "Public eligibility reference",
+                  "url": "https://condadobraveheart.com/forums/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
