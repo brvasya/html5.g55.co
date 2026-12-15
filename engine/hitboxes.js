@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.js";
 import { createCharacterInstance } from "./characterLoader.js";
-import { createCharacterHitboxes } from "./characterHitboxes.js";
+import { buildHitboxDefinitions, createCharacterHitboxes } from "./characterHitboxes.js";
 import { updateSourceProceduralBones } from "./SourceProcedural.js";
 import { playerEyeHeight } from "./playerStance.js";
 import { HITSCAN_RANGE } from "./rules.js";
@@ -9,6 +9,7 @@ import { HITSCAN_RANGE } from "./rules.js";
 // ragdoll disposal cannot move or freeze the authoritative collision skeletons.
 export function createPlayerHitboxes({ models, weaponSlots, rules, movement, traceRagdoll }) {
   const rigs = new Map();
+  const definitions = models.map(entry => buildHitboxDefinitions(entry.physics));
   const holdTypes = new Map(weaponSlots.map(slot => [slot.id, slot.asset.holdType]));
   const ray = new THREE.Ray();
   function remove(id) {
@@ -31,7 +32,7 @@ export function createPlayerHitboxes({ models, weaponSlots, rules, movement, tra
         animator.setHoldType?.(holdTypes.get(player.slot));
         if (animator.snap) animator.snap(player); else animator.update(0, player);
         rig = { root, model, animator, modelIndex, life: player.life, at: now, pose: {}, dirty: true,
-          hitboxes: createCharacterHitboxes(model, entry.template) };
+          hitboxes: createCharacterHitboxes(model, definitions[modelIndex]) };
         rigs.set(player.id, rig);
       }
       const pose = rig.pose, motion = player.motion, velocity = motion?.velocity;

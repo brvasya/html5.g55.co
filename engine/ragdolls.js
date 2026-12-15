@@ -48,8 +48,8 @@ function alignWeaponHull(model, solid, boneName) {
   const extent = meshBounds.getSize(new THREE.Vector3()).length();
   if (!(extent > 1e-6)) throw new Error("Weapon geometry has no usable extent.");
   const hullPoints = [];
-  for (const hull of solid.hulls) for (let i = 0; i < hull.length; i += 3) {
-    hullPoints.push(new THREE.Vector3().fromArray(hull, i));
+  for (const { vertices } of solid.hulls) for (let i = 0; i < vertices.length; i += 3) {
+    hullPoints.push(new THREE.Vector3().fromArray(vertices, i));
   }
   const x = new THREE.Vector3(), y = new THREE.Vector3(), z = new THREE.Vector3();
   const candidate = new THREE.Matrix4(), best = new THREE.Matrix4(), bounds = new THREE.Box3();
@@ -268,7 +268,7 @@ export function createRagdolls({ colliders = [], floorObjects = [], config = {},
     const center = new THREE.Vector3().fromArray(solid.center).multiplyScalar(unitScale);
     const position = p.clone().add(v.copy(center).applyQuaternion(q));
     const quaternion = q.clone();
-    const hulls = solid.hulls.map(vertices => {
+    const hulls = solid.hulls.map(({ vertices }) => {
       const hull = new A.btConvexHullShape();
       for (let j = 0; j < vertices.length; j += 3) {
         av.setValue(vertices[j] * unitScale - center.x, vertices[j + 1] * unitScale - center.y, vertices[j + 2] * unitScale - center.z);

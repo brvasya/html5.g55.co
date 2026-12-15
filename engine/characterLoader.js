@@ -97,16 +97,6 @@ export async function loadCharacterAsset(src, asset = {}) {
     new SourceModelLoader().loadAsync(src, { ...asset.source, runtimeAnimations: true, upperBody }),
     asset.animations ? loadCharacterAnimations(asset.animations, asset.animationSource) : null
   ]);
-  // Character hit detection always uses this model's native set, never the
-  // shared animation library's hitboxes. Source defaults to set zero.
-  const selectedHitboxSet = asset.source?.hitboxSet ?? 0;
-  const hitboxSet = typeof selectedHitboxSet === "string"
-    ? result.hitboxSets.find(set => set.name === selectedHitboxSet)
-    : (Number.isInteger(selectedHitboxSet) ? result.hitboxSets[selectedHitboxSet] : null);
-  if (!hitboxSet?.hitboxes.length) {
-    throw new Error(`Character requires a nonempty native MDL hitbox set (${selectedHitboxSet}): ${src}`);
-  }
-  result.hitboxSet = hitboxSet;
   if (library) {
     // A shared movement bank drives the base pose. Autoplay corrections such as
     // proportions belong to the player MDL and use that MDL's bone order.

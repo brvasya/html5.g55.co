@@ -72,14 +72,22 @@ export function parseSourcePhysics(buffer, expectedChecksum) {
       const triangleCount = r.u16(ledge + 12);
       if (triangleCount < 4) throw new Error("PHY convex hull has too few triangles.");
       checked(ledge + 16, triangleCount * 16);
-      const points = ledge + r.i32(ledge), used = new Set();
+      // Keep the PHY face topology as well as the shared point cloud. Ledge
+      // indices can refer to a sparse subset of the surface's vertex table.
+      const points = ledge + r.i32(ledge), used = new Map();
+      const vertices = [], indices = new Uint16Array(triangleCount * 3);
       for (let t = 0; t < triangleCount; t++) {
-        for (const e of [4, 8, 12]) used.add(r.u16(ledge + 16 + t * 16 + e));
+        for (let e = 0; e < 3; e++) {
+          const vertex = r.u16(ledge + 16 + t * 16 + 4 + e * 4);
+          if (!used.has(vertex)) {
+            used.set(vertex, used.size);
+            vertices.push(...sourceVector(r, checked(points + vertex * 16, 16)));
+          }
+          indices[t * 3 + e] = used.get(vertex);
+        }
       }
-      const vertices = [];
-      for (const vertex of used) vertices.push(...sourceVector(r, checked(points + vertex * 16, 16)));
       if (used.size < 4) throw new Error("PHY hull has fewer than four vertices.");
-      hulls.push(vertices);
+      hulls.push({ vertices, indices });
     }
     surfaces.push({
       index, hulls, center: sourceVector(r, surface),
