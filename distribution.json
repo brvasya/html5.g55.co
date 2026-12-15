@@ -42369,6 +42369,154 @@
           "publication_reported": false
         }
       }
+    },
+    "deyplay": {
+      "name": "DeyPlay",
+      "website_url": "https://deyplay.ng/",
+      "known_domains": [
+        "deyplay.ng"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T05-00Z-deyplay",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T05-00Z-deyplay",
+              "source_section": "hourly-distribution-2026-12-15-0500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Direct-link review is for games built by Nigerian creators. No eligibility for this release was established.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://deyplay.ng/submit/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "avoidgame": {
+      "name": "aVOIDgame.io",
+      "website_url": "https://avoidgame.io/",
+      "known_domains": [
+        "avoidgame.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T05-00Z-avoidgame",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T05-00Z-avoidgame",
+              "source_section": "hourly-distribution-2026-12-15-0500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Free creator application leads to a paid creator membership for private game submissions and hosting review. No suitable free direct-link route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://avoidgame.io/creators/apply",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "haki-games": {
+      "name": "Haki Games",
+      "website_url": "https://hakigames.com/",
+      "known_domains": [
+        "hakigames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T05-00Z-haki-games",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T05-00Z-haki-games",
+              "source_section": "hourly-distribution-2026-12-15-0500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Developer program documents build uploads and a grant to host, market and distribute submitted games. Outside current self-hosted-only authority.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://hakigames.com/terms",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "smartyrbx": {
+      "name": "SmartyRBX",
+      "website_url": "https://smartyrbx.com/",
+      "known_domains": [
+        "smartyrbx.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T05-00Z-smartyrbx",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T05-00Z-smartyrbx",
+              "source_section": "hourly-distribution-2026-12-15-0500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Public review queue is for Roblox experiences, not independent self-hosted browser games.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://smartyrbx.com/review",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
