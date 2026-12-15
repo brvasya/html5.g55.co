@@ -43171,6 +43171,156 @@
           "publication_reported": false
         }
       }
+    },
+    "multiplayer-portal": {
+      "name": "MultiplayerPortal",
+      "website_url": "https://multiplayerportal.com/",
+      "known_domains": [
+        "multiplayerportal.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T10-00Z-multiplayer-portal",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T10-00Z-multiplayer-portal",
+              "source_section": "hourly-distribution-2026-12-15-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Free member submissions require confirming that gameplay is with or against other people. This edition is single-player against bots, so the declaration does not apply.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://multiplayerportal.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "panda-games-jp": {
+      "name": "PandaGames",
+      "website_url": "https://pandagames.jp/",
+      "known_domains": [
+        "pandagames.jp"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T10-00Z-panda-games-jp",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T10-00Z-panda-games-jp",
+              "source_section": "hourly-distribution-2026-12-15-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Japanese editorial site publishes reviews and rankings and links to source sites. It has a general contact form but no verified intake for an independent playable browser listing.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://pandagames.jp/pandagames%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "web3-play-jp": {
+      "name": "WEB3 PLAY",
+      "website_url": "https://web3-play.com/",
+      "known_domains": [
+        "web3-play.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T10-00Z-web3-play-jp",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T10-00Z-web3-play-jp",
+              "source_section": "hourly-distribution-2026-12-15-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Japanese guides cover Web3 titles and their public tests. The browser references do not establish an intake or audience match for a non-Web3 browser shooter.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://web3-play.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "zerodev-games": {
+      "name": "ZeroDev Games",
+      "website_url": "https://zerodev.games/",
+      "known_domains": [
+        "zerodev.games",
+        "arcade.zerodev.games",
+        "aetherfall.zerodev.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T10-00Z-zerodev-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T10-00Z-zerodev-games",
+              "source_section": "hourly-distribution-2026-12-15-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Public studio arcade and studio experiments are live, but no third-party developer route accepting a self-hosted external title was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://zerodev.games/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
