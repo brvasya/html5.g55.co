@@ -44815,6 +44815,117 @@
           "publication_reported": false
         }
       }
+    },
+    "laka-kids": {
+      "name": "Lakakids",
+      "website_url": "https://lakakids.com/",
+      "known_domains": [
+        "lakakids.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T20-00Z-laka-kids",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T20-00Z-laka-kids",
+              "source_section": "hourly-distribution-2026-12-15-2000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "The catalog is for children's educational games. Its listing-request channel is not appropriate for this release.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://lakakids.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "good-kids-game": {
+      "name": "Good Kids Game",
+      "website_url": "https://goodkidsgame.com/",
+      "known_domains": [
+        "goodkidsgame.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T20-00Z-good-kids-game",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T20-00Z-good-kids-game",
+              "source_section": "hourly-distribution-2026-12-15-2000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "The catalog is curated for child-appropriate educational and family games. No suitable route for this release.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://goodkidsgame.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "ez-game-eezgm": {
+      "name": "EZ Game",
+      "website_url": "https://eezgm.com/",
+      "known_domains": [
+        "eezgm.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T20-00Z-ez-game-eezgm",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T20-00Z-ez-game-eezgm",
+              "source_section": "hourly-distribution-2026-12-15-2000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "A listing inquiry asks for an official URL, but the site's terms prohibit automated access and no compatible authorized play route was verified. No inquiry was sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://devs.eezgm.com/terms.html",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
