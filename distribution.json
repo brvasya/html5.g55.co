@@ -43918,6 +43918,154 @@
           "publication_reported": false
         }
       }
+    },
+    "africacomicade": {
+      "name": "Africacomicade",
+      "website_url": "https://africacomicade.org/",
+      "known_domains": [
+        "africacomicade.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T15-00Z-africacomicade",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T15-00Z-africacomicade",
+              "source_section": "hourly-distribution-2026-12-15-1500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Free, official-link arcade explicitly showcases games made by creators across Africa and requires country. Eligibility for this studio was not established.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://africacomicade.org/africa-acrade/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "nihonichi-free-bgm": {
+      "name": "Nihonichi Free BGM",
+      "website_url": "https://nihonichi-free-auto.pages.dev/",
+      "known_domains": [
+        "nihonichi-free-auto.pages.dev"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T15-00Z-nihonichi-free-bgm",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T15-00Z-nihonichi-free-bgm",
+              "source_section": "hourly-distribution-2026-12-15-1500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Indie Frontier links to playable browser builds, but the 2026 call closed December 7 and results have been posted. No current intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://nihonichi-free-auto.pages.dev/indie-frontier/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "crossing-arcade-hub": {
+      "name": "Crossing Arcade Hub",
+      "website_url": "https://crossyroads.online/",
+      "known_domains": [
+        "crossyroads.online"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T15-00Z-crossing-arcade-hub",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T15-00Z-crossing-arcade-hub",
+              "source_section": "hourly-distribution-2026-12-15-1500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Public policy documents syndicated embeds from named distributors. No self-hosted studio play placement or verified publisher intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://crossyroads.online/privacy/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "riftn": {
+      "name": "Riftn",
+      "website_url": "https://riftn.com/",
+      "known_domains": [
+        "riftn.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T15-00Z-riftn",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T15-00Z-riftn",
+              "source_section": "hourly-distribution-2026-12-15-1500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Developer docs describe SDK integration and wallet-signed ownership for its mini-app route. No authorized link-only Arcade route or preservation of ordinary outbound links verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://riftn.com/docs/developers",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
