@@ -44066,6 +44066,228 @@
           "publication_reported": false
         }
       }
+    },
+    "semilaunch": {
+      "name": "SemiLaunch",
+      "website_url": "https://semilaunch.com/",
+      "known_domains": [
+        "semilaunch.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T16-00Z-semilaunch",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T16-00Z-semilaunch",
+              "source_section": "hourly-distribution-2026-12-15-1600-utc",
+              "status_label": "Publisher requirements on hold",
+              "state": "held",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Free first launch accepts a public playable web build and offers Google sign-in. Terms grant promotion rights over submitted content on social and newsletter channels; no account or submission made under the current rights limits.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://semilaunch.com/terms",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "playtesta": {
+      "name": "PlayTesta",
+      "website_url": "https://playtesta.com/",
+      "known_domains": [
+        "playtesta.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T16-00Z-playtesta",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T16-00Z-playtesta",
+              "source_section": "hourly-distribution-2026-12-15-1600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Playable links are accepted for confidential pre-release testing. No public publisher listing route for the released game was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://playtesta.com/about",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "jogosrgh": {
+      "name": "JogosRGH",
+      "website_url": "https://jogosrgh.com.br/",
+      "known_domains": [
+        "jogosrgh.com.br"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T16-00Z-jogosrgh",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T16-00Z-jogosrgh",
+              "source_section": "hourly-distribution-2026-12-15-1600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Brazilian editorial outlet prioritizes Brazilian Portuguese localization and accepts press pitches by email. No browser-game catalog, direct submission form or official play placement was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://jogosrgh.com.br/imprensa/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "yourplayground-games": {
+      "name": "YourPlayground.games",
+      "website_url": "https://www.yourplayground.games/",
+      "known_domains": [
+        "yourplayground.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T16-00Z-yourplayground-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T16-00Z-yourplayground-games",
+              "source_section": "hourly-distribution-2026-12-15-1600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Arcade showcases games generated in its own studio. Google sign-in is for creating or remixing there; no direct intake for an existing self-hosted game was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.yourplayground.games/faq",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "tavodev-games": {
+      "name": "TAVODEV GAMES",
+      "website_url": "https://play.tavo.dev/",
+      "known_domains": [
+        "play.tavo.dev"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T16-00Z-tavodev-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T16-00Z-tavodev-games",
+              "source_section": "hourly-distribution-2026-12-15-1600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Mexican studio maintains its own web and mobile catalog. Google linkage is for player progress and leaderboards, not publisher intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://play.tavo.dev/en/acerca/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "blinkgames": {
+      "name": "BlinkGames",
+      "website_url": "https://blinkgames.fun/",
+      "known_domains": [
+        "blinkgames.fun"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T16-00Z-blinkgames",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T16-00Z-blinkgames",
+              "source_section": "hourly-distribution-2026-12-15-1600-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Developer guidance invites direct inquiries, but the catalog identifies licensed distributor feeds. No verified direct intake retaining the exact self-hosted URL and ordinary outbound links.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://blinkgames.fun/developers",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
