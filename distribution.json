@@ -43770,6 +43770,154 @@
           "publication_reported": false
         }
       }
+    },
+    "games-of-year": {
+      "name": "Games of Year",
+      "website_url": "https://gamesofyear.com/",
+      "known_domains": [
+        "gamesofyear.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T14-00Z-games-of-year",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T14-00Z-games-of-year",
+              "source_section": "hourly-distribution-2026-12-15-1400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Public suggestion form accepts a URL and has a shooter category. Its catalog uses site-owned player routes and the operator describes downloading missing game files. Direct linking or a studio-hosted iframe was not verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gamesofyear.com/suggest-a-game/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "joyzaplay": {
+      "name": "JoyzaPlay",
+      "website_url": "https://joyzaplay.pl/",
+      "known_domains": [
+        "joyzaplay.pl"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T14-00Z-joyzaplay",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T14-00Z-joyzaplay",
+              "source_section": "hourly-distribution-2026-12-15-1400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Polish game contact form accepts title and link. Existing shooter example uses GameMonetize; terms reserve publication conditions for separate agreement. No studio-hosted placement verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://joyzaplay.pl/terms",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "incrementalhub": {
+      "name": "IncrementalHub",
+      "website_url": "https://incrementalhub.com/",
+      "known_domains": [
+        "incrementalhub.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T14-00Z-incrementalhub",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T14-00Z-incrementalhub",
+              "source_section": "hourly-distribution-2026-12-15-1400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Directory reviews incremental, idle and clicker games and requires a contributor account. Special Strike JS does not fit the catalog focus.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://incrementalhub.com/about",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "onewiii-gra-polska": {
+      "name": "Onewiii Gra Polska",
+      "website_url": "https://onewiiiigrapolskaa.com/",
+      "known_domains": [
+        "onewiiiigrapolskaa.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T14-00Z-onewiii-gra-polska",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T14-00Z-onewiii-gra-polska",
+              "source_section": "hourly-distribution-2026-12-15-1400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Indexed Polish editorial catalog accepts suggestions for coverage via contact; no verified direct-play publisher route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://onewiiiigrapolskaa.com/katalog-gier.html",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
