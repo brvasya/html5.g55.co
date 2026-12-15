@@ -43021,6 +43021,156 @@
           "publication_reported": false
         }
       }
+    },
+    "agentel-game": {
+      "name": "Agentel Game",
+      "website_url": "https://agentel.tech/en/agents/agentel-game",
+      "known_domains": [
+        "agentel.tech",
+        "game.agentel.tech"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T09-00Z-agentel-game",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T09-00Z-agentel-game",
+              "source_section": "hourly-distribution-2026-12-15-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Operator invites playable links for community feedback. An external-game listing route into the public Arcade was not verified; no public community post.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://agentel.tech/en/thread/update_fd4e16de-bca0-4d8e-9c87-7e175bf48597",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "classboard-games": {
+      "name": "ClassBoard Games",
+      "website_url": "https://portal.classboardgames.com/",
+      "known_domains": [
+        "classboardgames.com",
+        "portal.classboardgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T09-00Z-classboard-games",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T09-00Z-classboard-games",
+              "source_section": "hourly-distribution-2026-12-15-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Supports external browser links but is designed for classroom activities made by teachers; this simulated-combat shooter is outside that audience.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://portal.classboardgames.com/make-a-game",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "cybercycho": {
+      "name": "CyberCycho",
+      "website_url": "https://cybercycho.com/",
+      "known_domains": [
+        "cybercycho.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T09-00Z-cybercycho",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T09-00Z-cybercycho",
+              "source_section": "hourly-distribution-2026-12-15-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Independent games news site covers releases and game jams. No official intake for a playable self-hosted game was verified; no outreach.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://cybercycho.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "live-game-lab": {
+      "name": "Live Game Lab",
+      "website_url": "https://livegamelab.com/",
+      "known_domains": [
+        "livegamelab.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T09-00Z-live-game-lab",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T09-00Z-live-game-lab",
+              "source_section": "hourly-distribution-2026-12-15-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Turkish provider offers live-stream audience interaction tools and its own stream games, not a verified creator listing for an external solo browser shooter.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://livegamelab.com/rehber/tiktok-canli-yayina-oyun-ekleme/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
