@@ -44288,6 +44288,196 @@
           "publication_reported": false
         }
       }
+    },
+    "bta-labs-nixgame": {
+      "name": "BTA Labs / NixGame",
+      "website_url": "https://btalabs.dev/games",
+      "known_domains": [
+        "btalabs.dev"
+      ],
+      "aliases": [
+        "NixGame",
+        "Building Tech Alternatives"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T17-00Z-bta-labs-nixgame",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T17-00Z-bta-labs-nixgame",
+              "source_section": "hourly-distribution-2026-12-15-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "The studio offers free game publication by uploading a game folder and generating a hosted share link. No direct listing of the existing self-hosted build was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://btalabs.dev/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "dev-hub-games": {
+      "name": "Dev Hub Games",
+      "website_url": "https://devhubgames.com/",
+      "known_domains": [
+        "devhubgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T17-00Z-dev-hub-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T17-00Z-dev-hub-games",
+              "source_section": "hourly-distribution-2026-12-15-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Accepts links to evaluate negotiated distribution partnerships involving publishing rights and storefront onboarding. No free direct-play listing route was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://devhubgames.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "rallycade": {
+      "name": "RALLYCADE",
+      "website_url": "https://paditun.com/game/olympiad/",
+      "known_domains": [
+        "paditun.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T17-00Z-rallycade",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T17-00Z-rallycade",
+              "source_section": "hourly-distribution-2026-12-15-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Its arcade and creator kit promote the operator's own games for sharing and embedding elsewhere. No third-party game intake was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://paditun.com/game/press/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "testeur-beta": {
+      "name": "Testeur Beta",
+      "website_url": "https://testeurbeta.fr/",
+      "known_domains": [
+        "testeurbeta.fr"
+      ],
+      "aliases": [
+        "Beta Testeur"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T17-00Z-testeur-beta",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T17-00Z-testeur-beta",
+              "source_section": "hourly-distribution-2026-12-15-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "French tester recruitment site accepts developer links for beta testing; its terms say it does not distribute applications. Not a public publisher outlet for this release.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://testeurbeta.fr/terms.php",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "base44-game-contests": {
+      "name": "Base44 Game Contests",
+      "website_url": "https://base44.com/",
+      "known_domains": [
+        "base44.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T17-00Z-base44-game-contests",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T17-00Z-base44-game-contests",
+              "source_section": "hourly-distribution-2026-12-15-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "The Nitro by Overwolf browser-game contest closed on December 3, 2026. No ongoing free listing route for previously released, self-hosted games was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://base44.com/ja/community/events",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
