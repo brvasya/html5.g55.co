@@ -3,6 +3,7 @@ import { importEngine } from "./importEngine.js";
 import * as sourceMaterials from "./SourceMaterials.js";
 import { createMatchActors } from "./actors.js";
 import { createThirdPersonCamera } from "./thirdPerson.js";
+import { createBulletTracers } from "./bulletTracers.js";
 import { createPlayerHitboxes } from "./hitboxes.js";
 import { HITSCAN_RANGE } from "./rules.js";
 import { createWeaponMenu } from "./weaponMenu.js";
@@ -41,8 +42,7 @@ export async function createGame(hooks, config) {
   const bulletHoles = createBulletHoles({ THREE, scene });
   const seenExplosions = new Set();
   let projectileRound = null;
-  const traces = [];
-  const tracerStart = new THREE.Vector3();
+  const tracers = createBulletTracers({ THREE, scene, renderer });
   const raycaster = new THREE.Raycaster(), origin = new THREE.Vector3(), direction = new THREE.Vector3();
   const wallNormal = new THREE.Vector3(), normalMatrix = new THREE.Matrix3(), instanceMatrix = new THREE.Matrix4();
   let ready = false, paused = true, inMatch = false, local = null, localLife = -1;
@@ -84,6 +84,7 @@ export async function createGame(hooks, config) {
     hooks.progress?.(99);
   } catch (error) {
     actors?.dispose();
+    tracers.dispose();
     projectiles.dispose();
     bulletHoles.dispose();
     impacts.dispose();
@@ -272,31 +273,7 @@ export async function createGame(hooks, config) {
       const d = player.position.distanceTo(new THREE.Vector3(...shot.origin));
       if (d < 65) sounds.playShoot(assets.weaponSlots.find(s => s.id === shot.slot).asset, Math.max(.02, .22 * (1 - d / 65)));
     }
-    if (gun.projectile) return;
-    for (const endpoint of shot.tracerEnds) {
-      const end = new THREE.Vector3(...endpoint);
-      const start = new THREE.Vector3(...shot.origin);
-      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([start, end]), new THREE.LineBasicMaterial({ color: 0xffdf93, transparent: true, opacity: .7 }));
-      // Resolve the muzzle after this frame's character animation.
-      line.visible = false;
-      scene.add(line); traces.push({ line, life: .07, shot });
-    }
-  }
-  function updateTraces(delta) {
-    for (let i = traces.length - 1; i >= 0; i--) {
-      const trace = traces[i], shot = trace.shot;
-      if (shot) {
-        tracerStart.fromArray(shot.origin);
-        actors.getMuzzlePosition(shot, tracerStart);
-        const positions = trace.line.geometry.attributes.position;
-        positions.setXYZ(0, tracerStart.x, tracerStart.y, tracerStart.z); positions.needsUpdate = true;
-        trace.line.geometry.computeBoundingSphere();
-        trace.line.visible = true; trace.shot = null;
-      } else trace.life -= delta;
-      if (trace.life <= 0) {
-        trace.line.removeFromParent(); trace.line.geometry.dispose(); trace.line.material.dispose(); traces.splice(i, 1);
-      }
-    }
+    if (!gun.projectile) tracers.showShot(shot);
   }
   function showImpact(impact) {
     if (impact.type === "surface") impact = bulletHoles.spawn(impact) ?? impact;
@@ -305,8 +282,7 @@ export async function createGame(hooks, config) {
   function clearShotEffects() {
     impacts.clear();
     bulletHoles.clear();
-    for (const { line } of traces) { line.removeFromParent(); line.geometry.dispose(); line.material.dispose(); }
-    traces.length = 0;
+    tracers.clear();
   }
   function animate(now) {
     frame = requestAnimationFrame(animate);
@@ -336,7 +312,7 @@ export async function createGame(hooks, config) {
     hud.setCrosshairVisible(local?.hp > 0 && !hooks.isEnded());
     const originalPitch = view.rotation.x;
     view.rotation.x -= viewPunch; viewPunch *= Math.exp(-20 * delta);
-    updateTraces(delta);
+    tracers.update(delta, actors);
     renderer.render(scene, view);
     view.rotation.x = originalPitch;
   }
@@ -399,7 +375,7 @@ export async function createGame(hooks, config) {
     leaveMatch() { inMatch = false; local = null; localLife = -1; setPaused(true); sounds.stopAll(); actors.clear(); hitboxes.clear(); projectiles.clear(); clearShotEffects(); seenExplosions.clear(); projectileRound = null; world.resetPlayer(player); shoulder.reset(); },
     dispose() {
       cancelAnimationFrame(frame); sounds.dispose(); previews.forEach(preview => preview.dispose());
-      clearShotEffects(); actors.dispose(); hitboxes.clear(); muzzleEffects.dispose();
+      clearShotEffects(); actors.dispose(); hitboxes.clear(); muzzleEffects.dispose(); tracers.dispose();
       projectiles.dispose(); impacts.dispose(); bulletHoles.dispose(); releaseTextures?.();
       renderer.dispose(); renderer.domElement.remove();
     }

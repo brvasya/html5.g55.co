@@ -157,9 +157,8 @@ export class LocalMatch {
         const surface = this.hooks.onImpact && { type: "surface" };
         const wall = this.hooks.wallDistance(origin, ray, HITSCAN_RANGE, surface);
         const hit = this.hooks.hitboxes.trace(origin, ray, this.state.players, shooter.id, wall);
-        const friendlyHit = isOnTeam(this.state.players[hit?.id], shooter.team);
-        const distance = friendlyHit ? hit.distance : Math.min(HITSCAN_RANGE, wall);
-        tracerEnds.push(hit?.ragdoll ? hit.point : origin.map((value, i) => value + ray[i] * distance));
+        const distance = hit?.distance ?? Math.min(HITSCAN_RANGE, wall);
+        tracerEnds.push(hit?.point ?? origin.map((value, i) => value + ray[i] * distance));
         return { ray, surface, hit };
       });
       for (const { ray, surface, hit } of hits) {
