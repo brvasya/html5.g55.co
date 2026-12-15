@@ -10,7 +10,7 @@ pellets: 1,
 spread: 0,
 projectile: "grenade"
 },
-model: "./assets/launcher/w_eq_fraggrenade.mdl",
-projectileModel: "./assets/launcher/w_eq_fraggrenade.mdl",
+model: "./assets/launcher/grenade.mdl",
+projectileModel: "./assets/launcher/grenade.mdl",
 fireSound: "./assets/sounds/launcher.ogg"
 };
