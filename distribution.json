@@ -43321,6 +43321,156 @@
           "publication_reported": false
         }
       }
+    },
+    "parolla": {
+      "name": "parolla",
+      "website_url": "https://www.parolla.app/",
+      "known_domains": [
+        "parolla.app",
+        "www.parolla.app"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T11-00Z-parolla",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T11-00Z-parolla",
+              "source_section": "hourly-distribution-2026-12-15-1100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Turkish developer program describes a self-hosted iframe with SDK integration. No SDK-free listing path was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.parolla.app/gelistirici/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "goygoy-engine": {
+      "name": "Goygoy Engine",
+      "website_url": "https://goygoyengine.com/",
+      "known_domains": [
+        "goygoyengine.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T11-00Z-goygoy-engine",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T11-00Z-goygoy-engine",
+              "source_section": "hourly-distribution-2026-12-15-1100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Editorial catalog is for Turkish developers. The form offers an optional Steam link and press-kit link, not a dedicated self-hosted play field.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://goygoyengine.com/turk-oyunlari/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "hothukurou": {
+      "name": "作っちゃうおじさんのゲーム置き場",
+      "website_url": "https://hothukurou.com/",
+      "known_domains": [
+        "hothukurou.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T11-00Z-hothukurou",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T11-00Z-hothukurou",
+              "source_section": "hourly-distribution-2026-12-15-1100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Japanese personal catalog publishes its operator’s own original games; no third-party browser-game intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://hothukurou.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "winnowggz": {
+      "name": "winnowggz",
+      "website_url": "https://www.playkivora.shop/",
+      "known_domains": [
+        "playkivora.shop",
+        "www.playkivora.shop"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T11-00Z-winnowggz",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T11-00Z-winnowggz",
+              "source_section": "hourly-distribution-2026-12-15-1100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "The publicly indexed form is for editorial reviews, focused on Mexican indie games; no verified browser play listing or embed route. No form sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.playkivora.shop/contacto.html",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
