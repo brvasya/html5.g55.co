@@ -1059,8 +1059,7 @@ export function createWorld({ THREE, scene }) {
         if(tile)flat(x,z,xs[i]-xs[i-1],zs[j]-zs[j-1],tile[4],0);
       }
     }
-    const floor=new THREE.Mesh(new THREE.PlaneGeometry(94,94),hidden);
-    floor.rotation.x=-half;floor.name="G55FLR_Mansion";floorObjects.push(floor);colliders.push(floor);map.add(floor);
+    floorObjects.push(collider(0, -0.2, 0, 94, 0.4, 94, "G55FLR_Mansion", false));
   }
 
   function flushBatches() {

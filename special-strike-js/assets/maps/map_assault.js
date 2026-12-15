@@ -230,11 +230,8 @@ export function createWorld({ THREE, scene }) {
   }
 
   function createGround() {
-    // Keep the original single collision/spawn plane, but render adjoining
-    // surface patches instead of stacking floors 0.005-0.012 units apart.
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(96, 96), hiddenMaterial);
-    ground.name = 'G55FLR_AssaultGround'; ground.rotation.x = -Math.PI / 2;
-    root.add(ground); colliders.push(ground); floorObjects.push(ground);
+    // Give dropped props a solid floor. Keep its top flush with the visible pavement.
+    floorObjects.push(collider(0, -0.2, 0, 96, 0.4, 96, 0, 'G55FLR_AssaultGround', false));
     groundSurfaces([
       { x: 0, z: -13, w: 39.5, d: 37.5, material: mat.interior },
       { x: -12.55, z: -24.9, w: 13.4, d: 13.2, material: mat.plaster },

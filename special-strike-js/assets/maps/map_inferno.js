@@ -140,8 +140,9 @@ export function createWorld({ THREE, scene }) {
   }
   function createGround() {
     const ground=new THREE.Mesh(new THREE.PlaneGeometry(96,96),mat.cobble);
-    ground.name="G55FLR_InfernoVillage"; ground.rotation.x=-Math.PI/2; ground.receiveShadow=true;
-    root.add(ground);colliders.push(ground);floorObjects.push(ground);
+    ground.rotation.x=-Math.PI/2; ground.receiveShadow=true;
+    root.add(ground);
+    floorObjects.push(collider(0, -0.2, 0, 96, 0.4, 96, 0, "G55FLR_InfernoVillage", false));
     // Shallow visual paving shares the same y=0 movement and spawn surface.
     groundPlane(26,23,-27,-26.5,mat.paving);
     groundPlane(24,33,30,-12.5,mat.paving);

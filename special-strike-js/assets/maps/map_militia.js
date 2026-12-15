@@ -193,11 +193,8 @@ export function createWorld({ THREE, scene }) {
     part(cursor, end, low, high);
   }
   function createGround() {
-    // A single flat collision floor; visible terrain is partitioned into adjoining
-    // faces instead of stacking coplanar grass/gravel planes over this surface.
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(280, 280), hiddenMaterial);
-    ground.name = "G55FLR_MilitiaGround"; ground.rotation.x = -Math.PI / 2;
-    root.add(ground); colliders.push(ground); floorObjects.push(ground);
+    // The solid floor ends at y=0, level with the adjoining terrain surfaces.
+    floorObjects.push(collider(0, -0.2, 0, 280, 0.4, 280, 0, "G55FLR_MilitiaGround", false));
     terrainSurfaces([
       [1,15,58,30,mat.grass], [6,28,20,34,mat.gravel],
       [12,0,27,11,mat.gravel], [30,-12,11,57,mat.gravel],

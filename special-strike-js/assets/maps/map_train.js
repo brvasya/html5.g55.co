@@ -224,8 +224,9 @@ export function createWorld({ THREE, scene }) {
   }
   function createGround() {
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(96, 96), mat.asphalt);
-    ground.name = 'G55FLR_TrainYard'; ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
-    root.add(ground); colliders.push(ground); floorObjects.push(ground);
+    ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
+    root.add(ground);
+    floorObjects.push(collider(0, -0.2, 0, 96, 0.4, 96, 0, 'G55FLR_TrainYard', false));
     groundPlane(220, 220, 0, 0, mat.base, -0.08);
     groundPlane(58.9, 30, 15.5, 30.2, mat.depotFloor, 0.012);
     for (const z of [-17, 2.5, 24]) groundPlane(18, 7, -23, z, mat.concrete, 0.009);

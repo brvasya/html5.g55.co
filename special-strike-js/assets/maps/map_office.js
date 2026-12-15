@@ -191,8 +191,8 @@ export function createWorld({ THREE, scene }) {
     mesh.position.set(x, y, z); mesh.receiveShadow = true; root.add(mesh); return mesh;
   }
   function createGround() {
-    const floor = surface(0, 0, 96, 96, mat.snow, 0);
-    floor.name = "G55FLR_OfficeGround"; colliders.push(floor); floorObjects.push(floor);
+    surface(0, 0, 96, 96, mat.snow, 0);
+    floorObjects.push(collider(0, -0.2, 0, 96, 0.4, 96, 0, "G55FLR_OfficeGround", false));
     // Adjacent room surfaces meet under the walls instead of overlapping.
     for (const [x,z,w,d,material] of [
       [0,-2,54,6,mat.carpet], [12,-16.5,6,23,mat.carpet], [12,6.5,6,11,mat.carpet],

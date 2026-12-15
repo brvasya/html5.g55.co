@@ -192,8 +192,9 @@ export function createWorld({ THREE, scene }) {
   }
   function createGround() {
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(96, 96), mat.cobble);
-    ground.name = "G55FLR_ItalyCobblestones"; ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
-    root.add(ground); colliders.push(ground); floorObjects.push(ground);
+    ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
+    root.add(ground);
+    floorObjects.push(collider(0, -0.2, 0, 96, 0.4, 96, 0, "G55FLR_ItalyCobblestones", false));
   }
   function mass(x, z, w, d, h, material, name) {
     box(x, h / 2, z, w, h, d, material, 0, true, name);
