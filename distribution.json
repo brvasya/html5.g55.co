@@ -44926,6 +44926,191 @@
           "publication_reported": false
         }
       }
+    },
+    "roastedgames": {
+      "name": "RoastedGames",
+      "website_url": "https://www.roastedgames.com/",
+      "known_domains": [
+        "roastedgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T21-00Z-roastedgames",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T21-00Z-roastedgames",
+              "source_section": "hourly-distribution-2026-12-15-2100-utc",
+              "status_label": "Publisher submission on hold",
+              "state": "held",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "The community catalog takes browser-game links, but its submission route redirects to sign-in. Login and registration offered email and password only; no Google option was shown. No account or entry was created.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.roastedgames.com/games/create",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "nye-digital-games": {
+      "name": "Nye Digital Games",
+      "website_url": "https://www.nyedigitalgames.com/",
+      "known_domains": [
+        "nyedigitalgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T21-00Z-nye-digital-games",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T21-00Z-nye-digital-games",
+              "source_section": "hourly-distribution-2026-12-15-2100-utc",
+              "status_label": "Publisher submission on hold",
+              "state": "held",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "The Indie Feedback Queue accepts playable links for video playtesting, not ordinary game distribution. Its form requires permission to record and publish gameplay across YouTube and related channels. No request was sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://nyedigitalgames.com/feedbackrequest/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "partyvia": {
+      "name": "Partyvia",
+      "website_url": "https://partyvia.com/",
+      "known_domains": [
+        "partyvia.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T21-00Z-partyvia",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T21-00Z-partyvia",
+              "source_section": "hourly-distribution-2026-12-15-2100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Turkish and English multiplayer party-game service featuring its own original games and shared rooms. No third-party single-player submission or compatible listing route was found.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://partyvia.com/en/about",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "nightmare-project": {
+      "name": "Nightmare Project",
+      "website_url": "https://nightmareproject.com/",
+      "known_domains": [
+        "nightmareproject.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T21-00Z-nightmare-project",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T21-00Z-nightmare-project",
+              "source_section": "hourly-distribution-2026-12-15-2100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "The original browser catalog is dedicated to interactive horror experiences. No third-party shooter intake or compatible play-link listing was found.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://nightmareproject.com/tr",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "secular-games": {
+      "name": "Secular Games",
+      "website_url": "https://seculargames.com.br/",
+      "known_domains": [
+        "seculargames.com.br"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T21-00Z-secular-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T21-00Z-secular-games",
+              "source_section": "hourly-distribution-2026-12-15-2100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "The Brazilian publisher call requests a written original manuscript and author information for editorial review, not a playable browser-game URL. No submission was made.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://seculargames.com.br/loja/index.php/2023/11/22/o-coletivo-secular-quer-seu-jogo/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
