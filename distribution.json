@@ -45111,6 +45111,232 @@
           "publication_reported": false
         }
       }
+    },
+    "oyunyurdu": {
+      "name": "OyunYurdu",
+      "website_url": "https://oyunyurdu.com/",
+      "known_domains": [
+        "oyunyurdu.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T22-00Z-oyunyurdu",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T22-00Z-oyunyurdu",
+              "source_section": "hourly-distribution-2026-12-15-2200-utc",
+              "status_label": "Publisher submission on hold",
+              "state": "held",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Turkish action-game catalog invites developers to email a playable link and describes provider-hosted games. Exact title returned no match in the catalog search. The contact address did not render, and compatibility with the official build and its optional links is not confirmed. No pitch was sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://oyunyurdu.com/iletisim",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "felerous-playzone": {
+      "name": "Felerous PlayZone",
+      "website_url": "https://felerous.com/",
+      "known_domains": [
+        "felerous.com",
+        "developer.felerous.com"
+      ],
+      "aliases": [
+        "Felerous Arcade"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T22-00Z-felerous-playzone",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T22-00Z-felerous-playzone",
+              "source_section": "hourly-distribution-2026-12-15-2200-utc",
+              "status_label": "Publisher skipped",
+              "state": "skipped",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Developer documentation allows an external iframe but requires the Felerous SDK bridge in self-hosted HTML; its cloud route rehosts a ZIP. Neither route fits unchanged official-link distribution.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://developer.felerous.com/docs",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "playertwo": {
+      "name": "PlayerTwo",
+      "website_url": "https://playertwo.plus/",
+      "known_domains": [
+        "playertwo.plus",
+        "playertwo.cc"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T22-00Z-playertwo",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T22-00Z-playertwo",
+              "source_section": "hourly-distribution-2026-12-15-2200-utc",
+              "status_label": "Publisher skipped",
+              "state": "skipped",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "The standard distribution route rehosts game builds. The self-hosted Connect path documents an SDK integration rather than an unchanged official-link route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://playertwo.plus/docs/sdk/connect",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "boop-gg": {
+      "name": "Boop GG",
+      "website_url": "https://boopgg.com/",
+      "known_domains": [
+        "boopgg.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T22-00Z-boop-gg",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T22-00Z-boop-gg",
+              "source_section": "hourly-distribution-2026-12-15-2200-utc",
+              "status_label": "Publisher skipped",
+              "state": "skipped",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Curated ad-free catalog hosts specific copies of games from public open-source repositories. No unchanged self-hosted link or embed route was established.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://boopgg.com/about/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "tubegames": {
+      "name": "TubeGames",
+      "website_url": "https://playables.games/",
+      "known_domains": [
+        "playables.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T22-00Z-tubegames",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T22-00Z-tubegames",
+              "source_section": "hourly-distribution-2026-12-15-2200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Independent catalog and statistics tracker limited to existing YouTube Playables. It links into YouTube rather than listing standalone self-hosted builds.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://playables.games/about/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "orvix-games": {
+      "name": "Orvix Games",
+      "website_url": "https://orvixgames.com/",
+      "known_domains": [
+        "orvixgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T22-00Z-orvix-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T22-00Z-orvix-games",
+              "source_section": "hourly-distribution-2026-12-15-2200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Turkish studio features its own game and developer tools. No verified open intake for third-party self-hosted browser games.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://orvixgames.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
