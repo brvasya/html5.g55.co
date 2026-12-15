@@ -13,7 +13,14 @@ for (const model of SOLDIER.models) {
     const url = new URL(model, new URL("../special-strike-js/", import.meta.url)).href;
     const read = ext => readFileSync(new URL(url.replace(/\.mdl$/, ext)));
     const mdl = read(".mdl");
-    mdl.writeInt32LE(0, 172); // Simulate a future export with no native hitbox sets.
+    // Check the shipped models before parsing. Live hitboxes come entirely from PHY.
+    assert.equal(mdl.readInt32LE(172), 0, "unexpected MDL hitbox set");
+    assert.equal(mdl.readInt32LE(176), 0, "stale MDL hitbox table offset");
+    const boneCount = mdl.readInt32LE(156), boneStart = mdl.readInt32LE(160);
+    for (let i = 0; i < boneCount; i++) {
+      const flags = mdl.readUInt32LE(boneStart + i * 216 + 160);
+      assert.equal(flags & 0x100, 0, `bone ${i} still has BONE_USED_BY_HITBOX`);
+    }
     const template = new SourceModelLoader().parse(mdl, read(".vvd"), read(".dx90.vtx"), { runtimeAnimations: true });
     t.mock.method(THREE.FileLoader.prototype, "loadAsync", async src => readFileSync(new URL(src)));
     const physics = await createRagdolls().loadModel(url, template);
