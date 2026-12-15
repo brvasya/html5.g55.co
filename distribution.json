@@ -42873,6 +42873,154 @@
           "publication_reported": false
         }
       }
+    },
+    "pokeindie": {
+      "name": "PokeIndie",
+      "website_url": "https://pokeindie.com/",
+      "known_domains": [
+        "pokeindie.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T08-00Z-pokeindie",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T08-00Z-pokeindie",
+              "source_section": "hourly-distribution-2026-12-15-0800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "First catalog entry is free, accepts original browser links and offers Google sign-in. Terms restrict automated access and grant sublicensable rights for service promotion. No sign-in, listing, or award entry.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://pokeindie.com/terms",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamescom-latam": {
+      "name": "gamescom latam / BIG Festival",
+      "website_url": "https://latam.gamescom.global/pt/",
+      "known_domains": [
+        "latam.gamescom.global"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T08-00Z-gamescom-latam",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T08-00Z-gamescom-latam",
+              "source_section": "hourly-distribution-2026-12-15-0800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Regional festival application is separate from an ordinary catalog listing; finalist participation requires broader public exhibition and promotional rights for the game and media. No entry.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://latam.gamescom.global/pt/regulamento-big-festival/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gdv-festival": {
+      "name": "GDV Festival",
+      "website_url": "https://gdvfestival.com.br/",
+      "known_domains": [
+        "gdvfestival.com.br"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T08-00Z-gdv-festival",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T08-00Z-gdv-festival",
+              "source_section": "hourly-distribution-2026-12-15-0800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "The 2026 awards already concluded. Eligibility is for Brazilian developers, Brazil-based teams or Brazilian companies. Browser play links alone do not establish eligibility.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gdvfestival.com.br/awards",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamehub-bot": {
+      "name": "GameHub Discord Gaming Companion",
+      "website_url": "https://gamehubbot.me/",
+      "known_domains": [
+        "gamehubbot.me"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-15T08-00Z-gamehub-bot",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-15T08-00Z-gamehub-bot",
+              "source_section": "hourly-distribution-2026-12-15-0800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-15",
+              "dates_mentioned": [
+                "2026-12-15"
+              ],
+              "detail": "Developer dashboard is aimed at storefront promotion and Discord tools. No verified player-facing publisher form accepting a standalone browser game directly was found.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gamehubbot.me/dashboard/profile",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
