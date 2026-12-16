@@ -16497,8 +16497,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "hourly-2026-12-16T17-00Z-vibe-game-list",
-          "latest_status": "held",
+          "latest_observation_id": "approved-2026-12-16T21-05Z-vibe-game-list",
+          "latest_status": "pending_review",
           "publication_records": [],
           "history": [
             {
@@ -16558,9 +16558,33 @@
                   "type": "publisher_reference"
                 }
               ]
+            },
+            {
+              "event_id": "approved-2026-12-16T21-05Z-vibe-game-list",
+              "source_section": "approved-publisher-submission",
+              "status_label": "Submission received; in Standard review queue",
+              "state": "pending_review",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-16",
+                "2026-12-17"
+              ],
+              "detail": "Free Standard listing submitted with the official self-hosted game link and approved cover. The site displayed Submission received and confirmed that the game is in its review queue. No public listing verified.",
+              "public_links": [
+                {
+                  "label": "Publisher submission page",
+                  "url": "https://vibegamelist.com/submit",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Official submitted game",
+                  "url": "https://html5.g55.co/special-strike-js/",
+                  "type": "game_url"
+                }
+              ]
             }
           ],
-          "prior_outreach_recorded": false,
+          "prior_outreach_recorded": true,
           "publication_reported": false
         }
       },
