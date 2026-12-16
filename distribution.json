@@ -46767,6 +46767,154 @@
           "publication_reported": false
         }
       }
+    },
+    "wipzu": {
+      "name": "Wipzu",
+      "website_url": "https://wipzu.com/",
+      "known_domains": [
+        "wipzu.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T06-00Z-wipzu",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T06-00Z-wipzu",
+              "source_section": "hourly-distribution-2026-12-16-0600-utc",
+              "status_label": "Email pitch requires approval",
+              "state": "held",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Portal accepts developer suggestions by email and embeds third-party playable URLs without rehosting. Action catalog includes browser shooters. No exact title was found. Its iframe permissions and support for optional outbound links have not been confirmed.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://wipzu.com/contact/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "ai-supermarket-thai": {
+      "name": "AI Supermarket Thai",
+      "website_url": "https://www.aisupermarketthai.com/",
+      "known_domains": [
+        "aisupermarketthai.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T06-00Z-ai-supermarket-thai",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T06-00Z-ai-supermarket-thai",
+              "source_section": "hourly-distribution-2026-12-16-0600-utc",
+              "status_label": "Marketplace, no verified creator link-only intake",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Terms describe operator-curated links for free international projects and a separate seller onboarding and product-review route. No verified self-service link-only intake for an international game.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.aisupermarketthai.com/terms",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "streamexp": {
+      "name": "StreamExp",
+      "website_url": "https://streamexp.com/",
+      "known_domains": [
+        "streamexp.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T06-00Z-streamexp",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T06-00Z-streamexp",
+              "source_section": "hourly-distribution-2026-12-16-0600-utc",
+              "status_label": "Steam listing and keys required",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The Twitch event and rewards program uses a Steam game page and supplied reward keys rather than an original browser play URL.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://streamexp.com/es/partners",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "azur-games": {
+      "name": "AZUR GAMES",
+      "website_url": "https://azurgames.com/",
+      "known_domains": [
+        "azurgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T06-00Z-azur-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T06-00Z-azur-games",
+              "source_section": "hourly-distribution-2026-12-16-0600-utc",
+              "status_label": "Mobile publishing deal, not browser placement",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The publishing intake is for iOS and Android builds and mobile acquisition and monetization tests, not a free listing of the existing hosted browser build.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://azurgames.com/es/publish-with-us/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
