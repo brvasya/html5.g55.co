@@ -724,6 +724,89 @@ html:not(:lang(en)) .touch-device .cs-label { text-transform: none; letter-spaci
 .mp-match-column { grid-area: match; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: auto; padding: 2px; }
 .mp-match-column > * { flex-shrink: 0; }
 #mpSetup { display: grid; gap: 12px; }
+.mp-team-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--menu-gap, 8px);
+  container-type: inline-size;
+}
+.mp-team-card {
+  --tint: 58 153 255;
+  --ink: #aad9ff;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .54em;
+  padding: .36em .65em;
+  min-width: 0;
+  min-height: var(--menu-control, 54px);
+  overflow: hidden;
+  border: 1px solid rgb(var(--tint) / .47);
+  border-radius: var(--ui-radius-small);
+  background:
+    linear-gradient(115deg, transparent 22%, #fff1 22%, #fff0 48%),
+    linear-gradient(110deg, rgb(var(--tint) / .24), rgb(var(--tint) / .05)), #112132;
+  color: var(--ink);
+  font-size: clamp(14px, 4.95cqi, min(32px, 15 * var(--menu-unit, 1.25px)));
+  line-height: 1.15;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.mp-team-card[data-team="Red"] { --tint: 255 85 94; --ink: #ffb2ae; }
+.mp-team-card:has(:checked) {
+  border-color: var(--ink);
+  background:
+    linear-gradient(115deg, transparent 22%, #ffffff1f 22%, transparent 48%),
+    linear-gradient(110deg, rgb(var(--tint) / .75), rgb(var(--tint) / .2)), #0c1c30;
+  box-shadow: inset 0 -3px var(--ink), inset 0 1px #ffffff30;
+  color: white;
+}
+.mp-team-card:has(:checked)::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: .44em;
+  top: .42em;
+  width: .54em;
+  height: .28em;
+  border: solid var(--ui-accent-hover);
+  border-width: 0 0 .12em .12em;
+  transform: rotate(-45deg);
+}
+.mp-team-card:has(:focus-visible) { outline: 2px solid var(--ui-accent-hover); outline-offset: -2px; }
+.mp-team-card:has(:disabled) { opacity: .55; }
+.mp-page #mpSetup .mp-team-card input {
+  position: absolute; inset: 0; z-index: 1;
+  width: 100%; height: 100%; min-height: 0;
+  margin: 0; padding: 0; opacity: 0; cursor: pointer;
+  touch-action: pan-y;
+}
+.mp-team-card svg { width: 1.85em; flex: none; filter: drop-shadow(0 2px 3px #06121c55); }
+.mp-team-card > span { display: grid; gap: .16em; min-width: 0; flex: 1; }
+.mp-team-card small {
+  padding-inline-end: 1.1em;
+  font-weight: 800; font-size: .58em; letter-spacing: .055em;
+  text-transform: uppercase; color: var(--ink);
+  overflow-wrap: normal; text-wrap: balance;
+}
+.mp-team-card strong {
+  color: #f8fafc; font-weight: 750; letter-spacing: -.02em;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.mp-team-card small:lang(pt-BR) { text-transform: none; letter-spacing: normal; }
+@container (max-width: 335px) {
+  .mp-team-card { gap: .38em; padding-inline: .45em; }
+  .mp-team-card svg { width: 1.62em; }
+  .mp-team-card small { font-size: 9px; letter-spacing: .025em; }
+}
+@container (max-width: 265px) {
+  .mp-team-card { padding: .15em .3em; gap: .26em; font-size: clamp(11px, 5.65cqi, 13px); }
+  .mp-team-card svg { width: 1.45em; }
+  .mp-team-card small:not(:lang(en)) { text-transform: none; letter-spacing: normal; }
+  .mp-team-card:has(:checked)::after { top: .28em; inset-inline-end: .28em; }
+}
+@media (hover: hover) {
+  .mp-team-card:has(:enabled):hover { filter: brightness(1.15); border-color: var(--ink); }
+}
 .mp-panel h2 { margin: 0; font-size: 13px; letter-spacing: .06em; color: var(--ui-accent-bright); }
 .mp-model-column { grid-area: player; position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
 .mp-character-preview {
@@ -740,10 +823,23 @@ html:not(:lang(en)) .touch-device .cs-label { text-transform: none; letter-spaci
 .mp-character-preview canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .mp-character-preview.is-rotating { cursor: grabbing; }
 .mp-preview-tools {
-  position: absolute; inset: auto 10px 9px; display: flex; align-items: flex-end;
+  position: absolute; inset: 9px 10px; display: flex; align-items: flex-end;
   justify-content: space-between; gap: 4px; pointer-events: none; user-select: none;
 }
 .mp-preview-tools svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.mp-model-arrows {
+  position: absolute; inset-inline: 0; top: 50%; transform: translateY(-50%);
+  display: flex; justify-content: space-between;
+}
+.mp-page .mp-model-arrows button {
+  pointer-events: auto;
+  display: grid; place-items: center;
+  width: clamp(44px, 33 * var(--menu-unit, 1px), 68px); aspect-ratio: 1;
+  padding: 0; border-color: #cfe8ff47; background: #0919278f;
+}
+.mp-model-arrows svg { width: 54%; height: 54%; }
+[dir="rtl"] .mp-model-arrows svg { transform: scaleX(-1); }
+.mp-page .mp-model-arrows button:hover:not(:disabled) { color: var(--ui-accent-hover); border-color: currentColor; background: var(--ui-panel-solid); }
 .mp-preview-hint { display: flex; gap: 6px; align-items: center; padding: 0 4px 4px; color: #bdcbd6; font-size: clamp(11px, 1.5vh, 15px); font-weight: 500; text-shadow: 0 1px 3px #0b1524; }
 .mp-preview-hint svg { width: 1.35em; height: 1.35em; }
 .mp-page #mpPreviewReset {
@@ -758,6 +854,34 @@ html:not(:lang(en)) .touch-device .cs-label { text-transform: none; letter-spaci
 #mpSetup:not([hidden]) + .mp-play-actions { margin-top: 10px; }
 .mp-play-actions .mp-play { flex: 1.45; }
 .mp-page .mp-play { padding: 16px 14px; min-width: 0; font-size: 23px; }
+#mpPlay {
+  display: flex; align-items: center; justify-content: center;
+  gap: .45em; text-align: center;
+  text-transform: uppercase; font-weight: 900; letter-spacing: .04em;
+  color: #172331;
+  border: 1px solid #ffde93;
+  background:
+    linear-gradient(116deg, transparent 13%, #fff2 13% 18%, transparent 18% 81%, #a0601317 81% 86%, transparent 86%),
+    linear-gradient(180deg, #ffdb88, #e9b44e);
+  box-shadow: inset 0 1px #fff4, inset 0 -3px #ac6d2766, 0 3px 10px #0002;
+}
+#mpPlay::before {
+  content: ""; flex: none; width: .8em; height: .9em; background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+@media (hover: hover) {
+  #mpPlay:enabled:hover { filter: brightness(1.08); box-shadow: inset 0 -3px #ac6d2766, 0 0 14px #efb74238; }
+}
+#mpPlay:enabled:active, .mp-team-card:has(:enabled):active { filter: brightness(.93); transform: translateY(1px); }
+#mpPlay:focus-visible { outline-color: var(--ui-primary-ink); outline-offset: -4px; }
+@media (max-width: 750px) {
+  .mp-menu:has(#mpQuit:not([hidden])) #mpPlay {
+    font-size: clamp(15px, 4.5vw, 17px); padding-inline: .35em; letter-spacing: normal;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #mpPlay, .mp-team-card, .mp-model-arrows button { transition: filter .14s, border-color .14s, box-shadow .14s, transform .1s; }
+}
 .mp-page .mp-more-games { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 14px 10px; text-align: center; text-decoration: none; font-size: 16px; }
 #mpQuit { align-self: flex-start; margin-top: 10px; }
 .mp-weapon-selection { min-width: 0; margin: 18px 0 0; padding: 0; border: 0; }
@@ -1044,6 +1168,10 @@ html:not(:lang(en)) .touch-device .cs-label { text-transform: none; letter-spaci
 }
 @media (min-width: 560px) and (max-width: 749px) and (orientation: landscape) {
   .mp-map-field { height: 110px; --map-pad: 7px; }
+}
+/* Keep Play visible when the stacked setup fields fill the short match column. */
+@media (min-width: 560px) and (max-width: 749px) and (max-height: 410px) {
+  #mpSetup:has(.mp-map-field:not([hidden])) + .mp-play-actions { order: -1; margin: 0 0 8px; }
 }
 .mp-page .mp-map-preview {
   position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; padding: 0; text-align: start;

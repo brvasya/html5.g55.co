@@ -80,8 +80,8 @@ export async function startGame(definition, preloader = createPreloader()) {
     ui.Setup.hidden = !!match && config.assets.character.models.length === 1;
     ui.Quit.hidden = !match;
     ui.Play.textContent = t(match ? "resume" : "play");
-    ui.Play.disabled = !game || capturing;
-    ui.Name.disabled = ui.PlayerModel.disabled = ui.Map.parentElement.disabled = !game || capturing;
+    ui.Play.disabled = ui.Name.disabled = ui.Map.parentElement.disabled = !game || capturing;
+    characterMenu?.setDisabled(ui.Play.disabled);
   }
   const isIntermission = () => match?.state.phase === "ended";
   function scores(show) {

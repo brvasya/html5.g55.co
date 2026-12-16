@@ -1,19 +1,32 @@
 import { mountLanguageMenu, onLanguageChange, t, translateElements } from "./i18n.js";
 import { mountMapMenu } from "./mapMenu.js";
+import { MODEL_TEAMS } from "./rules.js";
 
 export function formatRoundTime(milliseconds) {
   const seconds = Math.ceil(milliseconds / 1000);
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
-function teamScore(team) {
+function teamCrest(team) {
   const crest = team === "Blue"
     ? "M2 4 12 8 22 4v5l-10 4L2 9zm2 8 8 3.3 8-3.3v4.7l-8 4-8-4z"
     : "M12 1 23 12l-6 6-2.8-2.8 3.2-3.2L12 6.6 6.6 12l3.2 3.2L7 18l-6-6zm0 9 2.5 2.5L12 15l-2.5-2.5zm0 7 3 3-3 3-3-3z";
+  return `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${crest}"/></svg>`;
+}
+
+function teamScore(team) {
   return `<div class="cs-team" data-team="${team}">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${crest}"/></svg>
+    ${teamCrest(team)}
     <output class="cs-team-score" id="mp${team}Score" aria-live="off">0</output>
   </div>`;
+}
+
+function teamCard(team) {
+  return `<label class="mp-team-card" data-team="${team}">
+    <input type="radio" name="mpTeam" value="${team}" disabled>
+    ${teamCrest(team)}
+    <span><small data-i18n="${team.toLowerCase()}"></small><strong dir="auto"></strong></span>
+  </label>`;
 }
 
 // Match setup, pause menu, gameplay HUD and scoreboard.
@@ -80,7 +93,11 @@ export function mountGameUI(config) {
       <div class="mp-match-column">
         <div id="mpSetup">
           <label class="mp-name-field" for="mpName"><span data-i18n="playerName"></span><input id="mpName" dir="auto" autocomplete="nickname" maxlength="20" disabled></label>
-          <label class="mp-name-field" id="mpPlayerModelField" for="mpPlayerModel" hidden><span data-i18n="model"></span><select id="mpPlayerModel" disabled></select></label>
+          <div class="mp-name-field" id="mpPlayerModelField" hidden>
+            <span id="mpPlayerModelLabel" data-i18n="model"></span>
+            <select id="mpPlayerModel" aria-labelledby="mpPlayerModelLabel" disabled${config.mode === "tdm" ? " hidden" : ""}></select>
+            ${config.mode === "tdm" ? `<div class="mp-team-cards" role="radiogroup" aria-labelledby="mpPlayerModelLabel">${MODEL_TEAMS.map(teamCard).join("")}</div>` : ""}
+          </div>
           <fieldset id="mpMapField" class="mp-name-field" disabled>
             <label for="mpMap" data-i18n="map"></label><select id="mpMap" dir="auto"></select>
           </fieldset>
@@ -95,6 +112,10 @@ export function mountGameUI(config) {
       <div class="mp-model-column">
         <div id="mpCharacterPreview" class="mp-character-preview" role="img" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight" data-i18n-label="preview"></div>
         <div id="mpPreviewTools" class="mp-preview-tools" hidden>
+          <div id="mpModelArrows" class="mp-model-arrows" hidden>
+            <button type="button" data-i18n-label="previousModel" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+            <button type="button" data-i18n-label="nextModel" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
           <span class="mp-preview-hint" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M2 12h20m-6-6 6 6-6 6"/></svg>
             <span data-i18n="previewDrag"></span>
