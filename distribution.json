@@ -49510,6 +49510,228 @@
           "publication_reported": false
         }
       }
+    },
+    "spawnwatch": {
+      "name": "SpawnWatch",
+      "website_url": "https://spawnwatch.io/",
+      "known_domains": [
+        "spawnwatch.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T21-00Z-spawnwatch",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T21-00Z-spawnwatch",
+              "source_section": "hourly-distribution-2026-12-16-2100-utc",
+              "status_label": "Ranking requires Steam or Roblox",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The main listing and ranking path requires a Steam or Roblox game page and a linked creator channel. Its fallback editorial mention is not a verified self-hosted player listing.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://spawnwatch.io/readiness-guide",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "bloxdev": {
+      "name": "BloxDev",
+      "website_url": "https://www.bloxdev.org/",
+      "known_domains": [
+        "bloxdev.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T21-00Z-bloxdev",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T21-00Z-bloxdev",
+              "source_section": "hourly-distribution-2026-12-16-2100-utc",
+              "status_label": "Roblox only",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The creator directory requires a public Roblox game and verifies ownership through a code in its Roblox description. No self-hosted game path.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.bloxdev.org/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "mapgame": {
+      "name": "MapGame",
+      "website_url": "https://mapgame.app/",
+      "known_domains": [
+        "mapgame.app"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T21-00Z-mapgame",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T21-00Z-mapgame",
+              "source_section": "hourly-distribution-2026-12-16-2100-utc",
+              "status_label": "Geography games only",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Offers publisher-site link-outs but its catalog and nomination route are specifically for geography games. The shooter does not fit the editorial scope.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://mapgame.app/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "toriaka-game-select": {
+      "name": "Toriaka Game Select",
+      "website_url": "https://toriakaniko.wixsite.com/angeldevil/door",
+      "known_domains": [
+        "toriakaniko.wixsite.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T21-00Z-toriaka-game-select",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T21-00Z-toriaka-game-select",
+              "source_section": "hourly-distribution-2026-12-16-2100-utc",
+              "status_label": "Themed Japanese event rather than standing intake",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "A time-limited Japanese game-making event for angel-and-devil themes, not a current standing outlet for this shooter.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://toriakaniko.wixsite.com/angeldevil/door",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "narinig-mo-ba-fan-portal": {
+      "name": "Narinig Mo Ba? fan portal",
+      "website_url": "https://narinigmoba.fun/",
+      "known_domains": [
+        "narinigmoba.fun"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T21-00Z-narinig-mo-ba-fan-portal",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T21-00Z-narinig-mo-ba-fan-portal",
+              "source_section": "hourly-distribution-2026-12-16-2100-utc",
+              "status_label": "No verified developer intake",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Fan-oriented site embeds other works and provides comment moderation and support. No publisher route for an external creator to submit an unchanged official game link was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://narinigmoba.fun/terms",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "bloodeater-games": {
+      "name": "BloodEater Games",
+      "website_url": "https://bloodeater.games/",
+      "known_domains": [
+        "bloodeater.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T21-00Z-bloodeater-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T21-00Z-bloodeater-games",
+              "source_section": "hourly-distribution-2026-12-16-2100-utc",
+              "status_label": "Studio portfolio only",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The publisher's linked hubs cover its own horror projects; partnerships and playtest contact are not verified standing intake for outside browser games.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://bloodeater.games/portfolio",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
