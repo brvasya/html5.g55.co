@@ -47137,6 +47137,228 @@
           "publication_reported": false
         }
       }
+    },
+    "bubble-shooter-net": {
+      "name": "Bubble Shooter",
+      "website_url": "https://www.bubbleshooter.net/",
+      "known_domains": [
+        "bubbleshooter.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T08-00Z-bubble-shooter-net",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T08-00Z-bubble-shooter-net",
+              "source_section": "hourly-distribution-2026-12-16-0800-utc",
+              "status_label": "Reciprocal link or embed requested",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Intake conditions ask the developer to place a backlink or embed one of the publisher’s games. The catalog is primarily bubble shooters and puzzles.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.bubbleshooter.net/add-game.php",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "echoed": {
+      "name": "Echoed",
+      "website_url": "https://echoed.gg/",
+      "known_domains": [
+        "echoed.gg"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T08-00Z-echoed",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T08-00Z-echoed",
+              "source_section": "hourly-distribution-2026-12-16-0800-utc",
+              "status_label": "Requires integration",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The chat-games platform needs app registration and a companion backend for its game session protocol, not just a playable URL.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://echoed.gg/developers.php",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "pley": {
+      "name": "Pley",
+      "website_url": "https://www.pley.com/",
+      "known_domains": [
+        "pley.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T08-00Z-pley",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T08-00Z-pley",
+              "source_section": "hourly-distribution-2026-12-16-0800-utc",
+              "status_label": "SDK and uploaded build required",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The documented web-distribution workflow requires a developer account, SDK-based build and upload to its game manager.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://docs.pley.com/docs/mobile-to-web",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamearly": {
+      "name": "Gamearly",
+      "website_url": "https://www.gamearly.com/",
+      "known_domains": [
+        "gamearly.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T08-00Z-gamearly",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T08-00Z-gamearly",
+              "source_section": "hourly-distribution-2026-12-16-0800-utc",
+              "status_label": "No verified original-host intake",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The playtesting and storefront workflow describes uploaded builds and a Windows launcher. No submission route for an unchanged self-hosted browser link was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://app.gamearly.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "sigan-sakje-games": {
+      "name": "시간삭제 게임",
+      "website_url": "https://hvptj.tistory.com/",
+      "known_domains": [
+        "hvptj.tistory.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T08-00Z-sigan-sakje-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T08-00Z-sigan-sakje-games",
+              "source_section": "hourly-distribution-2026-12-16-0800-utc",
+              "status_label": "Public comment tips; no private intake verified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Korean browser-game roundup links directly to developers and accepts tips in public comments. No private developer intake or automated promotional-comment route was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://hvptj.tistory.com/1781",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "local-games": {
+      "name": "Local Games",
+      "website_url": "https://localgames.fun/",
+      "known_domains": [
+        "localgames.fun"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T08-00Z-local-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T08-00Z-local-games",
+              "source_section": "hourly-distribution-2026-12-16-0800-utc",
+              "status_label": "Self-contained HTML upload required",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Browser-game platform publishes a single uploaded HTML file on its host, not an external playable URL.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://localgames.fun/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
