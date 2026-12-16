@@ -45640,6 +45640,191 @@
           "publication_reported": false
         }
       }
+    },
+    "meta-play-zone": {
+      "name": "Meta Play Zone",
+      "website_url": "https://www.meta-play-zone.com/",
+      "known_domains": [
+        "meta-play-zone.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T00-00Z-meta-play-zone",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T00-00Z-meta-play-zone",
+              "source_section": "hourly-distribution-2026-12-16-0000-utc",
+              "status_label": "Publisher submission on hold",
+              "state": "held",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Polish catalog accepts external game links and has action-game precedents, but creator registration requires email verification, phone verification and a password. Terms also cover reuse of submitted artwork in social and newsletter promotions. No account or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.meta-play-zone.com/regulamin-tworcow",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "izy-gg": {
+      "name": "izy.gg",
+      "website_url": "https://izy.gg/",
+      "known_domains": [
+        "izy.gg"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T00-00Z-izy-gg",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T00-00Z-izy-gg",
+              "source_section": "hourly-distribution-2026-12-16-0000-utc",
+              "status_label": "Publisher skipped",
+              "state": "skipped",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Developer rules require hosted ZIP upload and the izy.gg advertising SDK, and prohibit cross-promotion and links to other game sites. No eligible official-link route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://izy.gg/developers/rules",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "vo-chto-poigrat": {
+      "name": "Во что поиграть?",
+      "website_url": "https://vochtopoigrat.ru/",
+      "known_domains": [
+        "vochtopoigrat.ru"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T00-00Z-vo-chto-poigrat",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T00-00Z-vo-chto-poigrat",
+              "source_section": "hourly-distribution-2026-12-16-0000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Russian news, game catalog and on-site browser arcade. A route for proposing articles is visible; no verified developer intake for an unchanged self-hosted browser game.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://vochtopoigrat.ru/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "playlogs": {
+      "name": "Playlogs",
+      "website_url": "https://playlogs.io/",
+      "known_domains": [
+        "playlogs.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T00-00Z-playlogs",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T00-00Z-playlogs",
+              "source_section": "hourly-distribution-2026-12-16-0000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Game-logging site imports titles from RAWG and organizes personal libraries. Its add-game tool is not a verified developer publishing route for an official play URL.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://playlogs.io/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "entrobase": {
+      "name": "Entrobase",
+      "website_url": "https://entrobase.ai/",
+      "known_domains": [
+        "entrobase.ai"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T00-00Z-entrobase",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T00-00Z-entrobase",
+              "source_section": "hourly-distribution-2026-12-16-0000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Build-and-publish service documents creating games inside its builder and publishing to its own hosted addresses. No public third-party browser catalog for unchanged external game URLs was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://entrobase.ai/resources/how-to-make-a-game-without-coding",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
