@@ -46045,8 +46045,8 @@
       ],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "hourly-2026-12-16T02-00Z-yorimichi-playlist",
-          "latest_status": "held",
+          "latest_observation_id": "approved-2026-12-16T02-08Z-yorimichi-playlist",
+          "latest_status": "pending_review",
           "publication_records": [],
           "history": [
             {
@@ -46066,9 +46066,32 @@
                   "type": "publisher_reference"
                 }
               ]
+            },
+            {
+              "event_id": "approved-2026-12-16T02-08Z-yorimichi-playlist",
+              "source_section": "distribution-2026-12-16-owner-approved-form",
+              "status_label": "Editorial form receipt confirmed",
+              "state": "pending_review",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Submitted the Japanese editorial recommendation with the official self-hosted game URL. The form confirmed receipt and said the publisher will review and reply only if necessary. No live listing verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://yorimichi-playlist.com/contact",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Official self-hosted game URL",
+                  "url": "https://html5.g55.co/special-strike-js/",
+                  "type": "official_embed"
+                }
+              ]
             }
           ],
-          "prior_outreach_recorded": false,
+          "prior_outreach_recorded": true,
           "publication_reported": false
         }
       }
