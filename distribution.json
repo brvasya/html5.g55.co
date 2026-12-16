@@ -47359,6 +47359,265 @@
           "publication_reported": false
         }
       }
+    },
+    "checkpoint-zero": {
+      "name": "Checkpoint Zero",
+      "website_url": "https://www.checkpointzero.net/",
+      "known_domains": [
+        "checkpointzero.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T09-00Z-checkpoint-zero",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T09-00Z-checkpoint-zero",
+              "source_section": "hourly-distribution-2026-12-16-0900-utc",
+              "status_label": "Google sign-in available; material rights terms",
+              "state": "held",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Free creator pages can carry external links and use Google sign-in, but the terms impose a sublicensable content license for platform promotion and improvement. Trailer intake requires original media and publication rights; no account or submission created.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.checkpointzero.net/terms",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "67-clicker": {
+      "name": "67 Clicker",
+      "website_url": "https://67-clicker.org/",
+      "known_domains": [
+        "67-clicker.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T09-00Z-67-clicker",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T09-00Z-67-clicker",
+              "source_section": "hourly-distribution-2026-12-16-0900-utc",
+              "status_label": "Email lead; direct-play conditions unverified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Shooter catalog and editorial suggestions via email. Publisher describes approved provider-hosted embeds, but an original-host play route preserving pointer lock, fullscreen and outgoing player links was not verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://67-clicker.org/about",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "playpio": {
+      "name": "PlayPio",
+      "website_url": "https://www.playpio.com/",
+      "known_domains": [
+        "playpio.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T09-00Z-playpio",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T09-00Z-playpio",
+              "source_section": "hourly-distribution-2026-12-16-0900-utc",
+              "status_label": "Approved providers and restricted iframe",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Current publishing model uses approved provider domains with restricted iframe permissions. No eligible direct original-host intake or evidence of required player permissions.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.playpio.com/about",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "nelof": {
+      "name": "Nelof",
+      "website_url": "https://www.nelof.com/",
+      "known_domains": [
+        "nelof.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T09-00Z-nelof",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T09-00Z-nelof",
+              "source_section": "hourly-distribution-2026-12-16-0900-utc",
+              "status_label": "GamePix feed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Accepts suggestions, but its own contact page describes licensed GamePix embeds; no independent original-build path found.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.nelof.com/contact-us/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "slope2-app": {
+      "name": "Slope2.app",
+      "website_url": "https://slope2.app/",
+      "known_domains": [
+        "slope2.app"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T09-00Z-slope2-app",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T09-00Z-slope2-app",
+              "source_section": "hourly-distribution-2026-12-16-0900-utc",
+              "status_label": "Slope and arcade focus",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Accepts suggestions tailored to slope-style and arcade directories. No close fit found for a third-person bot shooter.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://slope2.app/contact-us/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "the-smash-karts": {
+      "name": "The Smash Karts",
+      "website_url": "https://thesmashkarts.com/",
+      "known_domains": [
+        "thesmashkarts.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T09-00Z-the-smash-karts",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T09-00Z-the-smash-karts",
+              "source_section": "hourly-distribution-2026-12-16-0900-utc",
+              "status_label": "Driving and racing specialization",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Catalog states its focus is racing, cars and multiplayer driving; excludes graphic content.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://thesmashkarts.com/about-us/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "indie-games-guy": {
+      "name": "IndieGamesGuy",
+      "website_url": "https://indiegamesguy.com/",
+      "known_domains": [
+        "indiegamesguy.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T09-00Z-indie-games-guy",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T09-00Z-indie-games-guy",
+              "source_section": "hourly-distribution-2026-12-16-0900-utc",
+              "status_label": "Showcase; original-play intake not verified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Public showcase and contact are visible, but no verified free form offering a standalone original browser play placement.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://indiegamesguy.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
