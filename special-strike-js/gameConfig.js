@@ -17,13 +17,15 @@ weaponSlots: [
 { id: 6, asset: LAUNCHER }
 ]
 };
-const GAME_TITLE = "Special Strike JS";
+// First part in white, remaining words in gold. The same name is used for the browser tab.
+const GAME_HEADING = ["Special Strike", "JS"];
+const GAME_TITLE = GAME_HEADING.join(" ");
 
 export const GAME_CONFIG = {
   title: GAME_TITLE,
   baseUrl: import.meta.url,
   ui: {
-    heading: ["Special Strike", "JS"], font: "./assets/font.woff2",
+    heading: GAME_HEADING, font: "./assets/font.woff2",
     mapPreview: true,
     moreGamesUrl: `https://g55.co/?utm_source=moreGamesButton&utm_medium=${encodeURIComponent(GAME_TITLE)}`
   },
