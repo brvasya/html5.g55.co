@@ -6,10 +6,16 @@ export async function bootstrapGame(configUrl) {
   const preloader = createPreloader();
   try {
     const url = new URL(configUrl, document.baseURI);
-    const [{ startGame }, module] = await Promise.all([
-      import("./main.js"), import(url.href)
+    const [{ startGame }, definition] = await Promise.all([
+      import("./main.js"),
+      import(url.href).then(module => {
+        // Show the configured title while the 3D engine is still downloading.
+        const game = module.GAME_CONFIG || module.default;
+        preloader.setGame(game);
+        return game;
+      })
     ]);
-    await startGame(module.GAME_CONFIG || module.default, preloader);
+    await startGame(definition, preloader);
   } catch (error) { preloader.fail(); throw error; }
 }
 

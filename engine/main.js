@@ -9,9 +9,8 @@ import { createKillFeed } from "./killFeed.js";
 import { createScoreboard } from "./scoreboard.js";
 import { createPreloader } from "./preloader.js";
 
-export async function startGame(definition, preloader = createPreloader()) {
+export async function startGame(definition, preloader = createPreloader(definition)) {
   const config = resolveGameConfig(definition), { rules } = config;
-  preloader.setThumbnail(config.ui.preloaderThumbnail);
   const { mapMenu } = mountGameUI(config);
   const ui = Object.fromEntries(["Menu", "Setup", "Name", "PlayerModel", "Map", "Play", "Quit", "Sound", "Fullscreen", "Notice", "Feed",
     "Scores", "ScoreHint", "ScoreActions", "NextMap"].map(key => [key, document.getElementById("mp" + key)]));
