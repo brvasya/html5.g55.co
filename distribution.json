@@ -46582,6 +46582,191 @@
           "publication_reported": false
         }
       }
+    },
+    "daily-arcade-com": {
+      "name": "Daily Arcade",
+      "website_url": "https://dailyarcade.com/",
+      "known_domains": [
+        "dailyarcade.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T05-00Z-daily-arcade-com",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T05-00Z-daily-arcade-com",
+              "source_section": "hourly-distribution-2026-12-16-0500-utc",
+              "status_label": "Private playtest pitch; separate publishing agreement",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Creator Studio accepts a playable link for private review and welcomes AI-assisted games. The public catalog focuses on card, puzzle and short arcade games, and the publisher describes a separate agreement before arcade integration. No original-link-only publication path for this shooter was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://dailyarcade.com/developers",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "playbreak-io": {
+      "name": "PlayBreak",
+      "website_url": "https://playbreak.io/",
+      "known_domains": [
+        "playbreak.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T05-00Z-playbreak-io",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T05-00Z-playbreak-io",
+              "source_section": "hourly-distribution-2026-12-16-0500-utc",
+              "status_label": "Does not accept game suggestions",
+              "state": "skipped",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The multilingual catalog includes shooting games, but official contact guidance explicitly asks visitors not to send game suggestions or links. No submission or general support pitch.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://playbreak.io/ru/contact/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "games-built-with-ai": {
+      "name": "Games Built With AI",
+      "website_url": "https://gamesbuiltwithai.com/",
+      "known_domains": [
+        "gamesbuiltwithai.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T05-00Z-games-built-with-ai",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T05-00Z-games-built-with-ai",
+              "source_section": "hourly-distribution-2026-12-16-0500-utc",
+              "status_label": "Paid submission only",
+              "state": "skipped",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The browser game launch form accepts a playable URL but requires checkout on a paid launch plan. No free editorial listing route was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gamesbuiltwithai.com/submit.html",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "youindie": {
+      "name": "YouIndie",
+      "website_url": "https://youindie.ru/",
+      "known_domains": [
+        "youindie.ru"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T05-00Z-youindie",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T05-00Z-youindie",
+              "source_section": "hourly-distribution-2026-12-16-0500-utc",
+              "status_label": "Native account required",
+              "state": "held",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The Russian indie project catalog allows project publishing after registration. Public signup requires a nickname, passphrase and a human verification step; no Google sign-in shown and no standalone editorial intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://youindie.ru/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "blockblast-au": {
+      "name": "Block Blast AU",
+      "website_url": "https://www.blockblast.au/",
+      "known_domains": [
+        "blockblast.au"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T05-00Z-blockblast-au",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T05-00Z-blockblast-au",
+              "source_section": "hourly-distribution-2026-12-16-0500-utc",
+              "status_label": "Family-friendly developer intake",
+              "state": "skipped",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Developer guidance accepts playable HTML5 links but expressly seeks family-friendly games. The current game contains simulated combat and blood effects; no fit or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.blockblast.au/developers/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
