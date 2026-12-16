@@ -47946,6 +47946,122 @@
           "publication_reported": false
         }
       }
+    },
+    "neon-gamewall": {
+      "name": "Neon Gamewall",
+      "website_url": "https://neongamewall.com/",
+      "known_domains": [
+        "neongamewall.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T12-00Z-neon-gamewall",
+          "latest_status": "pending_review",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T12-00Z-neon-gamewall",
+              "source_section": "hourly-distribution-2026-12-16-1200-utc",
+              "status_label": "Editorial receipt confirmed",
+              "state": "pending_review",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The suggestion form confirmed receipt for the official self-hosted play link. Requested direct-link editorial coverage with G55.CO credit and opted out of social gameplay clips. No public listing verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://neongamewall.com/submit",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Official game URL",
+                  "url": "https://html5.g55.co/special-strike-js/",
+                  "type": "official_game_url"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": true,
+          "publication_reported": false
+        }
+      }
+    },
+    "scapelikes": {
+      "name": "Scapelikes",
+      "website_url": "https://scapelikes.com/",
+      "known_domains": [
+        "scapelikes.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T12-00Z-scapelikes",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T12-00Z-scapelikes",
+              "source_section": "hourly-distribution-2026-12-16-1200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Game showcase supports external links, but publisher intake requires Discord sign-in. No authorized login route; no submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://scapelikes.com/faq",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "migis-ucoz": {
+      "name": "Migis Online Games",
+      "website_url": "https://migis.ucoz.ru/stuff/",
+      "known_domains": [
+        "migis.ucoz.ru"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T12-00Z-migis-ucoz",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T12-00Z-migis-ucoz",
+              "source_section": "hourly-distribution-2026-12-16-1200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Legacy game intake has Flash and download fields, required imagery and a verification challenge. No original-host HTML5 play route verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://migis.ucoz.ru/stuff/0-0-0-0-1",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
