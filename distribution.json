@@ -47618,6 +47618,117 @@
           "publication_reported": false
         }
       }
+    },
+    "play-snake-io": {
+      "name": "Play Snake Io",
+      "website_url": "https://playsnakeio.com/",
+      "known_domains": [
+        "playsnakeio.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T10-00Z-play-snake-io",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T10-00Z-play-snake-io",
+              "source_section": "hourly-distribution-2026-12-16-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The developer page accepts official embeds, but its editorial policy targets Snake, .io and closely related casual arcade games for a general audience. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://playsnakeio.com/editorial-policy/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "glowengine": {
+      "name": "GlowEngine",
+      "website_url": "https://glowengine.ru/",
+      "known_domains": [
+        "glowengine.ru"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T10-00Z-glowengine",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T10-00Z-glowengine",
+              "source_section": "hourly-distribution-2026-12-16-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Russian-language browser catalog focuses on narrative games made with its editor. No verified original-host listing path for external games. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://glowengine.ru/online-games",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "sry-game-hub": {
+      "name": "SRY Game Hub",
+      "website_url": "https://srygamehub.com/",
+      "known_domains": [
+        "srygamehub.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T10-00Z-sry-game-hub",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T10-00Z-sry-game-hub",
+              "source_section": "hourly-distribution-2026-12-16-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Project index connects developers to publishers or investors rather than offering browser play. Intake creates an account by email code and requires a partnership goal and media. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://srygamehub.com/submit-game",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
