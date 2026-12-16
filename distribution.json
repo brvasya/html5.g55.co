@@ -45825,6 +45825,191 @@
           "publication_reported": false
         }
       }
+    },
+    "fresh-ai-game": {
+      "name": "Fresh AI Game",
+      "website_url": "https://freshaigame.com/",
+      "known_domains": [
+        "freshaigame.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T01-00Z-fresh-ai-game",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T01-00Z-fresh-ai-game",
+              "source_section": "hourly-distribution-2026-12-16-0100-utc",
+              "status_label": "Publisher submission on hold",
+              "state": "held",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Verified a public new-release suggestion form and original-site link-out policy. No submission was sent; awaiting authorization for the form.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://freshaigame.com/contact/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "86-tr": {
+      "name": "86.tr",
+      "website_url": "https://86.tr/",
+      "known_domains": [
+        "86.tr"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T01-00Z-86-tr",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T01-00Z-86-tr",
+              "source_section": "hourly-distribution-2026-12-16-0100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Turkish tech portal has an arcade and an authenticated general-content area, but no verified game-specific submission workflow for the unchanged official URL.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://86.tr/games",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "cundangdian": {
+      "name": "Cundangdian",
+      "website_url": "https://www.cundangdian.com/",
+      "known_domains": [
+        "cundangdian.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T01-00Z-cundangdian",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T01-00Z-cundangdian",
+              "source_section": "hourly-distribution-2026-12-16-0100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Simplified Chinese directory invites suggestions for game websites, platforms and retro collections, rather than a verified intake for individual contemporary browser releases.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.cundangdian.com/rules/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "crazygames-game": {
+      "name": "CrazyGames.game",
+      "website_url": "https://crazygames.game/",
+      "known_domains": [
+        "crazygames.game"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T01-00Z-crazygames-game",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T01-00Z-crazygames-game",
+              "source_section": "hourly-distribution-2026-12-16-0100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Site describes in-house games and partner feeds. Public contact handles feedback and existing-title changes; no verified intake for an independent unchanged self-hosted build. Do not conflate with the .com portal.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://crazygames.game/faq",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "sushi-pigeon": {
+      "name": "Sushi Pigeon",
+      "website_url": "https://sushipigeon.com/",
+      "known_domains": [
+        "sushipigeon.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T01-00Z-sushi-pigeon",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T01-00Z-sushi-pigeon",
+              "source_section": "hourly-distribution-2026-12-16-0100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Browser game builder publishes projects from its own editor to its hosting domain. No catalog intake for independently hosted unchanged games was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://sushipigeon.com/es/docs",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
