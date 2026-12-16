@@ -49756,6 +49756,228 @@
           "publication_reported": false
         }
       }
+    },
+    "ai-game-io": {
+      "name": "AI Game (AI游戏库)",
+      "website_url": "https://ai-game.io/",
+      "known_domains": [
+        "ai-game.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T22-00Z-ai-game-io",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T22-00Z-ai-game-io",
+              "source_section": "hourly-distribution-2026-12-16-2200-utc",
+              "status_label": "Chinese direct-embed form; wrapper verification pending",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Free manual-review form offers original HTTPS iframe as a distinct mode; new link-only submissions are unavailable. One showcase uses a publisher-hosted wrapper, so exact-url behavior and preservation of player-initiated external links were not verified for the original embed mode. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://ai-game.io/zh/submit-game",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "games-like-krillion": {
+      "name": "Games Like Krillion",
+      "website_url": "https://games-like-krillion.org/",
+      "known_domains": [
+        "games-like-krillion.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T22-00Z-games-like-krillion",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T22-00Z-games-like-krillion",
+              "source_section": "hourly-distribution-2026-12-16-2200-utc",
+              "status_label": "Word and trivia alternatives only",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Free original-link form screens for Krillion-like daily trivia and word games. Not relevant to this shooter.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://games-like-krillion.org/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "nickelodeongame-fan-portal": {
+      "name": "Nickelodeon Game fan portal",
+      "website_url": "https://nickelodeongame.com/",
+      "known_domains": [
+        "nickelodeongame.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T22-00Z-nickelodeongame-fan-portal",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T22-00Z-nickelodeongame-fan-portal",
+              "source_section": "hourly-distribution-2026-12-16-2200-utc",
+              "status_label": "Submission grants hosting rights",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The HTML5 form has a live test URL field but submission grants the site rights to host and display the game. Original-only linking without that grant is not verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://nickelodeongame.com/en/submit-a-game",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "geo-bg-games": {
+      "name": "All the games you need (Geo)",
+      "website_url": "https://games.geo.bg/",
+      "known_domains": [
+        "games.geo.bg"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T22-00Z-geo-bg-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T22-00Z-geo-bg-games",
+              "source_section": "hourly-distribution-2026-12-16-2200-utc",
+              "status_label": "In-house creation; excludes violent games",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Creators describe games for Geo to build; the rules exclude violent games. No route for unchanged external browser builds.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://games.geo.bg/create",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "godot-ogt": {
+      "name": "Godot OGT",
+      "website_url": "https://www.godotogt.com/",
+      "known_domains": [
+        "godotogt.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T22-00Z-godot-ogt",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T22-00Z-godot-ogt",
+              "source_section": "hourly-distribution-2026-12-16-2200-utc",
+              "status_label": "Community showcase for Godot games",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Turkish portfolio is for games made with Godot by community members; intake is through its Discord. This build is not a Godot game.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.godotogt.com/oyunlar",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "cutiegames": {
+      "name": "CutieGames",
+      "website_url": "https://www.gamesofcutie.com/",
+      "known_domains": [
+        "gamesofcutie.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T22-00Z-cutiegames",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T22-00Z-cutiegames",
+              "source_section": "hourly-distribution-2026-12-16-2200-utc",
+              "status_label": "Custom puzzles use in-house templates",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The Turkish custom-play feature creates share links from its own puzzle templates. No intake for an existing third-party browser game was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.gamesofcutie.com/olustur",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
