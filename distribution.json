@@ -16350,9 +16350,17 @@
       ],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0007",
-          "latest_status": "held",
-          "publication_records": [],
+          "latest_observation_id": "vibe-coded-games-live-2026-12-16",
+          "latest_status": "published",
+          "publication_records": [
+            {
+              "url": "https://vibecode.games/games/special-strike-js/",
+              "evidence_event_id": "vibe-coded-games-live-2026-12-16",
+              "verification": "official_link_out",
+              "observed_play_url": "https://html5.g55.co/special-strike-js/",
+              "verified_on": "2026-12-16"
+            }
+          ],
           "history": [
             {
               "event_id": "html-0007",
@@ -16384,10 +16392,38 @@
               "detail": "The receipt showed position 36 when it arrived. No priority upgrade was selected.",
               "public_links": [],
               "private_evidence_archived": true
+            },
+            {
+              "event_id": "vibe-coded-games-live-2026-12-16",
+              "source_section": "distribution-2026-12-16-publication-check",
+              "status_label": "Published with verified official link-out",
+              "state": "published",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The earlier queued listing was published. The homepage card and detail-page Play links resolve to the exact official G55.CO game URL. This is a link-out, not an embedded runtime test. The publisher automatically included the listing in its Snowed in jam; the page uses outdated first-person copy. No resubmission, intervention, or promotion.",
+              "public_links": [
+                {
+                  "label": "Public listing",
+                  "url": "https://vibecode.games/games/special-strike-js/",
+                  "type": "public_listing"
+                },
+                {
+                  "label": "Official self-hosted game URL",
+                  "url": "https://html5.g55.co/special-strike-js/",
+                  "type": "official_embed"
+                },
+                {
+                  "label": "Publisher jam roster",
+                  "url": "https://vibecode.games/jam/",
+                  "type": "publisher_reference"
+                }
+              ]
             }
           ],
           "prior_outreach_recorded": true,
-          "publication_reported": false,
+          "publication_reported": true,
           "duplicate_identity_note": "The earlier VibeCode Games queue receipt belongs to vibecode.games. The later held observation concerns a newly checked intake form, not a rejection of that earlier submission."
         }
       },
