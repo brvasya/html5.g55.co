@@ -46033,6 +46033,123 @@
           "publication_reported": false
         }
       }
+    },
+    "yorimichi-playlist": {
+      "name": "Yorimichi Playlist",
+      "website_url": "https://yorimichi-playlist.com/",
+      "known_domains": [
+        "yorimichi-playlist.com"
+      ],
+      "aliases": [
+        "寄り道プレイリスト"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T02-00Z-yorimichi-playlist",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T02-00Z-yorimichi-playlist",
+              "source_section": "hourly-distribution-2026-12-16-0200-utc",
+              "status_label": "Editorial form verified; awaiting authorization",
+              "state": "held",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Japanese indie game editorial outlet with a shooter catalog and direct links to original games. Its editorial recommendation form requires a reply address; no recommendation sent. The separate public tips board is not editorial review.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://yorimichi-playlist.com/contact",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "qs-games": {
+      "name": "QS Games (QuartSoft)",
+      "website_url": "https://play.quartsoft.com/",
+      "known_domains": [
+        "play.quartsoft.com",
+        "games.quartsoft.com"
+      ],
+      "aliases": [
+        "QuartSoft",
+        "QS Play Games"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T02-00Z-qs-games",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T02-00Z-qs-games",
+              "source_section": "hourly-distribution-2026-12-16-0200-utc",
+              "status_label": "Commercial publishing program",
+              "state": "skipped",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The developer form accepts a game URL for a revenue-share publishing and funding partnership and requires a rights attestation. No free standalone original-link listing route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://games.quartsoft.com/publish-with-us/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "skate-3-browser": {
+      "name": "Skate 3 Browser",
+      "website_url": "https://skate3-browser.com/",
+      "known_domains": [
+        "skate3-browser.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T02-00Z-skate-3-browser",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T02-00Z-skate-3-browser",
+              "source_section": "hourly-distribution-2026-12-16-0200-utc",
+              "status_label": "Outside genre scope",
+              "state": "skipped",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The suggestion route is for skateboarding and stunt games tied to its niche collection; this game does not fit.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://skate3-browser.com/pt-br/contact/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
