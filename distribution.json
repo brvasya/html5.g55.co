@@ -46173,6 +46173,191 @@
           "publication_reported": false
         }
       }
+    },
+    "minigame-kr": {
+      "name": "MINIGAME",
+      "website_url": "https://minigame.kr/",
+      "known_domains": [
+        "minigame.kr"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T03-00Z-minigame-kr",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T03-00Z-minigame-kr",
+              "source_section": "hourly-distribution-2026-12-16-0300-utc",
+              "status_label": "Creator intake requires native sign-up",
+              "state": "held",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Korean original-link catalog has a shooter category and creator intake. Current sign-in and registration offer username and password only. The terms bar automated posts outside its authenticated creator API. No registration, post, or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://minigame.kr/terms",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "tournament-arcade": {
+      "name": "Tournament Arcade",
+      "website_url": "https://tournament.com/arcade/",
+      "known_domains": [
+        "tournament.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T03-00Z-tournament-arcade",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T03-00Z-tournament-arcade",
+              "source_section": "hourly-distribution-2026-12-16-0300-utc",
+              "status_label": "ZIP upload and rehosting required",
+              "state": "skipped",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The creator workflow sends a web-build ZIP and hosts a reviewed copy on the arcade's sandbox domain. No original-link-only publishing route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://tournament.com/arcade/about",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "flikk": {
+      "name": "Flikk",
+      "website_url": "https://getflikk.com/",
+      "known_domains": [
+        "getflikk.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T03-00Z-flikk",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T03-00Z-flikk",
+              "source_section": "hourly-distribution-2026-12-16-0300-utc",
+              "status_label": "In-app creation and hosting only",
+              "state": "skipped",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The public creator workflow builds and hosts games made in the Flikk app. No verified intake for an existing externally hosted browser game.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://getflikk.com/blog/flikk-faq",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "puzzlday": {
+      "name": "Puzzlday",
+      "website_url": "https://puzzlday.com/",
+      "known_domains": [
+        "puzzlday.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T03-00Z-puzzlday",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T03-00Z-puzzlday",
+              "source_section": "hourly-distribution-2026-12-16-0300-utc",
+              "status_label": "Daily puzzle coverage only",
+              "state": "skipped",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Editorial form accepts official links for daily trivia, word, geography and logic puzzle games. The current game is outside the editorial scope.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://puzzlday.com/about",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "3f343-ai-game-radar": {
+      "name": "3F343 AI Game Radar",
+      "website_url": "https://3f343.com/en/",
+      "known_domains": [
+        "3f343.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T03-00Z-3f343-ai-game-radar",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T03-00Z-3f343-ai-game-radar",
+              "source_section": "hourly-distribution-2026-12-16-0300-utc",
+              "status_label": "Original demo catalog; no intake verified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Catalog features credited AI-assisted games and external demo links, including action and shooters. Exact title not found on the checked catalog page. No developer suggestion form or public intake route was identified on the catalog, about or terms pages.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://3f343.com/en/about/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
