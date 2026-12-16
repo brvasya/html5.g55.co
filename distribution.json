@@ -46777,8 +46777,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "hourly-2026-12-16T06-00Z-wipzu",
-          "latest_status": "held",
+          "latest_observation_id": "approved-2026-12-16T10-21Z-wipzu",
+          "latest_status": "pitch_sent",
           "publication_records": [],
           "history": [
             {
@@ -46798,9 +46798,32 @@
                   "type": "publisher_reference"
                 }
               ]
+            },
+            {
+              "event_id": "approved-2026-12-16T10-21Z-wipzu",
+              "source_section": "owner-approved-distribution",
+              "status_label": "Publisher pitch sent",
+              "state": "pitch_sent",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The approved pitch was sent using the official self-hosted play URL. No publisher acknowledgement or listing was confirmed.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://wipzu.com/contact/",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Official game URL",
+                  "url": "https://html5.g55.co/special-strike-js/",
+                  "type": "official_game_url"
+                }
+              ]
             }
           ],
-          "prior_outreach_recorded": false,
+          "prior_outreach_recorded": true,
           "publication_reported": false
         }
       }
@@ -46925,8 +46948,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "hourly-2026-12-16T07-00Z-gamefoliage",
-          "latest_status": "held",
+          "latest_observation_id": "approved-2026-12-16T10-21Z-gamefoliage",
+          "latest_status": "attempted_unconfirmed",
           "publication_records": [],
           "history": [
             {
@@ -46946,9 +46969,32 @@
                   "type": "publisher_reference"
                 }
               ]
+            },
+            {
+              "event_id": "approved-2026-12-16T10-21Z-gamefoliage",
+              "source_section": "owner-approved-distribution",
+              "status_label": "Editorial form attempted; receipt unconfirmed",
+              "state": "attempted_unconfirmed",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "One editorial review request was attempted using the official play URL. The form did not show a confirmation or an error; no repeat submission was made.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gamefoliage.com/indie_contact/",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Official game URL",
+                  "url": "https://html5.g55.co/special-strike-js/",
+                  "type": "official_game_url"
+                }
+              ]
             }
           ],
-          "prior_outreach_recorded": false,
+          "prior_outreach_recorded": true,
           "publication_reported": false
         }
       }
