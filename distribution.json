@@ -46358,6 +46358,194 @@
           "publication_reported": false
         }
       }
+    },
+    "hiddengems-lol": {
+      "name": "HiddenGems",
+      "website_url": "https://hiddengems.lol/",
+      "known_domains": [
+        "hiddengems.lol"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T04-00Z-hiddengems-lol",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T04-00Z-hiddengems-lol",
+              "source_section": "hourly-distribution-2026-12-16-0400-utc",
+              "status_label": "Publisher rules exclude automated submissions",
+              "state": "skipped",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Free curated indie listings support original browser-game URLs and the shooter category. The live form requires a private reply email. Published rules exclude automated submissions, so the form was not submitted.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://hiddengems.lol/rules",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "elogames": {
+      "name": "EloGames",
+      "website_url": "https://games.elolin.com/",
+      "known_domains": [
+        "games.elolin.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T04-00Z-elogames",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T04-00Z-elogames",
+              "source_section": "hourly-distribution-2026-12-16-0400-utc",
+              "status_label": "No open intake; catalog uses publisher hosting",
+              "state": "skipped",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The FAQ says open submissions are not available and the current curated catalog uses iframes served from its own CDN. No original-link-only route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://games.elolin.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "guezzer": {
+      "name": "Guezzer",
+      "website_url": "https://guezzer.com/",
+      "known_domains": [
+        "guezzer.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T04-00Z-guezzer",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T04-00Z-guezzer",
+              "source_section": "hourly-distribution-2026-12-16-0400-utc",
+              "status_label": "Multiplayer recommendations; no eligible intake",
+              "state": "skipped",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The Turkish recommendation guide focuses on tested games playable with friends. This is a single-player game against bots; no creator intake for that format verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://guezzer.com/tr/blog/tarayicidan-arkadaslarla-oynanacak-oyunlar.html",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "boombala": {
+      "name": "Boombala",
+      "website_url": "https://www.boombala.net/",
+      "known_domains": [
+        "boombala.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T04-00Z-boombala",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T04-00Z-boombala",
+              "source_section": "hourly-distribution-2026-12-16-0400-utc",
+              "status_label": "Player sign-up only",
+              "state": "skipped",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Turkish browser arcade offers Google sign-in for players and private tables, but no third-party developer intake for an original self-hosted game was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.boombala.net/en",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "indra-play": {
+      "name": "Indra Play",
+      "website_url": "https://indraplay.com/",
+      "known_domains": [
+        "indraplay.com",
+        "tiktok.indra.com.tr"
+      ],
+      "aliases": [
+        "Indra LIVE Games"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T04-00Z-indra-play",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T04-00Z-indra-play",
+              "source_section": "hourly-distribution-2026-12-16-0400-utc",
+              "status_label": "First-party livestream game catalog",
+              "state": "skipped",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The operator supplies its own interactive games for TikTok LIVE or OBS and gives streamers browser source links. No creator intake for independently hosted standalone browser games verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://indraplay.com/id",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
