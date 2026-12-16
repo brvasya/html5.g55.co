@@ -21,6 +21,14 @@ function teamScore(team) {
   </div>`;
 }
 
+function teamStanding(team) {
+  return `<div class="mp-standing" data-team="${team}">
+    ${teamCrest(team)}
+    <span dir="auto" data-i18n="${team.toLowerCase()}"></span>
+    <strong id="mp${team}Total">0</strong>
+  </div>`;
+}
+
 function teamCard(team) {
   return `<label class="mp-team-card" data-team="${team}">
     <input type="radio" name="mpTeam" value="${team}" disabled>
@@ -133,9 +141,26 @@ export function mountGameUI(config) {
   </div>
 </section>
 <section id="mpScores" hidden data-i18n-label="scoreboard">
-  <div class="mp-score-panel"><header><h2 id="mpScoreTitle"></h2></header>
-    <div class="mp-score-list" role="region" data-i18n-label="standings" tabindex="0"><table id="mpScoreTable"><thead><tr><th data-i18n="player"></th><th data-i18n="kills"></th><th data-i18n="deaths"></th></tr></thead></table></div>
-    <p id="mpScoreHint"></p>
+  <div class="mp-score-panel">
+    <header>
+      <svg class="mp-score-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h5v11H2zm7-7h6v18H9zm8 11h5v7h-5z"/></svg>
+      <svg class="mp-cup" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 2h14v2h4v3a7 7 0 0 1-6 7 7 7 0 0 1-4 2v3h4l1 3H6l1-3h4v-3a7 7 0 0 1-4-2 7 7 0 0 1-6-7V4h4zm0 4H3v1a5 5 0 0 0 2.5 4.33A12 12 0 0 1 5 8zm14 0v2a12 12 0 0 1-.5 3.33A5 5 0 0 0 21 7V6zm-7-1-1.05 2.13-2.35.34 1.7 1.66-.4 2.34L12 10.36l2.1 1.11-.4-2.34 1.7-1.66-2.35-.34z"/></svg>
+      <h2 id="mpScoreTitle"></h2>
+      <p id="mpScoreHint"></p>
+    </header>
+    <div class="mp-score-strip" dir="ltr">
+      ${config.mode === "tdm" ? teamStanding("Blue") : ""}
+      <div id="mpScoreTime" data-i18n-label="timeLeft">${formatRoundTime(config.rules.roundMs)}</div>
+      ${config.mode === "tdm" ? teamStanding("Red") : ""}
+    </div>
+    <div class="mp-score-list" role="region" data-i18n-label="standings" tabindex="0">
+      <table id="mpScoreTable">
+        <thead><tr>
+          <th scope="col">#</th><th scope="col" data-i18n="player"></th>
+          <th scope="col" data-i18n="kills"></th><th scope="col" data-i18n="deaths"></th>
+        </tr></thead>
+      </table>
+    </div>
     <div id="mpScoreActions" class="mp-play-actions" hidden>
       <button id="mpNextMap" class="mp-primary mp-play" type="button"></button>
       ${moreGamesLink("mpScoreMoreGames")}

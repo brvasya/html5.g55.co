@@ -134,7 +134,8 @@ export async function startGame(definition, preloader = createPreloader()) {
     updateScoreboard(state);
     ui.ScoreActions.hidden = state.phase !== "ended";
     ui.ScoreHint.textContent = state.phase === "ended" ? t("next", { map: mapName(state.nextMap) })
-      : state.phase === "loading" ? t("loadingMap", { map: mapName(state.map) }) : t("round", { n: state.round });
+      : state.phase === "loading" ? t("loadingMap", { map: mapName(state.map) })
+      : `${mapName(state.map)} · ${t("round", { n: state.round })}`;
   }
   function updateState(state) {
     updateScoreText(state);

@@ -13,7 +13,7 @@ function setFill(node, fraction) {
 
 export function createHud() {
   const hud = document.getElementById("hud"), crosshair = document.getElementById("crosshair");
-  const refs = Object.fromEntries(["health", "ammo", "reserve", "weaponSlot", "weaponName", "mpTimer"]
+  const refs = Object.fromEntries(["health", "ammo", "reserve", "weaponSlot", "weaponName", "mpTimer", "mpScoreTime"]
     .map(id => [id, document.getElementById(id)]));
   const healthPanel = refs.health.closest(".cs-bottom-left");
   const ammoPanel = refs.ammo.closest(".cs-bottom-right");
@@ -47,6 +47,7 @@ export function createHud() {
     setText(refs.ammo, state.ammo);
     setText(refs.reserve, state.reserveAmmo);
     setText(refs.mpTimer, state.timer);
+    setText(refs.mpScoreTime, state.timer);
     setText(refs.weaponSlot, state.weaponSlot);
     setText(refs.weaponName, weaponName(state.weaponName, state.weaponSlot));
     setFill(healthMeter, state.health / 100);
