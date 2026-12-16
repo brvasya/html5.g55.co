@@ -16478,8 +16478,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "2026-12-11-vgl-standard-cover-required",
-          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-16T17-00Z-vibe-game-list",
+          "latest_status": "held",
           "publication_records": [],
           "history": [
             {
@@ -16517,6 +16517,24 @@
                 },
                 {
                   "label": "Submission guidelines",
+                  "url": "https://vibegamelist.com/submission-guidelines",
+                  "type": "publisher_reference"
+                }
+              ]
+            },
+            {
+              "event_id": "hourly-2026-12-16T17-00Z-vibe-game-list",
+              "source_section": "hourly-distribution-2026-12-16-1700-utc",
+              "status_label": "Cover step interrupted; not submitted",
+              "state": "held",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The free Standard route links to the original release and requires a cover. The live form was reopened, but the cover step was interrupted before review or final submission. No application was sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
                   "url": "https://vibegamelist.com/submission-guidelines",
                   "type": "publisher_reference"
                 }
@@ -48793,6 +48811,267 @@
                 {
                   "label": "Official publisher reference",
                   "url": "https://cozcade.com/copyright",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "fast-web-games": {
+      "name": "Fast Web Games",
+      "website_url": "https://fastwebgames.com/",
+      "known_domains": [
+        "fastwebgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T17-00Z-fast-web-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T17-00Z-fast-web-games",
+              "source_section": "hourly-distribution-2026-12-16-1700-utc",
+              "status_label": "In-house games only",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The site's About page says the arcade consists of original games written for its own catalog. Its embed tools distribute its catalog outward; no third-party game intake was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://fastwebgames.com/about/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "the-tech-hut-arcade": {
+      "name": "The Tech Hut Arcade",
+      "website_url": "https://thetechhut.co/games/",
+      "known_domains": [
+        "thetechhut.co"
+      ],
+      "aliases": [
+        "The Tech Hut"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T17-00Z-the-tech-hut-arcade",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T17-00Z-the-tech-hut-arcade",
+              "source_section": "hourly-distribution-2026-12-16-1700-utc",
+              "status_label": "Creator intake not verified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The editorial catalog has a shooter section and links some entries directly to maker sites. No public game-submission route was verified; a general business contact is not confirmed as developer intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://thetechhut.co/games/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "rumpus-engine": {
+      "name": "Rumpus Engine",
+      "website_url": "https://www.rumpusengine.com/",
+      "known_domains": [
+        "rumpusengine.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T17-00Z-rumpus-engine",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T17-00Z-rumpus-engine",
+              "source_section": "hourly-distribution-2026-12-16-1700-utc",
+              "status_label": "Native editor library",
+              "state": "skipped",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Submission is for worlds made in the Rumpus editor. No intake for an unchanged external browser game was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.rumpusengine.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "open-source-games-dev": {
+      "name": "Open Source Games",
+      "website_url": "https://opensourcegames.dev/",
+      "known_domains": [
+        "opensourcegames.dev"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T17-00Z-open-source-games-dev",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T17-00Z-open-source-games-dev",
+              "source_section": "hourly-distribution-2026-12-16-1700-utc",
+              "status_label": "Open-source license and non-Google login",
+              "state": "skipped",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The action and shooter catalog requires an explicitly open-source code license and uses GitHub or email for creator login. No suitable route for this campaign was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://opensourcegames.dev/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "delight-vibe-coded-games": {
+      "name": "Vibe-Coded-Games (Delight Chukwu)",
+      "website_url": "https://github.com/delightc123/Vibe-Coded-Games",
+      "known_domains": [],
+      "aliases": [
+        "delightc123/Vibe-Coded-Games"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T17-00Z-delight-vibe-coded-games",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T17-00Z-delight-vibe-coded-games",
+              "source_section": "hourly-distribution-2026-12-16-1700-utc",
+              "status_label": "Public proof and attestation required",
+              "state": "held",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The independent curated repository accepts a playable link via a public GitHub issue. Its form requires evidence and an attestation that AI wrote most of the code; ordinary AI assistance disclosure does not establish that. No issue created.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://github.com/delightc123/Vibe-Coded-Games/blob/main/.github/ISSUE_TEMPLATE/submit-game.yml",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamequark": {
+      "name": "GameQuark",
+      "website_url": "https://gamequark.io/",
+      "known_domains": [
+        "gamequark.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T17-00Z-gamequark",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T17-00Z-gamequark",
+              "source_section": "hourly-distribution-2026-12-16-1700-utc",
+              "status_label": "Automation and contributed-content restrictions",
+              "state": "held",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The official arcade says it accepts suggestions. Terms limit automated access and grant rights to reproduce and modify contributed content; no narrower suitable developer route or compatible player permissions were verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gamequark.io/terms",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "genex-games": {
+      "name": "Genex",
+      "website_url": "https://genex.games/",
+      "known_domains": [
+        "genex.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T17-00Z-genex-games",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T17-00Z-genex-games",
+              "source_section": "hourly-distribution-2026-12-16-1700-utc",
+              "status_label": "Gallery requires a deployed build",
+              "state": "skipped",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The creator guide publishes existing projects by uploading and deploying a build to Genex. Terms authorize hosting and distribution; no unchanged external URL-only intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://genex.games/docs/guide/publish-your-game",
                   "type": "publisher_reference"
                 }
               ]
