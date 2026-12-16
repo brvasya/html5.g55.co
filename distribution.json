@@ -47785,8 +47785,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "hourly-2026-12-16T11-00Z-tubhool",
-          "latest_status": "held",
+          "latest_observation_id": "approved-2026-12-16T11-11Z-tubhool",
+          "latest_status": "pitch_sent",
           "publication_records": [],
           "history": [
             {
@@ -47806,9 +47806,32 @@
                   "type": "publisher_reference"
                 }
               ]
+            },
+            {
+              "event_id": "approved-2026-12-16T11-11Z-tubhool",
+              "source_section": "owner-approved-distribution",
+              "status_label": "Publisher pitch sent",
+              "state": "pitch_sent",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The approved Thai-language pitch was sent using the official self-hosted play URL. No publisher acknowledgement or listing was confirmed.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://tubhool.com/games/",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Official game URL",
+                  "url": "https://html5.g55.co/special-strike-js/",
+                  "type": "official_game_url"
+                }
+              ]
             }
           ],
-          "prior_outreach_recorded": false,
+          "prior_outreach_recorded": true,
           "publication_reported": false
         }
       }
