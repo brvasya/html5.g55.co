@@ -6,6 +6,16 @@ export function formatRoundTime(milliseconds) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
+function teamScore(team) {
+  const crest = team === "Blue"
+    ? "M2 4 12 8 22 4v5l-10 4L2 9zm2 8 8 3.3 8-3.3v4.7l-8 4-8-4z"
+    : "M12 1 23 12l-6 6-2.8-2.8 3.2-3.2L12 6.6 6.6 12l3.2 3.2L7 18l-6-6zm0 9 2.5 2.5L12 15l-2.5-2.5zm0 7 3 3-3 3-3-3z";
+  return `<div class="cs-team" data-team="${team}">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${crest}"/></svg>
+    <output class="cs-team-score" id="mp${team}Score" aria-live="off">0</output>
+  </div>`;
+}
+
 // Match setup, pause menu, gameplay HUD and scoreboard.
 export function mountGameUI(config) {
   if (document.getElementById("mpMenu")) throw new Error("A game is already mounted on this page.");
@@ -28,12 +38,20 @@ export function mountGameUI(config) {
   document.body.insertAdjacentHTML("afterbegin", `<div id="hud">
   <div id="crosshair"></div>
   <div id="mpPersonalHud" class="cs-topbar">
-    ${config.mode === "tdm" ? '<output class="cs-team-score" data-team="Blue" id="mpBlueScore" aria-live="off">0</output>' : ""}
+    ${config.mode === "tdm" ? teamScore("Blue") : ""}
     <div id="mpTimer" class="cs-match-timer" data-i18n-label="timeLeft">${formatRoundTime(config.rules.roundMs)}</div>
-    ${config.mode === "tdm" ? '<output class="cs-team-score" data-team="Red" id="mpRedScore" aria-live="off">0</output>' : ""}
+    ${config.mode === "tdm" ? teamScore("Red") : ""}
   </div>
-  <div class="cs-bottom-left"><div class="cs-label" data-i18n="health"></div><div class="cs-big"><span id="health">100</span></div></div>
-  <div class="cs-bottom-right"><div class="cs-label"><span id="weaponSlot"></span> · <span id="weaponName"></span></div><div class="cs-ammo"><span id="ammo">30</span><small>/ <span id="reserve">90</span></small></div></div>
+  <div class="cs-bottom-left">
+    <div class="cs-big"><span id="health">100</span></div>
+    <span class="cs-label" data-i18n="health"></span>
+    <div class="cs-meter" aria-hidden="true"></div>
+  </div>
+  <div class="cs-bottom-right">
+    <div class="cs-label"><span id="weaponSlot"></span><span id="weaponName" dir="auto"></span></div>
+    <div class="cs-ammo"><span id="ammo">30</span><small>/ <span id="reserve">90</span></small></div>
+    <div class="cs-meter" aria-hidden="true"></div>
+  </div>
 </div>
 <div id="damageFlash"></div>
 <div id="mpNotice" role="status" aria-live="polite" hidden></div>

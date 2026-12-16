@@ -1,10 +1,24 @@
 import { t, weaponName } from "./i18n.js";
 import { isTouchDevice } from "./touchControls.js";
 
+function setText(node, value) {
+  const text = String(value);
+  if (node.textContent !== text) node.textContent = text;
+}
+
+function setFill(node, fraction) {
+  const fill = Math.min(100, Math.max(0, fraction * 100)) + "%";
+  if (node.style.getPropertyValue("--fill") !== fill) node.style.setProperty("--fill", fill);
+}
+
 export function createHud() {
   const hud = document.getElementById("hud"), crosshair = document.getElementById("crosshair");
   const refs = Object.fromEntries(["health", "ammo", "reserve", "weaponSlot", "weaponName", "mpTimer"]
     .map(id => [id, document.getElementById(id)]));
+  const healthPanel = refs.health.closest(".cs-bottom-left");
+  const ammoPanel = refs.ammo.closest(".cs-bottom-right");
+  const healthMeter = healthPanel.querySelector(".cs-meter");
+  const ammoMeter = ammoPanel.querySelector(".cs-meter");
   const sniperScope = document.createElement("div");
   sniperScope.id = "sniperScope";
   const reloadStatus = document.createElement("div");
@@ -29,20 +43,30 @@ export function createHud() {
   }
 
   function update(state) {
-    refs.health.textContent = state.health;
-    refs.ammo.textContent = state.ammo;
-    refs.reserve.textContent = state.reserveAmmo;
-    refs.mpTimer.textContent = state.timer;
-    refs.weaponSlot.textContent = state.weaponSlot;
-    refs.weaponName.textContent = weaponName(state.weaponName, state.weaponSlot);
-    reloadStatus.textContent = state.health <= 0 ? ""
+    setText(refs.health, state.health);
+    setText(refs.ammo, state.ammo);
+    setText(refs.reserve, state.reserveAmmo);
+    setText(refs.mpTimer, state.timer);
+    setText(refs.weaponSlot, state.weaponSlot);
+    setText(refs.weaponName, weaponName(state.weaponName, state.weaponSlot));
+    setFill(healthMeter, state.health / 100);
+    setFill(ammoMeter, state.ammo / state.magazineSize);
+    if (ammoMeter.style.getPropertyValue("--segments") !== String(state.magazineSize)) {
+      ammoMeter.style.setProperty("--segments", state.magazineSize);
+    }
+    healthPanel.classList.toggle("danger", state.health <= 30);
+    ammoPanel.classList.toggle("danger", state.ammo <= state.magazineSize * 0.2);
+    refs.mpTimer.classList.toggle("urgent", /^0:(10|0\d)$/.test(state.timer));
+
+    const message = state.health <= 0 ? ""
       : state.isReloading ? t("reloading")
       : state.ammo > 0 ? ""
       : state.reserveAmmo <= 0 ? t("empty")
       : t(touch ? "tapReload" : "pressReload");
-    reloadStatus.classList.toggle("visible", Boolean(reloadStatus.textContent));
-    refs.health.closest(".cs-bottom-left").classList.toggle("danger", state.health <= 30);
-    refs.ammo.closest(".cs-bottom-right").classList.toggle("danger", state.ammo <= 5);
+    setText(reloadStatus, message);
+    reloadStatus.classList.toggle("visible", Boolean(message));
+    reloadStatus.classList.toggle("reloading", state.isReloading);
+    if (state.isReloading) setFill(reloadStatus, state.reloadProgress);
   }
 
   return { update, setCrosshairFire, setScope,

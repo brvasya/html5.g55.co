@@ -11,19 +11,23 @@ export function createKillFeed(root, localName = () => null) {
   }
   function playerName(text, team) {
     if (text !== localName()) {
-      if (text === "Fall") return t("fall");
-      if (text === "Explosion") return t("explosion");
-      text = botName(text);
+      text = text === "Fall" ? t("fall") : text === "Explosion" ? t("explosion") : botName(text);
     }
-    if (!team) return text;
-    const span = root.ownerDocument.createElement("span");
-    span.dataset.team = team;
+    const span = root.ownerDocument.createElement("bdi");
+    if (team) span.dataset.team = team;
     span.textContent = text;
     return span;
   }
   function render({ node, item }) {
-    node.replaceChildren(playerName(item.killer, item.killerTeam), " → ", playerName(item.victim, item.victimTeam));
-    if (item.headshot) node.append(" · " + t("headshot").toLocaleUpperCase(language));
+    const arrow = root.ownerDocument.createElement("span");
+    arrow.textContent = "→";
+    node.classList.toggle("is-local", item.killer === localName() || item.victim === localName());
+    node.replaceChildren(playerName(item.killer, item.killerTeam), arrow, playerName(item.victim, item.victimTeam));
+    if (item.headshot) {
+      const badge = root.ownerDocument.createElement("strong");
+      badge.textContent = t("headshot").toLocaleUpperCase(language);
+      node.append(badge);
+    }
   }
   onLanguageChange(() => entries.forEach(render));
   function add(item, now) {
