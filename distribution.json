@@ -47775,6 +47775,154 @@
           "publication_reported": false
         }
       }
+    },
+    "tubhool": {
+      "name": "TubHool / Prompt Play",
+      "website_url": "https://tubhool.com/games/",
+      "known_domains": [
+        "tubhool.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T11-00Z-tubhool",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T11-00Z-tubhool",
+              "source_section": "hourly-distribution-2026-12-16-1100-utc",
+              "status_label": "Email pitch requires approval",
+              "state": "held",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Thai editorial directory covers AI-assisted games from Thailand and abroad, including shooters, and links to creator-hosted builds. Accepts suggestions by email. No pitch sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://tubhool.com/games/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gameslash": {
+      "name": "GameSlash",
+      "website_url": "https://gameslash.app/",
+      "known_domains": [
+        "gameslash.app"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T11-00Z-gameslash",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T11-00Z-gameslash",
+              "source_section": "hourly-distribution-2026-12-16-1100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Thai AI-game directory has relevant browser action titles. Public submission page was stuck checking intake and no usable publisher form or applicable terms were verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gameslash.app/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "nekoland": {
+      "name": "Nekoland",
+      "website_url": "https://nekoland.net/",
+      "known_domains": [
+        "nekoland.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T11-00Z-nekoland",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T11-00Z-nekoland",
+              "source_section": "hourly-distribution-2026-12-16-1100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Publisher docs require a build upload to its own runtime and SDK integration. No direct original-link listing route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://nekoland.net/docs/tools",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "x1-games": {
+      "name": "X1 Games",
+      "website_url": "https://play.x1games.fun/",
+      "known_domains": [
+        "play.x1games.fun"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T11-00Z-x1-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T11-00Z-x1-games",
+              "source_section": "hourly-distribution-2026-12-16-1100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "External launch is supported, but developer onboarding requires wallet sign-in and game-network integration. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://play.x1games.fun/developers",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
