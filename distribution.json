@@ -48607,6 +48607,201 @@
           "publication_reported": false
         }
       }
+    },
+    "game-meguring": {
+      "name": "Game Meguring",
+      "website_url": "https://game.meguring.com/",
+      "known_domains": [
+        "game.meguring.com"
+      ],
+      "aliases": [
+        "ゲームメグリン",
+        "Gotcha Gotcha Games"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T16-00Z-game-meguring",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T16-00Z-game-meguring",
+              "source_section": "hourly-distribution-2026-12-16-1600-utc",
+              "status_label": "Requires hosted ZIP",
+              "state": "skipped",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The operator's launch announcement specifies a browser build ZIP with an index.html entry. No unchanged official play-link submission route was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://group.kadokawa.co.jp/information/promotional_topics/article-16388.html",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "void-arcade": {
+      "name": "Void Arcade",
+      "website_url": "https://voidarcade.com/",
+      "known_domains": [
+        "voidarcade.com"
+      ],
+      "aliases": [
+        "Cinegach Studios"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T16-00Z-void-arcade",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T16-00Z-void-arcade",
+              "source_section": "hourly-distribution-2026-12-16-1600-utc",
+              "status_label": "In-house catalog",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The shooter section is part of an in-house catalog, and the mobile player shows portrait-only guidance. No third-party submission route was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://voidarcade.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "xerosh": {
+      "name": "XEROSH",
+      "website_url": "https://www.xrhshui.com/",
+      "known_domains": [
+        "xrhshui.com"
+      ],
+      "aliases": [
+        "星入幻境"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T16-00Z-xerosh",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T16-00Z-xerosh",
+              "source_section": "hourly-distribution-2026-12-16-1600-utc",
+              "status_label": "Original-game collection",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The multilingual site identifies itself as an independently produced original game collection and includes related 3D genres. No third-party publication route was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.xrhshui.com/zh/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "indiebrasilis": {
+      "name": "IndieBrasilis",
+      "website_url": "https://indiebrasilis.com.br/",
+      "known_domains": [
+        "indiebrasilis.com.br"
+      ],
+      "aliases": [
+        "Indie Brasilis"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T16-00Z-indiebrasilis",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T16-00Z-indiebrasilis",
+              "source_section": "hourly-distribution-2026-12-16-1600-utc",
+              "status_label": "Brazilian-development focus",
+              "state": "skipped",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The editorial catalog documents Brazilian-made games and studios. No eligible route for a game solely because it supports Brazilian Portuguese was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://indiebrasilis.com.br/?p=155",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "cozcade": {
+      "name": "Cozcade",
+      "website_url": "https://cozcade.com/",
+      "known_domains": [
+        "cozcade.com",
+        "play.cozcade.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T16-00Z-cozcade",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T16-00Z-cozcade",
+              "source_section": "hourly-distribution-2026-12-16-1600-utc",
+              "status_label": "Developer intake unverified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The catalog includes credited independent titles and some publisher-hosted embeds. The public contact page describes feedback, support and rights concerns; no creator submission route or compatibility with the required controls and links was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://cozcade.com/copyright",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
