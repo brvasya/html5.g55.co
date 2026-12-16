@@ -48436,6 +48436,154 @@
           "publication_reported": false
         }
       }
+    },
+    "playhype-games": {
+      "name": "PlayHype Games",
+      "website_url": "https://www.playhypegames.com/",
+      "known_domains": [
+        "playhypegames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T15-00Z-playhype-games",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T15-00Z-playhype-games",
+              "source_section": "hourly-distribution-2026-12-16-1500-utc",
+              "status_label": "Email pitch requires approval",
+              "state": "held",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Free editorial inclusion accepts the exact original publisher iframe URL by email. The action catalog includes browser shooters. Compatibility with the required player controls and optional links is not confirmed. No pitch sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.playhypegames.com/blog/how-we-choose-games",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "quilplay": {
+      "name": "QuilPlay",
+      "website_url": "https://quilplay.com/",
+      "known_domains": [
+        "quilplay.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T15-00Z-quilplay",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T15-00Z-quilplay",
+              "source_section": "hourly-distribution-2026-12-16-1500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Offers external iframe games and a developer inquiry route. Terms contain indemnification applicable to submitted content; no compatible original-host submission was made.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://quilplay.com/terms",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamohol": {
+      "name": "Gamohol",
+      "website_url": "https://gamohol.com/",
+      "known_domains": [
+        "gamohol.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T15-00Z-gamohol",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T15-00Z-gamohol",
+              "source_section": "hourly-distribution-2026-12-16-1500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Editorial review intake is oriented toward game distribution keys. No verified original-host browser coverage route for this game.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gamohol.com/enviar/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "tapzplay": {
+      "name": "TapzPlay",
+      "website_url": "https://tapzplay.com/",
+      "known_domains": [
+        "tapzplay.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T15-00Z-tapzplay",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T15-00Z-tapzplay",
+              "source_section": "hourly-distribution-2026-12-16-1500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Operator's current holiday jam requires a themed entry and dual publishing. No standalone original-URL intake was verified for this title.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://itch.io/jam/tapzplay-game-jam",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
