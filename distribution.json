@@ -35808,7 +35808,7 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "hourly-2026-12-14T01-00Z-lemonarcade",
+          "latest_observation_id": "hourly-2026-12-16T14-00Z-lemonarcade",
           "latest_status": "held",
           "publication_records": [],
           "history": [
@@ -35845,6 +35845,24 @@
                   "label": "Official publisher reference",
                   "type": "publisher_reference",
                   "url": "https://lemonarcade.com/for-studios.html"
+                }
+              ]
+            },
+            {
+              "event_id": "hourly-2026-12-16T14-00Z-lemonarcade",
+              "source_section": "hourly-distribution-2026-12-16-1400-utc",
+              "status_label": "Email route verified; pitch approval pending",
+              "state": "held",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "First-party developer guide confirms direct email as a free no-SDK review route, separate from optional paid promotion. Requested scope is exact original URL and G55.CO credit, with compatible iframe permissions to be confirmed. No pitch sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://lemonarcade.com/blog/publish-your-web-game-on-lemonarcade.html",
+                  "type": "publisher_reference"
                 }
               ]
             }
@@ -48201,6 +48219,191 @@
                 {
                   "label": "Official publisher reference",
                   "url": "https://hagame.gg/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "userbreak": {
+      "name": "Userbreak",
+      "website_url": "https://userbreak.com/",
+      "known_domains": [
+        "userbreak.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T14-00Z-userbreak",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T14-00Z-userbreak",
+              "source_section": "hourly-distribution-2026-12-16-1400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Official developer links are accepted, but publication requires an ongoing backlink from the game's site. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://userbreak.com/suggest",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "tuutap": {
+      "name": "TuuTap",
+      "website_url": "https://tuutap.com/",
+      "known_domains": [
+        "tuutap.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T14-00Z-tuutap",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T14-00Z-tuutap",
+              "source_section": "hourly-distribution-2026-12-16-1400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Partner publishing accepts playable links, but the editorial fit requires calm genres and portrait phone play. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://tuutap.com/developers/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "tapnplay-games": {
+      "name": "TapNPlay",
+      "website_url": "https://tapnplay.games/",
+      "known_domains": [
+        "tapnplay.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T14-00Z-tapnplay-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T14-00Z-tapnplay-games",
+              "source_section": "hourly-distribution-2026-12-16-1400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Independent studio's browser arcade takes feedback and ideas; no developer intake for unchanged external games was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://tapnplay.games/about",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "la-jauja": {
+      "name": "La Jauja",
+      "website_url": "https://lajauja.es/juegos",
+      "known_domains": [
+        "lajauja.es"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T14-00Z-la-jauja",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T14-00Z-la-jauja",
+              "source_section": "hourly-distribution-2026-12-16-1400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Spanish-language collection of games for casual social play. No verified creator intake for listings that link to an unchanged external game.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://lajauja.es/contacto",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "flowoodz": {
+      "name": "flowoodz",
+      "website_url": "https://flowoodz.com/",
+      "known_domains": [
+        "flowoodz.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T14-00Z-flowoodz",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T14-00Z-flowoodz",
+              "source_section": "hourly-distribution-2026-12-16-1400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Korean creator site showcases its own projects and development notes, with no verified external-game listing intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://flowoodz.com/",
                   "type": "publisher_reference"
                 }
               ]
