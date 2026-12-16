@@ -15284,12 +15284,13 @@
       "name": "Still Online",
       "website_url": "https://stillonline.games/",
       "known_domains": [
-        "stillonline.games"
+        "stillonline.games",
+        "still-online.vercel.app"
       ],
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0293",
+          "latest_observation_id": "hourly-2026-12-16T20-00Z-still-online",
           "latest_status": "unavailable",
           "publication_records": [],
           "history": [
@@ -15307,6 +15308,24 @@
                 {
                   "label": "Submit page",
                   "url": "https://www.stillonline.games/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            },
+            {
+              "event_id": "hourly-2026-12-16T20-00Z-still-online",
+              "source_section": "hourly-distribution-2026-12-16-2000-utc",
+              "status_label": "Both submission hostnames show deployment errors",
+              "state": "unavailable",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The indexed official-site listing criteria would permit original browser games, but both the custom domain and the indexed Vercel intake displayed 404 DEPLOYMENT_NOT_FOUND. No form was available.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://still-online.vercel.app/submit",
                   "type": "publisher_reference"
                 }
               ]
@@ -17164,8 +17183,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0004",
-          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-16T20-00Z-virlan-games",
+          "latest_status": "held",
           "publication_records": [],
           "history": [
             {
@@ -17181,6 +17200,24 @@
               "public_links": [
                 {
                   "label": "Official page",
+                  "url": "https://virlan.games/es/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            },
+            {
+              "event_id": "hourly-2026-12-16T20-00Z-virlan-games",
+              "source_section": "hourly-distribution-2026-12-16-2000-utc",
+              "status_label": "Embed intake verified; compatible cover URL and security step required",
+              "state": "held",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Developer form accepts HTTPS embeds, categorized shooters and a required public thumbnail of 1:1 or 16:9 aspect ratio. The known public 170 × 128 preview does not meet that requirement. A required anti-bot step remains. No game submitted.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
                   "url": "https://virlan.games/es/submit",
                   "type": "publisher_reference"
                 }
@@ -26479,12 +26516,30 @@
                   "url": "https://www.redfoolsstudio.com/about"
                 }
               ]
+            },
+            {
+              "event_id": "hourly-2026-12-16T20-00Z-red-fools-studio",
+              "source_section": "hourly-distribution-2026-12-16-2000-utc",
+              "status_label": "Editorial livestream, not a verified listing",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The studio also runs a live indie showcase. No standing player-facing directory with the exact original browser link was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.redfoolsstudio.com/about",
+                  "type": "publisher_reference"
+                }
+              ]
             }
           ],
           "prior_outreach_recorded": false,
           "publication_reported": false,
           "latest_status": "research_or_eligibility",
-          "latest_observation_id": "hourly-2026-12-12T16-00Z-red-fools-studio"
+          "latest_observation_id": "hourly-2026-12-16T20-00Z-red-fools-studio"
         }
       }
     },
@@ -49298,6 +49353,154 @@
                 {
                   "label": "Official publisher reference",
                   "url": "https://hollensarcade.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamedrop-org": {
+      "name": "GameDrop",
+      "website_url": "https://gamedrop.org/",
+      "known_domains": [
+        "gamedrop.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T20-00Z-gamedrop-org",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T20-00Z-gamedrop-org",
+              "source_section": "hourly-distribution-2026-12-16-2000-utc",
+              "status_label": "Store-deal editorial coverage",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Publishes store deals and browser game guides; no creator intake for an ordinary listing of an unchanged self-hosted game was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gamedrop.org/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "indieconnect-app": {
+      "name": "IndieConnect",
+      "website_url": "https://indieconnect.app/",
+      "known_domains": [
+        "indieconnect.app"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T20-00Z-indieconnect-app",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T20-00Z-indieconnect-app",
+              "source_section": "hourly-distribution-2026-12-16-2000-utc",
+              "status_label": "Creator campaigns, not ordinary distribution",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Connects studios with creators through playtest and content campaigns. No straightforward public browser-game submission for players was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://indieconnect.app/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "first-play-studios": {
+      "name": "First Play Studios",
+      "website_url": "https://firstplaystudio.com/",
+      "known_domains": [
+        "firstplaystudio.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T20-00Z-first-play-studios",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T20-00Z-first-play-studios",
+              "source_section": "hourly-distribution-2026-12-16-2000-utc",
+              "status_label": "Member playtesting, not ordinary distribution",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Build links and feedback are shared with signed-in playtest members, not offered as a public player-facing browser game listing.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://firstplaystudio.com/playtests",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "we-playtest-games": {
+      "name": "We Playtest Games",
+      "website_url": "https://www.weplaytestgames.com/",
+      "known_domains": [
+        "weplaytestgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T20-00Z-we-playtest-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T20-00Z-we-playtest-games",
+              "source_section": "hourly-distribution-2026-12-16-2000-utc",
+              "status_label": "Playtest marketplace, not an arcade",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Its public and private options request structured gameplay feedback from testers. No ordinary public distribution of the original browser game was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.weplaytestgames.com/docs/getting-started/",
                   "type": "publisher_reference"
                 }
               ]
