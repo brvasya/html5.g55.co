@@ -7,6 +7,7 @@ import { createBulletTracers } from "./bulletTracers.js";
 import { createPlayerHitboxes } from "./hitboxes.js";
 import { HITSCAN_RANGE } from "./rules.js";
 import { createWeaponMenu } from "./weaponMenu.js";
+import { createPostProcessing } from "./postProcessing.js";
 
 const MAX_RENDER_PIXELS = 960 * 540;
 const CAMERA_FOV = 65;
@@ -28,6 +29,7 @@ export async function createGame(hooks, config) {
   const hemisphere = new THREE.HemisphereLight(), sun = new THREE.DirectionalLight();
   scene.add(hemisphere, sun);
   const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
+  const post = createPostProcessing(THREE, renderer);
   resize(false);
   renderer.shadowMap.enabled = false;
   document.body.appendChild(renderer.domElement);
@@ -89,6 +91,7 @@ export async function createGame(hooks, config) {
     bulletHoles.dispose();
     impacts.dispose();
     sounds.dispose();
+    post.dispose();
     releaseTextures?.();
     throw error;
   } finally {
@@ -302,7 +305,7 @@ export async function createGame(hooks, config) {
       // The normal map reset supplies the starting position and facing.
       const view = shoulder.update(player.getPose(), delta);
       world.update(delta, view);
-      renderer.render(scene, view);
+      post.render(scene, view);
       hooks.mapMenu.draw(world.mapId, renderer.domElement);
       return;
     }
@@ -324,7 +327,7 @@ export async function createGame(hooks, config) {
     const originalPitch = view.rotation.x;
     view.rotation.x -= viewPunch; viewPunch *= Math.exp(-20 * delta);
     tracers.update(delta, actors);
-    renderer.render(scene, view);
+    post.render(scene, view);
     view.rotation.x = originalPitch;
   }
   function resize(playing) {
@@ -407,7 +410,7 @@ export async function createGame(hooks, config) {
       cancelAnimationFrame(frame); sounds.dispose(); previews.forEach(preview => preview.dispose());
       clearShotEffects(); actors.dispose(); hitboxes.clear(); muzzleEffects.dispose(); tracers.dispose();
       projectiles.dispose(); impacts.dispose(); bulletHoles.dispose(); releaseTextures?.();
-      renderer.dispose(); renderer.domElement.remove();
+      post.dispose(); renderer.dispose(); renderer.domElement.remove();
     }
   };
 }
