@@ -12,7 +12,7 @@ import { createPreloader } from "./preloader.js";
 export async function startGame(definition, preloader = createPreloader()) {
   const config = resolveGameConfig(definition), { rules } = config;
   preloader.setThumbnail(config.ui.preloaderThumbnail);
-  mountGameUI(config);
+  const { mapMenu } = mountGameUI(config);
   const ui = Object.fromEntries(["Menu", "Setup", "Name", "PlayerModel", "Map", "Play", "Quit", "Sound", "Fullscreen", "Notice", "Feed",
     "Scores", "ScoreHint", "ScoreActions", "NextMap"].map(key => [key, document.getElementById("mp" + key)]));
   const feed = createKillFeed(ui.Feed, () => match?.me.name);
@@ -55,6 +55,26 @@ export async function startGame(definition, preloader = createPreloader()) {
     if (ui.Notice.textContent !== text) ui.Notice.textContent = text;
     ui.Notice.hidden = !text;
   }
+  let previewTimer;
+  function previewMap() {
+    clearTimeout(previewTimer);
+    if (!mapMenu || !game || match) return;
+    const id = ui.Map.value;
+    // Let repeated clicks settle before building the selected scenery.
+    previewTimer = setTimeout(async () => {
+      if (match || ui.Map.value !== id) return;
+      try {
+        await game.previewMap(id);
+      } catch (error) {
+        console.warn("Map preview unavailable.", error);
+        if (!match && ui.Map.value === id) {
+          mapMenu.unavailable();
+          showNotice(() => t("mapError", { map: mapName(id) }));
+        }
+      }
+    }, 100);
+  }
+  ui.Map.addEventListener("change", () => { showNotice(""); previewMap(); });
   function updateMenu() {
     ui.Name.parentElement.hidden = ui.Map.parentElement.hidden = !!match;
     ui.Setup.hidden = !!match && config.assets.character.models.length === 1;
@@ -78,6 +98,7 @@ export async function startGame(definition, preloader = createPreloader()) {
     showNotice(notice);
     if (match) match.paused = visible;
     if (visible) { game?.setPaused(true); if (game) ui.Play.focus(); }
+    if (visible && !match) previewMap();
     characterMenu?.setVisible(visible);
     weaponMenu?.setVisible(visible, menuWeaponSlot());
     scores(false);
@@ -202,7 +223,7 @@ export async function startGame(definition, preloader = createPreloader()) {
   window.addEventListener("pageshow", e => { if (e.persisted) pause(); });
   refreshMenuText();
   // Preload the configured maps alongside the models.
-  [game] = await Promise.all([createGame({ progress: preloader.progress, localId: LOCAL_PLAYER_ID,
+  [game] = await Promise.all([createGame({ progress: preloader.progress, localId: LOCAL_PLAYER_ID, mapMenu,
     isEnded: () => match?.state.phase !== "playing", isIntermission, timerText, frame, fullscreen, pause, scores,
     soundChanged,
     fire: data => { if (match?.playing) { match.pose(game.getPose()); match.fire(data); } }

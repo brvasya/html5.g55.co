@@ -113,10 +113,10 @@ export function mountGameUI(config) {
       link.href = config.ui.moreGamesUrl; link.hidden = false;
     }
   }
-  mountMapMenu(document.getElementById("mpMap"), config);
+  const mapMenu = mountMapMenu(document.getElementById("mpMap"), config);
   const slots = config.rules.weaponSlots;
   const keys = slots.every((id, i) => id === i + 1) ? `1–${slots.length}` : slots.join(", ");
-  const regions = document.querySelectorAll("#hud, #mpMenu, #mpScores, #mpMapDialog");
+  const regions = document.querySelectorAll("#hud, #mpMenu, #mpScores");
   function refreshText() {
     regions.forEach(translateElements);
     document.getElementById("mpName").placeholder = config.defaultName === "Player" ? t("player") : config.defaultName;
@@ -157,4 +157,5 @@ export function mountGameUI(config) {
     style.textContent = `@font-face { font-family: "Game UI"; src: url(${JSON.stringify(config.ui.font)}) format("woff2"); font-style: normal; font-weight: 100 900; font-display: swap; }`;
     document.head.appendChild(style);
   }
+  return { mapMenu };
 }

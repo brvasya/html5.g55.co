@@ -28,7 +28,7 @@ export async function createGame(hooks, config) {
   const hemisphere = new THREE.HemisphereLight(), sun = new THREE.DirectionalLight();
   scene.add(hemisphere, sun);
   const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1, Math.sqrt(MAX_RENDER_PIXELS / (innerWidth * innerHeight)))); renderer.setSize(innerWidth, innerHeight);
+  resize(false);
   renderer.shadowMap.enabled = false;
   document.body.appendChild(renderer.domElement);
   const world = createMapWorld({ THREE, scene, maps: config.maps });
@@ -80,7 +80,7 @@ export async function createGame(hooks, config) {
     hooks.progress?.(95);
     hitboxes = createPlayerHitboxes({ models: actors.characterModels,
       weaponSlots: assets.weaponSlots, rules, movement, traceRagdoll: actors.ragdolls.trace });
-    await loadMap(world.mapId);
+    await loadMap(world.mapId, !!hooks.mapMenu);
     hooks.progress?.(99);
   } catch (error) {
     actors?.dispose();
@@ -107,27 +107,30 @@ export async function createGame(hooks, config) {
     sun.intensity = l.sunIntensity ?? 1.5;
     sun.position.set(...(l.sunPosition || [10, 30, 8]));
   }
-  function loadMap(id) {
+  function loadMap(id, preview = false) {
     ready = false;
     sounds.stopAll();
     const token = ++mapLoadId;
     player.clearMovement(); touch.reset(); setScope(false); touch.update();
     hud.setCrosshairVisible(false);
-    const next = mapLoad.catch(() => {}).then(() => prepareMap(id, token));
+    const next = mapLoad.catch(() => {}).then(() => prepareMap(id, token, preview));
     mapLoad = next;
     return next;
   }
-  async function prepareMap(id, token) {
+  async function prepareMap(id, token, preview) {
+    if (token !== mapLoadId) return;
     if (!config.maps.items.some(m => m.id === id)) throw new Error("Unknown map.");
     local = null; localLife = -1;
     actors.clear(); hitboxes.clear();
     clearShotEffects();
     projectiles.clear(); seenExplosions.clear(); projectileRound = null;
     if (world.mapId !== id) await world.selectMap(id);
+    if (token !== mapLoadId) return;
     scene.updateMatrixWorld(true);
-    bulletHoles.setMap(world.map);
-    actors.setMap(world.map);
-    arena = createPlayerSpawns({ THREE, navigation: world.navigation, floorObjects: world.floorObjects,
+    // Release the previous match's indexes. Build them only when starting a round.
+    bulletHoles.setMap(preview ? null : world.map);
+    actors.setMap(preview ? null : world.map);
+    arena = preview ? null : createPlayerSpawns({ THREE, navigation: world.navigation, floorObjects: world.floorObjects,
       colliders: world.colliders, spawn: world.spawn, playerHeight: rules.playerHeight });
     lights(); world.resetPlayer(player); shoulder.reset();
     lastFrame = performance.now();
@@ -295,6 +298,14 @@ export async function createGame(hooks, config) {
     hooks.frame?.(paused || rotate ? 0 : delta * 1000);
     if (!ready || (inMatch && paused)) return;
     if (rotate) { touch.update(); return; }
+    if (!inMatch && hooks.mapMenu) {
+      // The normal map reset supplies the starting position and facing.
+      const view = shoulder.update(player.getPose(), delta);
+      world.update(delta, view);
+      renderer.render(scene, view);
+      hooks.mapMenu.draw(world.mapId, renderer.domElement);
+      return;
+    }
     const playing = active();
     player.update(delta, playing);
     const view = shoulder.update(player.getPose(), delta);
@@ -316,12 +327,19 @@ export async function createGame(hooks, config) {
     renderer.render(scene, view);
     view.rotation.x = originalPitch;
   }
-  window.addEventListener("resize", () => {
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1, Math.sqrt(MAX_RENDER_PIXELS / (innerWidth * innerHeight))));
-    renderer.setSize(innerWidth, innerHeight);
-    camera.aspect = innerWidth / innerHeight;
+  function resize(playing) {
+    const preview = hooks.mapMenu && !playing;
+    // A landscape buffer keeps the same scene visible in a portrait menu.
+    const width = preview ? Math.min(960, Math.max(640, innerWidth)) : innerWidth;
+    const height = preview ? Math.round(width / 2) : innerHeight;
+    const ratio = Math.min(devicePixelRatio, 1, Math.sqrt(MAX_RENDER_PIXELS / (width * height)));
+    renderer.setDrawingBufferSize(width, height, ratio);
+    renderer.domElement.style.width = innerWidth + "px";
+    renderer.domElement.style.height = innerHeight + "px";
+    camera.aspect = width / height;
     camera.updateProjectionMatrix();
-  });
+  }
+  window.addEventListener("resize", () => resize(inMatch));
   document.addEventListener("pointerlockchange", () => {
     if (inMatch && !touch.enabled && !document.pointerLockElement && !paused && !hooks.isIntermission()) hooks.pause();
   });
@@ -357,6 +375,9 @@ export async function createGame(hooks, config) {
   }
   return { weapons, hitboxes, ragdolls: actors.ragdolls, spawn, wallDistance, setState, showShot, showImpact,
     loadMap, capture, setPaused, toggleSound, equipWeapon,
+    previewMap(id) {
+      if (!inMatch && (!ready || world.mapId !== id)) return loadMap(id, true);
+    },
     get equippedSlot() { return weapon.getHudState().weaponSlot; },
     botRoute: (from, to) => arena.route(from, to),
     playerModels: actors.playerModels,
@@ -371,8 +392,17 @@ export async function createGame(hooks, config) {
     },
     get touch() { return touch.enabled; },
     getPose,
-    enterMatch() { inMatch = true; localLife = -1; },
-    leaveMatch() { inMatch = false; local = null; localLife = -1; setPaused(true); sounds.stopAll(); actors.clear(); hitboxes.clear(); projectiles.clear(); clearShotEffects(); seenExplosions.clear(); projectileRound = null; world.resetPlayer(player); shoulder.reset(); },
+    enterMatch() {
+      inMatch = true; localLife = -1;
+      if (hooks.mapMenu) resize(true);
+    },
+    leaveMatch() {
+      inMatch = false; local = null; localLife = -1;
+      setPaused(true); sounds.stopAll(); actors.clear(); hitboxes.clear(); projectiles.clear();
+      clearShotEffects(); seenExplosions.clear(); projectileRound = null;
+      world.resetPlayer(player); shoulder.reset();
+      if (hooks.mapMenu) resize(false);
+    },
     dispose() {
       cancelAnimationFrame(frame); sounds.dispose(); previews.forEach(preview => preview.dispose());
       clearShotEffects(); actors.dispose(); hitboxes.clear(); muzzleEffects.dispose(); tracers.dispose();

@@ -24,7 +24,7 @@ export const GAME_CONFIG = {
   baseUrl: import.meta.url,
   ui: {
     heading: ["Special Strike", "JS"], font: "./assets/font.woff2",
-    mapPreviewPath: "./assets/map-previews/",
+    mapPreview: true,
     moreGamesUrl: `https://g55.co/?utm_source=moreGamesButton&utm_medium=${encodeURIComponent(GAME_TITLE)}`
   },
   rules: { maxPlayers: 8, defaultWeaponSlot: 3 },
