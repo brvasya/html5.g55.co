@@ -45835,8 +45835,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "hourly-2026-12-16T01-00Z-fresh-ai-game",
-          "latest_status": "held",
+          "latest_observation_id": "approved-2026-12-16T01-25Z-fresh-ai-game",
+          "latest_status": "pending_review",
           "publication_records": [],
           "history": [
             {
@@ -45856,9 +45856,32 @@
                   "type": "publisher_reference"
                 }
               ]
+            },
+            {
+              "event_id": "approved-2026-12-16T01-25Z-fresh-ai-game",
+              "source_section": "distribution-2026-12-16-owner-approved-form",
+              "status_label": "Form receipt confirmed; pending review",
+              "state": "pending_review",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Submitted Special Strike JS via the new-release suggestion form using the official self-hosted URL. The site displayed a message receipt and states submissions are reviewed before publication. No live placement verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://freshaigame.com/contact/",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Official self-hosted game URL",
+                  "url": "https://html5.g55.co/special-strike-js/",
+                  "type": "official_embed"
+                }
+              ]
             }
           ],
-          "prior_outreach_recorded": false,
+          "prior_outreach_recorded": true,
           "publication_reported": false
         }
       }
