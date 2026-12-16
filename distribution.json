@@ -46915,6 +46915,228 @@
           "publication_reported": false
         }
       }
+    },
+    "gamefoliage": {
+      "name": "GameFoliage",
+      "website_url": "https://gamefoliage.com/",
+      "known_domains": [
+        "gamefoliage.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T07-00Z-gamefoliage",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T07-00Z-gamefoliage",
+              "source_section": "hourly-distribution-2026-12-16-0700-utc",
+              "status_label": "Editorial form verified; contact approval pending",
+              "state": "held",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Japanese indie editorial site accepts reviews through its live form and has covered a browser shooter with a direct link to the developer site. The form requires a reply address. No submission made.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gamefoliage.com/indie_contact/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "indie-dayori": {
+      "name": "Indie Dayori",
+      "website_url": "https://indiedayori.com/",
+      "known_domains": [
+        "indiedayori.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T07-00Z-indie-dayori",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T07-00Z-indie-dayori",
+              "source_section": "hourly-distribution-2026-12-16-0700-utc",
+              "status_label": "Free editorial intake; standalone web precedent not verified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Offers free Japanese and English editorial coverage with an optional official URL and required contact. Samples examined centered on store releases; a standalone original-host browser review route remains unverified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://indiedayori.com/for-developers/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "indie-times": {
+      "name": "Indie Times",
+      "website_url": "https://indietimes.org/",
+      "known_domains": [
+        "indietimes.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T07-00Z-indie-times",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T07-00Z-indie-times",
+              "source_section": "hourly-distribution-2026-12-16-0700-utc",
+              "status_label": "Mandatory social follow and media reuse",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Editorial email intake requires following its X account and providing screenshots for articles and a separate semiannual e-book.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://indietimes.org/ja/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "online-game-planet": {
+      "name": "Online Game PLANET",
+      "website_url": "https://onlinegame-pla.net/",
+      "known_domains": [
+        "onlinegame-pla.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T07-00Z-online-game-planet",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T07-00Z-online-game-planet",
+              "source_section": "hourly-distribution-2026-12-16-0700-utc",
+              "status_label": "General contact; dedicated submission not verified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Editorial directory covers browser and third-person games and links to official sites. Its general contact does not specify developer game submissions.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://onlinegame-pla.net/contact/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "sausi-games": {
+      "name": "Sausi Games",
+      "website_url": "https://sausi-7.github.io/games/",
+      "known_domains": [
+        "sausi-7.github.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T07-00Z-sausi-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T07-00Z-sausi-games",
+              "source_section": "hourly-distribution-2026-12-16-0700-utc",
+              "status_label": "Repository copies required",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Contributor workflow adds a self-contained game folder to the hosted collection via pull request. Issue-based game submissions appear on the roadmap, not as an active original-link intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://github.com/sausi-7/games",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "indiegame-jp": {
+      "name": "INDIEGAME.JP",
+      "website_url": "https://indiegame.jp/",
+      "known_domains": [
+        "indiegame.jp"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T07-00Z-indiegame-jp",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T07-00Z-indiegame-jp",
+              "source_section": "hourly-distribution-2026-12-16-0700-utc",
+              "status_label": "Tips accepted; browser placement not verified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Editorial contact accepts indie information; current navigation focuses on game development, creative assets and tools. A free standalone browser listing route was not verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://indiegame.jp/contact/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
