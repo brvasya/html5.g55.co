@@ -49766,8 +49766,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "hourly-2026-12-16T22-00Z-ai-game-io",
-          "latest_status": "held",
+          "latest_observation_id": "hourly-2026-12-16T23-00Z-ai-game-io",
+          "latest_status": "pending_review",
           "publication_records": [],
           "history": [
             {
@@ -49787,9 +49787,33 @@
                   "type": "publisher_reference"
                 }
               ]
+            },
+            {
+              "event_id": "hourly-2026-12-16T23-00Z-ai-game-io",
+              "source_section": "hourly-distribution-2026-12-16-2300-utc",
+              "status_label": "Submission received; awaiting manual review",
+              "state": "pending_review",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-16",
+                "2026-12-17"
+              ],
+              "detail": "Chinese submission form confirmed receipt after one submission in direct in-site embed mode. The exact official self-hosted URL and G55.CO credit were supplied with the localized pitch, content advisory, and AI disclosure. No files were uploaded. No public listing or actual player destination has been verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://ai-game.io/zh/submit-game",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Official submitted game",
+                  "url": "https://html5.g55.co/special-strike-js/",
+                  "type": "game_url"
+                }
+              ]
             }
           ],
-          "prior_outreach_recorded": false,
+          "prior_outreach_recorded": true,
           "publication_reported": false
         }
       }
@@ -49969,6 +49993,83 @@
                 {
                   "label": "Official publisher reference",
                   "url": "https://www.gamesofcutie.com/olustur",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "fefe-leti-arts": {
+      "name": "FeFe by Leti Arts",
+      "website_url": "https://www.letiarts.com/products/fefe",
+      "known_domains": [
+        "letiarts.com",
+        "vr.letiarts.com"
+      ],
+      "aliases": [
+        "FeFe"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T23-00Z-fefe-leti-arts",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T23-00Z-fefe-leti-arts",
+              "source_section": "hourly-distribution-2026-12-16-2300-utc",
+              "status_label": "Paid play-time catalog, not a verified official-link route",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "FeFe invites developers to send a build or link, but its first-party product page documents paid access and sales-based distribution. No free general listing that preserves the original game URL was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.letiarts.com/products/fefe",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "unblocked-games-pod": {
+      "name": "Unblocked Games Pod",
+      "website_url": "https://unblockedgamespod.gitlab.io/",
+      "known_domains": [
+        "unblockedgamespod.gitlab.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T23-00Z-unblocked-games-pod",
+          "latest_status": "no_route",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T23-00Z-unblocked-games-pod",
+              "source_section": "hourly-distribution-2026-12-16-2300-utc",
+              "status_label": "No public developer intake verified",
+              "state": "no_route",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The portal has browser action and shooter listings, but its public navigation and catalog did not establish a developer submission route or support for an unchanged original embed. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://unblockedgamespod.gitlab.io/",
                   "type": "publisher_reference"
                 }
               ]
