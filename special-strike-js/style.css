@@ -929,7 +929,49 @@ html:not(:lang(en)) .touch-device .cs-label { text-transform: none; letter-spaci
   border: solid currentColor; border-width: 0 0 .15em .15em; transform: rotate(-45deg);
 }
 .mp-weapon-choice[aria-pressed="true"] .mp-weapon-caption::after { visibility: visible; }
-.mp-controls { min-height: 0; max-height: 4.2em; overflow: auto; color: #8f9da9; font-size: 11px; line-height: 1.6; border-top: 1px solid #ffffff18; padding-top: 8px; }
+/* Keep each shortcut with its label as the menu scales or changes language. */
+.mp-controls {
+  --group-gap: 1.28em;
+  display: flex; align-items: center; gap: var(--group-gap);
+  min-width: 0; min-height: 0; max-height: 7.3em; overflow: auto;
+  padding-top: .52em; border-top: 1px solid #a8bed52e;
+  color: #c1ceda; font-size: clamp(12px, 10.15 * var(--menu-unit, 1.2px), 22px);
+  font-weight: 550; line-height: 2.2;
+}
+.mp-control-group {
+  flex: 1 1 max-content;
+  text-wrap: balance; text-align: justify; text-align-last: justify; word-spacing: .4em;
+}
+.mp-control-group + .mp-control-group {
+  border-inline-start: 1px solid #b1cbe13d; padding-inline-start: var(--group-gap);
+}
+.mp-binding {
+  display: inline-flex; align-items: center; vertical-align: middle; gap: .46em;
+  white-space: nowrap; word-spacing: normal; text-align-last: auto; line-height: 1.12;
+}
+.mp-binding kbd {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 2em; height: 2.02em; padding: 0 .55em .04em;
+  font: 750 .87em/1 var(--ui-font); letter-spacing: .01em; color: #f1f6fb;
+  background: linear-gradient(#344555, #263747); border: 1px solid #65788a;
+  border-bottom: 2px solid #718497; border-radius: .32em;
+  box-shadow: 0 2px 2px #09121d73, inset 0 1px #fff1;
+}
+.mp-control-group:first-child .mp-binding:first-child kbd { letter-spacing: .086em; }
+.mp-binding svg { width: 1.52em; height: 1.85em; margin-inline-end: -.22em; flex: none; }
+@media (max-width: 1200px) {
+  .mp-controls { --group-gap: .7em; font-size: clamp(11px, 1.015vw, 12px); }
+  .mp-control-group { word-spacing: .2em; }
+  .mp-binding { gap: .38em; }
+  .mp-binding kbd { padding-inline: .46em; }
+  /* Allow room for the footer with tall Arabic fallback fonts. */
+  .mp-panel:has(> .mp-controls:not([hidden])) .mp-name-field:lang(ar) > span { line-height: 1.35; }
+}
+@media (max-width: 680px) {
+  .mp-controls { --group-gap: .56em; }
+  .mp-binding { gap: .32em; }
+  .mp-binding kbd { padding-inline: .4em; }
+}
 /* One ranking for the whole match. The clock and both scores move into the panel. */
 body:has(#mpScores:not([hidden])) :is(#mpPersonalHud, #crosshair, #mpNotice, #reloadStatus) { visibility: hidden; }
 body:has(#mpScores[data-phase="ended"]:not([hidden])) :is(#hud, #mpNotifications) { visibility: hidden; }
@@ -1222,7 +1264,7 @@ body:has(#mpTimer.urgent) #mpScores[data-phase="playing"] #mpScoreTime { color: 
 @media (max-height: 500px) {
   .mp-panel { gap: 8px; }
   .mp-header { padding-bottom: 6px; }
-  .mp-controls { max-height: calc(3.2em + 5px); padding-top: 4px; }
+  .mp-controls { padding-top: 4px; }
 }
 @media (pointer: coarse) {
   .mp-page input, .mp-page select { font-size: 16px; }
@@ -1244,7 +1286,7 @@ body:has(#mpTimer.urgent) #mpScores[data-phase="playing"] #mpScoreTime { color: 
     align-items: center;
     overflow-wrap: anywhere;
   }
-  .mp-name-field, .mp-weapon-selection legend, .mp-controls { font-size: calc(11 * var(--menu-unit)); }
+  .mp-name-field, .mp-weapon-selection legend { font-size: calc(11 * var(--menu-unit)); }
   .mp-menu .mp-play-actions, .mp-weapon-selection legend { line-height: 1.2; }
   .mp-weapon-selection { margin-top: calc(12 * var(--menu-unit)); }
   .mp-weapon-grid { gap: var(--menu-gap); }

@@ -37,6 +37,33 @@ function teamCard(team) {
   </label>`;
 }
 
+function desktopControls(slots) {
+  const keys = slots.length > 1 && slots.every((id, i) => id === i + 1) ? `1–${slots.length}` : slots.join(", ");
+  const label = id => `<span data-i18n="${id}"></span>`;
+  const key = (cap, action) => `<span class="mp-binding"><kbd dir="auto">${cap}</kbd>${label(action)}</span>`;
+  function mouse(button, action) {
+    const flip = button === "mouseRight" ? ' transform="translate(24 0) scale(-1 1)"' : "";
+    return `<span class="mp-binding">
+      <svg viewBox="0 0 24 30" fill="none" role="img">
+        <title data-i18n="${button}"></title>
+        <rect x="4" y="2" width="16" height="26" rx="8" fill="#253949" stroke="#cbd7e3" stroke-width="1.8"/>
+        <path d="M4.3 13H19.7M12 2v11" stroke="#bcd0df" stroke-width="1.45"/>
+        <path fill="#ffcf72" d="M10.9 2.8C6.7 3.3 5 6.95 5 10v2.3h5.9Z"${flip}/>
+      </svg>${label(action)}
+    </span>`;
+  }
+  return `<div class="mp-control-group">
+    ${key("WASD", "move")} ${key(label("keyShift"), "walk")} ${key(label("keySpace"), "jump")} ${key("C", "crouch")}
+  </div>
+  <div class="mp-control-group">
+    ${mouse("mouseLeft", "fire")} ${mouse("mouseRight", "scope")}
+    ${key("R", "reload")} ${key(keys, "weapons")}
+  </div>
+  <div class="mp-control-group">
+    ${key("Tab", "scores")} ${key(label("keyEsc"), "menu")} ${key("M", "sound")} ${key("F", "fullscreen")}
+  </div>`;
+}
+
 // Match setup, pause menu, gameplay HUD and scoreboard.
 export function mountGameUI(config) {
   if (document.getElementById("mpMenu")) throw new Error("A game is already mounted on this page.");
@@ -136,7 +163,9 @@ export function mountGameUI(config) {
       </div>
     </div>
     </div>
-    <footer id="mpControls" class="mp-controls" data-i18n-label="controls" tabindex="0"></footer>
+    <footer id="mpControls" class="mp-controls" data-i18n-label="controls" tabindex="0">
+      ${desktopControls(config.rules.weaponSlots)}
+    </footer>
     <div id="mpMobileActions" class="mp-mobile-actions" hidden></div>
   </div>
 </section>
@@ -176,13 +205,10 @@ export function mountGameUI(config) {
     }
   }
   const mapMenu = mountMapMenu(document.getElementById("mpMap"), config);
-  const slots = config.rules.weaponSlots;
-  const keys = slots.every((id, i) => id === i + 1) ? `1–${slots.length}` : slots.join(", ");
   const regions = document.querySelectorAll("#hud, #mpMenu, #mpScores");
   function refreshText() {
     regions.forEach(translateElements);
     document.getElementById("mpName").placeholder = config.defaultName === "Player" ? t("player") : config.defaultName;
-    document.getElementById("mpControls").textContent = t("desktopKeys", { keys });
   }
   mountLanguageMenu(document.getElementById("mpLanguage"));
   onLanguageChange(refreshText);
