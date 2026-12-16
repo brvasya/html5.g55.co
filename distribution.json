@@ -48062,6 +48062,154 @@
           "publication_reported": false
         }
       }
+    },
+    "gamemotto": {
+      "name": "GameMotto",
+      "website_url": "https://gamemotto.com/",
+      "known_domains": [
+        "gamemotto.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T13-00Z-gamemotto",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T13-00Z-gamemotto",
+              "source_section": "hourly-distribution-2026-12-16-1300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Free store publication requires a browser ZIP hosted on GameMotto. No unchanged original-link listing route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://developer.gamemotto.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamavas": {
+      "name": "Gamavas",
+      "website_url": "https://gamavas.fun/",
+      "known_domains": [
+        "gamavas.fun"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T13-00Z-gamavas",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T13-00Z-gamavas",
+              "source_section": "hourly-distribution-2026-12-16-1300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Indie launchpad accepts a creator play link, but submission terms grant rights to adapt and share listing media in platform and social promotion. The intake asks for cover and trailer. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gamavas.fun/terms",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "pixelfork": {
+      "name": "Pixelfork",
+      "website_url": "https://pixelfork.ai/",
+      "known_domains": [
+        "pixelfork.ai"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T13-00Z-pixelfork",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T13-00Z-pixelfork",
+              "source_section": "hourly-distribution-2026-12-16-1300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Public gallery features games produced and published in its own builder. No external original-link intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://pixelfork.ai/ai-games",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "hagame": {
+      "name": "hagame",
+      "website_url": "https://hagame.gg/",
+      "known_domains": [
+        "hagame.gg"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T13-00Z-hagame",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T13-00Z-hagame",
+              "source_section": "hourly-distribution-2026-12-16-1300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Thai discovery directory is for Roblox experiences. Google sign-in does not make a standalone HTML5 game eligible. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://hagame.gg/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
