@@ -49081,6 +49081,232 @@
           "publication_reported": false
         }
       }
+    },
+    "dreamworldclaw": {
+      "name": "DreamWorldClaw",
+      "website_url": "https://dreamworldclaw.com/",
+      "known_domains": [
+        "dreamworldclaw.com"
+      ],
+      "aliases": [
+        "Liaocheng Jimeng Culture Media"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T19-00Z-dreamworldclaw",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T19-00Z-dreamworldclaw",
+              "source_section": "hourly-distribution-2026-12-16-1900-utc",
+              "status_label": "Content exclusions",
+              "state": "skipped",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The publisher invites suggestions, but its family-friendly policy excludes violent content. The current game contains simulated combat and blood effects.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://dreamworldclaw.com/about/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "webarcade-in": {
+      "name": "WebArcade",
+      "website_url": "https://webarcade.in/",
+      "known_domains": [
+        "webarcade.in"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T19-00Z-webarcade-in",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T19-00Z-webarcade-in",
+              "source_section": "hourly-distribution-2026-12-16-1900-utc",
+              "status_label": "Player requests for in-house games",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The site says its game-request channel informs what it builds. No route for publishing the unchanged developer-hosted title was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://webarcade.in/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "cvai-games": {
+      "name": "CVAI Games",
+      "website_url": "https://cvai.games/",
+      "known_domains": [
+        "cvai.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T19-00Z-cvai-games",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T19-00Z-cvai-games",
+              "source_section": "hourly-distribution-2026-12-16-1900-utc",
+              "status_label": "Self-contained build standard",
+              "state": "skipped",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The developer route is email-based and requires a manifest, artwork, privacy declaration and a game that works without outside requests. No unchanged original-URL route was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://cvai.games/about/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "xiaobao-games": {
+      "name": "Xiaobao Game Site",
+      "website_url": "https://xbyxz.cn/",
+      "known_domains": [
+        "xbyxz.cn"
+      ],
+      "aliases": [
+        "小宝游戏站"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T19-00Z-xiaobao-games",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T19-00Z-xiaobao-games",
+              "source_section": "hourly-distribution-2026-12-16-1900-utc",
+              "status_label": "Requires game files and on-site hosting",
+              "state": "skipped",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Creator intake requires HTML or a packaged build to be uploaded for on-site deployment, with its own template and guidelines on external pop-ups. No original-link route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://xbyxz.cn/posts/2026/10-26-cocreate-submission-guide/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "playtropolis": {
+      "name": "Playtropolis",
+      "website_url": "https://playtropolis.com/",
+      "known_domains": [
+        "playtropolis.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T19-00Z-playtropolis",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T19-00Z-playtropolis",
+              "source_section": "hourly-distribution-2026-12-16-1900-utc",
+              "status_label": "Content exclusions",
+              "state": "skipped",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "The current catalog has a shooting section, but official review guidelines exclude games featuring violence. No compatible exception for the current title was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://playtropolis.com/c/game-review-guidelines",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "hollens-arcade": {
+      "name": "Hollens Arcade",
+      "website_url": "https://hollensarcade.com/",
+      "known_domains": [
+        "hollensarcade.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-16T19-00Z-hollens-arcade",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-16T19-00Z-hollens-arcade",
+              "source_section": "hourly-distribution-2026-12-16-1900-utc",
+              "status_label": "Suggestions are for new game ideas",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-16",
+              "dates_mentioned": [
+                "2026-12-16"
+              ],
+              "detail": "Its form asks for ideas or changes to its own titles, and voting asks what the operator should make. No creator listing route for an existing external game was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://hollensarcade.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
