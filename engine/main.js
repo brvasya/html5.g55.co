@@ -143,7 +143,6 @@ export async function startGame(definition, preloader = createPreloader()) {
     scores(scoreHeld); feed.kills(state.feed, state.round, match.now);
   }
   function timerText() {
-    if (match?.state.phase === "ended") return t("roundOver");
     if (match?.state.phase === "loading") return t("loading");
     return formatRoundTime(match?.timeRemaining ?? rules.roundMs);
   }
