@@ -50079,6 +50079,265 @@
           "publication_reported": false
         }
       }
+    },
+    "ones-vibe": {
+      "name": "One’s Vibe",
+      "website_url": "https://onesvibe.app/",
+      "known_domains": [
+        "onesvibe.app"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T00-00Z-ones-vibe",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T00-00Z-ones-vibe",
+              "source_section": "hourly-distribution-2026-12-17-0000-utc",
+              "status_label": "URL-only submission has no pitch field",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Free browser project gallery has an exact-link editorial intake, but its public form collects only the URL and creates its own listing copy. No verified way to pass the required title disclosures and selling point before submitting. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://onesvibe.app/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "nmai-game-vault": {
+      "name": "NMAI Research Game Vault",
+      "website_url": "https://nmairesearch.com/game-vault/",
+      "known_domains": [
+        "nmairesearch.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T00-00Z-nmai-game-vault",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T00-00Z-nmai-game-vault",
+              "source_section": "hourly-distribution-2026-12-17-0000-utc",
+              "status_label": "External listing requires asset-rights confirmation",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The Game Vault offers a creator-hosted link-out for engine or large games, through a public issue. Its submission rules also require confirmation that all assets are owned or properly licensed. No public issue was filed.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://github.com/NMAIResearch/game-vault#-submit-your-game",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "minit-games": {
+      "name": "Minit Games",
+      "website_url": "https://minit.games/",
+      "known_domains": [
+        "minit.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T00-00Z-minit-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T00-00Z-minit-games",
+              "source_section": "hourly-distribution-2026-12-17-0000-utc",
+              "status_label": "Requires hosted upload and portrait controls",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Creator intake requires a ZIP or HTML build uploaded into Minit Studio and gameplay in portrait. No unchanged original-URL route for this landscape game.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://minit.games/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "start-ng": {
+      "name": "start.ng",
+      "website_url": "https://start.ng/",
+      "known_domains": [
+        "start.ng"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T00-00Z-start-ng",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T00-00Z-start-ng",
+              "source_section": "hourly-distribution-2026-12-17-0000-utc",
+              "status_label": "Hosts builds imported from GitHub",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The developer docs require an imported static build and serve it from a start.ng subdomain. No catalog-only original URL route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://start.ng/docs",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "arcadigo": {
+      "name": "Arcadigo",
+      "website_url": "https://arcadigo.com/",
+      "known_domains": [
+        "arcadigo.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T00-00Z-arcadigo",
+          "latest_status": "no_route",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T00-00Z-arcadigo",
+              "source_section": "hourly-distribution-2026-12-17-0000-utc",
+              "status_label": "Original multiplayer catalog",
+              "state": "no_route",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The publisher describes a catalog of its own multiplayer browser games running on a shared guest and matchmaking service; no intake for external single-player games was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://arcadigo.com/about",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "vigames": {
+      "name": "ViGames",
+      "website_url": "https://vigames.eu/",
+      "known_domains": [
+        "vigames.eu"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T00-00Z-vigames",
+          "latest_status": "no_route",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T00-00Z-vigames",
+              "source_section": "hourly-distribution-2026-12-17-0000-utc",
+              "status_label": "Polish in-house browser studio",
+              "state": "no_route",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The operator's first-party site describes its own browser games and a general contact route. No outside developer intake or original-link listing was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://vigames.eu/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "playpass": {
+      "name": "Playpass",
+      "website_url": "https://playpass.fun/",
+      "known_domains": [
+        "playpass.fun"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T00-00Z-playpass",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T00-00Z-playpass",
+              "source_section": "hourly-distribution-2026-12-17-0000-utc",
+              "status_label": "Developer intake is a test preview",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The live launchpad accepts a playable HTTPS URL and describes creator-site link-outs, but the intake only saves into a test preview queue and requires a social handle and contact email. Production intake is not verified; nothing submitted.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://playpass.fun/launchpad",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
