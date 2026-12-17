@@ -54927,6 +54927,80 @@
           "publication_reported": false
         }
       }
+    },
+    "3d-web-games-directory": {
+      "name": "3D Web Games Directory",
+      "website_url": "https://3dwebgames.com/",
+      "known_domains": [
+        "3dwebgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T23-00Z-3d-web-games-directory",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T23-00Z-3d-web-games-directory",
+              "source_section": "hourly-distribution-2026-12-17-2300-utc",
+              "status_label": "No straightforward submission route verified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "Accepts direct HTTPS game links via a public pull request, not a submission form. Publisher pages differ on open-source eligibility and the directory requires general-audience suitability; fit for this title is unverified. No pull request or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://github.com/greenrobotllc/3d-web-games-directory",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "guarding-pear-software": {
+      "name": "GuardingPearSoftware",
+      "website_url": "https://www.guardingpearsoftware.com/",
+      "known_domains": [
+        "guardingpearsoftware.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T23-00Z-guarding-pear-software",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T23-00Z-guarding-pear-software",
+              "source_section": "hourly-distribution-2026-12-17-2300-utc",
+              "status_label": "No straightforward submission route verified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "Free developer spotlight requires a substantial original guest article rather than a simple direct-link listing. No verified game listing route and no submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.guardingpearsoftware.com/feature-your-game",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
