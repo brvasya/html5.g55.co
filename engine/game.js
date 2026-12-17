@@ -9,7 +9,7 @@ import { HITSCAN_RANGE } from "./rules.js";
 import { createWeaponMenu } from "./weaponMenu.js";
 import { createPostProcessing } from "./postProcessing.js";
 
-const MAX_RENDER_PIXELS = 960 * 540;
+const MAX_RENDER_PIXELS = 1280 * 720;
 const CAMERA_FOV = 65;
 
 export async function createGame(hooks, config) {
