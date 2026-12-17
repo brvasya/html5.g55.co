@@ -30927,6 +30927,45 @@
         }
       }
     },
+    "newindiegame": {
+      "name": "newindiegame",
+      "website_url": "https://newindiegame.com/",
+      "known_domains": [
+        "newindiegame.com"
+      ],
+      "aliases": [
+        "SKALDOS LTD"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T06-00Z-newindiegame",
+          "latest_status": "pending_review",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T06-00Z-newindiegame",
+              "source_section": "hourly-distribution-2026-12-17-0600-utc",
+              "status_label": "Free editorial review receipt",
+              "state": "pending_review",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The original self-hosted Special Strike JS URL was submitted once under Shooter on the free plan. The site confirmed the title is in its review queue. The advertised free queue estimate was approximately 161 days. No public listing verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://newindiegame.com/terms",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": true,
+          "publication_reported": false
+        }
+      }
+    },
     "newplay-store": {
       "name": "NewPlay",
       "website_url": "https://newplay.store/",
@@ -45932,6 +45971,45 @@
                 {
                   "label": "Official publisher reference",
                   "url": "https://twozygames.com/about/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "tynu-play": {
+      "name": "Tynu Play",
+      "website_url": "https://tynuengine.com/",
+      "known_domains": [
+        "tynuengine.com"
+      ],
+      "aliases": [
+        "Tynu Engine"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T06-00Z-tynu-play",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T06-00Z-tynu-play",
+              "source_section": "hourly-distribution-2026-12-17-0600-utc",
+              "status_label": "Platform-hosted project required",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The Tynu Engine publication flow takes a native editor project and hosts it on Tynu Play. Its player only loads games from the platform API; an original external game URL intake was not verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.tynuengine.com/docs/en/publishing/publish-portal.html",
                   "type": "publisher_reference"
                 }
               ]
