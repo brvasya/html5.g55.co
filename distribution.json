@@ -53855,6 +53855,280 @@
           "publication_reported": false
         }
       }
+    },
+    "andyslife": {
+      "name": "AndysLife",
+      "website_url": "https://www.andyslife.org/",
+      "known_domains": [
+        "andyslife.org"
+      ],
+      "aliases": [
+        "Andy's Life"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T15-00Z-andyslife",
+          "latest_status": "pending_review",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T15-00Z-andyslife",
+              "source_section": "hourly-distribution-2026-12-17-1500-utc",
+              "status_label": "Game suggestion receipt verified",
+              "state": "pending_review",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The site invites game suggestions and lists native HTML5 games and external routes. One link-only suggestion sent via its public form at approximately 15:05 UTC on December 17; visible send confirmation received. No listing verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.andyslife.org/games.php"
+                },
+                {
+                  "label": "Official game",
+                  "type": "official_game_url",
+                  "url": "https://html5.g55.co/special-strike-js/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": true,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamebosh": {
+      "name": "GameBosh",
+      "website_url": "https://gamebosh.com/",
+      "known_domains": [
+        "gamebosh.com",
+        "kids.gamebosh.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T15-00Z-gamebosh",
+          "latest_status": "pending_review",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T15-00Z-gamebosh",
+              "source_section": "hourly-distribution-2026-12-17-1500-utc",
+              "status_label": "Game suggestion receipt verified",
+              "state": "pending_review",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The public form invites game suggestions and site terms describe external links and third-party embeds. One exact-link suggestion for the main Shooting catalog sent at approximately 15:06 UTC on December 17; visible send confirmation received. No listing verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gamebosh.com/contact-us/"
+                },
+                {
+                  "label": "Official game",
+                  "type": "official_game_url",
+                  "url": "https://html5.g55.co/special-strike-js/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": true,
+          "publication_reported": false
+        }
+      }
+    },
+    "funpley": {
+      "name": "Funpley",
+      "website_url": "https://www.funpley.com/",
+      "known_domains": [
+        "funpley.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T15-00Z-funpley",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T15-00Z-funpley",
+              "source_section": "hourly-distribution-2026-12-17-1500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Developer suggestions are invited, but its published all-ages, family-friendly positioning is not a verified fit for the game's content. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.funpley.com/about.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "strala-games": {
+      "name": "Strala Games",
+      "website_url": "https://stralagames.com/",
+      "known_domains": [
+        "stralagames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T15-00Z-strala-games",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T15-00Z-strala-games",
+              "source_section": "hourly-distribution-2026-12-17-1500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Its localized publisher information describes a family-friendly catalog. Content eligibility for the current game was not verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://stralagames.com/it/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "asobiba-world": {
+      "name": "Asobiba World",
+      "website_url": "https://asobibaworld.com/",
+      "known_domains": [
+        "asobibaworld.com"
+      ],
+      "aliases": [
+        "Asobiba Games"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T15-00Z-asobiba-world",
+          "latest_status": "no_route",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T15-00Z-asobiba-world",
+              "source_section": "hourly-distribution-2026-12-17-1500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "no_route",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Japanese browser mini-game and educational portal with its own catalog. No verified standalone developer intake for the official playable link was found. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://asobibaworld.com/games/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "kepigame": {
+      "name": "KEPIGAME",
+      "website_url": "https://kepigame.com/",
+      "known_domains": [
+        "kepigame.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T15-00Z-kepigame",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T15-00Z-kepigame",
+              "source_section": "hourly-distribution-2026-12-17-1500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The official press kit describes a catalog of games developed by its operator. It does not establish an independent developer submission route. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://kepigame.com/press.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "xezez": {
+      "name": "XEZEZ.COM",
+      "website_url": "https://www.xezez.com/",
+      "known_domains": [
+        "xezez.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T15-00Z-xezez",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T15-00Z-xezez",
+              "source_section": "hourly-distribution-2026-12-17-1500-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The catalog can open authorized external games. Dedicated developer submission was not verified; the published terms include a license for content submitted for display. An independent no-rights link-only route is not established. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.xezez.com/terms-of-service"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
