@@ -54662,6 +54662,85 @@
           "publication_reported": false
         }
       }
+    },
+    "wishgame": {
+      "name": "WishGame",
+      "website_url": "https://wishgame.ai/",
+      "known_domains": [
+        "wishgame.ai"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T18-00Z-wishgame",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T18-00Z-wishgame",
+              "source_section": "hourly-distribution-2026-12-17-1800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The developer submission accepts uploaded folders or ZIP files and hosts the game itself. The exact self-hosted URL is not an eligible submission format. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://wishgame.ai/zh/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamerfocus": {
+      "name": "GamerFocus",
+      "website_url": "https://gamerfocus.co/",
+      "known_domains": [
+        "gamerfocus.co"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T18-00Z-gamerfocus",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T18-00Z-gamerfocus",
+              "source_section": "hourly-distribution-2026-12-17-1800-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Offers unpaid press-release intake, separate from paid guaranteed coverage, but its public Terms of Use prohibit automated interaction. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.gamerfocus.co/contacto/comunicados/",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Terms of Use",
+                  "url": "https://www.gamerfocus.co/terminos-y-condiciones/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
