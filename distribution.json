@@ -50617,6 +50617,308 @@
           "publication_reported": false
         }
       }
+    },
+    "gamie": {
+      "name": "Gamie",
+      "website_url": "https://gamie.io/",
+      "known_domains": [
+        "gamie.io",
+        "rexgu9911.github.io"
+      ],
+      "aliases": [
+        "Playbook"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T02-00Z-gamie",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T02-00Z-gamie",
+              "source_section": "hourly-distribution-2026-12-17-0200-utc",
+              "status_label": "Public GitHub issue intake",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Gamie and the Playbook repository are the same operator. The live form only opens a public GitHub issue and asks where the creator publicly shared the game; no private site submission or editable description was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://github.com/rexgu9911/playbook#submit-a-game",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "ask-me-games": {
+      "name": "ASK.ME Games",
+      "website_url": "https://askme.rest/",
+      "known_domains": [
+        "askme.rest"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T02-00Z-ask-me-games",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T02-00Z-ask-me-games",
+              "source_section": "hourly-distribution-2026-12-17-0200-utc",
+              "status_label": "Email-only route not verified live",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The indexed first-party contact page describes a playable-link pitch by email. The live contact page did not load, so current intake and the original-link placement policy were not verified. No email was sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://askme.rest/contact/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "blockstar-games": {
+      "name": "BlockStar Games",
+      "website_url": "https://arcade.blockstar.site/",
+      "known_domains": [
+        "arcade.blockstar.site"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T02-00Z-blockstar-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T02-00Z-blockstar-games",
+              "source_section": "hourly-distribution-2026-12-17-0200-utc",
+              "status_label": "Email suggestions; external embed policy unverified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The public arcade documentation offers community suggestions by email, with no verified developer form or terms for an unchanged original-host listing.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://arcade.blockstar.site/documentation/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "stickman-games-pc": {
+      "name": "Stickman Games PC",
+      "website_url": "https://stickmangamespc.io/",
+      "known_domains": [
+        "stickmangamespc.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T02-00Z-stickman-games-pc",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T02-00Z-stickman-games-pc",
+              "source_section": "hourly-distribution-2026-12-17-0200-utc",
+              "status_label": "Stickman-only, licensed-distributor catalog",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The catalog focuses on stick-figure games from selected distributors. The release is not a stickman title; no matching independent original-link route was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://stickmangamespc.io/about-us",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "atmocode": {
+      "name": "Atmocode",
+      "website_url": "https://atmocode.ru/",
+      "known_domains": [
+        "atmocode.ru",
+        "studio.atmocode.ru"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T02-00Z-atmocode",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T02-00Z-atmocode",
+              "source_section": "hourly-distribution-2026-12-17-0200-utc",
+              "status_label": "Game engine and learning platform",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The Russian platform showcases projects created with the Atmocode editor. No public listing route for an already deployed standalone browser game was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://studio.atmocode.ru/ru",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "rokaplay": {
+      "name": "rokaplay",
+      "website_url": "https://rokaplay.com/",
+      "known_domains": [
+        "rokaplay.com",
+        "pitch.rokaplay.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T02-00Z-rokaplay",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T02-00Z-rokaplay",
+              "source_section": "hourly-distribution-2026-12-17-0200-utc",
+              "status_label": "Premium publishing pitches only",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The official pitch form excludes free-to-play games and seeks premium releases rather than offering a free independently hosted browser listing.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://pitch.rokaplay.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "media-indie-exchange": {
+      "name": "The MIX",
+      "website_url": "https://mediaindieexchange.com/",
+      "known_domains": [
+        "mediaindieexchange.com",
+        "archive.mediaindieexchange.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T02-00Z-media-indie-exchange",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T02-00Z-media-indie-exchange",
+              "source_section": "hourly-distribution-2026-12-17-0200-utc",
+              "status_label": "Event showcase rather than free game catalog",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The reviewed Fall 2026 showcase closed and charged for participation. The organizer offers event-based promotion, not a verified permanent free original-link listing.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://mediaindieexchange.com/about",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "chcihry": {
+      "name": "ChciHry.cz",
+      "website_url": "https://chcihry.cz/",
+      "known_domains": [
+        "chcihry.cz"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T02-00Z-chcihry",
+          "latest_status": "no_route",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T02-00Z-chcihry",
+              "source_section": "hourly-distribution-2026-12-17-0200-utc",
+              "status_label": "Classic board and puzzle catalog",
+              "state": "no_route",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Czech catalog focuses on classic board, word, puzzle and relaxation games. No suitable shooter category or public developer intake was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://chcihry.cz/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
