@@ -55001,6 +55001,51 @@
           "publication_reported": false
         }
       }
+    },
+    "ai-game-expo": {
+      "name": "AI GAME Expo",
+      "website_url": "https://aigameexpo.com/en/",
+      "known_domains": [
+        "aigameexpo.com"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://aigameexpo.com/en/studio?new=1"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T00-00Z-ai-game-expo",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T00-00Z-ai-game-expo",
+              "source_section": "hourly-distribution-2026-12-18-0000-utc",
+              "status_label": "Original-link intake verified; asset eligibility unverified",
+              "state": "held",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "Catalog accepts original HTTPS play URLs and offers Google sign-in. Publishing rules specify AI-generated code and original assets and identification of third-party asset licenses. Eligibility on those terms is unverified for the current game. No submission.",
+              "public_links": [
+                {
+                  "label": "Publisher submission form",
+                  "url": "https://aigameexpo.com/en/studio?new=1",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Official publishing rules",
+                  "url": "https://aigameexpo.com/en/privacy",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
