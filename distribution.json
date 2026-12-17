@@ -10044,6 +10044,43 @@
         }
       }
     },
+    "dailydle": {
+      "name": "dailydle",
+      "website_url": "https://www.dailydle.org/",
+      "known_domains": [
+        "dailydle.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T07-00Z-dailydle",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T07-00Z-dailydle",
+              "source_section": "hourly-distribution-2026-12-17-0700-utc",
+              "status_label": "Daily puzzle catalog",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Accepts recommendations for Wordle-style daily games and puzzles. The anytime third-person browser shooter is not eligible for that catalog.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.dailydle.org/zh",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
     "ddalkkakrank": {
       "name": "DdalkkakRank",
       "website_url": "https://ddalkkakrank.kr/",
@@ -18140,6 +18177,43 @@
         }
       }
     },
+    "gamesprig": {
+      "name": "GameSprig",
+      "website_url": "https://gamesprig.com/",
+      "known_domains": [
+        "gamesprig.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T07-00Z-gamesprig",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T07-00Z-gamesprig",
+              "source_section": "hourly-distribution-2026-12-17-0700-utc",
+              "status_label": "Partner-embed catalog; direct intake unverified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The publisher describes using official embeds from supported distribution partners. No submission route for an independent self-hosted URL was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gamesprig.com/about/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
     "gamessphere": {
       "name": "GamesSphere",
       "website_url": "https://gamessphere.de/",
@@ -21307,6 +21381,46 @@
             }
           ],
           "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "hatchlit": {
+      "name": "Hatchlit",
+      "website_url": "https://hatchlit.com/",
+      "known_domains": [
+        "hatchlit.com",
+        "zinobits.com"
+      ],
+      "aliases": [
+        "Zinobits Studio"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T07-00Z-hatchlit",
+          "latest_status": "pending_review",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T07-00Z-hatchlit",
+              "source_section": "hourly-distribution-2026-12-17-0700-utc",
+              "status_label": "Free listing in editorial review",
+              "state": "pending_review",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Submitted the exact official self-hosted play URL once in the free Consumer category. The publisher confirmed the entry is in review. No paid promotion or public placement verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://hatchlit.com/rules",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": true,
           "publication_reported": false
         }
       }
@@ -34436,8 +34550,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0102",
-          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-17T07-00Z-plaxzy",
+          "latest_status": "held",
           "publication_records": [],
           "history": [
             {
@@ -34454,6 +34568,24 @@
                 {
                   "label": "Official publisher page",
                   "url": "https://plaxzy.com/submit/",
+                  "type": "publisher_reference"
+                }
+              ]
+            },
+            {
+              "event_id": "hourly-2026-12-17T07-00Z-plaxzy",
+              "source_section": "hourly-distribution-2026-12-17-0700-utc",
+              "status_label": "Link-out confirmed; content fit unresolved",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The current terms distinguish externally hosted games, but restrict graphic violence for the general-audience catalog. The form offers a 70-character description and no alternate disclosure field was observed. No sign-in or submission this pass.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://plaxzy.com/terms",
                   "type": "publisher_reference"
                 }
               ]
@@ -40482,6 +40614,43 @@
       "publisher_intake_urls": [
         "https://rgcrazygames.com/developer"
       ]
+    },
+    "rgg-land": {
+      "name": "RGG Land",
+      "website_url": "https://rgg.land/",
+      "known_domains": [
+        "rgg.land"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T07-00Z-rgg-land",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T07-00Z-rgg-land",
+              "source_section": "hourly-distribution-2026-12-17-0700-utc",
+              "status_label": "Streamer event, not open editorial intake",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The Russian-language site runs seasonal streamer events and records games played during them. No public publisher-submission route for standalone official browser builds was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://rgg.land/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     },
     "rick-the-rick": {
       "name": "Rick the Rick Game Shelf",
@@ -46819,6 +46988,45 @@
       "publisher_intake_urls": [
         "https://finally.games/submit"
       ]
+    },
+    "vibe-chart": {
+      "name": "Vibe Chart",
+      "website_url": "https://vibe-chart.app/",
+      "known_domains": [
+        "vibe-chart.app"
+      ],
+      "aliases": [
+        "Boundary Crosser"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T07-00Z-vibe-chart",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T07-00Z-vibe-chart",
+              "source_section": "hourly-distribution-2026-12-17-0700-utc",
+              "status_label": "Metaverse suggestion form; title fit unverified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The directory accepts external URLs, but its intake is for browsable online spaces. Fit for a standalone combat game and the required content disclosures were not verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://vibe-chart.app/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     },
     "vibe-coded-games": {
       "name": "Vibe Coded Games",
