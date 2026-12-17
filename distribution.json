@@ -54890,6 +54890,43 @@
           "publication_reported": false
         }
       }
+    },
+    "html5-haven": {
+      "name": "HTML5 Haven",
+      "website_url": "https://www.html5haven.com/",
+      "known_domains": [
+        "html5haven.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T22-00Z-html5-haven",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T22-00Z-html5-haven",
+              "source_section": "hourly-distribution-2026-12-17-2200-utc",
+              "status_label": "Original-link route not verified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "The indexed first-party contact page describes onsite hosting and requests a ZIP; the current page could not be verified directly. No original-link-only route was verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.html5haven.com/contact/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
