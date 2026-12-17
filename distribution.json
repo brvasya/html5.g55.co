@@ -18462,8 +18462,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "hourly-2026-12-17T04-00Z-gamevertex",
-          "latest_status": "held",
+          "latest_observation_id": "gamevertex-pitch-sent-2026-12-17",
+          "latest_status": "pitch_sent",
           "publication_records": [],
           "history": [
             {
@@ -18483,9 +18483,28 @@
                   "type": "publisher_reference"
                 }
               ]
+            },
+            {
+              "event_id": "gamevertex-pitch-sent-2026-12-17",
+              "source_section": "distribution-2026-12-17-approved-outreach",
+              "status_label": "Developer pitch sent",
+              "state": "pitch_sent",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The approved pitch was sent once using the exact official self-hosted game URL. A publisher receipt and public listing are not yet verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gamevertex.com/submit-game/",
+                  "type": "publisher_reference"
+                }
+              ],
+              "private_evidence_archived": true
             }
           ],
-          "prior_outreach_recorded": false,
+          "prior_outreach_recorded": true,
           "publication_reported": false
         }
       }
