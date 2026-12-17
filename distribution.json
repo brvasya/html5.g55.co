@@ -53580,8 +53580,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "hourly-2026-12-17T14-00Z-sinapsis-gg",
-          "latest_status": "held",
+          "latest_observation_id": "hourly-2026-12-17-sinapsis-gg-pitch-sent",
+          "latest_status": "pitch_sent",
           "publication_records": [],
           "history": [
             {
@@ -53601,9 +53601,27 @@
                   "url": "https://sinapsisgg.com/notas/lo-que-nos-llego-al-mail-12-diciembre-2026/"
                 }
               ]
+            },
+            {
+              "event_id": "hourly-2026-12-17-sinapsis-gg-pitch-sent",
+              "source_section": "hourly-distribution-2026-12-17-1400-utc",
+              "status_label": "Editorial pitch sent",
+              "state": "pitch_sent",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The studio sent one approved Spanish editorial pitch on December 17 at 14:05 UTC with the exact official game link. No receipt or publication confirmed.",
+              "public_links": [
+                {
+                  "label": "Official game",
+                  "url": "https://html5.g55.co/special-strike-js/",
+                  "type": "official_game_url"
+                }
+              ]
             }
           ],
-          "prior_outreach_recorded": false,
+          "prior_outreach_recorded": true,
           "publication_reported": false
         }
       }
