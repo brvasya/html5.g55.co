@@ -2389,8 +2389,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "hourly-2026-12-12T23-00Z-amix-games",
-          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-17T08-00Z-amix-games",
+          "latest_status": "skipped",
           "publication_records": [],
           "history": [
             {
@@ -2408,6 +2408,24 @@
                   "label": "Official publisher reference",
                   "type": "publisher_reference",
                   "url": "https://amix-g.reirei-6db.workers.dev/tl/web-g-games/lang_zh-hans/"
+                }
+              ]
+            },
+            {
+              "event_id": "hourly-2026-12-17T08-00Z-amix-games",
+              "source_section": "hourly-distribution-2026-12-17-0800-utc",
+              "status_label": "Studio’s own browser games",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Multilingual arcade identifies its game collection as produced by AMIX in Osaka. The public route is for sponsorship, not third-party original-link submissions.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://amix-design.com/tl/web-g-games/lang_ko/",
+                  "type": "publisher_reference"
                 }
               ]
             }
@@ -13579,6 +13597,43 @@
         }
       }
     },
+    "freaks-games": {
+      "name": "Freaks Games",
+      "website_url": "https://freaksgames.com/",
+      "known_domains": [
+        "freaksgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T08-00Z-freaks-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T08-00Z-freaks-games",
+              "source_section": "hourly-distribution-2026-12-17-0800-utc",
+              "status_label": "Original-link route unverified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The portal says it hosts games on its own CDN or embeds from licensed game distributors. It invites suggestions by email, but no direct independent self-hosted listing was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://freaksgames.com/about",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
     "free-arcade-game": {
       "name": "Free Arcade Game",
       "website_url": "https://freearcadegame.com/",
@@ -15106,8 +15161,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_status": "research_or_eligibility",
-          "latest_observation_id": "hourly-2026-12-12T04-00Z-game-loop",
+          "latest_status": "held",
+          "latest_observation_id": "hourly-2026-12-17T08-00Z-game-loop",
           "prior_outreach_recorded": false,
           "publication_reported": false,
           "publication_records": [],
@@ -15120,6 +15175,24 @@
               "batch_date": "2026-12-12",
               "dates_mentioned": [],
               "detail": "Developer page offers a free exact HTTPS iframe review. In the live browser the linked contact page displays a shortcode rather than an interactive form. Email route and title rights conditions remain to review; no submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://game-loop.com/submit-your-game/",
+                  "type": "publisher_reference"
+                }
+              ]
+            },
+            {
+              "event_id": "hourly-2026-12-17T08-00Z-game-loop",
+              "source_section": "hourly-distribution-2026-12-17-0800-utc",
+              "status_label": "Email route only for this workflow",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The dedicated developer guide confirms free official HTTPS iframe review and requires a thumbnail. The contact page still renders a shortcode, and public terms prohibit automated tools on the website. No form use or email submission.",
               "public_links": [
                 {
                   "label": "Official publisher reference",
@@ -17109,6 +17182,43 @@
                   "label": "Official publisher reference",
                   "type": "publisher_reference",
                   "url": "https://www.gamepool.kr/terms"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamepowerups": {
+      "name": "GamePowerUps",
+      "website_url": "https://gamepowerups.com/",
+      "known_domains": [
+        "gamepowerups.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T08-00Z-gamepowerups",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T08-00Z-gamepowerups",
+              "source_section": "hourly-distribution-2026-12-17-0800-utc",
+              "status_label": "Guides and game codes; no intake",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Independent editorial site covers game codes, release countdowns, and occasional guides. Public contact is for corrections or rights matters, not a direct-play publisher intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gamepowerups.com/about",
+                  "type": "publisher_reference"
                 }
               ]
             }
@@ -29729,8 +29839,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0166",
-          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-17T08-00Z-mixel",
+          "latest_status": "held",
           "publication_records": [],
           "history": [
             {
@@ -29752,6 +29862,24 @@
                 {
                   "label": "Upload limits",
                   "url": "https://mixel.games/help",
+                  "type": "publisher_reference"
+                }
+              ]
+            },
+            {
+              "event_id": "hourly-2026-12-17T08-00Z-mixel",
+              "source_section": "hourly-distribution-2026-12-17-0800-utc",
+              "status_label": "External-link tab; agent authorization unresolved",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The first-party publish page now shows an external web link option separate from a hosted build. Terms limit agent operation to a scoped token issued to the account owner, and the publish view requires a distribution-rights confirmation. No suitable authorized route verified, and no account or submission attempted.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://mixel.games/publish",
                   "type": "publisher_reference"
                 }
               ]
@@ -39742,6 +39870,43 @@
         "https://quoxra.com/submit-game/"
       ]
     },
+    "qvagames": {
+      "name": "QvaGames",
+      "website_url": "https://cubanew.com/es/qvagames",
+      "known_domains": [
+        "cubanew.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T08-00Z-qvagames",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T08-00Z-qvagames",
+              "source_section": "hourly-distribution-2026-12-17-0800-utc",
+              "status_label": "Regional editorial scope does not fit",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The bilingual directory accepts an original link for titles about Cuba, by Cuban developers, or tied to its stated project and community. No qualifying connection is established for this title.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://cubanew.com/es/qvagames",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
     "raccoon-street": {
       "name": "Raccoon Street",
       "website_url": "https://www.raccoonstreet.com/",
@@ -44044,6 +44209,43 @@
         }
       }
     },
+    "tabgamehub": {
+      "name": "TabGameHub",
+      "website_url": "https://tabgamehub.com/",
+      "known_domains": [
+        "tabgamehub.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T08-00Z-tabgamehub",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T08-00Z-tabgamehub",
+              "source_section": "hourly-distribution-2026-12-17-0800-utc",
+              "status_label": "Exact link-out catalog; intake unverified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Independent directory has shooter and indie coverage and sends players to original sites. Its contact page lists an editorial email for content and corrections, not a verified game submission form.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://tabgamehub.com/contact",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
     "tapcraftbox": {
       "name": "TapCraftBox",
       "website_url": "https://tapcraftbox.com/",
@@ -44862,6 +45064,43 @@
             }
           ],
           "prior_outreach_recorded": true,
+          "publication_reported": false
+        }
+      }
+    },
+    "tibia-based": {
+      "name": "Tibia Based",
+      "website_url": "https://tibiabased.com/",
+      "known_domains": [
+        "tibiabased.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T08-00Z-tibia-based",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T08-00Z-tibia-based",
+              "source_section": "hourly-distribution-2026-12-17-0800-utc",
+              "status_label": "Tibia-specific intake",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Brazilian Portuguese catalog accepts recommendations for Tibia-inspired idle and role-playing games. The current shooter is outside its published scope.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://tibiabased.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
           "publication_reported": false
         }
       }
@@ -46691,6 +46930,43 @@
                 {
                   "label": "Official page",
                   "url": "https://vannangames.com/about/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "vecopark": {
+      "name": "VecoPark",
+      "website_url": "https://veco.jp/game/",
+      "known_domains": [
+        "veco.jp"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T08-00Z-vecopark",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T08-00Z-vecopark",
+              "source_section": "hourly-distribution-2026-12-17-0800-utc",
+              "status_label": "In-house games and commissioned development",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Japanese studio says it makes and operates every game in the catalog. Its partner page offers advertising and commissioned collaborations rather than free external game listings.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://veco.jp/game/partner/",
                   "type": "publisher_reference"
                 }
               ]
@@ -49275,6 +49551,43 @@
             }
           ],
           "prior_outreach_recorded": true,
+          "publication_reported": false
+        }
+      }
+    },
+    "which-ai-works": {
+      "name": "Which AI Works",
+      "website_url": "https://whichaiworks.com/",
+      "known_domains": [
+        "whichaiworks.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T08-00Z-which-ai-works",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T08-00Z-which-ai-works",
+              "source_section": "hourly-distribution-2026-12-17-0800-utc",
+              "status_label": "Directory promotion rights and attestations",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Free Google-sign-in listing exists, but the terms require a product-wide intellectual-property attestation and rights to reproduce and promote submitted materials. No submission or sign-in.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://whichaiworks.com/terms",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
           "publication_reported": false
         }
       }
