@@ -53052,6 +53052,265 @@
           "publication_reported": false
         }
       }
+    },
+    "elunvi-games": {
+      "name": "Elunvi Games",
+      "website_url": "https://elunvi.fun/",
+      "known_domains": [
+        "elunvi.fun"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T12-00Z-elunvi-games",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T12-00Z-elunvi-games",
+              "source_section": "hourly-distribution-2026-12-17-1200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The creator page asks for a working HTTPS play link, but submission terms grant hosting rights and the integration documentation describes a ZIP and SDK workflow. A no-rehosting, unchanged official URL route is not verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://elunvi.fun/terms"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "qianliu": {
+      "name": "Qianliu",
+      "website_url": "https://qianliu.com/",
+      "known_domains": [
+        "qianliu.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T12-00Z-qianliu",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T12-00Z-qianliu",
+              "source_section": "hourly-distribution-2026-12-17-1200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Chinese software and website directory has a curated browser-game platform collection. Intake generally asks for a product homepage rather than an inner page; eligibility of the exact game subpath is not verified. The form has image verification. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://qianliu.com/submit.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "pocketful-games": {
+      "name": "Pocketful",
+      "website_url": "https://pocketful.games/",
+      "known_domains": [
+        "pocketful.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T12-00Z-pocketful-games",
+          "latest_status": "no_route",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T12-00Z-pocketful-games",
+              "source_section": "hourly-distribution-2026-12-17-1200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "no_route",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Japanese browser arcade publishes its maker’s own games. Public contact covers commissions, collaborations, advertising and press rather than independent game intake. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://pocketful.games/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "casualatlas": {
+      "name": "CasualAtlas",
+      "website_url": "https://www.casualatlas.com/",
+      "known_domains": [
+        "casualatlas.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T12-00Z-casualatlas",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T12-00Z-casualatlas",
+              "source_section": "hourly-distribution-2026-12-17-1200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Editorial directory prioritizes daily-reset puzzles and DLE games. A repeatable action shooter does not fit its published selection criteria. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.casualatlas.com/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "trucuzin": {
+      "name": "Trucuzin",
+      "website_url": "https://trucuzin.com.br/",
+      "known_domains": [
+        "trucuzin.com.br"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T12-00Z-trucuzin",
+          "latest_status": "no_route",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T12-00Z-trucuzin",
+              "source_section": "hourly-distribution-2026-12-17-1200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "no_route",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Brazilian multiplayer browser platform focuses on its own cards, billiards, board and social games. The suggestions channel does not establish intake for external self-hosted shooters. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://trucuzin.com.br/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "tesana": {
+      "name": "Tesana",
+      "website_url": "https://tesana.com/",
+      "known_domains": [
+        "tesana.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T12-00Z-tesana",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T12-00Z-tesana",
+              "source_section": "hourly-distribution-2026-12-17-1200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The marketplace publishes games built in Tesana. Its creator workflow does not establish an unchanged external game-URL intake. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://tesana.com/features/publish-your-game"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "chinese-indie": {
+      "name": "Chinese Indie",
+      "website_url": "https://chineseindie.com/",
+      "known_domains": [
+        "chineseindie.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T12-00Z-chinese-indie",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T12-00Z-chinese-indie",
+              "source_section": "hourly-distribution-2026-12-17-1200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The directory syncs an upstream GitHub list of work by Chinese independent developers. Availability in Simplified Chinese does not establish creator eligibility. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://chineseindie.com/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
