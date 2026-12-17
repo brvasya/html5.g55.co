@@ -53311,6 +53311,265 @@
           "publication_reported": false
         }
       }
+    },
+    "partyf": {
+      "name": "PartyF",
+      "website_url": "https://partyf.es/",
+      "known_domains": [
+        "partyf.es"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T13-00Z-partyf",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T13-00Z-partyf",
+              "source_section": "hourly-distribution-2026-12-17-1300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Spanish browser party-game catalog is built around shared rooms for group play. Its suggestion route is for party-game ideas and site feedback, not a verified external single-player listing. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://partyf.es/es/games/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "funrealm": {
+      "name": "FunRealm",
+      "website_url": "https://funrealm.net/",
+      "known_domains": [
+        "funrealm.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T13-00Z-funrealm",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T13-00Z-funrealm",
+              "source_section": "hourly-distribution-2026-12-17-1300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Multilingual portal explicitly sources games through distribution platforms. It accepts suggestions, but a free original-link or unchanged exact-URL embed outside those networks was not verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://funrealm.net/fr/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "igrosfera": {
+      "name": "Igrosfera",
+      "website_url": "https://gaimp.ru/",
+      "known_domains": [
+        "gaimp.ru"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T13-00Z-igrosfera",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T13-00Z-igrosfera",
+              "source_section": "hourly-distribution-2026-12-17-1300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Russian B2B game catalog offers APK publishing and partner monetization integration; it describes its H5 console as under development. No verified original-link route. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gaimp.ru/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "yulekgames": {
+      "name": "YulekGames",
+      "website_url": "https://www.yulekgames.ru/",
+      "known_domains": [
+        "yulekgames.ru"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T13-00Z-yulekgames",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T13-00Z-yulekgames",
+              "source_section": "hourly-distribution-2026-12-17-1300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Russian editorial site reviews downloaded mobile games, primarily Android, and takes suggestions through social messaging. No comparable external browser game intake verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.yulekgames.ru/faq"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "juegosnavegador-es": {
+      "name": "JuegosNavegador",
+      "website_url": "https://juegosnavegador.es/",
+      "known_domains": [
+        "juegosnavegador.es"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T13-00Z-juegosnavegador-es",
+          "latest_status": "unavailable",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T13-00Z-juegosnavegador-es",
+              "source_section": "hourly-distribution-2026-12-17-1300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "unavailable",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Older indexed results described a Spanish browser-game catalog, but the current homepage displays a domain-for-sale page rather than active publishing intake. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://juegosnavegador.es/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "bgames-su": {
+      "name": "Bgames",
+      "website_url": "https://bgames.su/",
+      "known_domains": [
+        "bgames.su"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T13-00Z-bgames-su",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T13-00Z-bgames-su",
+              "source_section": "hourly-distribution-2026-12-17-1300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Russian multiplayer room platform focuses on board, card, word and social games. It does not establish a compatible route for an external single-player browser shooter. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://bgames.su/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "nichedb": {
+      "name": "NicheDB",
+      "website_url": "https://nichedb.dev/",
+      "known_domains": [
+        "nichedb.dev"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T13-00Z-nichedb",
+          "latest_status": "no_route",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T13-00Z-nichedb",
+              "source_section": "hourly-distribution-2026-12-17-1300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "no_route",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Its browser-game launch entries come through syndicated source feeds; the public source page does not establish standalone publisher submission for individual games. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://nichedb.dev/s/builtindie-launches"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
