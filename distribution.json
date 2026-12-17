@@ -54816,6 +54816,80 @@
           "publication_reported": false
         }
       }
+    },
+    "free-game-data": {
+      "name": "無料ゲームデータ",
+      "website_url": "https://gdatas.com/",
+      "known_domains": [
+        "gdatas.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T21-00Z-free-game-data",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T21-00Z-free-game-data",
+              "source_section": "hourly-distribution-2026-12-17-2100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "Developer instructions require a reciprocal link before review. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gdatas.com/gamesyoukai.html",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "novarite": {
+      "name": "Novarite",
+      "website_url": "https://novarite.vercel.app/",
+      "known_domains": [
+        "novarite.vercel.app"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T21-00Z-novarite",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T21-00Z-novarite",
+              "source_section": "hourly-distribution-2026-12-17-2100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "The documented browser publishing process requires uploading a playable build. No direct official-link-only route was verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://novarite.vercel.app/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
