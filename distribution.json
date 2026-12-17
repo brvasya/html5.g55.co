@@ -5299,6 +5299,43 @@
         }
       }
     },
+    "boardgamejoin": {
+      "name": "BoardGameJoin",
+      "website_url": "https://boardgamejoin.com/",
+      "known_domains": [
+        "boardgamejoin.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T05-00Z-boardgamejoin",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T05-00Z-boardgamejoin",
+              "source_section": "hourly-distribution-2026-12-17-0500-utc",
+              "status_label": "Tabletop catalog only",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The catalog and suggestion route concern browser adaptations of tabletop and card games, not standalone shooters.",
+              "public_links": [
+                {
+                  "label": "Public publisher reference",
+                  "url": "https://boardgamejoin.com/fr/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
     "bom-games": {
       "name": "Bom Games",
       "website_url": "https://bom-games.com/",
@@ -6032,6 +6069,43 @@
                   "label": "Official publisher reference",
                   "type": "publisher_reference",
                   "url": "https://brasainteractive.com/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "brass-arcade": {
+      "name": "Brass Arcade",
+      "website_url": "https://brassarcade.com/",
+      "known_domains": [
+        "brassarcade.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T05-00Z-brass-arcade",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T05-00Z-brass-arcade",
+              "source_section": "hourly-distribution-2026-12-17-0500-utc",
+              "status_label": "Own shooter catalog",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Studio's published browser shooters link to its own arcade. No third-party intake verified.",
+              "public_links": [
+                {
+                  "label": "Public publisher reference",
+                  "url": "https://codemyvibe.itch.io/",
+                  "type": "publisher_reference"
                 }
               ]
             }
@@ -11177,6 +11251,43 @@
         "https://dsh-game-store.com/pt/publish/"
       ]
     },
+    "duellwerk": {
+      "name": "Duellwerk",
+      "website_url": "https://duellwerk.de/",
+      "known_domains": [
+        "duellwerk.de"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T05-00Z-duellwerk",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T05-00Z-duellwerk",
+              "source_section": "hourly-distribution-2026-12-17-0500-utc",
+              "status_label": "Game-idea intake",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Operator describes a suggestion program for ideas it would implement, not editorial listing or a link to an existing game.",
+              "public_links": [
+                {
+                  "label": "Public publisher reference",
+                  "url": "https://duellwerk.de/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
     "dumen-games": {
       "name": "Dümen Games",
       "website_url": "https://dumengames.com/",
@@ -11981,6 +12092,43 @@
             }
           ],
           "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "everyday-used-apps": {
+      "name": "Everyday Used Apps",
+      "website_url": "https://everydayusedapps.com/",
+      "known_domains": [
+        "everydayusedapps.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T05-00Z-everyday-used-apps",
+          "latest_status": "pending_review",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T05-00Z-everyday-used-apps",
+              "source_section": "hourly-distribution-2026-12-17-0500-utc",
+              "status_label": "Editorial queue receipt confirmed",
+              "state": "pending_review",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Submitted the official self-hosted game URL once as a free web game suggestion with G55.CO credit and direct-link-only request. The site confirmed it entered the editorial review queue. No public listing verified.",
+              "public_links": [
+                {
+                  "label": "Public publisher reference",
+                  "url": "https://everydayusedapps.com/suggest-app/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": true,
           "publication_reported": false
         }
       }
@@ -23876,6 +24024,43 @@
         }
       }
     },
+    "jambolaya": {
+      "name": "Jambolaya",
+      "website_url": "https://jambolaya.games/",
+      "known_domains": [
+        "jambolaya.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T05-00Z-jambolaya",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T05-00Z-jambolaya",
+              "source_section": "hourly-distribution-2026-12-17-0500-utc",
+              "status_label": "Native game suite",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Existing catalog is the operator's own integrated browser and app suite. No direct-link third-party listings or intake verified.",
+              "public_links": [
+                {
+                  "label": "Public publisher reference",
+                  "url": "https://jambolaya.games/it/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
     "jawal-games": {
       "name": "Jawal Games",
       "website_url": "https://jawalgames.com/",
@@ -31966,6 +32151,43 @@
                   "label": "Official publisher reference",
                   "type": "publisher_reference",
                   "url": "https://www.one1games.com/contact.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "onecompanion": {
+      "name": "OneCompanion",
+      "website_url": "https://onecompanion.net/",
+      "known_domains": [
+        "onecompanion.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T05-00Z-onecompanion",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T05-00Z-onecompanion",
+              "source_section": "hourly-distribution-2026-12-17-0500-utc",
+              "status_label": "Platform-hosted build required",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Studio flow requires adapting the client to its platform contract and uploading a build for hosting and review.",
+              "public_links": [
+                {
+                  "label": "Public publisher reference",
+                  "url": "https://onecompanion.net/it/for-studios",
+                  "type": "publisher_reference"
                 }
               ]
             }
@@ -42214,6 +42436,43 @@
         "https://smazgames.com/developers/docs/content"
       ]
     },
+    "smokingames": {
+      "name": "SmokinGames",
+      "website_url": "https://smokingames.com/",
+      "known_domains": [
+        "smokingames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T05-00Z-smokingames",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T05-00Z-smokingames",
+              "source_section": "hourly-distribution-2026-12-17-0500-utc",
+              "status_label": "Build hosting or packaging required",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Developer flow uses a hosted build or browser studio and offers paid store packaging. No original-URL catalog route verified.",
+              "public_links": [
+                {
+                  "label": "Public publisher reference",
+                  "url": "https://smokingames.com/hosting",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
     "snackgame": {
       "name": "SnackGame",
       "website_url": "https://snackgame.io/",
@@ -48408,8 +48667,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0390",
-          "latest_status": "pitch_sent",
+          "latest_observation_id": "hourly-2026-12-17T05-00Z-webgamefans",
+          "latest_status": "held",
           "publication_records": [],
           "history": [
             {
@@ -48430,6 +48689,24 @@
                 }
               ],
               "private_evidence_archived": true
+            },
+            {
+              "event_id": "hourly-2026-12-17T05-00Z-webgamefans",
+              "source_section": "hourly-distribution-2026-12-17-0500-utc",
+              "status_label": "Reciprocal link required",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The prior outreach remains on record. A reciprocal site link is required before editorial queueing; the current official build has not been accepted. No new submission or site change.",
+              "public_links": [
+                {
+                  "label": "Public publisher reference",
+                  "url": "https://webgame.fans/contact",
+                  "type": "publisher_reference"
+                }
+              ]
             }
           ],
           "prior_outreach_recorded": true,
