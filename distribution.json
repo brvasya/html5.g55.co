@@ -10186,7 +10186,7 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "debutplay-2026-12-12-free-queue-update",
+          "latest_observation_id": "debutplay-2026-12-17-free-queue-reconfirmed",
           "latest_status": "pending_review",
           "publication_records": [],
           "history": [
@@ -10228,6 +10228,24 @@
                   "label": "Public submission requirements",
                   "type": "publisher_reference",
                   "url": "https://debutplay.com/submit/"
+                }
+              ]
+            },
+            {
+              "event_id": "debutplay-2026-12-17-free-queue-reconfirmed",
+              "source_section": "hourly-distribution-2026-12-17-1700-utc",
+              "status_label": "Free review queue reconfirmed",
+              "state": "pending_review",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Free review queue remains pending. An unchanged embed of the exact developer-hosted build has not been verified. No new submission or paid upgrade.",
+              "public_links": [
+                {
+                  "label": "Public submission requirements",
+                  "url": "https://debutplay.com/submit/",
+                  "type": "publisher_reference"
                 }
               ]
             }
@@ -54445,6 +54463,197 @@
                   "label": "Official publisher reference",
                   "type": "publisher_reference",
                   "url": "https://juegosfullparapc.es/page/about/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "front-row-games": {
+      "name": "Front Row",
+      "website_url": "https://frontrow.games/",
+      "known_domains": [
+        "frontrow.games",
+        "manugames.com"
+      ],
+      "aliases": [
+        "Manu Games"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T17-00Z-front-row-games",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T17-00Z-front-row-games",
+              "source_section": "hourly-distribution-2026-12-17-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The free editorial directory links to original browser builds. Its terms require content-rights and personal attestations and allow screenshots in promotion of the site. No submission or permission granted.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://frontrow.games/terms/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "geodash": {
+      "name": "GeoDash",
+      "website_url": "https://geodash.space/",
+      "known_domains": [
+        "geodash.space"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T17-00Z-geodash",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T17-00Z-geodash",
+              "source_section": "hourly-distribution-2026-12-17-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The public catalog is specifically for Geometry Dash and related rhythm games, not a match for this title. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://geodash.space/de/about/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "tunasnax": {
+      "name": "TunaSnax",
+      "website_url": "https://tunasnax.com/",
+      "known_domains": [
+        "tunasnax.com",
+        "tunatech.com"
+      ],
+      "aliases": [
+        "Tuna Technologies"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T17-00Z-tunasnax",
+          "latest_status": "no_route",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T17-00Z-tunasnax",
+              "source_section": "hourly-distribution-2026-12-17-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "no_route",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The legacy indie game directory takes suggestions but describes affiliate or reseller access for most titles. No verified route was found for a free original-site listing without a distribution deal. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://tunasnax.com/view/About/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "get-my-code-arcade": {
+      "name": "Get My Code",
+      "website_url": "https://getmycode.in/",
+      "known_domains": [
+        "getmycode.in"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T17-00Z-get-my-code-arcade",
+          "latest_status": "no_route",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T17-00Z-get-my-code-arcade",
+              "source_section": "hourly-distribution-2026-12-17-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "no_route",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The public feedback page accepts ideas for games the team may build for its arcade. It does not document external developer listing intake. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://getmycode.in/feedback",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "every-space-game": {
+      "name": "Every Space Game",
+      "website_url": "https://everyspacegame.com/",
+      "known_domains": [
+        "everyspacegame.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T17-00Z-every-space-game",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T17-00Z-every-space-game",
+              "source_section": "hourly-distribution-2026-12-17-1700-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The directory accepts suggestions only within its space-themed editorial scope. The current title does not meet that scope. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://everyspacegame.com/what-counts/",
+                  "type": "publisher_reference"
                 }
               ]
             }
