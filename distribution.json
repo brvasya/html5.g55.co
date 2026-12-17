@@ -21507,9 +21507,16 @@
       ],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "hourly-2026-12-17T07-00Z-hatchlit",
-          "latest_status": "pending_review",
-          "publication_records": [],
+          "latest_observation_id": "hatchlit-live-2026-12-17",
+          "latest_status": "published",
+          "publication_records": [
+            {
+              "url": "https://hatchlit.com/p/special-strike-js",
+              "evidence_event_id": "hatchlit-live-2026-12-17",
+              "verification": "public_listing_play_route_unverified",
+              "verified_on": "2026-12-17"
+            }
+          ],
           "history": [
             {
               "event_id": "hourly-2026-12-17T07-00Z-hatchlit",
@@ -21528,10 +21535,28 @@
                   "type": "publisher_reference"
                 }
               ]
+            },
+            {
+              "event_id": "hatchlit-live-2026-12-17",
+              "source_section": "distribution-2026-12-17-publication-check",
+              "status_label": "Public listing live; final Visit redirect unverified",
+              "state": "published",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Hatchlit lists the game in its free Consumer category and credits G55.CO. The public Visit control points to Hatchlit’s outbound redirect; listing metadata cites the original G55.CO build with referral parameters. The redirect was not followed, so the final play URL is not verified. No embedded player or paid promotion.",
+              "public_links": [
+                {
+                  "label": "Public listing",
+                  "url": "https://hatchlit.com/p/special-strike-js",
+                  "type": "public_listing"
+                }
+              ]
             }
           ],
           "prior_outreach_recorded": true,
-          "publication_reported": false
+          "publication_reported": true
         }
       }
     },
@@ -35789,8 +35814,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0320",
-          "latest_status": "pitch_sent",
+          "latest_observation_id": "playfox-review-2026-12-17",
+          "latest_status": "pending_review",
           "publication_records": [],
           "history": [
             {
@@ -35810,6 +35835,19 @@
                   "type": "publisher_reference"
                 }
               ],
+              "private_evidence_archived": true
+            },
+            {
+              "event_id": "playfox-review-2026-12-17",
+              "source_section": "distribution-2026-12-17-publication-check",
+              "status_label": "Editorial review acknowledged",
+              "state": "pending_review",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The original submission was acknowledged for editorial review. No public listing has been verified.",
+              "public_links": [],
               "private_evidence_archived": true
             }
           ],
