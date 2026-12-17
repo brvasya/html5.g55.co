@@ -52772,6 +52772,267 @@
           "publication_reported": false
         }
       }
+    },
+    "360-playzone": {
+      "name": "360 PlayZone",
+      "website_url": "https://360playzone.com/",
+      "known_domains": [
+        "360playzone.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T11-00Z-360-playzone",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T11-00Z-360-playzone",
+              "source_section": "hourly-distribution-2026-12-17-1100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Developer contact explicitly invites browser game links for review. The portal lists action and shooter games, but fee-free use of an independent exact original URL has not been confirmed. No pitch sent.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://360playzone.com/contact"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "frontplayers": {
+      "name": "FrontPlayers",
+      "website_url": "https://frontplayers.com/",
+      "known_domains": [
+        "frontplayers.com"
+      ],
+      "aliases": [
+        "Softist Services"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T11-00Z-frontplayers",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T11-00Z-frontplayers",
+              "source_section": "hourly-distribution-2026-12-17-1100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Softist Services operates this family-friendly casual portal for in-house or licensed games. Its game submissions email is not a fit for this game’s simulated combat and effects.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://frontplayers.com/faq"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "zoqgames": {
+      "name": "ZoqGames",
+      "website_url": "https://zoqgames.com/",
+      "known_domains": [
+        "zoqgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T11-00Z-zoqgames",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T11-00Z-zoqgames",
+              "source_section": "hourly-distribution-2026-12-17-1100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Publicly described sources are open-source projects and licensed partner catalogs. The general contact route does not establish an exact-source submission route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://zoqgames.com/about/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "pixgaming": {
+      "name": "PixGaming",
+      "website_url": "https://pixgaming.online/",
+      "known_domains": [
+        "pixgaming.online"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T11-00Z-pixgaming",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T11-00Z-pixgaming",
+              "source_section": "hourly-distribution-2026-12-17-1100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Curated HTML5 action catalog invites suggestions through general contact. No example or policy verified for accepting an independently hosted exact embed without an intermediary.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://pixgaming.online/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "xg-viral": {
+      "name": "XG Viral",
+      "website_url": "https://xgviral.com/",
+      "known_domains": [
+        "xgviral.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T11-00Z-xg-viral",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T11-00Z-xg-viral",
+              "source_section": "hourly-distribution-2026-12-17-1100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Non-exclusive HTML5 publishing program solicits submissions for multi-portal distribution and revenue share. A free direct original-link-only listing outside that deal was not verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://xgviral.com/games/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "jogos-gratis-online-toloi": {
+      "name": "Jogos Grátis Online",
+      "website_url": "https://jogosgratis.online/",
+      "known_domains": [
+        "jogosgratis.online"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T11-00Z-jogos-gratis-online-toloi",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T11-00Z-jogos-gratis-online-toloi",
+              "source_section": "hourly-distribution-2026-12-17-1100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Brazilian Portuguese action and 3D catalog. Contact page invites commercial developer partnerships, but does not establish fee-free listing of an exact self-hosted URL.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://jogosgratis.online/fale-conosco/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "playtoearn": {
+      "name": "PlayToEarn",
+      "website_url": "https://playtoearn.com/",
+      "known_domains": [
+        "playtoearn.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T11-00Z-playtoearn",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T11-00Z-playtoearn",
+              "source_section": "hourly-distribution-2026-12-17-1100-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Discovery site and submission flow specialize in blockchain games; not a fit for this ordinary browser release.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://playtoearn.com/blockchaingames"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
