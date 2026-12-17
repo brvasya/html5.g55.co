@@ -21072,7 +21072,7 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0214",
+          "latest_observation_id": "hourly-2026-12-17T16-00Z-guassia-account-recheck",
           "latest_status": "held",
           "publication_records": [],
           "history": [
@@ -21091,6 +21091,24 @@
                   "label": "Browser game form",
                   "url": "https://guassia.com/games/submit/",
                   "type": "publisher_reference"
+                }
+              ]
+            },
+            {
+              "event_id": "hourly-2026-12-17T16-00Z-guassia-account-recheck",
+              "source_section": "hourly-distribution-2026-12-17-1600-utc",
+              "status_label": "Self-hosted listing account requirements rechecked",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The self-hosted listing page now advertises review with sign-in and a verification challenge. The public account page documents password and email verification rather than Google sign-in. No account creation or submission, and the live service was not verified.",
+              "public_links": [
+                {
+                  "label": "Public account requirements",
+                  "type": "publisher_reference",
+                  "url": "https://guassia.com/account/"
                 }
               ]
             }
@@ -54121,6 +54139,312 @@
                   "label": "Official publisher reference",
                   "type": "publisher_reference",
                   "url": "https://www.xezez.com/terms-of-service"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamelepak": {
+      "name": "GameLepak",
+      "website_url": "https://gamelepak.com/",
+      "known_domains": [
+        "gamelepak.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T16-00Z-gamelepak",
+          "latest_status": "failed",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T16-00Z-gamelepak",
+              "source_section": "hourly-distribution-2026-12-17-1600-utc",
+              "state": "failed",
+              "status_label": "Contact form unavailable",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "A game suggestion was attempted once on December 17; no delivery. The published privacy policy confirms the contact form is not connected. No alternative verified or retry.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gamelepak.com/privacy-policy/#contact-form"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": true,
+          "publication_reported": false
+        }
+      }
+    },
+    "pbmcube": {
+      "name": "PBMCube",
+      "website_url": "https://www.pbmcube.com/",
+      "known_domains": [
+        "pbmcube.com",
+        "cdn.pbmcube.com"
+      ],
+      "aliases": [
+        "PBM Cube"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T16-00Z-pbmcube",
+          "latest_status": "no_route",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T16-00Z-pbmcube",
+              "source_section": "hourly-distribution-2026-12-17-1600-utc",
+              "state": "no_route",
+              "status_label": "Publisher eligibility reviewed",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "An older developer FAQ mentions a syndicated submission form, but no current confirmed intake for a placement linking only to the developer-hosted build was established. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://docs.stephen-gose.com/FAQ-20210218.pdf#page=2"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "oybul": {
+      "name": "OyBul",
+      "website_url": "https://www.oybul.com/",
+      "known_domains": [
+        "oybul.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T16-00Z-oybul",
+          "latest_status": "no_route",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T16-00Z-oybul",
+              "source_section": "hourly-distribution-2026-12-17-1600-utc",
+              "state": "no_route",
+              "status_label": "Publisher eligibility reviewed",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "This Turkish discovery catalog primarily recommends social and cross-play games and links to external stores. No verified publisher intake for a self-hosted solo browser game was found. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.oybul.com/hakkinda"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "taverns-wonders-arcade": {
+      "name": "Taverns / Wonders Arcade",
+      "website_url": "https://tav.gg/",
+      "known_domains": [
+        "tav.gg"
+      ],
+      "aliases": [
+        "Wonders Arcade",
+        "MEKASMITH"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T16-00Z-taverns-wonders-arcade",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T16-00Z-taverns-wonders-arcade",
+              "source_section": "hourly-distribution-2026-12-17-1600-utc",
+              "state": "skipped",
+              "status_label": "Publisher eligibility reviewed",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The arcade's publishing instructions require a ZIP with all playable build files for uploading. Link-only intake was not established. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://tav.gg/pt/news/steam-next-fest-cancelled-wonders-arcade"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "dimguil-games": {
+      "name": "Dimguil Games",
+      "website_url": "https://dimguilgames.jp/",
+      "known_domains": [
+        "dimguilgames.jp"
+      ],
+      "aliases": [
+        "ディンギルゲームズ"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T16-00Z-dimguil-games",
+          "latest_status": "no_route",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T16-00Z-dimguil-games",
+              "source_section": "hourly-distribution-2026-12-17-1600-utc",
+              "state": "no_route",
+              "status_label": "Publisher eligibility reviewed",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "This Japanese freeware catalog includes browser shooters, but the site states publication updates are suspended. No current submission route verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://dimguilgames.jp/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "rmake": {
+      "name": "Rmake",
+      "website_url": "https://rmake.jp/",
+      "known_domains": [
+        "rmake.jp"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T16-00Z-rmake",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T16-00Z-rmake",
+              "source_section": "hourly-distribution-2026-12-17-1600-utc",
+              "state": "skipped",
+              "status_label": "Publisher eligibility reviewed",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Its Japanese portal publishes projects made and released through the site's own editor and workflow. No existing external build route verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://rmake.jp/games"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "soddoo": {
+      "name": "Soddoo",
+      "website_url": "https://soddoo.com/",
+      "known_domains": [
+        "soddoo.com"
+      ],
+      "aliases": [
+        "Thender"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T16-00Z-soddoo",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T16-00Z-soddoo",
+              "source_section": "hourly-distribution-2026-12-17-1600-utc",
+              "state": "skipped",
+              "status_label": "Publisher eligibility reviewed",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The site's suggestions relate to its board, card, and puzzle collection. No fit for this shooter or verified independent game intake. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://soddoo.com/es/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "juegosfullparapc": {
+      "name": "JuegosFullparaPC",
+      "website_url": "https://juegosfullparapc.es/",
+      "known_domains": [
+        "juegosfullparapc.es"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T16-00Z-juegosfullparapc",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T16-00Z-juegosfullparapc",
+              "source_section": "hourly-distribution-2026-12-17-1600-utc",
+              "state": "skipped",
+              "status_label": "Publisher eligibility reviewed",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Its Spanish site invites suggestions but describes its catalog as Windows PC downloads, not independent HTML5 browser play. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://juegosfullparapc.es/page/about/"
                 }
               ]
             }
