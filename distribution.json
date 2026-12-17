@@ -53570,6 +53570,273 @@
           "publication_reported": false
         }
       }
+    },
+    "sinapsis-gg": {
+      "name": "Sinapsis GG",
+      "website_url": "https://sinapsisgg.com/",
+      "known_domains": [
+        "sinapsisgg.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T14-00Z-sinapsis-gg",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T14-00Z-sinapsis-gg",
+              "source_section": "hourly-distribution-2026-12-17-1400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The Argentine outlet explicitly invites indie-game suggestions for its editorial roundup. Recent coverage directly linked original browser builds; formal scored reviews are a separate route. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://sinapsisgg.com/notas/lo-que-nos-llego-al-mail-12-diciembre-2026/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "ludorex": {
+      "name": "LudoRex",
+      "website_url": "https://ludorex.com/",
+      "known_domains": [
+        "ludorex.com",
+        "juegos.top",
+        "tharyon.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T14-00Z-ludorex",
+          "latest_status": "no_route",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T14-00Z-ludorex",
+              "source_section": "hourly-distribution-2026-12-17-1400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "no_route",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Spanish-language browser arcade with editorial review and a shooter catalog. Its review guide gives no verified developer intake, and the contact link opens the editor biography. Related sites listed by the operator are not counted separately. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://ludorex.com/lineamientos-de-revision"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "hora-de-juegos": {
+      "name": "HoraDeJuegos",
+      "website_url": "https://www.horadejuegos.com/",
+      "known_domains": [
+        "horadejuegos.com"
+      ],
+      "aliases": [
+        "Hora de Juegos"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T14-00Z-hora-de-juegos",
+          "latest_status": "no_route",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T14-00Z-hora-de-juegos",
+              "source_section": "hourly-distribution-2026-12-17-1400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "no_route",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Spanish browser-game catalog with a shooter category and third-party games. The official terms list a general contact but do not establish a developer intake or self-hosted embed route. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.horadejuegos.com/terms"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "fredygames": {
+      "name": "FredyGames",
+      "website_url": "https://fredygames.com/",
+      "known_domains": [
+        "fredygames.com"
+      ],
+      "aliases": [
+        "Fredy Games"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T14-00Z-fredygames",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T14-00Z-fredygames",
+              "source_section": "hourly-distribution-2026-12-17-1400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Its Portuguese-language support page expressly describes serving game files and engines from its own hosting. No compatible official-link or self-hosted embed intake is established. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://fredygames.com/pt-br/support/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "dustore": {
+      "name": "Dustore",
+      "website_url": "https://dustore.ru/",
+      "known_domains": [
+        "dustore.ru"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T14-00Z-dustore",
+          "latest_status": "no_route",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T14-00Z-dustore",
+              "source_section": "hourly-distribution-2026-12-17-1400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "no_route",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The Russian developer platform has a live catalog, but lists its browser game offering as in development and does not show approved intake for a game on its existing host. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://dustore.ru/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "origozero": {
+      "name": "OrigoZero",
+      "website_url": "https://origozero.ai/",
+      "known_domains": [
+        "origozero.ai"
+      ],
+      "aliases": [
+        "ZeroMind"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T14-00Z-origozero",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T14-00Z-origozero",
+              "source_section": "hourly-distribution-2026-12-17-1400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The public game gallery publishes playable worlds built in its Zero engine through ZeroMind; no independent game embed or link-out intake is documented. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://origozero.ai/docs/publishing-to-zeromind"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "go-bananas": {
+      "name": "Go Bananas",
+      "website_url": "https://gobananas.co/",
+      "known_domains": [
+        "gobananas.co"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T14-00Z-go-bananas",
+          "latest_status": "no_route",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T14-00Z-go-bananas",
+              "source_section": "hourly-distribution-2026-12-17-1400-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "no_route",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The site surfaces games created and shared through its own generator. Its public publishing and file-format guidance does not establish a free direct submission for an independently hosted browser game. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://gobananas.co/formats"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
