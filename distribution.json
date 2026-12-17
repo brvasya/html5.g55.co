@@ -50919,6 +50919,268 @@
           "publication_reported": false
         }
       }
+    },
+    "xiaoyouxi-org": {
+      "name": "Xiaoyouxi (小游戏在线玩)",
+      "website_url": "https://www.xiaoyouxi.org/",
+      "known_domains": [
+        "xiaoyouxi.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T03-00Z-xiaoyouxi-org",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T03-00Z-xiaoyouxi-org",
+              "source_section": "hourly-distribution-2026-12-17-0300-utc",
+              "status_label": "Chinese link-listing form requires verification",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The live form accepts an HTTPS game URL, short description, category and optional listing assets. It presents an image verification challenge before submission. No upload or submission was attempted; actual listing destination is unverified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.xiaoyouxi.org/office/website.html",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "playforge-ga7010": {
+      "name": "PlayForge (GA7010)",
+      "website_url": "https://ga7010.com/games/playforge/",
+      "known_domains": [
+        "ga7010.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T03-00Z-playforge-ga7010",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T03-00Z-playforge-ga7010",
+              "source_section": "hourly-distribution-2026-12-17-0300-utc",
+              "status_label": "Original URL field; password-based login",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The catalog advertises external launch destinations, but its creator form requires an account and the login page showed username or email with password, not the authorized provider. No account or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://ga7010.com/games/playforge/upload-game.html",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "miyeji": {
+      "name": "Miyeji (谜页集)",
+      "website_url": "https://miyeji.cn/",
+      "known_domains": [
+        "miyeji.cn"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T03-00Z-miyeji",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T03-00Z-miyeji",
+              "source_section": "hourly-distribution-2026-12-17-0300-utc",
+              "status_label": "Interactive puzzle and mystery directory",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The Chinese catalog is for web puzzles, mysteries, interactive narrative and related artwork. It does not establish a fit for a browser shooter.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://miyeji.cn/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "jogaqui": {
+      "name": "Jogaqui",
+      "website_url": "https://jogaqui.com.br/",
+      "known_domains": [
+        "jogaqui.com.br"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T03-00Z-jogaqui",
+          "latest_status": "no_route",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T03-00Z-jogaqui",
+              "source_section": "hourly-distribution-2026-12-17-0300-utc",
+              "status_label": "Brazilian gallery of team-made games",
+              "state": "no_route",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The public FAQ describes games made by the team with AI assistance and the gallery links those games out. No third-party intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://jogaqui.com.br/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "lith-games-placial": {
+      "name": "LITH Games / Placial",
+      "website_url": "https://lithgames.com/",
+      "known_domains": [
+        "lithgames.com",
+        "placial.com"
+      ],
+      "aliases": [
+        "Placial"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T03-00Z-lith-games-placial",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T03-00Z-lith-games-placial",
+              "source_section": "hourly-distribution-2026-12-17-0300-utc",
+              "status_label": "Creator platform, not standalone game intake",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Placial documents prompt-based creation and Unity or platform SDK workflows. No verified catalog submission for an existing unchanged external build.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://lithgames.com/placial.php?lang=tr",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "sagaforge-arcade": {
+      "name": "SagaForge Arcade",
+      "website_url": "https://sagaforge.ai/",
+      "known_domains": [
+        "sagaforge.ai"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T03-00Z-sagaforge-arcade",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T03-00Z-sagaforge-arcade",
+              "source_section": "hourly-distribution-2026-12-17-0300-utc",
+              "status_label": "Third-party submissions not open",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The developer guide explicitly says outside submissions are not yet open. Its current player requires a SagaForge subdomain and SDK, not an unchanged original G55.CO URL.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://sagaforge.ai/zh/developers",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "wud-arcade": {
+      "name": "WUD Arcade",
+      "website_url": "https://www.gavunwud.com/zh-cn/arcade",
+      "known_domains": [
+        "gavunwud.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T03-00Z-wud-arcade",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T03-00Z-wud-arcade",
+              "source_section": "hourly-distribution-2026-12-17-0300-utc",
+              "status_label": "Blockchain-oriented submit route",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The developer intake requests a playable link by Telegram together with an explanation of game integration with its token, chain or digital items. No matching plain browser-game route verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.gavunwud.com/zh-cn/arcade",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
