@@ -52502,6 +52502,276 @@
           "publication_reported": false
         }
       }
+    },
+    "game-lab-onlygame": {
+      "name": "Game Lab",
+      "website_url": "https://www.onlygame.site/",
+      "known_domains": [
+        "onlygame.site",
+        "arcade-hub-gilt.vercel.app"
+      ],
+      "aliases": [
+        "SimonSaysGiveMeSmile Game Lab"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T10-00Z-game-lab-onlygame",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T10-00Z-game-lab-onlygame",
+              "source_section": "hourly-distribution-2026-12-17-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Live public form accepts only a game URL. The publisher automatically chooses an icon and generates listing copy. No field for content disclosures, developer credit or the approved selling point, and no verified way to review the generated copy before sending. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://github.com/SimonSaysGiveMeSmile/arcade-hub"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "arcadeanytime": {
+      "name": "ArcadeAnytime",
+      "website_url": "https://arcadeanytime.com/",
+      "known_domains": [
+        "arcadeanytime.com",
+        "sugaming.net"
+      ],
+      "aliases": [
+        "SU Gaming Network",
+        "SU Gaming"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T10-00Z-arcadeanytime",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T10-00Z-arcadeanytime",
+              "source_section": "hourly-distribution-2026-12-17-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The older SU Gaming site redirects to the same operator’s ArcadeAnytime portal. Current FAQ offers support and the portal includes shooters; publisher policy describes established distribution providers. No verified intake for an independently hosted exact URL.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://arcadeanytime.com/page/faq"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "leadconcept-freeplay": {
+      "name": "Freeplay by LEADconcept",
+      "website_url": "https://games.leadconcept.net/",
+      "known_domains": [
+        "games.leadconcept.net",
+        "leadconcept.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T10-00Z-leadconcept-freeplay",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T10-00Z-leadconcept-freeplay",
+              "source_section": "hourly-distribution-2026-12-17-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Freeplay describes the catalog as browser games from its own studio. No external game intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://games.leadconcept.net/about.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "linklab-minigames": {
+      "name": "LinkLab MiniGames",
+      "website_url": "https://minigames.linklab.vip/",
+      "known_domains": [
+        "minigames.linklab.vip",
+        "linklab.vip"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T10-00Z-linklab-minigames",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T10-00Z-linklab-minigames",
+              "source_section": "hourly-distribution-2026-12-17-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The site requests ideas for its own one-handed, quick-loading mini-games. No verified intake for an existing third-party shooter.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://minigames.linklab.vip/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "pokibraingame": {
+      "name": "Pokibraingame",
+      "website_url": "https://pokibraingame.com/",
+      "known_domains": [
+        "pokibraingame.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T10-00Z-pokibraingame",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T10-00Z-pokibraingame",
+              "source_section": "hourly-distribution-2026-12-17-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Casual browser portal accepts suggestions through general contact but emphasizes easy puzzles and arcade games. No verified original-link or external-embed intake for the game.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://pokibraingame.com/about.php"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "hanpan-game": {
+      "name": "Hanpan Game",
+      "website_url": "https://hanpangames.kr/",
+      "known_domains": [
+        "hanpangames.kr"
+      ],
+      "aliases": [
+        "한판게임"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T10-00Z-hanpan-game",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T10-00Z-hanpan-game",
+              "source_section": "hourly-distribution-2026-12-17-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Korean browser portal asks for ideas for short, simple original games. It does not describe listing an existing external shooter.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://hanpangames.kr/contact/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "aoraki-moments": {
+      "name": "Aoraki Moments",
+      "website_url": "https://aorakimoments.com/",
+      "known_domains": [
+        "aorakimoments.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T10-00Z-aoraki-moments",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T10-00Z-aoraki-moments",
+              "source_section": "hourly-distribution-2026-12-17-1000-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Small 18-plus catalog focuses on four social-casino-style games. No matching shooter audience or suitable developer intake was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://aorakimoments.com/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
