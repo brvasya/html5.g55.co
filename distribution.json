@@ -52206,6 +52206,302 @@
           "publication_reported": false
         }
       }
+    },
+    "startap": {
+      "name": "StarTap",
+      "website_url": "https://startap.cc/",
+      "known_domains": [
+        "startap.cc"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T09-00Z-startap",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T09-00Z-startap",
+              "source_section": "hourly-distribution-2026-12-17-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Website directory uses one project per domain and a gamified leaderboard. Acceptance of the exact game subpath is unverified; visits can be incentivized on its board. No account or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://startap.cc/faq"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "indieup": {
+      "name": "IndieUp",
+      "website_url": "https://indieup.co.jp/",
+      "known_domains": [
+        "indieup.co.jp"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T09-00Z-indieup",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T09-00Z-indieup",
+              "source_section": "hourly-distribution-2026-12-17-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Japanese developer–streamer directory lists browser games. Terms license uploaded content for platform promotion and support streaming requests and rewards. Listing-only scope not verified; no account or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://indieup.co.jp/en/terms"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "theddari": {
+      "name": "Theddari",
+      "website_url": "https://theddari.com/",
+      "known_domains": [
+        "theddari.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T09-00Z-theddari",
+          "latest_status": "no_route",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T09-00Z-theddari",
+              "source_section": "hourly-distribution-2026-12-17-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "no_route",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Simplified Chinese recommended-games section links to original sites in new tabs. No verified developer submission route; the blog contact page says its dedicated channel is not open. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://theddari.com/zh/game/recommended"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "snackturn": {
+      "name": "SnackTurn",
+      "website_url": "https://snackturn.com/",
+      "known_domains": [
+        "snackturn.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T09-00Z-snackturn",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T09-00Z-snackturn",
+              "source_section": "hourly-distribution-2026-12-17-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "English and Simplified Chinese portal features its original browser games. Feedback is for reporting problems; no external game program was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://snackturn.com/about/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "chiby": {
+      "name": "Chiby.io",
+      "website_url": "https://chiby.io/",
+      "known_domains": [
+        "chiby.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T09-00Z-chiby",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T09-00Z-chiby",
+              "source_section": "hourly-distribution-2026-12-17-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Multilingual catalog is built around its own real-time party-game rooms. Public contact is for feedback and ideas, not verified third-party solo game intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://chiby.io/about"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "ikiliya": {
+      "name": "ikiliya",
+      "website_url": "https://ikiliya.com/",
+      "known_domains": [
+        "ikiliya.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T09-00Z-ikiliya",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T09-00Z-ikiliya",
+              "source_section": "hourly-distribution-2026-12-17-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Turkish studio’s catalog promotes its own two-player mobile games. No suitable third-party browser-game intake found.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://ikiliya.com/hakkimizda"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "falimda": {
+      "name": "Falımda",
+      "website_url": "https://falimda.com/",
+      "known_domains": [
+        "falimda.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T09-00Z-falimda",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T09-00Z-falimda",
+              "source_section": "hourly-distribution-2026-12-17-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Turkish service has a themed mini-games section for its existing audience. No developer submissions or external browser-game placement found.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://falimda.com/oyunlar/"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "rekor-oyun": {
+      "name": "Rekor Oyun",
+      "website_url": "https://www.rekoroyun.com/",
+      "known_domains": [
+        "rekoroyun.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T09-00Z-rekor-oyun",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T09-00Z-rekor-oyun",
+              "source_section": "hourly-distribution-2026-12-17-0900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Turkish portal has editorial shooter listings. Its embed generator distributes Rekor Oyun games to other sites; it is not a game submission route. No verified exact-URL intake.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "type": "publisher_reference",
+                  "url": "https://www.rekoroyun.com/sitene-oyun-ekle.html"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
