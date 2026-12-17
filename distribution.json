@@ -487,8 +487,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0294",
-          "latest_status": "unavailable",
+          "latest_observation_id": "hourly-2026-12-17T01-00Z-ai-browser-games-app",
+          "latest_status": "held",
           "publication_records": [],
           "history": [
             {
@@ -504,6 +504,24 @@
               "public_links": [
                 {
                   "label": "Submit page",
+                  "url": "https://aibrowsergames.app/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            },
+            {
+              "event_id": "hourly-2026-12-17T01-00Z-ai-browser-games-app",
+              "source_section": "hourly-distribution-2026-12-17-0100-utc",
+              "status_label": "Indexed submission requires rights confirmation",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The publisher’s indexed form describes a free editorial link-out, but requires confirmation that the game contains no unowned copyrighted assets. The current form could not be verified in the live web reader. No submission made.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
                   "url": "https://aibrowsergames.app/submit",
                   "type": "publisher_reference"
                 }
@@ -50329,6 +50347,267 @@
                 {
                   "label": "Official publisher reference",
                   "url": "https://playpass.fun/launchpad",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "ninja-studios": {
+      "name": "Ninja Studios",
+      "website_url": "https://www.ninjastudios.gg/",
+      "known_domains": [
+        "ninjastudios.gg",
+        "ninjablock.gg"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T01-00Z-ninja-studios",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T01-00Z-ninja-studios",
+              "source_section": "hourly-distribution-2026-12-17-0100-utc",
+              "status_label": "Publishing partnership intake",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The two domains show the same publisher and form. Free pitches can include a playable link, but the form is for publishing collaboration; no stand-alone, free official-link catalog intake verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.ninjastudios.gg/en/publish-with-us",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "mobx-games": {
+      "name": "MobX Games",
+      "website_url": "https://mobx.games/",
+      "known_domains": [
+        "mobx.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T01-00Z-mobx-games",
+          "latest_status": "no_route",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T01-00Z-mobx-games",
+              "source_section": "hourly-distribution-2026-12-17-0100-utc",
+              "status_label": "External-hosting plans; no current form verified",
+              "state": "no_route",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Current public About page says the catalog carries its own games and is built to host other games. An older indexed version mentioned a form, but the current page directs contact to its imprint; no compatible current developer intake was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://mobx.games/about.html",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "ovo-game-hub": {
+      "name": "OvO Game Hub",
+      "website_url": "https://ovogamehub.com/",
+      "known_domains": [
+        "ovogamehub.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T01-00Z-ovo-game-hub",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T01-00Z-ovo-game-hub",
+              "source_section": "hourly-distribution-2026-12-17-0100-utc",
+              "status_label": "Email-only intake; content fit unverified",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The publisher requests an emailed direct-host playable link and promotional banners. Its arcade describes broad all-ages positioning; no suitable comparable entry or verified unchanged original-link route was established for this release.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://ovogamehub.com/contact",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "oppoz": {
+      "name": "OPPOZ",
+      "website_url": "https://oppoz.com/",
+      "known_domains": [
+        "oppoz.com",
+        "developers.oppoz.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T01-00Z-oppoz",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T01-00Z-oppoz",
+              "source_section": "hourly-distribution-2026-12-17-0100-utc",
+              "status_label": "HTML5 build intake, no exact-link route verified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The publisher's public developer description calls for an HTML5 build. Google sign-in is documented, but no official self-hosted URL-only option was verified, so no login or submission was attempted.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://developers.oppoz.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "vibecruiser": {
+      "name": "VibeCruiser",
+      "website_url": "https://vibecruiser.com/",
+      "known_domains": [
+        "vibecruiser.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T01-00Z-vibecruiser",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T01-00Z-vibecruiser",
+              "source_section": "hourly-distribution-2026-12-17-0100-utc",
+              "status_label": "Original embed available; GitHub account required",
+              "state": "held",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Creator documentation confirms supported HTTPS original-host embeds and no rehosting. Submission requires an account; the documented sign-in provider is GitHub, not the approved Google route. No sign-in or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://vibecruiser.com/creators",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "snarkys": {
+      "name": "Snarky’s",
+      "website_url": "https://snarkys.com/",
+      "known_domains": [
+        "snarkys.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T01-00Z-snarkys",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T01-00Z-snarkys",
+              "source_section": "hourly-distribution-2026-12-17-0100-utc",
+              "status_label": "Hosted creation and export workflow",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The publisher documents hosted games, its own embed player, packaged builds and export to other networks. No directory intake for an unchanged independently hosted build was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://snarkys.com/publishing",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "creata-games": {
+      "name": "Creata Games",
+      "website_url": "https://creata.games/",
+      "known_domains": [
+        "creata.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T01-00Z-creata-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T01-00Z-creata-games",
+              "source_section": "hourly-distribution-2026-12-17-0100-utc",
+              "status_label": "Closed jam; ZIP and separate publishing agreement",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The browser-game jam has ended, required an offline build archive and original jam work, and leads to an accelerator or separate potential publishing agreement. Not an official-link listing route.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://creata.games/en/events/genai-jam-2026",
                   "type": "publisher_reference"
                 }
               ]
