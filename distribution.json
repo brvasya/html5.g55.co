@@ -54741,6 +54741,81 @@
           "publication_reported": false
         }
       }
+    },
+    "manifest-store": {
+      "name": "Manifest Store",
+      "website_url": "https://genesis.manifestanything.ai/store",
+      "known_domains": [
+        "manifestanything.ai",
+        "genesis.manifestanything.ai"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T19-00Z-manifest-store",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T19-00Z-manifest-store",
+              "source_section": "hourly-distribution-2026-12-17-1900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "Free for review, but externally created games normally have a listing activation fee. Applicability of a limited waiver and preservation of the original self-hosted play URL are unverified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://genesis.manifestanything.ai/store",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "godot-showcase": {
+      "name": "Godot Showcase",
+      "website_url": "https://godotengine.org/showcase/submissions/",
+      "known_domains": [
+        "godotengine.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-17T19-00Z-godot-showcase",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-17T19-00Z-godot-showcase",
+              "source_section": "hourly-distribution-2026-12-17-1900-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-17",
+              "dates_mentioned": [
+                "2026-12-17"
+              ],
+              "detail": "The showcase is for games built with Godot. The current browser game was not built with Godot. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://godotengine.org/showcase/submissions/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
