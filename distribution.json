@@ -56090,6 +56090,80 @@
           "publication_reported": false
         }
       }
+    },
+    "browse-games": {
+      "name": "browse.games",
+      "website_url": "https://browse.games/",
+      "known_domains": [
+        "browse.games"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://browse.games/submit"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T16-00Z-browse-games",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T16-00Z-browse-games",
+              "source_section": "hourly-distribution-2026-12-18-1600-utc",
+              "status_label": "Signed-in intake documented",
+              "state": "held",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [],
+              "detail": "Free curated directory documents URL submissions and Google sign-in. The public submit page redirects to sign-in. Actual signed-in fields, listing destination, and relevant terms still need verification, including support for accurate listing copy and the original build.",
+              "public_links": [
+                {
+                  "label": "Official publisher guidance",
+                  "url": "https://browse.games/about",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gomen": {
+      "name": "Gomen",
+      "website_url": "https://gomen.my/",
+      "known_domains": [
+        "gomen.my"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T16-00Z-gomen",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T16-00Z-gomen",
+              "source_section": "hourly-distribution-2026-12-18-1600-utc",
+              "status_label": "Family-safety review; no eligible route verified",
+              "state": "held",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [],
+              "detail": "The operator invites developer suggestions but describes a family-safe curated arcade; suitability for this build with simulated combat and blood effects and an exact self-hosted play route were not verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher guidance",
+                  "url": "https://gomen.my/about-us/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
