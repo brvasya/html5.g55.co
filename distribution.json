@@ -55231,6 +55231,154 @@
           "publication_reported": false
         }
       }
+    },
+    "ai-game-universe": {
+      "name": "AI Game Universe",
+      "website_url": "https://aigameuniverse.com/",
+      "known_domains": [
+        "aigameuniverse.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T04-00Z-ai-game-universe",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T04-00Z-ai-game-universe",
+              "source_section": "hourly-distribution-2026-12-18-0400-utc",
+              "status_label": "Publisher intake reviewed",
+              "state": "held",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "The first-party FAQ describes free playtest listings that accept an external web link, but the actual posting flow and its terms were not verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://aigameuniverse.com/faq",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "omoro-ai": {
+      "name": "おもしろAIゲーム倉庫",
+      "website_url": "https://www.omoroai.com/",
+      "known_domains": [
+        "omoroai.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T04-00Z-omoro-ai",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T04-00Z-omoro-ai",
+              "source_section": "hourly-distribution-2026-12-18-0400-utc",
+              "status_label": "Publisher intake reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "Requires a game HTML or ZIP upload and permission for streaming and monetization. No existing official URL submission route. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.omoroai.com/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "blink-studio": {
+      "name": "BLiNK Studio",
+      "website_url": "https://blinkstudio.vercel.app/",
+      "known_domains": [
+        "blinkstudio.vercel.app"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T04-00Z-blink-studio",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T04-00Z-blink-studio",
+              "source_section": "hourly-distribution-2026-12-18-0400-utc",
+              "status_label": "Publisher intake reviewed",
+              "state": "held",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "A direct URL suggestion form is documented, but a comparable listing and its iframe behavior were not verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://blinkstudio.vercel.app/submit.html",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "onlywebpro": {
+      "name": "onlyWebPro",
+      "website_url": "https://www.onlywebpro.com/",
+      "known_domains": [
+        "onlywebpro.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T04-00Z-onlywebpro",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T04-00Z-onlywebpro",
+              "source_section": "hourly-distribution-2026-12-18-0400-utc",
+              "status_label": "Publisher intake reviewed",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "Indexed first-party intake says submissions are closed. A current working form could not be verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.onlywebpro.com/submit-html5-game",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
