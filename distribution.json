@@ -55046,6 +55046,80 @@
           "publication_reported": false
         }
       }
+    },
+    "red-eyes-catalog": {
+      "name": "Red Eyes Catalog",
+      "website_url": "https://redeyes.io/",
+      "known_domains": [
+        "redeyes.io"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T02-00Z-red-eyes-catalog",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T02-00Z-red-eyes-catalog",
+              "source_section": "hourly-distribution-2026-12-18-0200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "Accepts original browser-game links but requires payment to enter its catalog. No free standard submission route verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://redeyes.io/blog/add/game/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "crazylabs": {
+      "name": "CrazyLabs",
+      "website_url": "https://www.crazylabs.com/",
+      "known_domains": [
+        "crazylabs.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T02-00Z-crazylabs",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T02-00Z-crazylabs",
+              "source_section": "hourly-distribution-2026-12-18-0200-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "The form is for consideration by its commercial publishing team, not a verified free listing or embed of an existing self-hosted game. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.crazylabs.com/submit-your-game",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
