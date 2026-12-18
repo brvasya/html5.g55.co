@@ -25429,8 +25429,8 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "hourly-2026-12-14T00-00Z-joygemi",
-          "latest_status": "research_or_eligibility",
+          "latest_observation_id": "hourly-2026-12-18T15-00Z-joygemi",
+          "latest_status": "held",
           "publication_records": [],
           "history": [
             {
@@ -25450,12 +25450,31 @@
                   "url": "https://joygemi.com/about/"
                 }
               ]
+            },
+            {
+              "event_id": "hourly-2026-12-18T15-00Z-joygemi",
+              "source_section": "hourly-distribution-2026-12-18-1500-utc",
+              "status_label": "Free URL form found; content requirement not met",
+              "state": "held",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [],
+              "detail": "The official developer form accepts self-hosted playable links and is free, but expressly requires family-friendly games. The current build has simulated combat and blood effects. No submission.",
+              "public_links": [
+                {
+                  "label": "Official developer form",
+                  "url": "https://joygemi.com/submit-game/",
+                  "type": "publisher_reference"
+                }
+              ]
             }
           ],
           "prior_outreach_recorded": false,
           "publication_reported": false
         }
-      }
+      },
+      "publisher_intake_urls": [
+        "https://joygemi.com/submit-game/"
+      ]
     },
     "joystumble": {
       "name": "Joystumble",
@@ -56024,6 +56043,44 @@
                 {
                   "label": "Official publisher reference",
                   "url": "https://espritgames.com/about/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "roundygames": {
+      "name": "RoundyGames",
+      "website_url": "https://roundygames.com/",
+      "known_domains": [
+        "roundygames.com"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://roundygames.com/contact"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T15-00Z-roundygames",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T15-00Z-roundygames",
+              "source_section": "hourly-distribution-2026-12-18-1500-utc",
+              "status_label": "Intake researched; fit not verified",
+              "state": "held",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [],
+              "detail": "Public intake invites email suggestions with an official playable link and discusses authorized embedding. A comparable mature-content submission and compatible original-link placement have not been verified. No contact or submission.",
+              "public_links": [
+                {
+                  "label": "Official contact and intake guidance",
+                  "url": "https://roundygames.com/contact",
                   "type": "publisher_reference"
                 }
               ]
