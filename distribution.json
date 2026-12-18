@@ -55120,6 +55120,117 @@
           "publication_reported": false
         }
       }
+    },
+    "nimble-fox": {
+      "name": "Nimble Fox",
+      "website_url": "https://nimblefox.ai/",
+      "known_domains": [
+        "nimblefox.ai"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T03-00Z-nimble-fox",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T03-00Z-nimble-fox",
+              "source_section": "hourly-distribution-2026-12-18-0300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "The documented publishing workflow uploads a build and generates a Nimble Fox play link. No listing using only the existing self-hosted URL was verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://nimblefox.ai/docs/agents/publish",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "pickdle": {
+      "name": "Pickdle",
+      "website_url": "https://pickdle.org/",
+      "known_domains": [
+        "pickdle.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T03-00Z-pickdle",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T03-00Z-pickdle",
+              "source_section": "hourly-distribution-2026-12-18-0300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "Only games with a daily format fit the catalog. The current title is a repeatable shooter, not a daily game. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://pickdle.org/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "coin-op-4-charity": {
+      "name": "Coin-Op 4 Charity",
+      "website_url": "https://coinop4charity.org/",
+      "known_domains": [
+        "coinop4charity.org"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T03-00Z-coin-op-4-charity",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T03-00Z-coin-op-4-charity",
+              "source_section": "hourly-distribution-2026-12-18-0300-utc",
+              "status_label": "Publisher eligibility reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "The playable-link intake requires youth-club-friendly games. The current title contains simulated combat and blood effects. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://coinop4charity.org/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
