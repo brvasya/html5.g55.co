@@ -55568,6 +55568,120 @@
           "publication_reported": false
         }
       }
+    },
+    "doublegames": {
+      "name": "DoubleGames",
+      "website_url": "https://www.doublegames.com/",
+      "known_domains": [
+        "doublegames.com",
+        "doublegames.cn"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T06-00Z-doublegames",
+          "latest_status": "no_route",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T06-00Z-doublegames",
+              "source_section": "hourly-distribution-2026-12-18-0600-utc",
+              "status_label": "Publisher intake reviewed",
+              "state": "no_route",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "Multilingual portal includes HTML5 and action games. Its webmaster page distributes games outward and describes legacy Flash hosting; generic proposal form does not establish developer intake, original-link support or placement terms. No inquiry or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.doublegames.com/webmasters.html",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "igru-net": {
+      "name": "Igru.net",
+      "website_url": "https://igru.net/",
+      "known_domains": [
+        "igru.net"
+      ],
+      "aliases": [
+        "Все Игры"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T06-00Z-igru-net",
+          "latest_status": "no_route",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T06-00Z-igru-net",
+              "source_section": "hourly-distribution-2026-12-18-0600-utc",
+              "status_label": "Publisher intake reviewed",
+              "state": "no_route",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "Russian portal has a shooter catalog and identifies its brand as the former Vseigru.net. No current first-party developer intake or independent original-link terms verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://igru.net/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "rpgful": {
+      "name": "RPGful",
+      "website_url": "https://rpgful.com/",
+      "known_domains": [
+        "rpgful.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T06-00Z-rpgful",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T06-00Z-rpgful",
+              "source_section": "hourly-distribution-2026-12-18-0600-utc",
+              "status_label": "Publisher intake reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "Submission form includes browser and single-player options, but the index specifically curates role-playing games. Current campaign is a third-person action shooter, not an RPG. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://rpgful.com/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
