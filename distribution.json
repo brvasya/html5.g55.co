@@ -21562,7 +21562,7 @@
       ],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "hatchlit-live-2026-12-17",
+          "latest_observation_id": "hatchlit-dec-17-launch-rank-verified-2026-12-18",
           "latest_status": "published",
           "publication_records": [
             {
@@ -21604,6 +21604,25 @@
               "public_links": [
                 {
                   "label": "Public listing",
+                  "url": "https://hatchlit.com/p/special-strike-js",
+                  "type": "public_listing"
+                }
+              ]
+            },
+            {
+              "event_id": "hatchlit-dec-17-launch-rank-verified-2026-12-18",
+              "source_section": "distribution-2026-12-18-publication-check",
+              "status_label": "December 17 launch rank verified",
+              "state": "published",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-17",
+                "2026-12-18"
+              ],
+              "detail": "The existing free public listing finished #3 of 28 on the December 17 launch board. The December 18 public snapshot displayed 56 votes and 464 Hatchlit-reported visits. These are not verified game plays or G55.CO sessions. Final Visit redirect remains unverified.",
+              "public_links": [
+                {
+                  "label": "Public launch result",
                   "url": "https://hatchlit.com/p/special-strike-js",
                   "type": "public_listing"
                 }
