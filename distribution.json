@@ -55965,6 +55965,44 @@
           "publication_reported": false
         }
       }
+    },
+    "esprit-games": {
+      "name": "Esprit Games",
+      "website_url": "https://espritgames.com/",
+      "known_domains": [
+        "espritgames.com",
+        "espritgames.ru"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T12-00Z-esprit-games",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T12-00Z-esprit-games",
+              "source_section": "hourly-distribution-2026-12-18-1200-utc",
+              "status_label": "Publisher scope reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "Localization and publishing operator for online games, including HTML5 and WebGL. Its showcased portfolio and partnerships concentrate on multiplayer titles. No public intake verified for a free listing of the unchanged self-hosted single-player build. Russian and international sites are one operator. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://espritgames.com/about/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
