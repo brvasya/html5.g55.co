@@ -55849,6 +55849,48 @@
           "publication_reported": false
         }
       }
+    },
+    "fortcade": {
+      "name": "Fortcade",
+      "website_url": "https://fortcade.com/",
+      "known_domains": [
+        "fortcade.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T10-00Z-fortcade",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T10-00Z-fortcade",
+              "source_section": "hourly-distribution-2026-12-18-1000-utc",
+              "status_label": "Link-out precedent; submission rights unresolved",
+              "state": "held",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "The community portal offers free Google registration and has existing link-out listings, including a new-tab launch on the original website. The public terms grant hosting, reformatting, distribution and promotional rights for submitted content. A limited original-link-only contributor route is not established. No account or submission.",
+              "public_links": [
+                {
+                  "label": "Official submission page",
+                  "url": "https://fortcade.com/submit/",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Public terms",
+                  "url": "https://fortcade.com/terms/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
