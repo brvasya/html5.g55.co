@@ -56164,6 +56164,45 @@
           "publication_reported": false
         }
       }
+    },
+    "vertize-games": {
+      "name": "Vertize Games",
+      "website_url": "https://vertizeplus.com/games",
+      "known_domains": [
+        "vertizegames.dev",
+        "vertizeplus.com"
+      ],
+      "aliases": [
+        "Vertize Plus"
+      ],
+      "publisher_intake_urls": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T18-00Z-vertize-games",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T18-00Z-vertize-games",
+              "source_section": "hourly-distribution-2026-12-18-1800-utc",
+              "status_label": "No verified external game intake",
+              "state": "held",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [],
+              "detail": "The operator describes a community for games made using its own creation tools, currently paused. No original external game URL submission path has been verified.",
+              "public_links": [
+                {
+                  "label": "Official publishing terms",
+                  "url": "https://vertizeplus.com/terms",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
