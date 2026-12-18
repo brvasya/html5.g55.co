@@ -15385,13 +15385,20 @@
       ],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "2026-12-12-game16-official-embed-scheduled",
-          "latest_status": "scheduled",
+          "latest_observation_id": "game16-2026-12-18-game-ac-official-embed-live",
+          "latest_status": "published",
           "publication_records": [
             {
               "url": "https://game-ac.com/uncategorized/special-strike-js/",
               "evidence_event_id": "html-0399",
               "verification": "scheduled_not_verified_live"
+            },
+            {
+              "url": "https://game-ac.com/uncategorized/special-strike-js/",
+              "evidence_event_id": "game16-2026-12-18-game-ac-official-embed-live",
+              "verification": "official_iframe",
+              "observed_play_url": "https://html5.g55.co/special-strike-js/",
+              "verified_on": "2026-12-18"
             }
           ],
           "history": [
@@ -15449,10 +15456,33 @@
                   "url": "https://html5.g55.co/special-strike-js/"
                 }
               ]
+            },
+            {
+              "event_id": "game16-2026-12-18-game-ac-official-embed-live",
+              "source_section": "distribution-follow-up-2026-12-18",
+              "status_label": "Published with official playable embed",
+              "state": "published",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "Verified the live Japanese feature credits G55.CO and embeds the exact official URL. The embedded build loaded its menu, including More Games. The game iframe declares pointer lock and fullscreen and has no sandbox attribute; the controls, match and outbound links were not exercised. Editorial copy still labels the third-person game FPS.",
+              "public_links": [
+                {
+                  "label": "Live Game-ac feature",
+                  "url": "https://game-ac.com/uncategorized/special-strike-js/",
+                  "type": "listing"
+                },
+                {
+                  "label": "Official G55.CO embed",
+                  "url": "https://html5.g55.co/special-strike-js/",
+                  "type": "official_play"
+                }
+              ]
             }
           ],
           "prior_outreach_recorded": true,
-          "publication_reported": false,
+          "publication_reported": true,
           "scheduled_publication": {
             "date": "2026-12-18",
             "time_moscow": "14:00",
