@@ -55891,6 +55891,80 @@
           "publication_reported": false
         }
       }
+    },
+    "games-online-gratis": {
+      "name": "Games Online Gratis",
+      "website_url": "https://www.gamesonlinegratis.com/es/",
+      "known_domains": [
+        "gamesonlinegratis.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T11-00Z-games-online-gratis",
+          "latest_status": "unavailable",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T11-00Z-games-online-gratis",
+              "source_section": "hourly-distribution-2026-12-18-1100-utc",
+              "status_label": "Current submission route unverified",
+              "state": "unavailable",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "Indexed Spanish contact page invites game suggestions. Current public home and contact page did not expose readable content; no applicable terms or usable original-link route verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.gamesonlinegratis.com/es/contact/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gladiators-battle": {
+      "name": "Gladiators Battle Indie Games Showcase",
+      "website_url": "https://gladiatorsbattle.com/",
+      "known_domains": [
+        "gladiatorsbattle.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T11-00Z-gladiators-battle",
+          "latest_status": "unavailable",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T11-00Z-gladiators-battle",
+              "source_section": "hourly-distribution-2026-12-18-1100-utc",
+              "status_label": "Current submission route unverified",
+              "state": "unavailable",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "Operator previously announced an indie showcase with official game links. The current showcase did not expose a usable submission page, and current operating terms could not be verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gladiatorsbattle.com/indie-games",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
