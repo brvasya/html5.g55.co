@@ -55682,6 +55682,80 @@
           "publication_reported": false
         }
       }
+    },
+    "rattling-bolt": {
+      "name": "Rattling Bolt",
+      "website_url": "https://rattlingbolt.com/",
+      "known_domains": [
+        "rattlingbolt.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T07-00Z-rattling-bolt",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T07-00Z-rattling-bolt",
+              "source_section": "hourly-distribution-2026-12-18-0700-utc",
+              "status_label": "Publisher intake reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "Publisher accepts browser titles, but its documented launch path requires uploading a browser ZIP in the developer console. A separate pitch form does not establish original-link publishing. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://rattlingbolt.com/developers/guide/uploading",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "oddshed": {
+      "name": "OddShed",
+      "website_url": "https://oddshed.com/",
+      "known_domains": [
+        "oddshed.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T07-00Z-oddshed",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T07-00Z-oddshed",
+              "source_section": "hourly-distribution-2026-12-18-0700-utc",
+              "status_label": "Publisher intake reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "Public Game Library listing requires a paid plan and publishes a hosted runtime snapshot; no free original-link placement verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://oddshed.com/docs/publishing-sharing-and-remixing",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
