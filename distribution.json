@@ -55379,6 +55379,195 @@
           "publication_reported": false
         }
       }
+    },
+    "papa-jogos": {
+      "name": "Papa Jogos",
+      "website_url": "https://www.papajogos.com.br/",
+      "known_domains": [
+        "papajogos.com.br"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T05-00Z-papa-jogos",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T05-00Z-papa-jogos",
+              "source_section": "hourly-distribution-2026-12-18-0500-utc",
+              "status_label": "Publisher intake reviewed",
+              "state": "held",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "Portuguese-language portal has an open URL suggestion form and a shooter section. A sample recent shooter uses a third-party distributor; independent original-link acceptance, G55.CO credit and player permissions were not confirmed. The portal also emphasizes child safety, so the game's blood and flashes require explicit fit verification. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://www.papajogos.com.br/enviar-jogo",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gamine": {
+      "name": "Gamine",
+      "website_url": "https://gamine.app/",
+      "known_domains": [
+        "gamine.app"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T05-00Z-gamine",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T05-00Z-gamine",
+              "source_section": "hourly-distribution-2026-12-18-0500-utc",
+              "status_label": "Publisher intake reviewed",
+              "state": "held",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "Japanese creative community documents external play links, browser titles and free Google registration. Verify actual signed-in listing fields and applicable terms for a link-only post. Age and content warnings and the site's specific generative-AI disclosure must be accurate. No account or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://gamine.app/help/posting/game",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "atsumaru-hinansho": {
+      "name": "アツマール避難所(仮)",
+      "website_url": "https://game-atsumaru.web.app/",
+      "known_domains": [
+        "game-atsumaru.web.app"
+      ],
+      "aliases": [
+        "Atsumaru Hinansho"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T05-00Z-atsumaru-hinansho",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T05-00Z-atsumaru-hinansho",
+              "source_section": "hourly-distribution-2026-12-18-0500-utc",
+              "status_label": "Publisher intake reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "Official guide accepts self-hosted HTML5 game URLs, but posting terms include promotion, modification and republication rights and prohibit commercial promotion. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://game-atsumaru.hatenablog.com/?page=2",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "indieichi": {
+      "name": "インディ市",
+      "website_url": "https://indieichi.com/",
+      "known_domains": [
+        "indieichi.com"
+      ],
+      "aliases": [
+        "Indieichi"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T05-00Z-indieichi",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T05-00Z-indieichi",
+              "source_section": "hourly-distribution-2026-12-18-0500-utc",
+              "status_label": "Publisher intake reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "Official notice announced permanent service closure in August 2026. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://indieichi.com/maintenance",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "central-mmorpg": {
+      "name": "Central MMORPG",
+      "website_url": "https://centralmmorpg.com/",
+      "known_domains": [
+        "centralmmorpg.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T05-00Z-central-mmorpg",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T05-00Z-central-mmorpg",
+              "source_section": "hourly-distribution-2026-12-18-0500-utc",
+              "status_label": "Publisher intake reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "Editorial invitation focuses on MMORPGs and online multiplayer game coverage and requests a copy for consideration. No verified fit or original-link intake for this single-player browser game. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://centralmmorpg.com/convite-para-produtoras-e-estudios/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
