@@ -56203,6 +56203,52 @@
           "publication_reported": false
         }
       }
+    },
+    "iogames-fun": {
+      "name": "iogames.fun",
+      "website_url": "https://iogames.fun/",
+      "known_domains": [
+        "iogames.fun",
+        "s3games.com"
+      ],
+      "aliases": [
+        "S3Games"
+      ],
+      "publisher_intake_urls": [
+        "https://iogames.fun/submit"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T22-00Z-iogames-fun",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T22-00Z-iogames-fun",
+              "source_section": "hourly-distribution-2026-12-18-2200-utc",
+              "status_label": "Free URL form; game fit not verified",
+              "state": "held",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [],
+              "detail": "The S3Games directory offers a free playable URL suggestion for IO games and optional promotion for a backlink. Although some games have CPU or solo modes, fit for this non-IO shooter and an unchanged original-link placement were not verified. No submission or backlink.",
+              "public_links": [
+                {
+                  "label": "Official URL intake",
+                  "url": "https://iogames.fun/submit",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Operator",
+                  "url": "https://s3games.com/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
