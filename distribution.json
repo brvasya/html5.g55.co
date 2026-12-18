@@ -55775,6 +55775,80 @@
           "publication_reported": false
         }
       }
+    },
+    "unbanned-games": {
+      "name": "Unbanned Games",
+      "website_url": "https://unbanned.games/",
+      "known_domains": [
+        "unbanned.games"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T09-00Z-unbanned-games",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T09-00Z-unbanned-games",
+              "source_section": "hourly-distribution-2026-12-18-0900-utc",
+              "status_label": "Publisher intake reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "The developer page accepts a play link for review but prohibits links that send players away. Submission grants hosting, technical adaptation and promotional rights. This is incompatible with keeping the game's optional More Games links and the original-link-only remit. No email or submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://unbanned.games/terms",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "dalisto-games": {
+      "name": "Dalisto Games",
+      "website_url": "https://game.dalisto.com/",
+      "known_domains": [
+        "game.dalisto.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-18T09-00Z-dalisto-games",
+          "latest_status": "skipped",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-18T09-00Z-dalisto-games",
+              "source_section": "hourly-distribution-2026-12-18-0900-utc",
+              "status_label": "Publisher intake reviewed",
+              "state": "skipped",
+              "batch_date": "2026-12-18",
+              "dates_mentioned": [
+                "2026-12-18"
+              ],
+              "detail": "Turkish studio intake is designed for mobile or desktop publishing and requests a video and store information. No compatible browser-only listing route verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publisher reference",
+                  "url": "https://game.dalisto.com/tr/gamesubmissions",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
