@@ -56660,11 +56660,12 @@
       ],
       "aliases": [],
       "publisher_intake_urls": [
-        "https://vibeany.games/submit"
+        "https://vibeany.games/submit",
+        "https://vibeany.games/publish"
       ],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "hourly-2026-12-19T09-00Z-vibeany-games",
+          "latest_observation_id": "hourly-2026-12-19T10-00Z-vibeany-games",
           "latest_status": "held",
           "publication_records": [],
           "history": [
@@ -56685,6 +56686,60 @@
                 {
                   "label": "Public game catalog",
                   "url": "https://vibeany.games/games",
+                  "type": "publisher_reference"
+                }
+              ]
+            },
+            {
+              "event_id": "hourly-2026-12-19T10-00Z-vibeany-games",
+              "source_section": "hourly-distribution-2026-12-19-1000-utc",
+              "status_label": "Public publishing guide requires HTML upload",
+              "state": "held",
+              "batch_date": "2026-12-19",
+              "dates_mentioned": [],
+              "detail": "The home page leads to a guide requiring a self-contained HTML file. Other official guidance describes creator-controlled links, but no separate link-only form or compatible sign-in was verified. No upload or outreach.",
+              "public_links": [
+                {
+                  "label": "Official publishing instructions",
+                  "url": "https://vibeany.games/publish",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "playplayfun": {
+      "name": "PlayPlayFun",
+      "website_url": "https://playplayfun.com/",
+      "known_domains": [
+        "playplayfun.com"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://playplayfun.com/developers-feature-and-promote-your-games/"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-19T10-00Z-playplayfun",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-19T10-00Z-playplayfun",
+              "source_section": "hourly-distribution-2026-12-19-1000-utc",
+              "status_label": "Build and publisher branding required",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-19",
+              "dates_mentioned": [],
+              "detail": "The free feature route asks for a browser-ready game file and requires the publisher logo in the splash screen or main menu. No unchanged original-link route was verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Official publishing instructions",
+                  "url": "https://playplayfun.com/developers-feature-and-promote-your-games/",
                   "type": "publisher_reference"
                 }
               ]
