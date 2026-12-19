@@ -56249,6 +56249,78 @@
           "publication_reported": false
         }
       }
+    },
+    "nobody-clicked": {
+      "name": "Nobody Clicked",
+      "website_url": "https://nobodyclicked.com/",
+      "known_domains": [
+        "nobodyclicked.com"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-19T00-00Z-nobody-clicked",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-19T00-00Z-nobody-clicked",
+              "source_section": "hourly-distribution-2026-12-19-0000-utc",
+              "status_label": "Editorial discovery only",
+              "state": "held",
+              "batch_date": "2026-12-19",
+              "dates_mentioned": [],
+              "detail": "Self-hosted browser game discovery site expressly does not accept submissions. No contact or listing attempt.",
+              "public_links": [
+                {
+                  "label": "Official publisher guidance",
+                  "url": "https://nobodyclicked.com/about",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "okona": {
+      "name": "Okona",
+      "website_url": "https://okonaonline.com/",
+      "known_domains": [
+        "okonaonline.com"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-19T00-00Z-okona",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-19T00-00Z-okona",
+              "source_section": "hourly-distribution-2026-12-19-0000-utc",
+              "status_label": "Platform-specific publishing only",
+              "state": "held",
+              "batch_date": "2026-12-19",
+              "dates_mentioned": [],
+              "detail": "Curated catalog for Okona app games using a shared screen and phones as gamepads. Developer intake describes publishing to its own sandbox and platform-specific input requirements; no compatible original-link listing for the current build was verified.",
+              "public_links": [
+                {
+                  "label": "Official publisher guidance",
+                  "url": "https://okonaonline.com/developers/docs.html",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
