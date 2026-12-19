@@ -15411,7 +15411,7 @@
       ],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "game16-2026-12-18-game-ac-official-embed-live",
+          "latest_observation_id": "hourly-2026-12-19T22-00Z-game-ac-article-redirect",
           "latest_status": "published",
           "publication_records": [
             {
@@ -15503,6 +15503,30 @@
                   "label": "Official G55.CO embed",
                   "url": "https://html5.g55.co/special-strike-js/",
                   "type": "official_play"
+                }
+              ]
+            },
+            {
+              "event_id": "hourly-2026-12-19T22-00Z-game-ac-article-redirect",
+              "source_section": "hourly-distribution-2026-12-19-2200-utc",
+              "status_label": "Existing Game-ac article now redirects to categorized URL",
+              "state": "published",
+              "batch_date": "2026-12-20",
+              "dates_mentioned": [
+                "2026-12-18",
+                "2026-12-19"
+              ],
+              "detail": "The previous public article URL redirects to the categorized article, which has the same title, G55.CO credit, and December 18 publication date. This is the existing Game-ac placement, not a second publication. The previously verified official iframe record is preserved; gameplay was not retested.",
+              "public_links": [
+                {
+                  "label": "Current public article",
+                  "url": "https://game-ac.com/free/gunshooting/fps/special-strike-js/",
+                  "type": "published_page"
+                },
+                {
+                  "label": "Previous public article URL",
+                  "url": "https://game-ac.com/uncategorized/special-strike-js/",
+                  "type": "published_page"
                 }
               ]
             }
