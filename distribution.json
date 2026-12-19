@@ -56792,6 +56792,135 @@
           "publication_reported": false
         }
       }
+    },
+    "deedz-goose-arcade": {
+      "name": "Goose Arcade (Deedz.org)",
+      "website_url": "https://www.deedz.org/arcade/",
+      "known_domains": [
+        "deedz.org"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://www.deedz.org/arcade/"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-19T12-00Z-deedz-goose-arcade",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-19T12-00Z-deedz-goose-arcade",
+              "source_section": "hourly-distribution-2026-12-19-1200-utc",
+              "status_label": "Family arcade rules",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-19",
+              "dates_mentioned": [],
+              "detail": "Accepts links to self-hosted games, but the arcade is built for safe family play and its terms require family-friendly content. No fit established for this build with simulated combat and blood effects. No submission.",
+              "public_links": [
+                {
+                  "label": "Developer intake",
+                  "url": "https://www.deedz.org/arcade/",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Platform terms",
+                  "url": "https://www.deedz.org/terms/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "insanegamesonline": {
+      "name": "InsaneGamesOnline",
+      "website_url": "https://www.insanegamesonline.com/",
+      "known_domains": [
+        "insanegamesonline.com"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://www.insanegamesonline.com/contact"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-19T12-00Z-insanegamesonline",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-19T12-00Z-insanegamesonline",
+              "source_section": "hourly-distribution-2026-12-19-1200-utc",
+              "status_label": "Developer contact form and action catalog verified",
+              "state": "held",
+              "batch_date": "2026-12-19",
+              "dates_mentioned": [],
+              "detail": "The operator invites browser-game submissions on its public contact form and carries action games. Still verify actual form behavior, prior activity, and original-link placement without required commercial terms. No submission.",
+              "public_links": [
+                {
+                  "label": "Developer intake",
+                  "url": "https://www.insanegamesonline.com/contact",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Platform terms",
+                  "url": "https://www.insanegamesonline.com/terms",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "freakcircus": {
+      "name": "FreakCircus.io",
+      "website_url": "https://freakcircus.io/",
+      "known_domains": [
+        "freakcircus.io"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://freakcircus.io/contact-us"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-19T12-00Z-freakcircus",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-19T12-00Z-freakcircus",
+              "source_section": "hourly-distribution-2026-12-19-1200-utc",
+              "status_label": "Horror editorial focus",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-19",
+              "dates_mentioned": [],
+              "detail": "Developer terms accept link or embed pitches by email, but the catalog focuses on horror and visual novels. No good fit for this release established; no email or submission.",
+              "public_links": [
+                {
+                  "label": "Developer intake",
+                  "url": "https://freakcircus.io/contact-us",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Platform terms",
+                  "url": "https://freakcircus.io/term-of-use",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
