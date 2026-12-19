@@ -56364,6 +56364,88 @@
           "publication_reported": false
         }
       }
+    },
+    "waoogame": {
+      "name": "WaooGame",
+      "website_url": "https://waoogame.com/",
+      "known_domains": [
+        "waoogame.com"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://waoogame.com/discover"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-19T04-00Z-waoogame",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-19T04-00Z-waoogame",
+              "source_section": "hourly-distribution-2026-12-19-0400-utc",
+              "status_label": "Free external-link intake documented",
+              "state": "held",
+              "batch_date": "2026-12-19",
+              "dates_mentioned": [],
+              "detail": "The publisher describes free review of links to games hosted elsewhere. The actual web form, permitted sign-in path, submission terms and suitability for this game still need verification. No submission.",
+              "public_links": [
+                {
+                  "label": "Discovery and intake",
+                  "url": "https://waoogame.com/discover",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Pricing FAQ",
+                  "url": "https://waoogame.com/pricing",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "boomjoy-games": {
+      "name": "BoomJoy Games",
+      "website_url": "https://boomjoygames.com/",
+      "known_domains": [
+        "boomjoygames.com",
+        "developers.boomjoygames.com"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://developers.boomjoygames.com/publish-html5-games/"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-19T04-00Z-boomjoy-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-19T04-00Z-boomjoy-games",
+              "source_section": "hourly-distribution-2026-12-19-0400-utc",
+              "status_label": "ZIP build and SDK required",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-19",
+              "dates_mentioned": [],
+              "detail": "The developer guide requires a ZIP upload through a verified dashboard and SDK integration. No unchanged original-URL intake was verified. No submission.",
+              "public_links": [
+                {
+                  "label": "Developer publishing guide",
+                  "url": "https://developers.boomjoygames.com/publish-html5-games/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
