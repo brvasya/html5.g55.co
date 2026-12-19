@@ -9284,7 +9284,7 @@
       "aliases": [],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "html-0117",
+          "latest_observation_id": "hourly-2026-12-19T16-00Z-play9games-overlap",
           "latest_status": "research_or_eligibility",
           "publication_records": [],
           "history": [
@@ -9302,6 +9302,32 @@
                 {
                   "label": "Official requirements",
                   "url": "https://docs.crazygames.com/requirements/gameplay/",
+                  "type": "publisher_reference"
+                }
+              ]
+            },
+            {
+              "event_id": "hourly-2026-12-19T16-00Z-play9games-overlap",
+              "source_section": "hourly-distribution-2026-12-19-1600-utc",
+              "status_label": "Play9Games claims same operator; no new intake",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-19",
+              "dates_mentioned": [],
+              "detail": "Play9Games’s public policy lists the same entity and registration number as CrazyGames. Independent affiliation was not confirmed. Its general terms do not accept unsolicited game submissions; not counted as a distinct publisher or contacted.",
+              "public_links": [
+                {
+                  "label": "Play9Games policy",
+                  "url": "https://play9games.net/nl/privacy-policy",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Play9Games terms",
+                  "url": "https://play9games.net/br/terms-and-conditions",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "CrazyGames policy",
+                  "url": "https://www.crazygames.com/es/privacy-policy",
                   "type": "publisher_reference"
                 }
               ]
@@ -57069,6 +57095,46 @@
                 {
                   "label": "Official submission guidance",
                   "url": "https://www.gamepoems.com/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "oreum-games": {
+      "name": "Oreum Games",
+      "website_url": "https://oreumgames.com/",
+      "known_domains": [
+        "oreumgames.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-19T16-00Z-oreum-games",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-19T16-00Z-oreum-games",
+              "source_section": "hourly-distribution-2026-12-19-1600-utc",
+              "status_label": "Studio catalog; no third-party intake",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-19",
+              "dates_mentioned": [],
+              "detail": "The Korean portal describes its games as studio-made and its support page is for its own players. No third-party official-link submission route found. No contact or submission.",
+              "public_links": [
+                {
+                  "label": "Studio catalog",
+                  "url": "https://oreumgames.com/",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Support policy",
+                  "url": "https://oreumgames.com/en/support/",
                   "type": "publisher_reference"
                 }
               ]
