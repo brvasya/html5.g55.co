@@ -56651,6 +56651,49 @@
           "publication_reported": false
         }
       }
+    },
+    "vibeany-games": {
+      "name": "VibeAny Games",
+      "website_url": "https://vibeany.games/",
+      "known_domains": [
+        "vibeany.games"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://vibeany.games/submit"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-19T09-00Z-vibeany-games",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-19T09-00Z-vibeany-games",
+              "source_section": "hourly-distribution-2026-12-19-0900-utc",
+              "status_label": "Publisher documents external game links",
+              "state": "held",
+              "batch_date": "2026-12-19",
+              "dates_mentioned": [],
+              "detail": "The catalog accepts AI-assisted browser games and documents links to creator-controlled sites. Sign-in, the signed-in link-only form, fee and rights terms, and exact title deduplication remain to be checked. No account creation or submission.",
+              "public_links": [
+                {
+                  "label": "Official publishing overview",
+                  "url": "https://vibeany.games/ai-made-games",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Public game catalog",
+                  "url": "https://vibeany.games/games",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
