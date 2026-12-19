@@ -57187,6 +57187,46 @@
           "publication_reported": false
         }
       }
+    },
+    "oyunbi": {
+      "name": "Oyunbi",
+      "website_url": "https://oyunbi.com/",
+      "known_domains": [
+        "oyunbi.com"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-19T19-00Z-oyunbi",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-19T19-00Z-oyunbi",
+              "source_section": "hourly-distribution-2026-12-19-1900-utc",
+              "status_label": "Local group-play catalog; no compatible intake",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-19",
+              "dates_mentioned": [],
+              "detail": "The Turkish catalogue focuses on its own group games designed to share one phone. Its public contact page accepts suggestions and collaboration inquiries but does not establish a free listing route for this self-hosted single-player title. No contact or submission.",
+              "public_links": [
+                {
+                  "label": "Catalog scope",
+                  "url": "https://oyunbi.com/hakkimizda/",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Public contact guidance",
+                  "url": "https://oyunbi.com/iletisim/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
