@@ -56921,6 +56921,44 @@
           "publication_reported": false
         }
       }
+    },
+    "pogames": {
+      "name": "POGAMES",
+      "website_url": "https://pogameshub.com/",
+      "known_domains": [
+        "pogameshub.com"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://pogameshub.com/page/game-submission"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-19T13-00Z-pogames",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-19T13-00Z-pogames",
+              "source_section": "hourly-distribution-2026-12-19-1300-utc",
+              "status_label": "Hosted publication and portrait play requirements",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-19",
+              "dates_mentioned": [],
+              "detail": "The intake accepts an online build link for review, but the policy describes publisher hosting and requires the game to work in a portrait phone window. An unchanged self-hosted placement for a landscape mobile game was not verified. No contact or submission.",
+              "public_links": [
+                {
+                  "label": "Game submission policy",
+                  "url": "https://pogameshub.com/page/game-submission",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
