@@ -56446,6 +56446,87 @@
           "publication_reported": false
         }
       }
+    },
+    "indie-shorts": {
+      "name": "Indie Shorts",
+      "website_url": "https://indieshorts.vercel.app/",
+      "known_domains": [
+        "indieshorts.vercel.app"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://indieshorts.vercel.app/"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-19T05-00Z-indie-shorts",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-19T05-00Z-indie-shorts",
+              "source_section": "hourly-distribution-2026-12-19-0500-utc",
+              "status_label": "Original iframe intake documented",
+              "state": "held",
+              "batch_date": "2026-12-19",
+              "dates_mentioned": [],
+              "detail": "Japanese discovery platform exposes fields for a public iframe-compatible URL, image, description and tags. Compatible sign-in, listing deduplication, content fit and working embed permissions still need verification. No submission.",
+              "public_links": [
+                {
+                  "label": "Official form and terms",
+                  "url": "https://indieshorts.vercel.app/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "flamelitt": {
+      "name": "FlameLitt",
+      "website_url": "https://flamelitt.com/",
+      "known_domains": [
+        "flamelitt.com"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://flamelitt.com/contact/"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-19T05-00Z-flamelitt",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-19T05-00Z-flamelitt",
+              "source_section": "hourly-distribution-2026-12-19-0500-utc",
+              "status_label": "Editorial review route documented",
+              "state": "held",
+              "batch_date": "2026-12-19",
+              "dates_mentioned": [],
+              "detail": "Japanese editorial site catalogs browser games and links to creators' sites. General contact page accepts review requests; free submission terms and the exact game’s fit remain unverified. No contact or submission.",
+              "public_links": [
+                {
+                  "label": "Browser game catalog",
+                  "url": "https://flamelitt.com/games/",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Editorial contact",
+                  "url": "https://flamelitt.com/contact/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
