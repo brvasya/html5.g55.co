@@ -56527,6 +56527,130 @@
           "publication_reported": false
         }
       }
+    },
+    "hoppadoo": {
+      "name": "Hoppadoo",
+      "website_url": "https://hoppadoo.com/",
+      "known_domains": [
+        "hoppadoo.com"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://hoppadoo.com/contact"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-19T07-00Z-hoppadoo",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-19T07-00Z-hoppadoo",
+              "source_section": "hourly-distribution-2026-12-19-0700-utc",
+              "status_label": "Audience suitability not established",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-19",
+              "dates_mentioned": [],
+              "detail": "Developer inquiries are open, but the portal states its catalog is G-rated and strictly family-safe. Fit was not established for simulated combat with blood effects. No contact or submission.",
+              "public_links": [
+                {
+                  "label": "Publisher intake",
+                  "url": "https://hoppadoo.com/contact",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Publisher audience policy",
+                  "url": "https://hoppadoo.com/about",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "gemexo": {
+      "name": "Gemexo",
+      "website_url": "https://www.gemexo.fun/",
+      "known_domains": [
+        "gemexo.fun"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://www.gemexo.fun/contact.html"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-19T07-00Z-gemexo",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-19T07-00Z-gemexo",
+              "source_section": "hourly-distribution-2026-12-19-0700-utc",
+              "status_label": "Audience suitability not established",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-19",
+              "dates_mentioned": [],
+              "detail": "The publisher invites HTML5 links by email but describes its catalog as family-friendly and excludes graphic violence and material unsuitable for general audiences. Suitability of this build was not verified. No contact or submission.",
+              "public_links": [
+                {
+                  "label": "Publisher intake",
+                  "url": "https://www.gemexo.fun/contact.html",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Publisher audience policy",
+                  "url": "https://www.gemexo.fun/about.html",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "ubg4school": {
+      "name": "UBG4School",
+      "website_url": "https://ubg4school.gitlab.io/",
+      "known_domains": [
+        "ubg4school.gitlab.io"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://ubg4school.gitlab.io/contact/"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-19T07-00Z-ubg4school",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-19T07-00Z-ubg4school",
+              "source_section": "hourly-distribution-2026-12-19-0700-utc",
+              "status_label": "Audience suitability not established",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-19",
+              "dates_mentioned": [],
+              "detail": "The publisher invites developer emails but positions its catalog as safe for play at school. Suitability for simulated combat with blood effects was not established. No contact or submission.",
+              "public_links": [
+                {
+                  "label": "Publisher intake",
+                  "url": "https://ubg4school.gitlab.io/contact/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
