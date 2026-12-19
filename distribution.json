@@ -57227,6 +57227,46 @@
           "publication_reported": false
         }
       }
+    },
+    "minna-de-game": {
+      "name": "みんなでゲーム! (Minna de Game!)",
+      "website_url": "https://multi-indiegame.net/",
+      "known_domains": [
+        "multi-indiegame.net"
+      ],
+      "aliases": [],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-19T20-00Z-minna-de-game",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-19T20-00Z-minna-de-game",
+              "source_section": "hourly-distribution-2026-12-19-2000-utc",
+              "status_label": "Multiplayer rooms; single-player intake unverified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-19",
+              "dates_mentioned": [],
+              "detail": "Japanese creator platform is built around competitive or cooperative rooms. Its public terms describe user submissions, but a route for a standalone, self-hosted single-player title without room integration was not verified. No contact or submission.",
+              "public_links": [
+                {
+                  "label": "Publisher homepage",
+                  "url": "https://multi-indiegame.net/",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Platform terms",
+                  "url": "https://multi-indiegame.net/terms/",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
