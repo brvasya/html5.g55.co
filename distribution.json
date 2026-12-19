@@ -56321,6 +56321,49 @@
           "publication_reported": false
         }
       }
+    },
+    "vex-5-online": {
+      "name": "Vex 5 Online",
+      "website_url": "https://vex-5.github.io/",
+      "known_domains": [
+        "vex-5.github.io"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://vex-5.github.io/contact.html"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-19T03-00Z-vex-5-online",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-19T03-00Z-vex-5-online",
+              "source_section": "hourly-distribution-2026-12-19-0300-utc",
+              "status_label": "Does not fit school-safe editorial policy",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-19",
+              "dates_mentioned": [],
+              "detail": "Developer intake accepts HTML5 play links, but the publisher describes its catalog as school-safe and family-safe. Eligibility for simulated combat with blood effects was not established. No contact or submission.",
+              "public_links": [
+                {
+                  "label": "Developer intake",
+                  "url": "https://vex-5.github.io/contact.html",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Publisher terms",
+                  "url": "https://vex-5.github.io/terms-of-service.html",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
