@@ -57002,6 +57002,82 @@
           "publication_reported": false
         }
       }
+    },
+    "nettos-game-room": {
+      "name": "Netto’s Game Room",
+      "website_url": "https://www.nettosgameroom.com/",
+      "known_domains": [
+        "nettosgameroom.com"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://www.nettosgameroom.com/p/contact-us.html"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-19T15-00Z-nettos-game-room",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-19T15-00Z-nettos-game-room",
+              "source_section": "hourly-distribution-2026-12-19-1500-utc",
+              "status_label": "No browser-game review intake verified",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-19",
+              "dates_mentioned": [],
+              "detail": "The outlet has previously covered browser games, but its published review-request list names desktop storefront builds and consoles, not self-hosted browser releases. No compatible listing intake verified; no contact or submission.",
+              "public_links": [
+                {
+                  "label": "Official submission guidance",
+                  "url": "https://www.nettosgameroom.com/p/contact-us.html",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
+    },
+    "game-poems": {
+      "name": "Game Poems Magazine",
+      "website_url": "https://www.gamepoems.com/",
+      "known_domains": [
+        "gamepoems.com"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://www.gamepoems.com/submit"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-19T15-00Z-game-poems",
+          "latest_status": "research_or_eligibility",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-19T15-00Z-game-poems",
+              "source_section": "hourly-distribution-2026-12-19-1500-utc",
+              "status_label": "Call closed; new-tab links incompatible",
+              "state": "research_or_eligibility",
+              "batch_date": "2026-12-19",
+              "dates_mentioned": [],
+              "detail": "The current published call is closed, and its technical requirements prohibit opening additional tabs. No open route compatible with the game's player-initiated links was verified. No contact or submission.",
+              "public_links": [
+                {
+                  "label": "Official submission guidance",
+                  "url": "https://www.gamepoems.com/submit",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
