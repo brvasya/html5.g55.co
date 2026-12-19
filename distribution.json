@@ -31354,9 +31354,15 @@
       ],
       "games": {
         "special-strike-js": {
-          "latest_observation_id": "hourly-2026-12-17T06-00Z-newindiegame",
-          "latest_status": "pending_review",
-          "publication_records": [],
+          "latest_observation_id": "hourly-2026-12-19T21-00Z-newindiegame-live",
+          "latest_status": "published",
+          "publication_records": [
+            {
+              "url": "https://newindiegame.com/game/special-strike-js",
+              "evidence_event_id": "hourly-2026-12-19T21-00Z-newindiegame-live",
+              "verification": "official_link_out"
+            }
+          ],
           "history": [
             {
               "event_id": "hourly-2026-12-17T06-00Z-newindiegame",
@@ -31375,10 +31381,39 @@
                   "type": "publisher_reference"
                 }
               ]
+            },
+            {
+              "event_id": "hourly-2026-12-19T21-00Z-newindiegame-live",
+              "source_section": "hourly-distribution-2026-12-19-2100-utc",
+              "status_label": "Published with verified official link-out",
+              "state": "published",
+              "batch_date": "2026-12-20",
+              "dates_mentioned": [
+                "2026-12-17",
+                "2026-12-18"
+              ],
+              "detail": "Public Shooter listing shows an added date of December 18 and developer submission dated December 17. The visible Play link points to the official hosted game path with a publisher UTM tag; the source link is the exact untagged official URL. This is a link-out, not an embed. Both destinations were inspected without clicking them.",
+              "public_links": [
+                {
+                  "label": "Public listing",
+                  "url": "https://newindiegame.com/game/special-strike-js",
+                  "type": "published_page"
+                },
+                {
+                  "label": "Verified Play destination",
+                  "url": "https://html5.g55.co/special-strike-js/?utm_source=newindiegame.com",
+                  "type": "official_play_url"
+                },
+                {
+                  "label": "Developer source link",
+                  "url": "https://html5.g55.co/special-strike-js/",
+                  "type": "official_play_url"
+                }
+              ]
             }
           ],
           "prior_outreach_recorded": true,
-          "publication_reported": false
+          "publication_reported": true
         }
       }
     },
