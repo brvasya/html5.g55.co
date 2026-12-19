@@ -57144,6 +57144,49 @@
           "publication_reported": false
         }
       }
+    },
+    "game-releases-pro": {
+      "name": "GameReleases",
+      "website_url": "https://gamereleases.pro/",
+      "known_domains": [
+        "gamereleases.pro"
+      ],
+      "aliases": [],
+      "publisher_intake_urls": [
+        "https://gamereleases.pro/for-developers"
+      ],
+      "games": {
+        "special-strike-js": {
+          "latest_observation_id": "hourly-2026-12-19T17-00Z-game-releases-pro",
+          "latest_status": "held",
+          "publication_records": [],
+          "history": [
+            {
+              "event_id": "hourly-2026-12-19T17-00Z-game-releases-pro",
+              "source_section": "hourly-distribution-2026-12-19-1700-utc",
+              "status_label": "Calendar intake; playable web category unverified",
+              "state": "held",
+              "batch_date": "2026-12-19",
+              "dates_mentioned": [],
+              "detail": "The release calendar describes an account-free game submission and optional official website link. No published precedent for this standalone browser format or verified actual submission fields. The privacy policy leaves its operator unspecified. No contact or submission.",
+              "public_links": [
+                {
+                  "label": "Developer intake guidance",
+                  "url": "https://gamereleases.pro/for-developers",
+                  "type": "publisher_reference"
+                },
+                {
+                  "label": "Privacy policy",
+                  "url": "https://gamereleases.pro/privacy",
+                  "type": "publisher_reference"
+                }
+              ]
+            }
+          ],
+          "prior_outreach_recorded": false,
+          "publication_reported": false
+        }
+      }
     }
   },
   "games": {
